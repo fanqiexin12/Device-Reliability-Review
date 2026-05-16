@@ -1,0 +1,677 @@
+                                                                     Microelectronics Reliability 81 (2018) 127–135
+
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                                                                Microelectronics Reliability
+                                                       journal homepage: www.elsevier.com/locate/microrel
+
+
+
+
+A review of NBTI mechanisms and models                                                                                                                      T
+                                ⁎
+Souvik Mahapatra , Narendra Parihar
+Department of Electrical Engineering, Indian Institute of Technology Bombay (IIT Bombay), Mumbai 400076, India
+
+
+
+
+A R T I C L E I N F O                                        A B S T R A C T
+
+Keywords:                                                    A comprehensive review is done of diﬀerent NBTI mechanisms and models proposed in the literature over the
+NBTI                                                         past years. The Reaction-Diﬀusion (RD) model based comprehensive framework and the alternative Energy Well
+Trap generation                                              (EW) models are discussed. The model capabilities to simultaneously predict the temporal kinetics of stress and
+Hole trapping                                                recovery are evaluated. Key experimental signatures that support or refute model assumptions are highlighted.
+RD model
+Energy-well models
+
+
+
+
+1. Introduction                                                                                2. RD model for interface traps
+
+    Negative Bias Temperature Instability (NBTI) is a crucial reliability                          Many experimental studies have reported generation and partial
+concern for p-channel MOSFETs. Although ﬁrst reported 50 years ago in                          recovery of interface traps (ΔNIT) during and after NBTI stress, using
+Silicon Dioxide (SiO2) based devices [1], it became an important con-                          Charge Pumping [3–5,18–20], Direct-Current IV (DCIV) [21–24], Low
+cern with the introduction of Silicon Oxynitride (SiON) gate dielectrics                       Voltage Stress Induced Leakage Current (LV-SILC) [21,25] and sub-
+[2–5], and it continues to remain as an issue for High-K Metal Gate                            threshold slope (ΔS) [13] techniques. Early non-NBTI studies have re-
+(HKMG) based planar MOSFETs [6–9] and FinFETs [10–12]. NBTI re-                                ported depassivation [26] and re-passivation [27] of Hydrogen (H)
+sults in a gradual buildup of positive charges in the gate insulator of the                    passivated defects at the Si/SiO2 interface. This concept was invoked to
+transistor under the application of a negative stress gate bias (VGSTR)                        propose a qualitative framework for degradation and recovery of ΔNIT
+and elevated temperature (T), and causes a shift in parameters such as                         during and after NBTI stress [2,3,13,16,18]. The temporal kinetics of
+threshold voltage (ΔVT), transconductance (Δgm), subthreshold slope                            ΔNIT during and after stress was quantiﬁed using the Reaction-Diﬀusion
+(ΔS), linear (ΔIDLIN) and saturation (ΔIDSAT) drain current, gate-to-drain                     (RD) model, ﬁrst proposed in [28] and subsequently reﬁned in [29–33].
+capacitance (ΔCGD), etc. over time [13–15]. The parametric shift par-                          This “conventional” RD model suggests depassivation of H passivated
+tially recovers after the removal of stress (when gate bias is reduced                         defects at the Si/SiO2 interface, and subsequent diﬀusion of Hydrogen
+from VGSTR to recovery bias (VGREC)), due to the reduction in positive                         (as atomic H or molecular H2, after dimerization of H into H2) during
+gate insulator charges, causing lower degradation for AC compared to                           stress, and the reverse processes during recovery after stress. It was also
+DC stress [16–18]. It is important to understand the physical me-                              suggested, ﬁrst in [34] and later in [2,13], that the released H atoms
+chanism of NBTI and develop robust models to capture the temporal                              (after depassivation) can diﬀuse and react with bulk H passivated de-
+kinetics of parametric degradation during and after DC and AC stress at                        fects to simultaneously generate interface traps and positive ﬁxed gate
+diﬀerent VGSTR, VGREC and T, and during AC stress at diﬀerent pulse                            insulator charges during stress.
+duty cycle (PDC) and frequency (f). This would facilitate accurate ex-                             The basic RD model (depassivation and atomic H diﬀusion)
+trapolation of short time measured data under accelerated stress con-                          [28,29,31] could explain the observed temporal kinetics of ΔNIT
+dition to end-of-life (EOL) at use condition, to determine NBTI limited                        (power-law time slope, n ~ 0.25) during DC stress [2,3] and frequency
+device lifetime. The NBTI physical mechanism has remained a subject                            (f) independence of ΔNIT during AC stress [16,18]. However, the ex-
+of great debate, and several models have been proposed in the past to                          perimental value of n ~ 0.25 found in earlier reports was attributed to
+explain experimental data, and these are reviewed in this paper. The                           recovery artifact, and the modiﬁed RD model (depassivation, dimer-
+aim of this paper is to provide a historical perspective of the NBTI                           ization and molecular H2 diﬀusion) [30,32,33] was used to explain the
+modeling attempts, which would help understand the motivation and                              “artifact-free” experimental value of n ~ 0.16 [19,24,25]. The diﬀusion
+evolution of the recent modeling approaches. The capabilities of these                         of H2 is suggested as non-dispersive [19,33]. Note that dispersive dif-
+models in predicting experimental data are discussed.                                          fusion would make the power-law slope (n) of ΔNIT time kinetics a
+
+
+  ⁎
+      Corresponding author.
+      E-mail address: souvik@ee.iitb.ac.in (S. Mahapatra).
+
+https://doi.org/10.1016/j.microrel.2017.12.027
+Received 23 November 2017; Received in revised form 15 December 2017; Accepted 15 December 2017
+0026-2714/ © 2017 Published by Elsevier Ltd.
+S. Mahapatra, N. Parihar                                                                                                  Microelectronics Reliability 81 (2018) 127–135
+
+                                                                                                            Fig. 1. Schematic of the Reaction-Diﬀusion (RD) model
+                                                                                                            during (a) stress and (b) recovery. The stochastic H2 hop-
+                                                                                                            ping during recovery is illustrated (refer to [37] for details).
+
+
+
+
+strong function of stress T as reported in [35], however, the variation of          charged. Due to spatial distribution of H depassivation induced gener-
+n with T is now known to be a measurement artifact [19]. However, the               ated defects from the Si/SiO2 interface to inside the gate insulator bulk
+conventional RD model (involving dimerization of H to H2) is found to               (and possibly also energy distribution due to diﬀerent chemical nature
+be incompatible in the stochastic domain [36], and this model is not                of the unpassivated defects), the electron capture process would show
+currently pursued. Instead, the “double-interface” RD model (with de-               dispersive time dependence, and the recovery due to electron capture
+fect assisted dimerization and reverse processes), ﬁrst proposed in [25]            would span a few orders in recovery time. The remaining defects (de-
+and later reﬁned in [37] is used. In this model [37], illustrated using             noted as slow fraction) would stay above the Fermi level and recover
+Fig. 1, released H atoms from depassivated defects at the Si/SiO2 in-               relatively slowly by the H/H2 back diﬀusion and re-passivation process.
+terface during stress diﬀuse and subsequently react with H passivated               The charged state or occupancy of the RD model generated interface
+bulk insulator defects to create additional defects at the gate insulator           traps (ΔVIT) is calculated by the Transient Trap Occupancy Model
+bulk (in tune with [2,13,34]) and H2 molecules, the latter diﬀuse away              (TTOM), refer to [43–45] for further details. Moreover, the determi-
+and control the long time kinetics of ΔNIT (power law time slope of                 nistic RD model has to be modiﬁed to account for stochastic diﬀusion as
+n ~ 0.16) during stress. The reverse processes of H/H2 back diﬀusion                explained hereinafter. Note that the diﬀusivity of atomic H is much
+and defect re-passivation in the gate insulator bulk and subsequently at            faster than that of molecular H2 (see Table 1 of [25]). During stress, the
+the Si/SiO2 interface control the kinetics of ΔNIT recovery after stress.           released H atoms from the ﬁrst interface can quickly diﬀuse (hop) and
+In this “double-interface” RD model, all H passivated bulk gate in-                 ﬁnd H passivated bonds at the second interface and H2 molecules are
+sulator defects are placed at a suitable “second interface” inside the gate         released after reaction, which diﬀuse further into the gate stack.
+insulator for simplicity, the “ﬁrst interface” being that at the Si/SiO2            However during recovery after stress, the returning H2 molecules
+interface. For single layer SiO2 or SiON dielectrics, the second interface          (lower diﬀusivity) would continue to hop till they ﬁnd broken bonds at
+can be taken at the center of the gate stack, while for bi-layer HKMG               the second interface to initiate reverse reaction, see Fig. 1(b).The re-
+stack, it is assigned to the interlayer (IL)/High-K interface [37]. This            leased H atoms then rapidly diﬀuse (hop) and passivate broken bonds at
+version of the RD model has been successfully implemented in the                    the ﬁrst interface. The hopping of H and H2 during stress and recovery
+stochastic domain as well, and similar stress and recovery time kinetics            can be accurately modeled in the stochastic implementation [38,39].
+are obtained for macroscopic and mean of multiple stochastic simula-                However such hopping is diﬃcult to implement in the deterministic
+tions [38,39].                                                                      framework, and especially, the rate limiting H2 hopping during re-
+    While much of the RD model discussion focused on the prediction of              covery needs to be accounted for accurate prediction of long time ΔNIT
+ΔNIT time kinetics during stress and the AC frequency independence, it              recovery. This is achieved by slowing down H2 diﬀusion in time, since
+was suggested that RD model prediction of recovery time kinetics is                 H2 molecules would hop more with the passage of recovery time as less
+incompatible with experimentally measured ΔVT recovery after NBTI                   broken bonds remain available and hence eﬀectively delay the reverse
+stress [40–42]. However, such a comparison is fundamentally ques-                   reaction process, refer to [37,45] for further details.
+tionable, as RD model calculates the density of interface defects (ΔNIT),               The breaking of H passivated bonds at the Si/SiO2 interface is
+while it is charged state or occupancy of these defects (ΔVIT) that                 achieved by inversion layer hole and oxide electric ﬁeld (EOX) depen-
+contribute to experimentally measured ΔVT [43–45]. During recovery                  dent process as shown in Fig. 3 [33]. Inversion layer holes tunnel and
+after stress, a fraction of the generated defects (at the Si/SiO2 interface         get captured into the H passivated covalent bonds and make them
+and inside the gate insulator bulk) would go below the Fermi level as VG            weak, and subsequently the bonds are broken by thermal activation.
+is lowered from VGSTR at stress to VGREC during recovery, as illustrated            The double interface RD model can predict DCIV measured ΔNIT time
+in Fig. 2. Such defects (denoted as fast fraction) would capture electrons          kinetics for diﬀerent VGSTR, T, PDC and f during DC and AC stress, and
+and become neutral and would not contribute to ΔVT, although they                   also the time kinetics of ΔVIT component of overall ΔVT under diverse
+exist physically and at a later time can get re-passivated by the H/H2              DC and AC stress and recovery experiments [45]. The model has been
+back diﬀusion process. However, such re-passivation at a later stage                successfully implemented to predict ΔVIT contribution of overall ΔVT
+would not contribute to recovery of ΔVT, as the defects are already un-             for the following technologies: (i) SiON devices having diﬀerent
+
+
+                                                                              128
+S. Mahapatra, N. Parihar                                                                                                                  Microelectronics Reliability 81 (2018) 127–135
+
+                                                                                                                      Fig. 2. Energy band diagrams during (a) stress and (b) recovery.
+                                                                                                                      During recovery, some of the generated traps would go below the
+                                                                                                                      Fermi level, capture electrons and relax in energy. This is captured
+                                                                                                                      using the Transient Trap Occupancy Model (TTOM) framework
+                                                                                                                      (refer to [43–45] for details).
+
+
+
+
+Nitrogen (N) in the gate stack [33], (ii) Gate First (GF) HKMG planar                           ﬁrst interface, depassivation and re-passivation at second interface,
+devices with Si channel and diﬀerent N in the gate stack [45], (iii) GF                         diﬀusion of H and H2 (associated pre-factor and T activation) are found
+HKMG planar devices with Si and Si-capped SiGe channels having                                  to be process agnostic. For TTOM, the fast recovery fraction and oc-
+diﬀerent Si cap and Quantum Well (QW) thickness and Germanium                                   casionally the time constant for electron capture have been found to be
+(Ge) content in the QW (refer to [46] for device details) [47], (iv) GF                         process dependent, all other parameters are process independent (refer
+HKMG FDSOI planar devices with Si and SiGe (diﬀerent Ge% and N%)                                to [45] for a detailed listing of equations and model parameters).
+channels [48], Replacement Metal Gate (RMG) HKMG based Silicon on
+Insulator (SOI) FinFETs (wide range of T from − 40 °C to +150 °C)                               3. Trapping in pre-existing and generated bulk traps
+[49], and RMG HKMG based bulk FinFETs having Si and SiGe (diﬀerent
+Ge% and N%) channels [50]. The forward reaction at ﬁrst interface                                   Hole trapping into (and detrapping from) pre-existing, process re-
+during stress is EOX and T dependent, while all other reaction and dif-                         lated bulk gate insulator traps (density ΔNHT) also contributes (ΔVHT) to
+fusion processes are only T dependent. The prediction of such diverse                           the generation (and recovery) of overall ΔVT during (and after) stress
+range of technologies (with very diﬀerent channel/SiO2 interface) has                           [3–5,9,12,18,33,37,39–57]. This component is non-negligible during
+been achieved by having only 5 process dependent RD model para-                                 shorter stress time and especially in devices having relatively higher N
+meters, associated with breaking of H passivated defects at the ﬁrst                            concentration in the gate stack (both SiON and HKMG technologies)
+interface during stress: pre-factor, T activation, EOX dependence and                           [3,5,9,53–57], and also in HKMG devices with higher penetration of
+bond polarization, refer to Fig. 3 [33], and the parameter governing                            Hafnium (Hf) into the SiO2 interlayer (IL) [9]; both these processes
+slowing-down of H2 diﬀusivity during recovery [37,45], diﬀerent for                             result in higher pre-existing bulk gate insulator trap density [58].
+planar and FinFET. All other parameters that control re-passivation at                          However, ΔVHT reduces for Silicon Germanium (SiGe) channel devices,
+
+
+
+
+      Fig. 3. Schematic of the inversion hole density and oxide electric ﬁeld induced H passivated bond dissociation process at the Si/SiO2 interface (refer to [32] for details).
+
+
+                                                                                          129
+S. Mahapatra, N. Parihar                                                                                                                                                                                   Microelectronics Reliability 81 (2018) 127–135
+
+                                                                                                                                                                                                            Fig. 4. (a) Time evolution of ΔVIT, ΔVHT and
+          102                                                                                                                               0.17
+                                                                                                     (a)                                                                                                    overall ΔVT (= ΔVIT + ΔVHT) during stress
+
+
+
+
+                                                                                                            power law time exponent (n)
+                                 ΔVHT (n=0)                                                                                                                                                         (b)
+                                                                                                                                                                                               o
+                                                                                                                                            0.16                  time exponent (-1.5V/125 C)               at ﬁxed VGSTR and T. (b) Power law time
+                                 ΔVIT (n=0.163)                                                                                                                                                             slope n of overall ΔVT (extracted in time
+                                                                                                                                            0.15                                                            range of 1s–1Ks) for diﬀerent relative ΔVHT
+                                 ΔVT (n=0.115)
+                                                                                                                                                                                                            contribution to overall ΔVT. (c) Fixed time
+                                                                                                                                            0.14                                                            (at 1Ks) ΔVIT, ΔVHT and overall ΔVT during
+
+
+ΔV (mV)
+          101                                                                                                                                                                                               stress as a function of T. (d) T activation EA
+                                                                                                                                            0.13                                                            of overall ΔVT (extracted at 1Ks) for dif-
+                                                                                                                                                                                                            ferent relative ΔVHT contribution to overall
+                                                                                                                                            0.12
+                                                                                                                                                                                                            ΔVT. Higher relative contribution from ΔVHT
+                                                      VGSTR/T: -1.5V/125 C              o                                                                                                                   reduces n and EA of overall ΔVT.
+                                                                                                                                            0.11
+
+                                                                                                                                            0.10
+          100 -4           -3          -2        -1         0         1             2            3          4
+            10        10          10        10         10        10            10           10         10                                          0      10          20        30            40      50
+                                            stress time (s)                                                                                                    Δ VHT % of Δ VIT
+                                                                                                                                            0.15
+
+
+
+
+                                                                                                            Temperature Activation (e.V.)
+          102                      ΔVHT                ΔVIT                ΔVT                       (c)                                                                                            (d)
+                                                                                                                                                                Temperature Activation (-1.5V)
+
+
+                                                                                                                                            0.14
+          101
+
+
+ΔV (mV)
+                                                                                                                                            0.13
+          100                   above RT
+
+                                                            below RT
+
+
+          10-1                                                                                                                              0.12
+                 25        30          35         40        45            50            55           60                                            0    10       20        30        40        50     60
+
+                                             1/kT (eV)           -1
+                                                                                                                                                       ΔVHT % of ΔVIT (at 125 C)          o
+
+
+
+
+presumably due to unfavorable alignment of the trap level and valence                                                                                          (E' center, state E2) during stress, which can emit a hole and become
+band (although more work is needed to quantify this eﬀect)                                                                                                     neutral (state E3) and subsequently transform back to the original state
+[12,46–48,50–59]. Many reports assume saturation of ΔVHT at longer                                                                                             E1 upon structural relaxation during recovery after stress. Identical
+time       stress     and       faster     recovery       after      stress                                                                                    physical picture is used in NMP model, Fig. 5(c), where a neutral O
+[3–5,9,12,33,37,39,40,43–45,47–57,60]. The T activation energy (EA)                                                                                            vacancy upon hole capture and structural relaxation transforms into an
+of ΔVHT is also assumed to be lower than that of ΔVIT                                                                                                          E' center; the neutral and charged states are denoted by quantum har-
+[3,5,9,12,37,39,43–45,47,49,50,52–57,60]. Except [61], all reports                                                                                             monic oscillators represented by mutually intersecting adiabatic po-
+assume mutually uncorrelated ΔVIT and ΔVHT contributions to overall                                                                                            tentials. The transition between neutral and charged states during stress
+ΔVT. It is important to note that the addition of ΔVHT (saturated at                                                                                           (and back transition during recovery) occurs by using phonon-assisted
+longer stress time, therefore slope n ~ 0 in a log-log plot of degradation                                                                                     process [70]. The e-NMP model, Fig. 5(d), also describes the same
+versus time, and lower EA) to ΔVIT (slope n ~ 0.16 in a log-log plot and                                                                                       physical processes, where neutral O vacancy (state E1) upon hole cap-
+relatively higher EA) would reduce the slope n and T activation EA of                                                                                          ture moves to a charged metastable state E2' before transforming to
+overall ΔVT, as explained using Fig. 4. This manifests into non-Ar-                                                                                            charged stable state E2 after structural relaxation during stress, re-
+rhenius T dependence of overall ΔVT when measured over extended T                                                                                              spectively using multi-phonon and thermionic reactions. The opposite
+range (refer to Fig. 3(b) of [49] and Fig. 12 (a) of [60]), which can be                                                                                       path is traced for recovery at higher VGREC (structural relaxation from
+decomposed into two separate EA regimes, with lower EA at lower T                                                                                              state E2 to E2' followed by hole emission to E1), while at low VGREC, the
+range when ΔVHT dominates, and higher EA at higher T range when                                                                                                charged stable state E2 ﬁrst undergo hole emission into a neutral me-
+ΔVIT dominates. Higher relative ΔVHT at lower T reduces the slope n of                                                                                         tastable state (to E1', by multi-phonon reaction) and then structurally
+overall ΔVT (refer to Fig. 12 (b) of [60]). Higher relative ΔVHT also                                                                                          relax to stable neutral state E1 (by thermionic reaction). Note that the
+reduces n and EA of overall ΔVT in SiON and HKMG devices with higher                                                                                           parameters for DWT [63], HDL [65], NMP [67] and e-NMP [69] models
+N in the gate insulator stack (refer to Figs. 6, 7(b) and (c) of [56] and                                                                                      can be suitably adjusted to obtain faster saturation and low T activation
+Fig. 13 of [60]). Hole trapping has been found to be negligible in                                                                                             EA of ΔVHT during stress (and consequently faster recovery after stress),
+production quality devices with properly optimized gate insulator stack                                                                                        consistent with experimental signature mentioned earlier. The temporal
+[49,50].                                                                                                                                                       hole trapping and detrapping kinetics has also been modeled using
+    The kinetics of ΔVHT during and after stress can be modeled using                                                                                          empirical stretched exponentials for diﬀerent technologies
+Double-Well Thermionic (DWT) model [37] (a similar framework is                                                                                                [43–45,47–50], which result in similar behavior as physical models
+used in [62] albeit for interface traps), [63], Harry Diamond Labora-                                                                                          [60]. The pre-factor, time constants for trapping and detrapping of the
+tories (HDL) model [64] (the ﬁrst stage of Two-Stage Model (TSM)                                                                                               empirical model are process dependent (refer to [45] for details). A
+[61,65]), Non-radiative Multi-Phonon (NMP) model [66,67] or the                                                                                                comparative analysis of these models will be presented elsewhere.
+extended NMP (e-NMP) model [68,69], as illustrated in Fig. 5. The                                                                                                  Additional contribution (ΔVOT) from generation (but negligible re-
+DWT model uses ﬁrst order reaction between two energy wells (related                                                                                           covery) of new bulk gate insulator traps (density ΔNOT) especially for
+to un-charged and charged states of the trap) separated by a thermionic                                                                                        stress at higher VGSTR and T, ﬁrst proposed in [71] for SiO2 and sub-
+barrier to calculate stress and recovery of ΔVHT, Fig. 5(a). In HDL                                                                                            sequently for SiON [55] and HKMG [9,24,37,43–45,47–50] stacks, also
+model, Fig. 5(b), a neutral Oxygen (O) vacancy (state E1) upon hole                                                                                            needs to be considered. Bulk trap generation results in increased de-
+capture and structural relaxation transforms into a switching hole trap                                                                                        gradation rate during stress at higher VGSTR, as illustrated in Fig. 6
+
+                                                                                                                                                         130
+S. Mahapatra, N. Parihar                                                                                                                         Microelectronics Reliability 81 (2018) 127–135
+
+
+
+
+Fig. 5. Schematic of diﬀerent EW based hole trapping (detrapping) models: (a) Double Well Thermionic (DWT), (b) Harry Diamond Laboratories (HDL), (c) Non-radiative Multi-Phonon
+(NMP) and (d) Extended Non-Radiative Multi-Phonon (e-NMP). Refer to text and references cited therein for details.
+
+
+[71,72], as well as SILC [24,73] and Time Dependent Dielectric                                               temporal kinetics of ΔVT during and after DC and AC stress at diﬀerent
+Breakdown (TDDB) [74,75]. The generation of ΔVOT during stress is                                            VGSTR, VGREC (pulse low for AC) and T, and AC stress at diﬀerent pulse
+modeled using an empirical time dispersive relation (as in [76]), with                                       duty cycle (PDC) and frequency (f). It can also predict mixed DC-AC
+pre-factor being the only process dependent parameter across diﬀerent                                        stress under arbitrary time segments and for dynamic voltage, fre-
+technologies [45,47–50]. More work is needed to develop a physical                                           quency and activity (duty cycle) conditions. The framework is im-
+model for ΔVOT time kinetics during stress and recovery.                                                     plemented and validated for GF HKMG planar devices with Si channel
+                                                                                                             (diﬀerent N%) [45] and Si-capped SiGe channel [47], GF HKMG FDSOI
+4. RD model based comprehensive framework                                                                    planar devices with Si and SiGe (diﬀerent Ge% and N%) channels [48],
+                                                                                                             RMG HKMG SOI FinFETs with Si channel [49] and RMG HKMG bulk
+   A comprehensive modeling framework consisting of uncorrelated                                             FinFETs with Si and SiGe (diﬀerent Ge% and N%) channels [50], using
+contributions from ΔVIT, ΔVHT and ΔVOT has been developed to predict                                         only 10 adjustable process dependent model parameters (as listed
+measured ΔVT kinetics under diverse experimental conditions [43–45].                                         earlier). The framework suggests relative (w.r.t ΔVIT) increase in ΔVHT
+The framework uses double interface RD model for ΔNIT, augment it                                            and reduction in ΔVOT for nitrided gate insulators, and the relative
+with TTOM for ΔVIT, and empirical models for ΔVHT and ΔVOT (refer to                                         reduction in ΔVHT and increase in ΔVOT for Ge channel devices.
+[45] for a detailed list of model equations and parameters), see Fig. 7.                                     Therefore, it can explain the process (N% and Ge%) impact on the time
+The RD model is veriﬁed by using independent DCIV measurements                                               kinetics, T activation and EOX dependence of overall ΔVT, and especially
+[24] for ΔNIT during DC and AC stress. The framework can explain                                             the T dependent voltage dependence for SiGe devices [50]. It can
+
+                                                                                                                                              Fig. 6. (a) Time evolution of ΔVIT, ΔVOT and
+
+
+
+
+                                                               power law time exponent (n)
+          100                                                                                                                                 overall ΔVT (= ΔVIT + ΔVOT) during stress at
+                      ΔVOT (n=0.3)
+                                                        (a)                                                                          (b)      ﬁxed VGSTR and T. (b) Power law time slope n of
+                                                                                                                                              overall ΔVT (extracted in time range of 1s–1Ks)
+                      ΔVIT (n=0.163)                                                   0.20
+                                                                                                                                              for diﬀerent relative ΔVOT contribution to overall
+                      ΔVT (n=0.177)                                                                                                           ΔVT. Higher relative contribution from ΔVOT in-
+                                                                                                                                              creases n of overall ΔVT.
+
+
+
+ΔV (mV)
+           10
+
+                                                                                       0.18
+
+
+            1
+                                                                                       0.16
+            10-4 10-3 10-2 10-1 100 101 102 103                                               0   10   20     30    40    50    60       70
+
+                           stress time (s)                                                   ΔVOT % of ΔVIT (at -1.5V/125 C)         o
+
+
+
+
+                                                                                                       131
+S. Mahapatra, N. Parihar                                                                                                  Microelectronics Reliability 81 (2018) 127–135
+
+
+                                                                   60                                                      Fig. 7. Time evolution of ΔVIT, ΔVHT, ΔVOT
+                    ΔVT                                                                                                    and overall ΔVT (= ΔVIT + ΔVHT + ΔVOT)
+                                                                                      Δ VT     ΔVIT     ΔVOT     ΔVHT
+           102      ΔVIT                                                                                                   during (a) stress and (b) recovery after stress
+                                                                   50            VGREC=0V, VGSTR/T=-1.5V/130oC
+                    ΔVHT                                                                                                   at ﬁxed VGSTR and T. The recovery of ΔVIT
+                    ΔVOT                                                                                                   after stress is due to both electron capture
+                    -1.5V/1300C                                    40                                                      and trap passivation processes. The re-
+                                                                                                                           coverable “R” component is due to ΔVIT and
+
+
+ΔVT (mV)
+                                                                                                                           ΔVHT, while the permanent “P” component
+                                                                   30                                                      is due to ΔVOT, see text. Symbols-measured
+           101                                                                                                             data, lines model.
+                                                                   20
+
+                                                                   10
+
+
+           100 -5                                                  0
+             10 10-4 10-3 10-2 10-1 100    101   102   103   104   10-6 10-5 10-4 10-3 10-2 10-1 100 101 102 103 104
+                              stress time (s)                                     recovery time (s)
+
+
+predict long-time measured data and hence is useful to determine NBTI                 signatures (extended T range, impact of N in the gate insulator) men-
+lifetime, which has been shown to be completely dominated by ΔVIT                     tioned earlier, which would require diﬀerent relative dominance of
+kinetics especially at use condition (since ΔVHT saturates at longer                  ΔNIT and ΔNHT as experimental conditions are varied.
+stress time, and ΔVOT reduces at use condition due to higher voltage                      The concept of P and R components of NBTI and assigning them
+dependence). Finally, the deterministic (macroscopic) implementation                  respectively to ΔNIT and ΔNHT [54,79,80] originated from [4], which
+of the comprehensive framework is shown to be fully consistent with                   proposed that although ΔNIT and ΔNHT are uncorrelated (with longer
+the Kinetic Monte Carlo (KMC) based stochastic implementation, as                     time saturation of ΔNHT) during stress, the recovery after stress is pri-
+demonstrated in [39], with identical stress and recovery kinetics of ΔVT              marily due to ΔNHT, and ΔNIT is semi-permanent. It should be noted
+obtained for large area and mean of multiple small area devices.                      that the CP method was used in [4] to measure trap generation, and the
+                                                                                      devices were subjected to stress at high VGSTR and T that generates both
+                                                                                      ΔNIT and ΔNOT; while the former recovers (refer to Fig. 5(b) of [60]),
+5. Alternative models
+                                                                                      the later is semi-permanent [45,49,50]. The conclusion drawn in [4] is
+                                                                                      presumably due to the use of large sweep time for CP measurements
+    The mismatch of RD model simulated ΔNIT and measured ΔVT re-
+                                                                                      (which would fail to record some recovery [20]), and also larger ΔNOT
+covery after stress (which is expected because of reasons mentioned
+                                                                                      contribution that would corrupt CP data (rather than only ΔNIT, both
+earlier) has nevertheless led to the development of alternative me-
+                                                                                      ΔNIT and ΔNOT are measured) due to the use of high VGSTR and T. Also
+chanisms and models [41,42]. The DWT model (same mathematical
+                                                                                      note that the presumption of non-recoverable ΔNIT is incompatible with
+framework, Fig. 5(a) [63]) calculates ΔNIT generation and recovery due
+                                                                                      the decomposition of ΔVT into underlying ΔNIT and ΔNHT contributions
+to depassivation and passivation of H passivated interface defects by
+                                                                                      as done in [54], since this would result in domination of ΔNIT and ΔNHT
+using ﬁrst order thermionic reaction between H bonded ground state
+                                                                                      respectively during stress and recovery. It should be remarked that the
+and H transport state, while the Triple Well Thermionic (TWT) model,
+                                                                                      concept of electron capture in generated interface traps (as discussed
+illustrated in Fig. 8(a), does the same and uses two transport states
+                                                                                      earlier in this paper), which is introduced in later reports [43–45], can
+[62,77]. These models (as implemented in [62]) assume ΔVT to be
+                                                                                      reconcile such discrepancy. The P versus R decomposition will be dis-
+entirely due to ΔNIT, and as a result predict early start of ΔNIT recovery
+                                                                                      cussed later in this paper.
+and large ΔNIT recovery magnitude, features that are not consistent
+                                                                                          In [54], the generation of ΔNIT is modeled using H transfer from H
+with actual DCIV measurements [24,37]. Moreover, it was later rea-
+                                                                                      passivated interface defect to a nearby O site, which is aided by a
+lized by the original authors [61] that the H binding energy value used
+                                                                                      preceding hole capture process in the O site. This process creates equal
+in these models is rather unphysical, and these models are not pursued.
+                                                                                      proportion of interface traps and ﬁxed charges, as per [2,13,34]. The
+    The Two-Stage (TS) model [61,65] is proposed next, illustrated in
+                                                                                      reaction only mechanism is handled using two energy wells that re-
+Fig. 8(b), which suggests strong coupling between hole trapping and
+                                                                                      present initial and ﬁnal states, separated by an energy barrier having a
+interface trap generation processes, and is an extension of the HDL
+                                                                                      spread that corresponds to the strength of the H passivated defects
+model for ΔVHT as described earlier (Fig. 5(b)) [64]. In TS model, a
+                                                                                      (similar to Fig. 5(a)). Although the framework predicts power-law time
+neutral O vacancy (state E1) transforms into a switching trap (E' center,
+                                                                                      dependence of ΔNIT during stress, the time slope n linearly increases
+state E2) due to hole capture and structural relaxation. The E' center can
+                                                                                      with increase in T, which is experimentally reported in [35] but is now
+either emit hole (to state E3) and relax back to the neutral O vacancy
+                                                                                      known to be a measurement artifact [19]. Moreover, the model also
+state E1, which constitute the recoverable “R” component of NBTI, or
+                                                                                      predicts no recovery of ΔNIT after stress (to remain consistent with [4]),
+can further transform into a ﬁxed positive charge (state E4) by ac-
+                                                                                      which is inconsistent with directly measured ΔNIT recovery reported
+cepting a H atom from nearby H passivated defect and consequently
+                                                                                      using CP [5,19,20], DCIV [22,24] and ΔS [13] methods. The possible
+also create an interface trap which show negligible recovery (the per-
+                                                                                      reason of small recovery observed in [4] is discussed above. This model
+manent “P” component of NBTI). The model can predict ΔVT temporal
+                                                                                      is also not pursued at present to calculate ΔNIT time kinetics [48].
+kinetics for short time stress (up to 1s) and recovery after stress as
+                                                                                          Some reports question the role of inversion holes in breaking of H
+shown in [61]. However in its present form, the model lacks capability
+                                                                                      passivated defects [81] (also refer to a diﬀerent article in this issue for
+to predict longer time ΔVT stress kinetics (beyond 1s, of practical in-
+                                                                                      more details [82]), and suggests depassivation at the Si/SiO2 interface
+terest) measured at diﬀerent VGSTR and T, as originally demonstrated in
+                                                                                      triggered by H atoms released from bonded states with channel do-
+[78] and later reviewed in [37], and hence the TS model is not pursued.
+                                                                                      pants, by the reaction (exothermic [83]) Si-H + H ➔ Si + H2. How-
+As mentioned earlier, except [61], all reports suggest mutually un-
+                                                                                      ever, similar trap generation magnitude is observed for planar and
+correlated ΔNIT and ΔNHT contributions to overall ΔVT, which certainly
+                                                                                      FinFET devices under similar stress conditions, in spite of having un-
+helps in explaining process dependence and extended T data. Note that
+                                                                                      doped ﬁns in FinFETs, which contradicts this hypothesis. Furthermore,
+the coupled mechanism would not be consistent with experimental
+
+                                                                                132
+S. Mahapatra, N. Parihar                                                                                              Microelectronics Reliability 81 (2018) 127–135
+
+                                                                                                                        Fig. 8. Schematic of diﬀerent EW based trap
+                                                                                                                        generation models: (a) Double Well
+                                                                                                                        Thermionic (DWT), (b) Two Stage (TS) and
+                                                                                                                        (d) Gate Side Hydrogen Release (GSHR).
+                                                                                                                        Refer to text and references cited therein for
+                                                                                                                        details.
+
+
+
+
+the recently proposed Gate Side Hydrogen Release (GSHR) model                          Finally, uncorrelated contributions from two independent but
+suggests Si/SiO2 interfacial (or near interfacial) trap generation that is          purely empirical bivariate distributions have been used to predict the
+triggered by H released from the gate [84,85]. The GSHR model deals                 kinetics of ΔVT during and after stress [87]. Although the distributions
+with release of H atoms from a bonded Si-O-Si network located physi-                qualitatively resemble ﬁrst order reactions, no quantitative connections
+cally near the gate to an interstitial site (the rate limiting step), with          have been made between these distributions and the physically based
+subsequent rapid diﬀusion and exothermic reaction with H passivated                 energy well models for trapping and trap generation (also ﬁrst order
+defects near the channel to create interface traps. The complexities of H           reactions) [66,68,84], which these empirical equations are supposed to
+release and reaction processes are discussed in [85]. A simpler im-                 represent. This aspect requires further attention.
+plementation (which models the essential rate limiting step of gate side
+H release) is illustrated in Fig. 8(c) [60,86]. The ﬁrst two wells (E1 and          6. Isolation of diﬀerent subcomponents
+E2) correspond to the H bonding states above and below the Fermi
+level, and the third well (E3) corresponds to the interstitial site. The E1             It is important to isolate the contributions by ΔVIT, ΔVHT and ΔVOT
+to E2 transition proceeds via a NMP process that handles neutralization             subcomponents on overall ΔVT time kinetics during and after NBTI
+of the H+ bonded to Si-O-Si during stress, and subsequently the H is                stress. This would help independent calibration of the individual
+released and moves into E3 over a thermionic barrier. These released H              models that are used for these underlying subcomponents. Due to high
+atoms quickly diﬀuse toward the channel and de-passivate SieH bonds                 voltage acceleration and T activation, the ΔVOT contribution can be
+at the Si/SiO2 interface or get trapped in the preexisting H trapping               suppressed using relatively lower VGSTR and T [49]. In such condition,
+sites near the channel and generate positive charges. This framework                ΔVT can be isolated into ΔVIT (evolves in time as power-law, with time
+predicts power-law time dependence of ΔNIT during stress; however,                  slope n ~ 0.16) and ΔVHT (saturates at longer stress time, independent
+the time slope n drastically reduces with increase in T (refer to Fig. 17           experimental evidences mentioned earlier that support this assumption)
+of [60]), inconsistent with DCIV experiments. The model also faces                  during stress [5,9,56]. Furthermore, ΔNIT obtained directly from CP or
+diﬃculty in predicting AC DCIV experiments (refer to Figs. 19 and 20 of             DCIV can be used [5,60], provided proper corrections are performed to
+[60]), and shows saturation at long stress time contrary to experimental            calculate ΔVIT and compare it with ΔVT to estimate ΔVHT. First, note
+data (refer to Fig. 21 of [60]). Moreover, it is not obvious how the GSHR           that ΔVT is measured using ultra-fast methods with ~10 μs delay, while
+framework would model the process impact of ΔNIT for SiGe channel                   CP and DCIV are slower measurements with ~seconds of delay.
+[48,50], or for Si-capped SiGe channel devices, especially variation in             Therefore, as-measured ΔNIT needs to be corrected for diﬀerences in
+Si cap and SiGe QW thickness and Ge% changes in the SiGe QW [47].                   measurement delay (to minimize ΔNIT recovery artifact). Moreover,
+These aspects must be addressed before the model capability can be                  while ΔVT measurement is impacted by ΔNIT in the entire band gap
+further tested.                                                                     (band bending in inversion), CP and DCIV scan the middle of the
+
+                                                                              133
+S. Mahapatra, N. Parihar                                                                                                                     Microelectronics Reliability 81 (2018) 127–135
+
+
+bandgap, and this also needs to be corrected. Bandgap correction needs                                gate CMOS generation, Proc. symp. on VLSI tech, June 2000, pp. 92–93.
+assumption on the energy distribution of generated defects. As shown                              [3] Y. Mitani, M. Nagamine, H. Satake, A. Toriumi, NBTI mechanism in ultra-thin gate
+                                                                                                      dielectric -nitrogen-originated mechanism in SiON, IEDM Tech. Dig. Dec. 2002, pp.
+(refer to Fig. 6 through 9 of [60]), the magnitude of ΔVIT and both the                               509–512.
+magnitude and time slope n of ΔVHT depend on the assumed energy                                   [4] V. Huard, M. Denais, F. Perrier, N. Revil, C. Parthasarathy, A. Bravaix, E. Vincent, A
+                                                                                                      thorough investigation of MOSFETs NBTI degradation, Microelectron Reliab. 45
+distribution, and only a broad distribution of generated ΔNIT                                         Jan. 2005, pp. 83–98 n. 1.
+throughout the bandgap (same as also proposed in [21,88]) results in                              [5] S. Mahapatra, K. Ahmed, D. Varghese, A.E. Islam, G. Gupta, L. Madhav, D. Saha,
+saturated ΔVHT at long time with low T activation EA, features that can                               M.A. Alam, On the physical mechanism of NBTI in silicon oxynitride p-MOSFETs:
+                                                                                                      can diﬀerences in insulator processing conditions resolve the interface trap gen-
+also be supported by e-NMP model calculations across diﬀerent VGSTR                                   eration versus hole trapping controversy? Proc. Int. Rel. Phys. Symp, Apr. 2007,
+and T and for diﬀerent gate insulator processes [60]. A narrow energy                                 pp. 1–9.
+                                                                                                  [6] S. Pae, M. Agostinelli, M. Brazier, R. Chau, G. Dewey, T. Ghani, M. Hattendorf,
+distribution of generated ΔNIT would result in non-saturated ΔVHT and
+                                                                                                      J. Hicks, J. Kavalieros, K. Kuhn, M. Kuhn, J. Maiz, M. Metz, K. Mistry, C. Prasad,
+higher EA, features that cannot be supported by e-NMP model.                                          S. Ramey, A. Roskowski, J. Sandford, C. Thomas, J. Thomas, C. Wiegand,
+    Alternatively, the kinetics of ΔVT recovery after stress has been                                 J. Wiedemer, BTI reliability of 45 nm high-K + metal-gate process technology,
+                                                                                                      Proc. Int. Rel. Phys. Symp. Apr. 2008, pp. 352–357.
+decomposed into a dominant recoverable (or “R”) and a smaller semi-                               [7] S. Pae, A. Ashok, J. Choi, T. Ghani, J. He, S. Lee, K. Lemay, M. Liu, R. Lu, P. Packan,
+permanent (or “P”) components, respectively assigned to ΔVHT and                                      C. Parker, R. Purser, A.S. Amour, B. Woolery, Reliability characterization of 32 nm
+ΔVIT [54,79,80], using the presumption that ΔNIT does not recover after                               high-K and metal-gate logic transistor technology, Proc. Int. Rel. Phys. Symp. May
+                                                                                                      2010, pp. 287–292.
+stress [4] or the ΔNIT recovery is considerably slow [84,85]. This de-                            [8] E. Cartier, A. Kerber, T. Ando, M.M. Frank, K. Choi, S. Krishnan, B. Linder, K. Zhao,
+composition has several limitations as discussed hereinafter. First, in-                              F. Monsieur, J. Stathis, V. Narayanan, Fundamental aspects of HfO2-based high-k
+                                                                                                      metal gate stack reliability and implications on tinv-scaling, IEDM Tech. Dig. Dec.
+dependent CP [19], DCIV [22,24] and ΔS [13] measurements show                                         2011, pp. 18.4.1–18.4.4.
+substantial recovery of ΔNIT after NBTI stress (also see Fig. 5(b) of                             [9] K. Joshi, S. Hung, S. Mukhopadhyay, V. Chaudhary, N. Nanaware, B. Rajamohnan,
+[60]), and the conclusions made in [4] is presumably caused by the use                                T. Sato, M. Bevan, A. Wei, A. Noori, B. McDougal, C. Ni, G. Saheli, C. Lazik, P. Liu,
+                                                                                                      D. Chu, L. Date, S. Datta, A. Brand, J. Swenberg, S. Mahapatra, HKMG process
+of very long CP measurement delay and high VGSTR and T during stress,                                 impact on N, P BTI: Role of thermal IL scaling, IL/HK integration and post HK
+which is discussed earlier in this paper. Next, isolation of ΔVT into ΔVIT                            nitridation, Proc. Int. Rel. Phys. Symp. Apr. 2013, p. 4C.2.1.
+(power law, n ~ 0.16) and ΔVHT (saturated) during stress (when ΔVOT is                           [10] S. Ramey, A. Ashutosh, C. Auth, J. Cliﬀord, M. Hattendorf, J. Hicks, R. James,
+                                                                                                      A. Rahman, V. Sharma, A.St. Amour, C. Wiegand, Intrinsic transistor reliability
+negligible), as also discussed earlier, results in domination of ΔVIT.                                improvements from 22 nm tri-gate technology, Proc. Int. Rel. Phys. Symp. Apr.
+However, the “R” component dominates recovery after stress and                                        2013 (pp. 4C.5.1–4C.5.5).
+                                                                                                 [11] K.T. Lee, W. Kang, E.A. Chung, G. Kim, H. Shim, H. Lee, H. Kim, M. Choe, N.L. Lee,
+therefore cannot be assigned solely to ΔVHT. The notion of electron                                   A. Patel, J. Park, J. Park, Technology scaling on High-K & Metal-Gate FinFET BTI
+capture in generated interface traps can reconcile this discrepancy                                   reliability, Proc. Int. Rel. Phys. Symp. Apr. 2013 (pp. 2D.1.1–2D.1.4).
+[43–45]. Finally, note that the assignment of “R” exclusively to ΔVHT                            [12] N. Parihar, R.G. Southwick, U. Sharma, M. Wang, J.H. Stathis, S. Mahapatra,
+                                                                                                      Comparison of DC and AC NBTI Kinetics in RMG Si and SiGe p-FinFETs, Proc. Int.
+would require non-saturated ΔVHT during stress with high T activation                                 Rel. Phys. Symp. Apr. 2017 (pp. 2D.4.1–2D.4.7).
+EA, features that cannot be supported by the e-NMP model calculation                             [13] S. Tsujikawa, T. Mine, K. Watanabe, Y. Shimamoto, R. Tsuchiya, K. Ohnishi,
+                                                                                                      T. Onai, J. Yugami, S. Kimura, Negative bias temperature instability of pMOSFETs
+across diﬀerent VGSTR and T and for diﬀerent gate insulator processes
+                                                                                                      with ultra-thin SiON gate dielectrics, Proc. Int. Rel. Phys. Symp. March 2003, pp.
+(refer to Figs. 2–4 of [60]). Therefore, although ΔVT can be decomposed                               183–188.
+into R and P components, the R component would constitute hole de-                               [14] A.T. Krishnan, V. Reddy, S. Chakravarthi, J. Rodriguez, S. John, S. Krishnan, NBTI
+                                                                                                      impact on transistor and circuit: Models, mechanisms and scaling eﬀects
+trapping as well as interface trap recovery (electron capture and trap                                [MOSFETs], IEDM Tech. Dig. Dec. 2003, pp. 14.5.1–14.5.4.
+passivation), while the P component is due to generated bulk gate in-                            [15] A. Chaudhary, S. Mahapatra, A physical and SPICE mobility degradation analysis
+sulator traps that show negligible recovery [45,49].                                                  for NBTI, IEEE Trans. Electron Devices 60 (7) (July 2013) 2096–2103.
+                                                                                                 [16] G. Chen, K.Y. Chuah, M.F. Li, D.S.H. Chan, C.H. Ang, J.Z. Zheng, Y. Jin, D.L. Kwong,
+                                                                                                      Dynamic NBTI of PMOS transistors and its impact on device lifetime, Proc. Int. Rel.
+7. Summary and outlook                                                                                Phys. Symp. March 2003, pp. 196–202.
+                                                                                                 [17] S. Rangan, N. Mielke, E.C.C. Yeh, Universal recovery behavior of negative bias
+                                                                                                      temperature instability [PMOSFETs], IEDM Tech. Dig. Dec. 2003, pp.
+    Measured ΔVT during and after NBTI stress is due to mutually un-                                  14.3.1–14.3.4.
+correlated contributions from ΔVIT, ΔVHT and ΔVOT, while ΔVIT and                                [18] Y. Mitani, Inﬂuence of nitrogen in ultra-thin SiON on negative bias temperature
+                                                                                                      instability under AC stress, IEDM Tech. Dig. Dec. 2004, pp. 117–120.
+ΔVHT recovers fast, ΔVOT recovers very slowly after stress. The TTOM                             [19] D. Varghese, D. Saha, S. Mahapatra, K. Ahmed, F. Nouri, M.A. Alam, On the dis-
+enabled RD model can simulate ΔVIT stress and recovery kinetics under                                 persive versus Arrhenius temperature activation of NBTI time evolution in plasma
+diﬀerent experimental conditions. ΔVHT can be modeled by using either                                 nitrided gate oxides: measurements, theory, and implications, IEDM Tech. Dig. Dec.
+                                                                                                      2005, pp. 684–687.
+of the DWT, HDL, NMP or e-NMP models with suitably adjusted para-                                [20] W.J. Liu, Z.Y. Liu, D. Huang, C.C. Liao, L.F. Zhang, Z.H. Gan, W. Wong, C. Shen,
+meters that result in fast saturation and low T activation during stress                              M.F. Li, On-the-ﬂy interface trap measurement and its impact on the understanding
+                                                                                                      of NBTI mechanism for p-MOSFETs with SiON gate dielectric, IEDM Tech. Dig. Dec.
+(these features are veriﬁed by independent experiments) and conse-                                    2007, pp. 813–816.
+quently fast recovery after stress, and can be approximated by simple                            [21] J.H. Stathis, G. LaRosa, A. Chou, Broad energy distribution of NBTI-induced in-
+empirical stretched exponential equations. More work is needed to                                     terface states in p-MOSFETs with ultra-thin nitride oxide, Proc. Int. Rel. Phys. Symp,
+                                                                                                      Apr. 2004, pp. 1–7.
+develop a physical time kinetics model for ΔVOT, and at present it is                            [22] J.P. Campbell, P.M. Lenahan, A.T. Krishnan, S. Krishnan, NBTI: An atomic-scale
+handled empirically. A comprehensive model with uncorrelated con-                                     defect perspective, Proc. Int. Rel. Phys. Symp. March 2006, pp. 442–447.
+                                                                                                 [23] A. Neugroschel, G. Bersuker, R. Choi, C. Cochrane, P. Lenahan, D. Heh, C. Young,
+tributions from TTOM enabled RD model calculated ΔVIT and empiri-
+                                                                                                      C.Y. Kang, B.H. Lee, R. Jammy, An accurate lifetime analysis methodology in-
+cally calculated ΔVHT and ΔVOT is developed to predict ΔVT stress and                                 corporating governing NBTI mechanisms in high-k/SiO2 gate stacks, IEDM Tech.
+recovery kinetics, across diﬀerent technologies. Alternative EW based                                 Dig. Dec. 2006, pp. 1–4.
+                                                                                                 [24] S. Mukhopadhyay, K. Joshi, V. Chaudhury, N. Goel, S. De, R.K. Pandey,
+models for ΔVIT, i.e., DWT, TWT and GSHR are shown to be inadequate,                                  K.V.R.M. Murali, S. Mahapatra, Trap generation in IL and HK layers during BTI/
+while the TS model with coupled ΔVIT and ΔVHT also cannot predict                                     TDDB stress in scaled HKMG N and P MOSFETs, Proc. Int. Rel. Phys. Symp. June
+experimental data. The comprehensive model can also be used to pre-                                   2014, pp. GD.3.1–GD.3.11.
+                                                                                                 [25] A.T. Krishnan, C. Chancellor, S. Chakravarthi, P.E. Nicollian, V. Reddy, A. Varghese,
+dict long time degradation and end-of-life NBTI at use condition, which                               R.B. Khamankar, S. Krishnan, L. Levitov, Material dependence of hydrogen diﬀu-
+is shown to be dominated by the ΔVIT component.                                                       sion: implications for NBTI degradation, IEDM Tech. Dig. Dec. 2005, pp. 688–691.
+                                                                                                 [26] P. Balk, Eﬀects of hydrogen annealing on silicon surfaces, Electrochemical Society
+                                                                                                      Extended Abstract of’ Electronics Division, vol. 14, no. 1, Abst. 109, May 1965, pp.
+References                                                                                            237–240.
+                                                                                                 [27] C.T. Sah, J.Y.C. Sun, J.J.T. Tzou, Study of the atomic models of three donor-like
+                                                                                                      traps on oxidized silicon with aluminum gate from their processing dependences, J.
+ [1] B.E. Deal, M. Sklar, A.S. Grove, E.H. Snow, Characteristics of surface-state charge              Appl. Physiol. 54 (10) (June 1983) 5864–5879.
+     (Qss) of thermally oxidized silicon, J. Electrochem.Soc. 114 (3) (Mar. 1967)                [28] K.O. Jeppson, C.M. Svensson, Negative bias stress of MOS devices at high electric
+     266–274.                                                                                         ﬁelds and degradation of MNOS devices, J. Appl. Physiol. 48 (5) (2004, May 1977).
+ [2] N. Kimizuka, K. Yamaguchi, K. Iniai, T. Iizuka, C.T. Liu, R.C. Keller, T. Horiuchi,         [29] M.A. Alam, A critical examination of the mechanics of dynamic NBTI for
+     NBTI enhancement by nitrogen incorporation into ultrathin gate oxide for 0.10-pm
+
+
+                                                                                           134
+S. Mahapatra, N. Parihar                                                                                                                         Microelectronics Reliability 81 (2018) 127–135
+
+
+     PMOSFETs, IEDM Tech. Dig. Dec. 2003, pp. 14.4.1–14.4.4.                                              modeling framework for gate stack process dependence of DC and AC NBTI in SiON
+[30] S. Chakravarthi, A. Krishnan, V. Reddy, C.F. Machala, S. Krishnan, A comprehensive                   and HKMG p-MOSFETs, Microelectron. Reliab. 54 (March 2014) 491.
+     framework for predictive modeling of negative bias temperature instability, Proc.               [58] S. Mahapatra, S. De, K. Joshi, S. Mukhopadhyay, R.K. Pandey, K.V.R.M. Murali,
+     Int. Rel. Phys. Symp. Apr. 2004, pp. 273–282.                                                        Understanding process impact of hole traps and NBTI in HKMG p-MOSFETs using
+[31] M.A. Alam, S. Mahapatra, A comprehensive model of PMOS NBTI degradation,                             measurements and atomistic simulations, IEEE Electron Device Lett. 34 (8) (Aug.
+     Microelectron. Reliab. 45 (Jan. 2005) 71–81.                                                         2013) 963–965.
+[32] M.A. Alam, H. Kuﬂuoglu, D. Varghese, S. Mahapatra, A comprehensive model for                    [59] J. Franco, B. Kaczer, A. Chasin, H. Mertens, L.-Å. Ragnarsson, R. Ritzenthaler,
+     PMOS NBTI degradation: recent progress, Microelectron. Reliab. 47 (6) (June 2007)                    S. Mukhopadhyay, H. Arimura, Ph.J. Roussel, E. Bury, N. Horiguchi, D. Linten,
+     853–862.                                                                                             G. Groeseneken, A. Thean, NBTI in replacement metal gate SiGe core FinFETs:
+[33] A.E. Islam, H. Kuﬂuoglu, D. Varghese, S. Mahapatra, M.A. Alam, Recent issues in                      impact of Ge concentration, ﬁn width, ﬁn rotation and interface passivation by high
+     negative-bias temperature instability: initial degradation, ﬁeld dependence of in-                   pressure anneals, Proc. Int. Rel. Phys. Symp. Apr. 2016 (p.4B.2.1-4B.2.7).
+     terface trap generation, hole trapping eﬀects, and relaxation, IEEE Trans. Electron             [60] N. Parihar, U. Sharma, S. Mukhopadhyay, N. Goel, A. Chaudhary, R.P. Rao,
+     Devices 54 (9) (Sep. 2007) 2143–2154.                                                                S. Mahapatra, Resolution of disputes concerning the physical mechanism and DC/
+[34] S. Ogawa, N. Shiono, Generalized diﬀusion-reaction model for the low-ﬁeld charge-                    AC stress/recovery modeling of negative bias temperature instability (NBTI) in p-
+     buildup instability at the Si-Sio2 interface, Phys. Rev. B 51 (7) (Feb. 1995)                        MOSFETs, Proc. Int. Rel. Phys. Symp. Apr. 2017, pp. XT-1.1–XT-1.11.
+     4218–4230.                                                                                      [61] T. Grasser, B. Kaczer, W. Goes, T. Aichinger, P. Hehenberger, M. Nelhiebel, A two
+[35] B. Kaczer, V. Arkhipov, R. Degraeve, N. Collaert, G. Groeseneken, M. Goodwin,                        stage model for negative bias temperature instability, Proc. Int. Rel. Phys. Symp.
+     Disorder-controlled-kinetics model for negative bias temperature instability and its                 Apr. 2009, pp. 33–44.
+     experimental veriﬁcation, Proc. Int. Rel. Phys. Symp. Apr. 2005, pp. 381–387.                   [62] T. Grasser, B. Kaczer, W. Goes, An energy-level perspective of bias temperature
+[36] F. Schanovsky, T. Grasser, On the microscopic limit of the modiﬁed reaction-dif-                     instability, Proc. Int. Rel. Phys. Symp. Apr. 2008, pp. 28–38.
+     fusion model for the negative bias temperature instability, Proc. Int. Rel. Phys.               [63] https://nanohub.org/resources/24873.
+     Symp. Apr. 2012, pp. XT.10.1–XT.10.6.                                                           [64] A.J. Lelis, T.R. Oldham, Time dependence of switching oxide traps, IEEE Trans.
+[37] S. Mahapatra, N. Goel, S. Desai, S. Gupta, B. Jose, S. Mukhopadhyay, K. Joshi,                       Nuclear Science 41 (6) (Dec. 1994) 1835–1843.
+     A. Jain, A.E. Islam, M.A. Alam, A comparative study of diﬀerent physics-based NBTI              [65] https://nanohub.org/resources/26750.
+     models, IEEE Trans. Electron Devices 60 (3) (March 2013) 901.                                   [66] G. Rzepa, J. Franco, A. Subirats, M. Jech, A. Chasin, A. Grill, M. Waltl, T. Knobloch,
+[38] T. Naphade, N. Goel, P.R. Nair, S. Mahapatra, Investigation of stochastic im-                        B. Stampfer, T. Chiarella, N. Horiguchi, L.Å. Ragnarsson, D. Linten, B. Kaczer,
+     plementation of reaction diﬀusion (RD) models for NBTI related interface trap                        T. Grasser, Eﬃcient physical defect model applied to PBTI in high-κ stacks, Proc.
+     generation, Proc. Int. Rel. Phys. Symp. Apr. 2013, pp. XT.5.1–XT.5.11.                               Int. Rel. Phys. Symp. Apr. 2017, pp. XT-11.1–XT-11.6.
+[39] A. Chaudhary, B. Fernandez, N. Parihar, S. Mahapatra, Consistency of the two                    [67] https://nanohub.org/resources/24893.
+     component composite modeling framework for NBTI in large and small area p-                      [68] T. Grasser, W. Goes, Y. Wimmer, F. Schanovsky, G. Rzepa, M. Waltl, K. Rott,
+     MOSFETs, IEEE Trans. Electron Devices 64 (1) (Jan. 2017) 256–263.                                    H. Reisinger, V.V. Afanas'ev, A. Stesmans, A.M. El-Sayed, A.L. Shluger, On the
+[40] H. Reisinger, O. Blank, W. Heinrigs, A. Muhlhoﬀ, W. Gustin, C. Schlunder, Analysis                   microscopic structure of hole traps in pMOSFETs, IEDM Tech. Dig. Dec. 2014, pp.
+     of NBTI degradation- and recovery-behavior based on ultra fast VT measurements,                      21.1.1–21.1.4.
+     Proc. Int. Rel. Phys. Symp. March 2006, pp. 448–453.                                            [69] https://nanohub.org/resources/24942.
+[41] T. Grasser, B. Kaczer, W. Goes, H. Reisinger, T. Aichinger, P. Hehenberger,                     [70] T. Grasser, Stochastic charge trapping in oxides: from random telegraph noise to
+     P. Wagner, F. Schanovsky, J. Franco, M.T. Luque, M. Nelhiebel, The paradigm shift                    bias temperature instabilities, Microelectron. Reliab. 52 (1) (Jan. 2012) 39–70.
+     in understanding the bias temperature instability: from reaction–diﬀusion to                    [71] S. Mahapatra, P. Bharath Kumar, M.A. Alam, Investigation and modeling of inter-
+     switching oxide traps, IEEE Trans. Electron Devices 58 (11) (Nov. 2011)                              face and bulk trap generation during negative bias temperature instability of
+     3652–3666.                                                                                           pMOSFETs, IEEE Trans. Electron Devices 51 (Aug. 2004) 1371.
+[42] T. Grasser, K. Rott, H. Reisinger, M. Waltl, F. Schanovsky, B. Kaczer, N.B.T.I. in              [72] C.L. Chen, Y.M. Lin, C.J. Wang, K. Wu, A new ﬁnding on NBTI lifetime model and
+     Nanoscale, MOSFETs—the ultimate modeling benchmark, IEEE Trans. Electron                             an investigation on NBTI degradation characteristic for 1.2 nm ultra thin oxide,
+     Devices 61 (11) (Nov. 2014) 3586–3593.                                                               Proc. Int. Rel. Phys. Symp. Apr. 2005, pp. 704–705.
+[43] N. Goel, T. Naphade, S. Mahapatra, Combined trap generation and transient trap                  [73] W.L. Chang, J.H. Stathis, E. Cartier, Role of interface layer in stress-induced leakage
+     occupancy model for time evolution of NBTI during DC multi-cycle and AC stress,                      current in high-κ/metal-gate dielectric stacks, Proc. Int. Rel. Phys. Symp. May 2010,
+     Proc. Int. Rel. Phys. Symp. Apr. 2015 (pp. 4A.3.1–4A.3.7).                                           pp. 787–791.
+[44] N. Parihar, N. Goel, A. Chaudhary, S. Mahapatra, A modeling framework for NBTI                  [74] T. Nigam, A. Kerber, P. Peumans, Accurate model for time-dependent dielectric
+     degradation under dynamic voltage and frequency scaling, IEEE Trans. Electron                        breakdown of high-κ metal gate stacks, Proc. Int. Rel. Phys. Symp. Apr. 2009, pp.
+     Devices 63 (3) (Mar. 2016) 946–953.                                                                  523–530.
+[45] N. Parihar, N. Goel, S. Mukhopadhyay, S. Mahapatra, BTI analysis tool (BAT)-                    [75] E. Wu, J. Suñé, C. LaRow, R. Dufresne, Temperature dependence of TDDB voltage
+     modeling of NBTI DC, AC stress and recovery time kinetics, nitrogen impact and                       acceleration in high-κ/SiO2 bilayers and SiO2 gate dielectrics, IEDM Tech. Dig. Dec.
+     EOL estimation, Accepted in, IEEE Transactions on Electron Devices, 2017.                            2012 (pp. 28.5.1–25.5.4).
+[46] J. Franco, B. Kaczer, P.J. Roussel, J. Mitard, L. Witters, T. Grasser, G. Groeseneken,          [76] J. Yang, M. Masuduzzaman, K. Joshi, S. Mukhopadhyay, J. Kang, S. Mahapatra,
+     SiGe channel technology: superior reliability toward ultra-thin EOT devices. Part I:                 M.A. Alam, Intrinsic correlation between PBTI and TDDB degradations in nMOS
+     NBTI, IEEE Trans. Electron Devices 60 (1) (Jan. 2013) 396–404.                                       HK/MG dielectrics, Proc. Int. Rel. Phys. Symp. Apr. 2012 (pp. 5D.4.1–5D.4.7).
+[47] N. Parihar, S. Mahapatra, Prediction of NBTI stress and recovery time kinetics in Si            [77] https://nanohub.org/resources/24944.
+     capped SiGe p-MOSFETs, Accepted, IEEE international reliability physics sympo-                  [78] S. Gupta, B. Jose, K. Joshi, A. Jain, M.A. Alam, S. Mahapatra, A comprehensive and
+     sium, 2018.                                                                                          critical re-assessment of 2-stage energy level NBTI model, Proc. Int. Rel. Phys.
+[48] V. Huard, C. Ndiaye, M. Arabi, N. Parihar, X. Federspiel, S. Mhira, S. Mahapatra,                    Symp. Apr. 2012, pp. XT.3.1–XT.3.6.
+     A. Bravaix, Key parameters driving transistor degradation in advanced strained                  [79] B. Kaczer, T. Grasser, Ph.J. Roussel, J. Martin-Martinez, R. O'Connor,
+     SiGe channels, Accepted, IEEE International Reliability Physics Symposium, 2018.                     B.J. O'Sullivan, G. Groeseneken, Ubiquitous relaxation in BTI stressing—New eva-
+[49] N. Parihar, U. Sharma, R. Southwick, M. Wang, J. Stathis, S. Mahapatra, Ultra-fast                   luation and insights, Proc. Int. Rel. Phys. Symp. Apr. 2008, pp. 20–27.
+     measurements and physical modeling of NBTI stress and recovery in RMG FinFETs                   [80] B. Kaczer, T. Grasser, J. Martin-Martinez, E. Simoen, M. Aoulaiche, P.J. Roussel,
+     under diverse DC-AC experimental conditions, IEEE Trans. Electron Devices (99)                       G. Groeseneken, NBTI from the perspective of defect states with widely distributed
+     (Nov. 2017) 1–8 vol. PP.                                                                             time scales, Proc. Int. Rel. Phys. Symp. Apr. 2009, pp. 55–60.
+[50] N. Parihar, R. Southwick, M. Wang, J. Stathis, S. Mahapatra, Modeling of NBTI time              [81] S.T. Pantelides, S.N. Rashkeev, R. Buczko, D.M. Fleetwood, R.D. Schrimpf,
+     kinetics and T dependfence of VAF in SiGe p-FinFETs, IEDM tech. dig. Dec. 2017,                      Reactions of hydrogen with Si-SiO2 interfaces, IEEE Trans. Nuclear Science 47 (6)
+     pp. 167–170.                                                                                         (Dec. 2000) 2262–2268.
+[51] K. Sakuma, D. Matsushita, K. Muraoka, Y. Mitani, Investigation of nitrogen origi-               [82] J.H. Stathis, S. Mahapatra, T. Grasser, “Controversial issues in negative bias tem-
+     nated NBTI mechanism in SiON with high-nitrogen concentration, Proc. Int. Rel.                       perature instability” submitted to Microelectronics Reliability, (2017).
+     Phys. Symp. March 2006, pp. 454–460.                                                            [83] J.H. Stathis, E. Cartier, Atomic hydrogen reactions with Pb centers at the (100) Si/
+[52] J.H. Lee, W.H. Wu, A.E. Islam, M.A. Alam, A.S. Oates, Separation method of hole                      SiO2 interface, Phys. Rev. Lett. 72 (17) (Apr. 1994) 2745–2748.
+     trapping and interface trap generation and their roles in NBTI reaction–diﬀusion                [84] T. Grasser, M. Waltl, Y. Wimmer, W. Goes, R. Kosik, G. Rzepa, H. Reisinger,
+     model, Proc. Int. Rel. Phys. Symp, Apr. 2008, pp. 745–746.                                           G. Pobegen, A. El-Sayed, A. Shluger, B. Kaczer, Gate-sided hydrogen release as the
+[53] G. Kapila, N. Goyal, V.D. Maheta, C. Olsen, K. Ahmed, S. Mahapatra, A compre-                        origin of “permanent” NBTI degradation: from single defects to lifetimes, IEDM
+     hensive study of ﬂicker noise in plasma nitrided SiON p-MOSFETs: process de-                         Tech. Dig. Dec. 2015, pp. 20.1.1–20.1.4.
+     pendence of pre-existing and NBTI stress generated trap distribution proﬁles, IEDM              [85] T. Grasser, M. Waltl, G. Rzepa, W. Goes, Y. Wimmer, A.M. El-Sayed, A.L. Shluger,
+     Tech. Dig. Dec. 2008, pp. 1–4.                                                                       H. Reisinger, B. Kaczer, The “permanent” component of NBTI revisited: saturation,
+[54] V. Huard, Two independent components modeling for negative bias temperature                          degradation-reversal, and annealing, Proc. Int. Rel. Phys. Symp. Apr. 2016 (pp.
+     instability, Proc. Int. Rel. Phys. Symp. May 2010, pp. 33–42.                                        5A.2.1–5A.2.8).
+[55] S. Mahapatra, A. Islam, S. Deora, V. Maheta, K. Joshi, A. Jain, M. Alam, A critical re-         [86] https://nanohub.org/resources/24943.
+     evaluation of the usefulness of R–D framework in predicting NBTI stress and re-                 [87] T. Grasser, P.J. Wagner, H. Reisinger, Th. Aichinger, G. Pobegen, M. Nelhiebel,
+     covery, Proc. Int. Rel. Phys. Symp. Apr. 2011 (pp. 6A.3.1–6A.3.10).                                  B. Kaczer, Analytic modeling of the bias temperature instability using capture/
+[56] K. Joshi, S. Mukhopadhyay, N. Goel, N. Nanaware, S. Mahapatra, A detailed study                      emission time maps, IEDM Tech. Dig. Dec. 2011, pp. 27.4.1–27.4.4.
+     of gate insulator process dependence of NBTI using a compact model, IEEE Trans.                 [88] V. Reddy, A.T. Krishnan, A. Marshall, J. Rodriguez, S. Natarajan, T. Rost,
+     Electron Devices 61 (2) (Jan. 2014) 408.                                                             S. Krishnan, Impact of negative bias temperature instability on digital circuit re-
+[57] N. Goel, K. Joshi, S. Mukhopadhyay, N. Nanaware, S. Mahapatra, A comprehensive                       liability, Proc. Int. Rel. Phys. Symp. Apr. 2002, pp. 248–254.
+
+
+
+
+                                                                                               135
+

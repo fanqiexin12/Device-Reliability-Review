@@ -1,0 +1,436 @@
+        Improving FPGA Design Robustness with Partial
+                          TMR
+                             Brian Pratt, Michael Caffrey, Paul Graham, Keith Morgan, Michael Wirthlin
+
+
+
+
+      Abstract— This paper describes an efficient approach of ap-                    effectively make this trade-off. Applying TMR selectively to a
+   plying mitigation to an FPGA design to protect against Single                     user design is called “Partial TMR”. This paper also introduces
+   Event Upsets (SEUs). This approach applies mitigation selectively                 a tool for automatically applying TMR selectively and reports
+   to FPGA circuit structures depending on their importance within
+   the design. Higher priority is given to structures causing “persis-               on the improvements in reliability obtained from this tool.
+   tent” errors within the design. For certain applications, applying
+   selective mitigation to the persistent components can yield higher                             II. FPGA S INGLE E VENT E FFECTS
+   returns in reliability per unit cost than full mitigation. A software                Much like SRAM and DRAM memory, programmable
+   tool is also introduced which automatically classifies circuit
+   structures based on this concept and applies Triple Modular                       FPGAs contain a large number of memory cells susceptible
+   Redundancy (TMR) selectively based on the classification of the                   to radiation-induced upset. Within FPGAs, the vast majority
+   circuit structure.                                                                of memory cells are devoted to the configuration memory.
+      Index Terms— SEU, FPGA, TMR, persistence, error propaga-                       Configuration memory upsets are particularly troublesome
+   tion, simulator, radiation, selective mitigation                                  since they may change the users’s circuit, possibly altering
+                                                                                     the function of configurable logic, I/O, or other resources as
+                                                                                     well as changing the structure of the routing network.
+                              I. I NTRODUCTION                                          One technique used to reduce the effects of upsets within
+      Field-programmable gate arrays (FPGAs) are an increas-                         the configuration memory is called configuration scrubbing
+   ingly attractive solution for space systems. They perform well                    [5]. Configuration scrubbing involves a periodic refresh of
+   in high-throughput signal processing applications often used                      the FPGA’s programming data while the FPGA is operating.
+   in space. Furthermore, their programmability allows in-field                      Configuration scrubbing prevents the build-up of multiple con-
+   application adjustments.                                                          figuration faults and reduces the time in which an invalid cir-
+      Unfortunately, FPGAs are susceptible to radiation-induced                      cuit configuration is allowed to operate. Furthermore, systems
+   single-event upsets (SEU). Since FPGAs store their program-                       must employ configuration scrubbing for redundancy-based
+   ming data, or configuration in an SRAM-like configuration                         mitigation techniques such as TMR before any reliability
+   memory, an SEU can actually alter the intended circuit. As                        enhancement is observed. Without scrubbing, the build-up of
+   such, SRAM-based FPGAs destined for a radiation environ-                          multiple faults would eventually break the redundancy.
+   ment must employ a form of SEU mitigation to insure reliable
+   operation [1]–[3].                                                                A. FPGA Design Sensitivity
+      SEU sensitivity in the configuration memory can be miti-
+   gated through techniques such as Triple Modular Redundancy                           Although a modern FPGA contains a large number of
+   (TMR) [1], [2]. These mitigation strategies offer tremendous                      configuration memory cells, not all of the cells are utilized
+   improvements in reliability, but are often expensive in terms of                  by every design. Configuration cells that are not utilized by
+   FPGA resource utilization, power consumption, etc. [1], [4].                      a specific design will not affect the behavior of that design.
+   We seek new ways to offer acceptable levels of reliability at                     A configuration memory cell that impacts the behavior of a
+   much lower costs.                                                                 particular design is called a sensitive configuration bit. The set
+      One way to reduce the cost of mitigation is to apply                           of sensitive configuration bits is unique for each design and
+   mitigation selectively on a subset of an FPGA design. By                          depends on the logic, I/O, routing, and other FPGA resources
+   selectively applying design mitigation, the designer can trade                    used by the given design.
+   off the improvements in reliability with the cost of design                          In a previous effort, we developed a fault injection tool
+   mitigation. In this paper we will show how applying TMR                           that identifies the sensitive configuration bits of the device
+   to a subset of the user design allows the designer to most                        for any given FPGA design [6], [7]. The tool operates by
+                                                                                     artificially injecting faults within the configuration bitstream
+      This work was supported by the Department of Energy at Los Alamos              and monitoring the behavior of the device. By comparing the
+   National Laboratory. Approved for public release under LA-UR-06-0339;             behavior of the device under test against a golden device, we
+   distribution is unlimited.
+      B. Pratt and K. Morgan are with both Los Alamos National Laboratory            can determine when the device behavior changes. By testing
+   and Brigham Young University.                                                     every configuration bit of the device, a detailed sensitivity
+      P. Graham and M. Caffrey are with Los Alamos National Laboratory, Los          profile of a given design can be created.
+   Alamos, NM.
+      M. Wirthlin is with the Department of Electrical and Computer Engineering,        This fault injection tool has been used to characterize the
+   Brigham Young University, Provo, UT.                                              sensitivity of many FPGA designs. A sample of these results
+0-7803-9498-4/06/$20.00 ©2006 IEEE                                                                                  IEEE 06CH37728 44th Annual International Reliability
+  Authorized licensed use limited to: Southern University of Science and Technology.226
+                                                                                     Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                           Physics Symposium, San Jose, 2006
+                                                                         DSP Kernel
+
+
+
+
+                        FPGA Layout                                     Sensitive Bits                                  Persistent Bits
+ Fig. 1. The diagram on the left is a screen capture of the layout of the DSP Kernel design. The center and right diagrams are graphical representations of
+ the portion of the DSP Kernel design layout which correspond to the sensitive and persistent bits respectively.
+
+                                                                      Synthetic Design
+
+
+
+
+                        FPGA Layout                                     Sensitive Bits                                  Persistent Bits
+ Fig. 2. The diagram on the left is a screen capture of the layout of the Synthetic design. The center and right diagrams are graphical representations of the
+ portion of the Synthetic design layout which correspond to the sensitive and persistent bits respectively.
+
+
+
+ is shown in Table I. For each design tested, the table provides                   depiction of the logic resources used by the design. This was
+ the utilization (in logic slices and as a percentage) and the                     obtained by taking a screen capture of fpga editor, the
+ number of sensitive configuration bits. In addition, it provides                  resource editor software tool provided by Xilinx. The middle
+ an overall “sensitivity” measure that indicates the percentage                    figure is a plot of the sensitive configuration bits within the
+ of the total set of configuration bits that are sensitive in the                  device as determined using the fault injection tool. Points
+ design. It is important to note that configuration sensitivity is                 marked in this plot indicate a sensitive configuration bit.
+ design dependent and must be characterized on a design by                         Note the correspondence between the resource utilization and
+ design basis.                                                                     sensitivity map. As expected, sensitive configuration bits are
+                                                                                   located in areas where the FPGA device is utilized.
+      Design           Utilization         Sensitive            Persistent
+                        (Slices)              Bits                 Bits            III. C LASSIFICATION OF S ENSITIVE C ONFIGURATION B ITS
+   DSP Kernel       5, 746 (46.8%)      575, 448 (9.9%)     13, 841 (0.24%)
+    Synthetic       2, 538 (20.6%)      189, 835 (3.3%)      77, 159 (1.3%)           To successfully pursue partial mitigation techniques, we
+    Multiplier     10, 305 (83.9%)      550, 228 (9.5%)          0 (0%)            need a method of more finely categorizing or ranking the
+    Counter         2, 151 (17.5%)      201, 691 (3.5%)     108, 750 (1.9%)
+                                                                                   sensitive configuration bits. Since mitigation techniques will
+                               TABLE I                                             be applied to only a subset of the circuit, only a subset of the
+      C ONFIGURATION S ENSITIVITY AND P ERSISTENCE FOR S EVERAL                    corresponding sensitive configuration bits will be addressed.
+                              D ESIGNS .                                           To maximize the benefit of partial mitigation techniques,
+                                                                                   the importance of the all circuit structures will be ranked
+                                                                                   and mitigation will be applied to the most important circuit
+   Figures 1 and 2 visually demonstrate the concept of config-                     structures in the design. This section will describe a method
+ uration sensitivity for two different FPGA designs. The first                     for characterizing the sensitive configuration bits into two
+ design (Figure 1) is a digital signal processing (DSP) kernel                     categories. We will use this classification to direct our partial
+ developed at Los Alamos National Laboratory. The second                           mitigation strategy.
+ design (Figure 2) is a synthetic design made from feedback
+ shift registers (LFSRs) that feed an array of multipliers and                     A. Persistent Configuration Upsets
+ adders.                                                                              In [8] and [9] we introduced a new way to categorize
+   The left most figure for both design representations is a                       the sensitive configuration bits by separating them into two
+
+Authorized licensed use limited to: Southern University of Science and Technology.227
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+ categories called “persistent” and “non-persistent”. A non-                          The fault injection tool of [7] was augmented to measure
+ persistent configuration bit is a sensitive configuration bit that                configuration persistence. The tool begins by determining
+ will cause a design fault when upset through radiation. This                      the sensitive configuration bits within the design. Once the
+ fault will introduce functional errors. When the non-persistent                   sensitive configuration bits are identified, the tool performs
+ configuration bit is repaired through configuration scrubbing,                    additional tests to identify the subset of sensitive configuration
+ however, the design returns to normal operation. Eventually                       bits that are also persistent configuration bits. Table I lists
+ all previously induced functional errors will disappear. No                       the configuration persistence for several designs tested within
+ additional intervention is required to return the circuit to                      the fault injection framework. In some designs, the persistent
+ normal functionality.                                                             component is a major portion of the design (e.g. Synthetic)
+    A persistent configuration bit is a sensitive configuration                    while the persistence in other designs is relatively small
+ bit that will cause a design fault when upset. However, even                      (e.g. Multiplier). The persistence of two designs can be seen
+ after repairing persistent configuration bits through configura-                  visually in the right-most plot of Figure 1 and Figure 2.
+ tion scrubbing, the FPGA circuit does not return to normal                        Frequently, the persistent configuration bits represent a small
+ operation. Upsets of persistent configuration bits introduce                      fraction of the total set of configuration bits within the device.
+ functional errors which persist after the bit is repaired through
+ scrubbing. Upsets of persistent bits put the design into an                       B. Persistent Circuit Structures
+ incorrect state that cannot self-correct. In this case, a global                     The circuit structures that correspond to persistent configu-
+ reset is needed to return the circuit to a proper state, or                       ration bits can be identified statically by analyzing the structure
+ normal operation. This global reset takes the circuit offline                     of the circuit netlist. Specifically, circuit primitives that are
+ for the time needed to reset the circuit and start up in normal                   part of feedback structures within the design contribute to
+ operating mode. For brevity, we refer to an upset of a persistent                 the persistent error behavior. If a circuit fault occurs within a
+ configuration bit as a “persistent upset” and that of a non-                      feedback structure, the incorrect values produced by the faulty
+ persistent bit as a “non-persistent upset.”                                       circuit are propagated into the feedback state. Once the state
+    The differing behavior of the two types of sensitive config-                   of the feedback circuit has been corrupted, the circuit may not
+ uration bits can be seen in the plots of Figure 3. Each figure                    behave correctly until the circuit state has been reinitialized
+ plots the arithmetic difference of the output signal between                      with a global reset. Although configuration scrubbing will
+ the design under test (DUT) and a golden circuit design                           repair the faulty circuit, it may not restore the proper circuit
+ as captured by our fault injection simulation environment.                        state.
+ When the two circuits are operating correctly, the arithmetic                        The sample schematics in Figure 4 illustrate the major
+ difference is zero. When one of the circuits has functional                       subsections of a simple circuit that may cause persistent
+ errors, the arithmetic difference is non-zero.                                    configuration faults. Figure 4(a) highlights a feedback structure
+    The left plot demonstrates the behavior of non-persistent                      in a sample design. A fault within this feedback structure will
+ upsets. After an upset, the difference between the two circuits                   generate and/or indefinitely propagate incorrect values within
+ is non-zero. The output of the corrupted design is incorrect.                     the state flip flops. Figure 4(b) highlights the logic which feeds
+ Once repaired through scrubbing, the difference returns to zero                   into feedback structures. Upsets within this section may also
+ since the corrupted circuit returns to normal behavior.                           cause persistent configuration faults. Logic calculations made
+    The right plot demonstrates the behavior of persistent up-                     in these feedback input structures contribute to the state values
+ sets. Almost immediately after the configuration upset, the                       within the feedback structure circuit. Figure 4(c) highlights
+ arithmetic difference is non-zero. The outputs of the DUT                         logic structures driven by a feedback structure or that operate
+ and golden circuits do not match. In this case, even after the                    independently of feedback. Upsets within these sections do
+ upset bit is repaired through scrubbing, the corrupted circuit                    not cause persistent faults. To maximize the benefits of partial
+ continues to generate incorrect output. In other words, the                       mitigation, redundancy should be added to the components
+ circuit fails to return to normal operation. Only a system reset                  highlighted in Figure 4(a) and (b) before addressing those
+ will restore the circuit to a proper state.                                       highlighted in Figure 4(c).
+
+           Sensitive Upset                        Persistent Upset                                   IV. PARTIAL M ITIGATION
+                                                                                      SEU mitigation is essential to ensure absolute reliable
+                                                                                   operation of FPGA devices in a radiation environment. Triple
+                                                                                   Modular Redundancy is one of the common methods of
+                                                                                   SEU mitigation. It has been shown to greatly reduce the
+                                                                                   dynamic cross section of an FPGA design and, when combined
+                                                                                   with bitstream scrubbing, virtually eliminate the configuration
+                                                                                   bitstream from SEU susceptibility [1], [2]. Therefore, TMR
+                                                                                   can greatly decrease the downtime of a circuit in radiation
+ Fig. 3. The left and right plots show the delta between the outputs of a          environments.
+ DUT and golden circuit before, during and after a sensitive and persistent
+ upset respectively.
+                                                                                      Full mitigation of an FPGA design using techniques such
+                                                                                   as TMR, however, is costly in terms of FPGA resource
+
+Authorized licensed use limited to: Southern University of Science and Technology.228
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+                                                                                    the state of the design and thus the persistence. The feed-
+                                                                                    forward logic—the non-persistent circuit components—does
+                                                                                    not contribute to the persistence of a design and should be
+                                                                                    mitigated last.
+                                                                                       To be clear, only certain FPGA applications are candidates
+                                                                                    for partial mitigation. The non-persistent portion of the sen-
+                                                                                    sitive configuration bits remains after partial mitigation. The
+                                                                                    output of a system may be incorrect after an SEU in the
+                                       (a)
+                                                                                    remaining set of unmitigated bits. However, applications that
+                                                                                    can tolerate this brief data loss stand to realize tremendous
+                                                                                    gains in mean time between failures (MTBF).
+                                                                                       An application that can tolerate temporary data loss may
+                                                                                    still fail after a “persistent” bit is upset. As discussed in
+                                                                                    Section III, these upsets cause the circuit to enter an incorrect
+                                                                                    state, which will not self-correct, even after configuration
+                                                                                    scrubbing. However, these tolerant circuits may take advantage
+                                       (b)                                          of incremental partial mitigation, starting with the persistent
+                                                                                    circuit structures. Valuable circuit resources are utilized to first
+                                                                                    eliminate failure. In Section V we will show that, in some
+                                                                                    cases, non-linear improvements in MTBF can be achieved at
+                                                                                    a linear cost.
+
+                                                                                    B. BYU-LANL Partial TMR Tool
+                                                                                       In cooperation with Los Alamos National Laboratory
+                                                                                    (LANL), a software tool was developed at Brigham Young
+                                       (c)                                          University (BYU) to automatically apply partial mitigation on
+ Fig. 4. A simple representation of a circuit with different sections highlighted   any EDIF-format design.The BYU-LANL Triple Modular Re-
+ (a) The feedback section (b) The input to the feedback section (c) The feed-       dundancy (BLTmr) tool uses TMR and the concepts presented
+ forward logic section                                                              in this paper to increase the uptime of the design. The tool
+                                                                                    requires minimal user intervention.
+ utilization, power consumption, and circuit performance. Many
+ user designs, in fact, cannot be mitigated with full TMR due
+ to the more than 3× increase in design resource utilization.
+    An attractive alternative to full mitigation is to mitigate
+ only the most critical sections of a design. This reduces
+ mitigation costs while efficiently reducing circuit downtime
+ [3]. By selectively applying mitigation to a design, one can
+ find the most effective balance between mitigation cost and                        Fig. 5.   Basic flow of the BYU-LANL Partial TMR (BLTmr) tool.
+ reliability.
+
+                                                                                       Figure 5 shows the basic flow of the BLTmr tool. The tool
+ A. Partial Mitigation With Respect to Persistence
+                                                                                    first parses input EDIF file(s) into a netlist data structure.
+    We can leverage the concept of persistence, discussed                           The data structure is analyzed to identify feedback structures
+ in Section III, to efficiently apply partial mitigation to an                      by searching for strongly connected graph components. Once
+ FPGA design. Since a persistent upset causes a permanent                           all feedback structures are identified, the feedback input and
+ interruption in service, we would like to first apply mitigation                   feedback output structures are identified and classified. These
+ to persistent circuit components. A non-persistent upset simply                    circuit classes are separated for later analysis.
+ causes a temporary service interruption, thus non-persistent                          The BLTmr tool uses the classification information to select
+ circuit structures are a lower mitigation priority.                                circuit structures for triplication. Based on the user and device
+    A partial mitigation strategy based on the concept of                           constraints, the BLTmr tool selects as much of the feedback,
+ persistence should rank the different structures of a circuit                      feedback input, and output logic as possible. Once triplicated
+ by their contribution to the persistence of a design. The                          circuit elements are selected, the tool determines where in the
+ more critical sections of a design should be mitigated first,                      design to insert the voters necessary to support TMR. The
+ with those of lower priority following as constraints allow.                       newly constructed circuit, which has the same functionality
+ Referring back to Figure 4, the feedback structures of the                         as the original, is then written to file in EDIF format. The
+ design should be mitigated first. Any logic feeding into the                       new circuit structure can then be mapped to the corresponding
+ feedback structures should follow since these contribute to                        FPGA technology.
+
+Authorized licensed use limited to: Southern University of Science and Technology.229
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+                            Design      BLTmr Level       Slices     Utilization   Sensitive    Sensitivity   Persistent   Persistence
+                                                                                     Bits                        Bits
+                                        Unmitigated       5, 746       46.8%       575, 448       9.9%         13, 841        0.24%
+                             DSP        Feedback          7, 276       59.2%       572, 605       9.9%          5, 074       0.087%
+                            Kernel      Feedback &        8, 036       65.4%       569, 700       9.8%           152        0.0026%
+                            design      Input to FB
+                                        Max TMR†         11, 114       90.4%       556, 062       9.6%          154         0.0027%
+                                        Unmitigated       2, 538       20.7%       189, 835       3.3%         77, 159        1.3%
+                           Synthetic    Feedback          9, 867       80.3%       126, 790       2.2%          806          0.014%
+                            design      Feedback &        9, 867       80.3%       126, 790       2.2%           806         0.014%
+                                        Input to FB
+                                        Full TMR‡        11, 961       97.3%        20, 256       0.3%           671         0.012%
+                                                                            TABLE II
+                 M EASUREMENTS OF THE SENSITIVITY AND PERSISTENCE OF THE DSP K ERNEL AND S YNTHETIC DESIGNS .
+                      T HE X ILINX XCV1000 CONTAINS 12, 288 SLICES AND 5, 810, 048 CONFIGURATION BITS .
+
+ † F ULL TMR COULD NOT BE APPLIED DUE TO FPGA RESOURCE CONSTRAINTS .
+ ‡ “F ULL” TMR HERE DOES NOT INCLUDE TRIPLICATION OF THE CLOCK AND OUTPUT SIGNALS .
+
+
+
+
+    Our tool follows the basic decision-making process de-                         the same. We hypothesize that the two extra persistent bits
+ scribed in Section IV-A, prioritizing the application of TMR                      at the “Max TMR” level are simply due to differences in the
+ based on a circuit component’s contribution to design persis-                     routing of the designs. Applying “Max TMR” does result in
+ tence. The feedback structures of a design are of the most                        a small decrease in sensitivity over the previous level but at a
+ concern and thus are triplicated first. If resource limits allow,                 hardware cost of over 3,000 slices.
+ TMR is applied to the input to the feedback to further reduce                        The Synthetic design also demonstrated two orders of
+ persistence. Finally, mitigation is applied to the non-persistent                 magnitude reduction in persistent configuration bits, but at the
+ circuit structures to reduce the remaining design sensitivity.                    “Feedback” level. Since the number of persistent bits within
+                                                                                   feedback is higher in the DSP Kernel than the Synthetic
+                     V. E XPERIMENTAL R ESULTS                                     design, the absolute hardware cost to eliminate persistence
+                                                                                   in the DSP Kernel is much lower. However, the number of
+    As a verification of our partial TMR tool, we used the
+                                                                                   persistent bits eliminated per added slice is actually higher in
+ tool in various configurations on two FPGA designs. The first
+                                                                                   the Synthetic design. At the “Feedback & Input to FB” and
+ is a digital signal processing (DSP) kernel developed at Los
+                                                                                   “Full TMR” levels, the redundant logic does not significantly
+ Alamos National Laboratory. The second is a synthetic design
+                                                                                   decrease persistence because no logic actually feeds into the
+ made up of linear feedback shift registers (LFSRs) that feed
+                                                                                   feedback section of this design.
+ into an array of multipliers and adders.
+                                                                                      Figure 7 and Figure 8 show layouts, sensitivity plots, and
+                                                                                   persistence plots of the mitigated DSP Kernel and Synthetic
+ A. Design Measurements                                                            designs, respectively. The figures of the DSP Kernel corre-
+    The BLTmr tool was used to investigate the improvements                        spond to the “Feedback & Input to FB” mitigation level in
+ in reliability for various levels of partial TMR. Four different                  Table II, while the figures of the Synthetic design correspond
+ mitigation levels were tested for each of the two designs:                        to the “Full TMR” mitigation level. Notice that the persistence
+ first, an unmitigated design was created as a baseline (Un-                       of each design was virtually eliminated.
+ mitigated); second, TMR was applied to feedback structures
+ only (Feedback); third, TMR was applied to feedback plus the
+                                                                                   B. Mean Time Between Failures
+ input to the feedback (Feedback & Input to FB); and, fourth,
+ TMR was applied to as much of the circuit as allowed by                              An important motivation for measuring the sensitivity
+ device density limitations (Full/Max TMR). The sensitive and                      and/or persistence of a design is to determine how often
+ persistent configuration bits were measured and plotted for                       a given system will fail. Like sensitivity and persistence,
+ each of these test cases.                                                         mean time between failures (MTBF) is application depen-
+    The fault injection results for the DSP Kernel and Synthetic                   dent. However, MTBF also depends on the destined system
+ designs are summarized in Table II. For the DSP Kernel at                         environment. To estimate MTBF we modeled the environment
+ the “Feedback” BLTmr level, the number of persistent bits                         energy spectra for a few sample orbits. For the trapped proton
+ decreased by 63%. At this level, hardware increased by 26%.                       and solar proton environments we used the AP-8 and JPL
+ At the “Feedback & Input to FB” BLTmr level, the number                           models respectively. For the heavy ion environment we used
+ of persistent bits decreased by two orders of magnitude at                        the CREME96 model.1 We then used the Xilinx static proton
+ a hardware cost of 40% over the unmitigated design. After                         and heavy ion cross section data for a single Xilinx Virtex
+ mitigating the feedback and input to feedback, by definition,
+ as much of the persistence as possible was eliminated. Note                          1 A detailed explanation of the process and software we used to predict
+ that at the next level, the number of persistent bits is virtually                static SEU rates can be found in [10].
+
+Authorized licensed use limited to: Southern University of Science and Technology.230
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+                                       Unmitigated - Data Loss                 Unmitigated - Persistent Failures       Partially Mitigated - Persistent Failures
+   Orbit      Alt.     Inc.                MTBF (days)                                  MTBF (days)                                 MTBF (days)
+                                 Typical      Stormy       Worst Day         Typical      Stormy        Worst Day       Typical         Stormy       Worst Day
+             (km)      (deg)    Solar Min   Solar Max      Solar Max        Solar Min Solar Max         Solar Max      Solar Min Solar Max           Solar Max
+   LEO        560      35.0o      22.9         34.4           32.8            950.5       1428.5         1365.6         86555.7       130077.0       124634.5
+   Polar      833      98.7o       9.1         11.5            0.2            378.2        479.5            7.0         53350.3        51590.9         179.8
+   GPS      22,200     55.0o      14.1         13.6       4.7 × 10−2          585.9        566.6            2.0         53350.3        51590.9         179.8
+   GEO      36,000      0.0o      13.9         11.4       4.7 × 10−2          579.6        473.3            2.0         52781.9        43101.2         177.8
+                                                                           TABLE III
+    M EAN T IME B ETWEEN FAILURES (MTBF) FOR THE DSP K ERNEL DESIGN IN SEVERAL ORBITS FOR THREE DIFFERENT SITUATIONS : U NMITIGATED
+  DESIGN FAILING WITH ANY SENSITIVE UPSET, UNMITIGATED DESIGN FAILING ONLY WITH PERSISTENT UPSET, PARTIALLY MITIGATED DESIGN FAILING
+                                                                ONLY WITH PERSISTENT UPSETS .
+
+
+
+
+ XCV1000 reported in [11], combined with the forecast energy
+ spectra, to predict MTBF for our sample orbits [12].
+    Table III shows our predictions of MTBF for the DSP
+ Kernel design. The first set of values (columns 4-6) shows
+ the MTBF prediction for an application that does not tolerate
+ any service interruptions. Applications in this category will
+ “fail” after all dynamic upsets. The second set of values
+ (columns 7-9) corresponds to applications that can function
+ with temporary data-loss. Applications in this category “fail”
+ only after persistent upsets. The final set of values in Table III
+ corresponds to the DSP Kernel with mitigation applied to
+ just persistent structures. Here too, the application will only
+ “fail” after persistent upsets. However, they have been virtually
+ eliminated.
+    Figure 6 is a plot of MTBF vs. resource utilization for the                    Fig. 6. Plot of MTBF vs. resource utilization for the DSP kernel and Synthetic
+ DSP kernel and Synthetic circuit designs in a GPS orbit. In this                  circuit designs in a GPS orbit.
+ plot we treat the applications as tolerant of temporary data loss,
+ therefore MTBF refers to failures caused by persistent upsets.
+ This graph clearly shows a non-linear relationship between                        temporarily lose data after non-persistent upsets.
+ resources and MTBF improvement. In both cases, MTBF                                                    VI. C ONCLUSIONS
+ reaches a “saturation” point. After this point, additional mit-
+ igation logic primarily only reduces data-loss rates. For both                       The selective use of TMR on FPGA circuits was shown
+ designs saturation occurred after all persistent circuit elements                 to provide improved reliability at a lower cost than full
+ were mitigated (since the feedback in the Synthetic design                        TMR. In fact, controlling the amount of triplication inserted
+ consists of input-less LFSRs, the feedback and feedback-plus-                     into a design allows a designer to trade off the incremental
+ input circuits are the same). This indicates that, once the                       cost of selective triplication with improvements in reliability.
+ persistent circuit elements are triplicated, MTBF will saturate.                  The BLTmr tool was created to perform this selective TMR
+ Additional mitigation logic will only improve data-loss rates,                    automatically to a degree as directed by the user.
+ not MTBF in terms of persistent upsets.                                              We used this tool to apply selective TMR to several de-
+                                                                                   signs and demonstrated the benefits of this approach. Re-
+    It is important to analyze the trade-offs made by applying                     sults obtained from the BLTmr tool confirm that, for certain
+ TMR to just the persistence of a design. Since full TMR                           applications, MTBF can be more efficiently increased when
+ and other comprehensive mitigation techniques are costly in                       mitigation is focused on the persistent structures of a design.
+ terms of area and power [1], [4], the positive benefit of partial                 Specifically, this tool improved the MTBF in terms of persis-
+ TMR is a reduction in mitigation circuitry and, consequently,                     tent failures of both designs by two orders of magnitude for
+ power required. For example, Table I shows that a completely                      a fraction of the cost of full TMR.
+ unmitigated implementation of the DSP Kernel design utilized                         Efforts to improve the BLTmr tool and associated circuit
+ 5,746 slices. Full TMR would require at least a 200% increase.                    analysis continues. Specifically, additional analysis approaches
+ The partial TMR implementation done with the BLTmr tool,                          will be added to improve the classification of FPGA circuit
+ on the other hand, needed only 8,036 slices, just a 40%                           structures. We are also investigating whether architecture-
+ increase.                                                                         specific mitigation techniques may provide greater improve-
+    The negative trade-off for only applying partial TMR is                        ments in reliability at a lower hardware cost. Other efforts
+ that the non-persistent configuration bits are still vulnerable                   include more design testing, radiation testing for tool vali-
+ to SEUs. However, if only persistent upsets are considered                        dation, and improvements in the user interface. We expect
+ failures, as with some applications, the system will only                         this approach to be used on several designs operating on a
+
+Authorized licensed use limited to: Southern University of Science and Technology.231
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+                                        Partially Mitigated DSP Kernel (Feedback & Input to FB TMR)
+
+
+
+
+                        FPGA Layout                                     Sensitive Bits                                  Persistent Bits
+ Fig. 7. The diagram on the left is a screen capture of the layout of a version of the DSP Kernel design which has been mitigated with the BLTmr partial
+ mitigation tool. The center and right diagrams are graphical representations of the portion of the DSP Kernel design layout which correspond to the sensitive
+ and persistent bits respectively.
+
+                                                           Fully† Mitigated Synthetic Design
+
+
+
+
+                        FPGA Layout                                     Sensitive Bits                                  Persistent Bits
+ Fig. 8. The diagram on the left is a screen capture of the layout of a version of the Synthetic design which has been mitigated with the BLTmr partial
+ mitigation tool. The center and right diagrams are graphical representations of the portion of the Synthetic design layout which correspond to the sensitive
+ and persistent bits respectively.
+ † “Full” Mitigation here does not include triplication of the clock and output signals.
+
+
+
+
+ spacecraft to be launched later this year.                                         [5] C. Carmichael, M. Caffrey, and A. Salazar, “Correcting single-event
+                                                                                        upsets through Virtex partial configuration”, Tech. Rep., Xilinx Corpo-
+                                                                                        ration, June 1, 2000, XAPP216 (v1.0).
+                       VII. ACKNOWLEDGMENT                                          [6] M. Wirthlin, E. Johnson, N. Rollins, M. Caffrey, and P. Graham, “The
+    We would like to acknowledge the support of Joe Fabula,                             reliability of FPGA circuit designs in the presence of radiation induced
+                                                                                        configuration upsets”, in Proceedings of the 2003 IEEE Symposium
+ Howard Bogrow and others at Xilinx. This work was funded                               on Field-Programmable Custom Computing Machines, K. Pocek and
+ by the Department of Energy through the Deployable Adaptive                            J. Arnold, Eds., Napa, CA, April 2003, IEEE Computer Society, p. TBA,
+ Processing Systems, the Cibola Flight Experiment, and the                              IEEE Computer Society Press.
+                                                                                    [7] E. Johnson, M. Caffrey, P. Graham, N. Rollins, and M. Wirthlin,
+ Sensor-Oriented Processing and Networking projects at LANL                             “Accelerator validation of an FPGA SEU simulator”, IEEE Transactions
+ as well as by NASA through the Reconfigurable Hardware in                              on Nuclear Science, vol. 50, no. 6, pp. 2147–2157, December 2003.
+ Orbit project under AIST contract #NAG5-13516.                                     [8] K. Morgan, M. Caffrey, P. Graham, E. Johnson, B. Pratt, and M. Wirth-
+                                                                                        lin, “SEU-induced persistent error propagation in FPGAs”, IEEE
+                                                                                        Transactions on Nuclear Science, December 2005.
+                               R EFERENCES                                          [9] E. Johnson, K. Morgan, N. Rollins, M. Wirthlin, M. Caffrey, and
+                                                                                        P. Graham, “Detection of configuration memory upsets causing per-
+  [1] N. Rollins, M. Wirthlin, M. Caffrey, and P. Graham, “Evaluating TMR               sistent errors in SRAM-based FPGAs”, in Proceedings of the MAPLD
+      techniques in the presence of single event upsets”, in Proceedings fo             Conference, September 2004.
+      the 6th Annual International Conference on Military and Aerospace            [10] K. Morgan and M. Wirthlin,           “Predicting on-orbit SEU rates”,
+      Programmable Logic Devices (MAPLD), Washington, D.C., September                   http://dspace.byu.edu, July 2005.
+      2003, NASA Office of Logic Design, AIAA, p. P63.                             [11] “Qpro Virtex 2.5v radiation hardened FPGAs”, Tech. Rep., Xilinx
+  [2] C. Carmichael, “Triple module redundancy design techniques for Virtex             Corporation, November 5, 2001, DS028 (v1.2).
+      FPGAs”, Tech. Rep., Xilinx Corporation, November 1, 2001, XAPP197            [12] E. Fuller, M. Caffrey, A. Salazar, C. Carmichael, and J. Fabula, “Radi-
+      (v1.0).                                                                           ation testing update, SEU mitigation, and availability analysis of the
+  [3] P. K. Samudrala, J. Ramos, , and S. Katkoori, “Selective triple modular           Virtex FPGA for space reconfigurable computing”, in 3rd Annual
+      redundancy for SEU mitigation in FPGAs”, in Proceedings fo the                    Conference on Military and Aerospace Programmable Logic Devices
+      6th Annual International Conference on Military and Aerospace Pro-                (MAPLD), 2000, p. P30.
+      grammable Logic Devices (MAPLD), Washington, D.C., 2003, NASA
+      Office of Logic Design, AIAA, p. C1.
+  [4] N. Rollins, M. Wirthlin, and P. Graham, “Evaluation of power costs in
+      triplicated FPGA designs”, in Proceedings of the MAPLD Conference,
+      September 2004.
+
+Authorized licensed use limited to: Southern University of Science and Technology.232
+                                                                                   Downloaded on May 16,2026 at 12:13:17 UTC from IEEE Xplore. Restrictions apply.
+

@@ -1,0 +1,412 @@
+  Transistor Reliability Characterization and Modeling
+           of the 22FFL FinFET Technology
+      C.-Y. Su, M. Armstrong*, L. Jiang*, S. A. Kumar, C. D. Landon*, S. Liu*, I. Meric, K. W. Park, L. Paulson*,
+                     K. Phoa*, B. Sell*, J. Standfest, K. B. Sutaria, J. Wan*, D. Young, S. Ramey
+                       Logic Technology Development Quality and Reliability, *Portland Technology Development
+                                                            Intel Corp.
+                                                    Hillsboro, Oregon, U.S.A.
+                                                  E-mail: chen-yi.su@intel.com
+
+
+Abstract— This paper describes the transistor reliability of Intel’s                performance and reliability benefits over the previous 22nm
+22FFL FinFET technology, which includes an extensive variety of                     technology with similar critical dimension of devices.
+device offerings to enable high performance and low power design
+options. Detailed evaluations of BTI, TDDB, self-heating, and HCI                     Table I. Category of transistors offered in Intel’s 22FFL technology. Key
+are included to demonstrate the impact from the various device’s                      architecture dimendsions are listed. Vt is tuned by WF instead of channel
+pitch, channel length, and threshold voltage. Process integration                                             doping in this technology.
+details are included to highlight the interaction with reliability
+mechanisms. In addition, modeling results are shown to be well                                                            Ultra-
+                                                                                                                 Low                                    High
+                                                                                                     Logic                 low            Analog
+matched to silicon on both discrete devices and benchmark                                                       power
+                                                                                                                          power
+                                                                                                                                                       voltage
+circuits.                                                                             Vcc [V]         0.7        0.7       0.7              0.7       1.2/1.5/1.8
+                                                                                     Fin pitch
+Keywords–BTI, FinFET, HCI, TDDB, reliability                                                                                       45
+                                                                                        [nm]
+                                                                                     Fin height
+                           I.     INTRODUCTION                                                                                     42
+                                                                                        [nm]
+    A new Intel technology termed 22FFL developed for high                           Gate pitch
+                                                                                                      108        108       144          144/216/270    216/270
+                                                                                        [nm]
+performance and low power applications was recently                                   Channel
+introduced [1]. A unique feature of this technology is to integrate                    length       32/36/44    36/44      74           74/120/160    90/120/160
+various functional devices, aiming for wide applications                                [nm]
+including logic, analog, low power, and low noise circuits.                             Gate
+                                                                                                      TnG        TnG       TG              TnG           TG
+Trade-offs between device performance, yield, and reliability                           oxide
+must be carefully considered in the integration scheme used to                       Vt tuning                               WF only
+include such a wide variety of device offerings. In this paper,
+transistor reliability behavior is fully characterized as a function
+                                                                                                         II.    GATE OXIDE INTEGRITY
+of various channel lengths, gate pitch, and threshold voltage
+tuning. Further, the paper also details the unique technology                           In FinFET technologies, well controlled fin profile and high
+features relevant to reliability models for various mechanisms.                     quality dielectrics are critical to realize robust gate oxide
+Reliability mechanisms such as time-dependent gate oxide                            integrity [4][6]. Potential concerns are electric field crowding
+breakdown (TDDB), bias temperature instability (BTI), hot                           due to non-optimized architectures, and defects that induce gate
+carrier (HCI), and self-heat effects are discussed. Based on the                    leakage increase or early oxide breakdown. In this paper TDDB
+results, key considerations required to meet both device and                        measurements were performed to evaluate gate oxide integrity
+circuit reliability to enable technology robustness are provided.                   by stressing transistor arrays at a constant voltage, and detecting
+Sensitivity to related process and device parameters, potential                     the time-to-failure (TTF) of the breakdown events. In 22FFL the
+limiters, and physical mechanisms are discussed in detail.                          threshold voltage (Vt) of each device is tuned by WF instead of
+                                                                                    channel doping. Eliminating dopants in the channel effectively
+    Table I shows the devices offered in the 22FFL technology,                      reduces the within-wafer Vt variation for scaled devices,
+which provides a variety of key device parameters (i.e. Ion/Ioff                    provides mobility benefits, and gate WF can be used to tune
+ratio, Gm×Rout, N/P ratio) for different applications. These are                    reliability. In particular, gate oxide breakdown is especially
+achieved by different channel lengths, gate oxide thickness, and                    sensitive to WF since the TTF strongly depends on the potential
+metal gate work function (WF) combinations. For detailed                            difference across the gate oxide. As a demonstration of this, the
+device performance specifications and process details refer to                      maximum operating voltage (Vmax) is shown in Figure 1 as a
+[1]. The front-end transistor architecture and process flow are                     function of Vt. Here, Vmax is normalized to a maximum
+largely derived from Intel’s mature 22nm technology with well                       operating voltage that can meet a certain end-of-life product
+characterized reliability [2][3][4][5]. New process features from                   figure-of-merit (FOM) conditions. As can be seen, Vmax of
+more advanced technologies were implemented to further boost                        NMOS correlates ~1:1 with Vt as would be expected from the
+the performance and variety of device offerings. For example,                       potential difference from the difference WF. Since the Vmax
+22FFL incorporates a novel metal WF process to gain additional
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                      6F.8-1
+  (a)                                                                               in the gate loop were developed to fulfill both performance and
+                                                                                    reliability requirements.
+                                                                                       (a)                                 (b)
+
+
+
+
+                                                                                       Figure 2. Band diagram of gate stacks in strong inversion. Vt is tuned by
+  (b)
+                                                                                      (a) channel doping and (b) work-function. Potential drop across the oxide
+                                                                                         is more sensitive to Vt with Vt tuning by work-function than channel
+                                                                                                                        doping.
+
+                                                                                      (a)                                (b)
+
+
+
+
+                                                                                       Figure 3. Normalized Vmax at different channel lengths for (a) NMOS
+                                                                                      and (b) PMOS TnG TDDB. There is little correlation between Vmax and
+  Figure 1. Correlation between Vmax and threshold voltage for (a) NMOS                                         channel length.
+       and (b) PMOS TnG devices. Vmax is normalized to a maximum
+      operating voltage that can meet a certain end-of-life product FOM                  With the optimized process implemented in 22FFL, a high-
+     conditions. Vt is normalized to the lowest Vt device. NMOS more                quality gate oxide is achieved across the variety of device types,
+  strongly depends on Vt than PMOS. The Vmax increases with higher Vt
+                                                                                    as demonstrated in Figure 4, which shows the time dependent
+                   as expected from oxide field reduction.
+                                                                                    gate leakage during the high field TDDB measurements. The
+depends so strongly on Vt, process optimization was performed                       plots demonstrate well-controlled stress induced leakage current
+to assure the devices with lowest Vt meets the required Vmax                        (SILC), indicating the bulk high-ț layer is of good quality with
+for the technology.                                                                 little evidence of charge trapping. Also, clear hard breakdown is
+    To understand this Vt dependence better, Figure 2 illustrates                   the main breakdown mechanism for both TnG and TG gate
+the band diagrams of High VT (HVT) and Low VT (LVT)                                 devices in this technology, and is used as the fail criteria for all
+NMOS gate stacks composed of work-function material, high-ț                         modeling.
+oxide, interfacial silicon oxide, and semiconductor. At strong
+inversion, when Vt is tuned by channel doping, the surface band
+bending is determined by doping concentration, so that the                                                 III.    TRANSISTOR AGING
+overall potential drop across the gate stack can meet the desired                        Aging has been extensively evaluated in this technology
+threshold voltage. On the other hand, when Vt is tuned by work                      using wafer-level BTI and HCI tests to formulate compact
+function, surface band bending is constant and the additional                       models as a function of voltage, temperature, and time. A
+potential drop falls on the oxide stack. Modulating the electric                    compact model to treat local self-heating effects was also
+field strength across the oxide stack leads to the stronger Vt                      developed for devices with a wide range of dimensions. This
+dependence of TDDB compared to previous technologies that                           self-heating model can then be used in conjunction with aging
+tuned Vt with doping [4][6]. PMOS shows less Vt correlation as                      and other reliability models for an accurate, self-consistent
+shown in Figure 1 (b), thought to be due to the competing impact                    treatment of the interaction with temperature. As a final check
+of conduction band offset for electron injection.                                   of the aging model system, the model simulation is compared to
+   Channel length is not a strong modulator for TDDB, as                            silicon data from ring oscillators, demonstrating a highly
+shown in Figure 3, indicating a robust integration process that                     accurate circuit-level aging prediction at an end-of-life
+provides uniform gate layer thickness, independent of channel                       condition.
+length and pitch. To achieve this, optimized thermal processes
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.8-2
+                                                                                        As with gate oxide breakdown, the undoped channel also
+                                                                                    leads to different Vt sensitivity for BTI reliability compared to
+                                                                                    doped channels. The trade-off with device performance
+                                                                                    therefore needs to be considered. In 22FFL, BTI decreases with
+                                                                                    increasing Vt (see Figure 6), consistent with expectations from
+                                                                                    a lower field across the oxide, as was illustrated in Figure 2 (b).
+                                                                                    Notably, this trend is opposite of that obtained from Vt tuning
+                                                                                    through channel doping, which is thought to be due to the
+                                                                                    interaction of BTI-induced traps and doping ions [8]. In addition
+                                                                                    to lowering BTI, the reduced channel doping improves variation
+                                                                                    effects, and thus has an even greater benefit for the limiting
+                                                                                    transistor in a large distribution of devices.
+
+
+
+
+      Figure 4. Time dependent gate current during high-field wafer level
+    TDDB stress on discrete test structures for lifetime for (a) TnG NMOS,
+     (b) TnG PMOS, (c) TG NMOS, and (d) TG PMOS. All devices show
+   hard breakdown and low SILC. Pre-breakdown leakage for the thick gate
+           devices is in the noise floor of the SMU used for the test.
+
+
+
+A. BTI
+                                                                                        Figure 6. Correlation between Vt shift (dVt) after BTI stress and time-
+    Figure 5 shows the lifetime due to BTI defined as a 10%                           zero Vt for PMOS TnG devices. X-axis is time-zero Vt, normalized to the
+drive loss (degradation of saturation current), at the FOM 50%                        lowest Vt device. Vt shift decreases with the increasing time-zero Vt due
+time in BTI stress state, 110 °C, and spec gate voltages. All                                          to the decreasing field across the oxide.
+devices are meeting the required 10-year usage lifetime. The
+degradation after NBTI stress on PMOS are attributed to traps
+located at the interface between semiconductor and oxide,                           B. Hot Carrier Injection
+leading to larger impact on both threshold voltage and mobility
+compared to NMOS [7]. NMOS PBTI is low for both TnG and                                 Well controlled and modeled aging from hot carrier injection
+TG devices.                                                                         is extremely important for high frequency or high voltage circuit
+                                                                                    applications. In addition, for analog circuits such as current
+                                                                                    mirrors, devices operate at saturation mode for the entire
+                                                                                    lifetime, making hot carrier degradation a potential reliability
+                                                                                    concern. The 22FFL technology offers long channel TnG
+                                                                                    devices, which are beneficial for applications that require very
+                                                                                    strict aging specifications. Moreover, the temperature under DC
+                                                                                    HCI conditions is often higher than the temperature during AC
+                                                                                    circuit operation. It is thus important to accurately include
+                                                                                    models for self-heating for the various device types to provide
+                                                                                    accurate HCI aging models.
+                                                                                        Figure 7 (a) shows the lateral field dependence of HCI,
+                                                                                    where a variety of TnG devices were stressed at the same voltage
+                                                                                    and wafer temperature. The lateral electric field in the channel
+                                                                                    decreases at longer channel lengths, lowering carrier energies
+                                                                                    and therefore decreasing the amount of damage that is incurred.
+                                                                                    The results seem to indicate that PMOS has a stronger channel
+                                                                                    length dependence than NMOS. However, the data shown here
+                                                                                    are the raw measured results, and as such, include a significant
+                                                                                    amount of self-heat during the stress, especially for the shortest
+  Figure 5. Distribution of lifetime due to BTI stress for nominal devices to       channel lengths. In Figure 7 (b), the channel temperature was
+      reach 10% Idsat degradation at FOM conditions 110 °C, spec gate
+   voltage, and 50% activity for (a) TnG NMOS, (b) TnG PMOS, and (c)
+                                                                                    first acquired from well calibrated self-heating models (detailed
+     TG PMOS. BTI degradation of TG NMOS is negligible. Lifetime is                 in a later section), and then the HCI is projected to the same
+                     longer than 10 years for all devices.                          channel temperature using the calibrated activation energy of
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.8-3
+                                                                                         In order to further quantify the threshold voltage sensitivity
+                                                                                    of HCI, Figure 8 shows the TnG HCI behavior vs. Vt for the
+                                                                                    same devices as Figure 7. Since HCI is mostly due to carriers
+                                                                                    that gain energy through electric field or temperature, Vt has
+                                                                                    little effect on HCI at the relatively high gate overdrive used for
+                                                                                    stressing these devices. This behavior is also matched to what
+                                                                                    was observed in other FinFET technologies [4]. As can be seen
+                                                                                    in Figure 7, NMOS shows a similar strong channel length
+                                                                                    dependence regardless of Vt with negligible hot carrier for the
+                                                                                    longest channel lengths. PMOS HCI also shows little
+                                                                                    dependence on Vt but a weaker length dependence than NMOS.
+                                                                                    The longest channel lengths have significantly lower aging,
+                                                                                    though not the negligible levels as NMOS. It should be noted
+                                                                                    that the measured results from the HCI stress include a
+                                                                                    convolution of both HCI and BTI, so some of the observed aging
+                                                                                    in the analog devices is likely due to BTI. The features
+                                                                                    mentioned above are well captured by the HCI compact models,
+                                                                                    enabling accurate circuit simulation capability across the variety
+                                                                                    of devices offered, which then allows more optimized design
+                                                                                    that accounts for transistor aging effects.
+
+
+
+
+    Figure 7. Lateral field and channel length dependence of HCI for TnG
+  devices (a) before and (b) after temperature correction. Lateral field here
+     is defined as drain voltage divided by channel length. All data were             Figure 8. %Id vs. threshold voltage for (a) NMOS and (b) PMOS TnG hot
+  collected at the same applied stress voltage. In (b), %Id is projected to the         carrier. X-axis is time-zero Vt, normalized to the lowest Vt device. No
+  same channel temperature for all devices considering self-heating effects.                           correlation between HCI and Vt is found.
+  %Id decreases with increasing channel length due to lower lateral electric
+                                     field.                                            The hot carrier aging behavior of TG devices was optimized
+                                                                                    through engineering the dielectric interfaces, as well as the
+each device. After accounting for the self-heating difference                       junction profiles at the source and drain (S/D) regions. As an
+between the different devices, NMOS HCI shows a steeper                             example, Figure 9 (a) shows time-dependent drive current
+lateral field dependence compared to PMOS, since PMOS has a                         degradation during HCI stress for a variety of process options.
+much stronger dependence on temperature. Also, the shorter                          It was found that optimizing both the junctions and the dielectric
+channel lengths have more self-heating, so the temperature                          interfaces significantly lowered the HCI.
+correction affects the shorter channel lengths the most.
+                                                                                       TCAD simulations of different junction conditions in TG
+    After correcting for the temperature, the stronger length                       devices were performed using finite-element process and device
+dependence in NMOS can be understood by the fact that                               simulators. Final junction profiles were generated by simulating
+electrons will gain much more energy with applied field than                        implant and diffusion of dopants within realistic 3D geometries.
+holes due to their lighter effective mass, as expected from the                     The electric field distribution in the device at the HCI stress bias
+classic lucky electron model (LEM). The higher sensitivity to                       condition was simulated based upon the generated junction
+thermal effects in PMOS suggests that multiple vibrational                          profiles. For the optimal junction, the peak of lateral electric
+excitation mechanism (MVE) [9] is a better description for                          field is shifted away from the active channel; the magnitude of
+PMOS HCI. The different HCI behaviors are also reflected by                         the peak electric field is also reduced, as illustrated in Figure 9
+the negative and positive activation energies for NMOS and                          (b). Junction optimization also diminishes the relatively fast
+PMOS, respectively (not shown here).                                                degradation in early lifetime, as seen in Figure 9 (a) (Junction 1
+    Finally, comparing Figure 7 (a) and (b), the slightly higher                    vs. Junction 2). The final process flow was carefully chosen
+HCI for PMOS LVT devices is matched to HVT after                                    considering the trade-offs between device reliability,
+temperature correction. This indicates that the higher stress                       performance, yield, and cost.
+current of LVT devices increases the channel temperature,                              To further understand the underlying physics of the HCI
+leading to slightly higher degradation in the measured data, and                    improvement, degradation of device parameters after 100k
+that there is no fundamental difference in HCI due to different                     second stress are compared in Figure 10. Both Vt shift (dVt) and
+Vt.                                                                                 transconductance degradation (%Gm) are reduced with the
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.8-4
+  (a)
+
+
+
+
+  (b)
+
+
+
+
+      Figure 9. Interface and junction engineering on NMOS TG HCI. (a)
+   shows the time-dependent degradation of saturation current during long-
+   term stress. (b) TCAD simulation shows the lateral field at the drain side
+         of devices before (left) and after (right) process optimization.
+optimal junction and interface process. Optimizing S/D
+junctions significantly reduces %Gm degradation by lowering
+the peak electric field at the drain side of devices. Interface
+optimization improves both dVt and %Gm with different
+sensitivities depending on the treatments. The correlation
+between sub-threshold slope degradation (dSS) and dVt in
+Figure 10 (c) confirms the dVt improvement is largely due to
+better interface quality, which reduces interface state density
+(Dit). %Gm does not correlate to dSS, indicating it is unlikely
+related to interface states with variable charge occupancy that
+lead to subthreshold slope degradation. Because of the different
+electrostatics, the degradation of dVt and %Gm dominate the
+drive current loss in saturation and linear regimes, respectively.
+Depending on circuit operation, different devices can be more
+sensitive to one playback regime over another. As such, careful
+compact model calibration is needed for the optimized process
+in order to fully comprehend the circuit impact.
+
+
+
+
+                                                                                         Figure 10. Degradation of device parameters (a) dVt and (b) %Gm of the
+                                                                                             wafers in Figure 9 (a). (c) is correlation between dVt to dSS and to
+                                                                                         %Idsat. Optimized process reduces dVt due to Dit, and mitigates the drive
+                                                                                            loss in saturation. (d) %Gm does not correlate to dSS, evidence that
+                                                                                         lowering the peak electric field unlikely modulates defects located at the
+                                                                                                                            interface.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.8-5
+C. Self-Heating                                                                     where higher voltage devices experience higher temperatures.
+   Self-heating is known to be a significant modulator of                           This calibrated model is used to determine local temperature
+reliability in bulk FinFET devices [10]. An example in this                         rises that impact device reliability and performance.
+technology has been presented in the former part of this paper
+about TnG HCI. As such, accurate models are needed to
+correctly treat aging. In this technology, self-heat models are                                               IV.     CIRCUIT AGING
+provided for the variety of relevant channel lengths and pitches                       Compact aging models for HCI and BTI were verified on ring
+to enable accurate reliability simulations. For reliability and                     oscillator (RO) structures. Figure 12 (a) shows the schematic of
+device degradation calculations, fin self-heat is characterized                     a 7-stage RO built out of TG devices oscillating in the gigahertz
+with a two-step procedure. First, temperature of a metal resistor                   range. Results for two different stress conditions mimicking an
+in response to a large array (40 poly × 8 fins) is measured using                   end-of-life-like use condition are presented in Figure 12 (b). It is
+a Kelvin probe structure. Second, a 3D finite element model with                    critical for aging models to capture the full playback voltage
+size-dependent material properties is calibrated to the heater-                     range for accurate circuit modeling. This is accomplished by
+sensor data and other device level measurements. This calibrated                    taking into account the dVt and %Gm from both HCI and BTI.
+model is shown to agree well with the measured data for NMOS                        The frequency degradation shows excellent model fidelity over
+and PMOS devices with different channel lengths (Lg) as shown                       different measurement Vcc values for both stress conditions.
+in Figure 11. Care has been taken in both test structure design
+and data processing to eliminate the impact of heating in the                         (a)
+bussing on the metal sensor. Figure 11 (b) shows a comparison
+of the sensor temperature for a variety of device types. At the
+same power density, the temperature response of the sensor
+decreases with channel length, but the dependence is less strong
+on NMOS vs. PMOS or TnG vs. TG devices. The relative
+thermal response at nominal operating conditions is also shown,
+  (a)
+
+
+                                                                                      (b)
+
+
+
+
+  (b)
+
+
+
+
+                                                                                         Figure 12. (a) Schematic of a 7-stage ring oscillator used for model
+                                                                                            validation. 160nm channel length TG devices are used in this
+                                                                                       implementation. (b) Percentage frequency degradation versus playback
+                                                                                       voltage for two different stress conditions. The range bars represent the
+                                                                                                   variation in data from a multiple wafer baseline.
+
+
+
+                                                                                                               V.     CONCLUSIONS
+                                                                                        Transistor reliability of Intel’s 22FFL technology is
+                                                                                    characterized in detail. This offers a reliable platform consisting
+                                                                                    of devices for high performance and low power applications. An
+                                                                                    undoped channel process provides smaller Vt variation, as well
+    Figure 11. (a) Measured sensor temperature rise compared with model
+     prediction for NMOS nominal device heater (gate length 36 nm) and
+                                                                                    as lower intrinsic BTI. TDDB is demonstrated to sensitively
+    PMOS analog transistor heater (gate length 160 nm) is shown. (b) The            depend on Vt, resulting in a range of Vmax for different device
+   variety of available device types have thermal responses proportional to         types. Low HCI is achieved through junction optimization and
+                      their gate length and operating bias.                         interface engineering for analog, I/O, and high voltage circuits.
+                                                                                    Channel length, Vt, and pitch influence key parameters
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            6F.8-6
+associated with reliability models. The models calibrated using
+a wide ranges of voltage, temperature, time, and across devices
+with various pitches and channel lengths demonstrate the
+capability to accurately predict circuit-level reliability at end-of-
+life conditions.
+
+
+                                REFERENCES
+[1]  B. Sell, et al., “22FFL: A High Performance and Ultra Low Power FinFET
+     Technology for Mobile and RF Applications”, International Electon
+     Device Meeting, 2017.
+[2] C. Auth, et al., "A 22nm high performance and low-power CMOS
+     technology featuring fully-depleted tri-gate transistors, self-aligned
+     contacts and high density MIM capacitors," in Proc. 2012 Symposium on
+     VLSI Technology, pp. 131-132.
+[3] C.-H. Jan, et al., "A 22nm SoC platform technology featuring 3-D tri-gate
+     and high-k/metal gate, optimized for ultra low-power, high performance,
+     and high density SoC applications," in Proc. 2012 IEEE International
+     Electron Devices Meeting, pp. 3.1.1-3.1.4.
+[4] S. Ramey, et al., “Intrinsic Transistor Reliability Improvements from
+     22nm Tri-Gate Technology,” International Reliability Physics
+     Symposium, 2013.
+[5] A. Rahman, et al., “Reliability Studies of a 22nm SoC Platform
+     Technology Featuring 3-D Tri-Gate, Optimized for Ultra Low Power,
+     High Performance and High Density Application,” International
+     Reliability Physics Symposium, 2013.
+[6] S. Novak, et al., “Transistor Aging and Reliability in 14nm Tri-Gate
+     Technology,” International Reliability Physics Symposium, 2015.
+[7] C. Prasad, et al., “Advanced CMOS Reliability Challenges” 2014
+     International Symposium on VLSI Technology, Systems and Application
+     (VLSI-TSA), 2014.
+[8] S. Ramey, et al., “Transistor reliability variation correlation to threshold
+     voltage,” International Reliability Physics Symposium, 2015.
+[9] K. Hess, et al., “Magnitude of the threshold energy for hot electron
+     damage in metal–oxide–semiconductor field effect transistors by
+     hydrogen desorption,” Appl. Phys. Lett., vol. 75, no. 20, pp. 3147–3149,
+     Nov. 1999.
+[10] C. Prasad, et al., “Self-heat reliability considerations on Intel's 22nm Tri-
+     Gate technology,” International Reliability Physics Symposium, 2013.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:55 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.8-7
+

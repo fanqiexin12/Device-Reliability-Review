@@ -1,0 +1,298 @@
+    The Physics of NBTI: What Do We Really Know?
+                                                                     James H. Stathis
+                                                                IBM Research Division
+                                                           Yorktown Heights, NY 10598 USA
+
+  Abstract—There is no consensus on the basic physical mechanism                       Relaxation, i.e., the recovery of the threshold voltage (Vt)
+  of Negative Bias Temperature Instability, in spite of thousands of               when gate bias is removed, became the subject of increased
+  publications over the past half century. There remains                           interest in early 2000s, and the observation that the Vt shift was
+  fundamental disagreement over whether NBTI is diffusion-                         reversible and that Nit relaxed less than Not led to the idea that
+  limited or reaction-limited. The origins of the two viewpoints are               pre-existing traps have a major influence on the NBTI shift
+  summarized and some comments on the main controversial                           [10]. Measurements on small area MOSFETs showing discrete
+  aspects of the two leading models are offered.                                   de-trapping events [11], further shifted the focus to hole
+                                                                                   trapping in pre-existing defects. The defect-centric approach
+  Index Terms—interface states, oxide traps, NBTI.
+                                                                                   [12] models NBTI as trapping and trap transformation through
+                             I.    INTRODUCTION                                    first-order reaction limited processes [10].
+
+       In negative bias temperature instability (NBTI), interface                                        III.    MAJOR DIFFERENCES
+  traps and positive oxide charge are generated in metal–oxide–                       The current state of the two competing models can be
+  silicon (MOS) structures under negative gate bias, in particular                 summarized as follows [3]:
+  at elevated temperature. Despite a history of more than 50
+  years, the basic physical mechanism of NBTI remains                                  •     The Reaction-Diffusion model can very successfully
+  controversial. Since the last broad reviews of this topic were                             describe a large variety of observed data over a broad
+  published over 10 years ago [1], [2] the publication rate on this                          set of experimental conditions, but the validity of the
+  topic has increased to over 600 publications annually, with                                underlying physics is questioned [12] because the
+  many contradictory claims (Fig. 1).                                                        model parameters conflict with established literature on
+                                                                                             H in Si/SiO2 systems;
+      In a recent paper [3], the controversy between the two main
+  competing models has been discussed in detail. Each model has                        •     The Defect-Centric model has a strong basis in physics,
+  been briefly reprised, the objections laid out, and possible                               supported by microscopic measurement of discrete
+  rebuttals to these objections listed. We also listed several                               defects, but its ability to comprehensively describe
+  specific next steps which could help to resolve the controversy.                           NBTI stress data over a broad set of process and stress
+  In this paper, I will summarize key points and offer a few                                 conditions from first principals and with a consistent
+  qualitative observations.                                                                  set of parameters is questioned [13].
+               II.    ORIGIN OF TWO COMPETING MODELS                                  Proponents of each model have published claims that the
+                                                                                   other model is inconsistent with experiment [13], [14], but the
+      The first reports of NBTI proposed an electrochemical                        community remains sharply divided.
+  reaction between holes and defects at the Si/SiO2 interface as
+  the mechanism [4], although trapping of holes in near-interface
+  states by thermally-assisted tunneling was also considered [5],
+  [6]. The idea of a diffusion-limited process [7] quickly became
+  the default approach because it could explain the power law
+  time dependence with exponent 1/4 which was observed at the
+  time. As measurements improved and the impact of transient
+  relaxation began to be appreciated [8] the observed time
+  exponent reduced to ~1/6, and the diffusion model was
+  modified to agree. Diffusion-based models have focused on
+  interface states creation along the lines of
+
+              (passivated defect) + hole ↔ Not + Nit + X
+
+  where Nit is an electrically active interface state, Not is oxide
+  positive trapped charge, and X represents a mobile species,
+  which diffuses away from the interface.
+      Although this equation implies that equal numbers of                           Figure 1. Number of publications annually on NBTI. From Google
+  interface states and positive bulk charge are generated, current                   Scholar (https://scholar.google.com) searches on the phrase “negative
+                                                                                                     bias temperature instability”. After [3].
+  treatments [9] no longer consider these two components to be
+  correlated, instead assuming simply the dissociation of
+  passivated interface states, e.g., Si-H ĺ Si• + H.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:53 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                    2A.1-1
+                                       IV.           CRITIQUES OF THE TWO MODELS                                                      carefully and extensively determined with spin resonance
+   A. Reaction-diffusion model                                                                                                        measurements [19]. Indeed, the numerical values for the
+                                                                                                                                      reactions used in the RD implementation differ considerably
+       The 1/6 time-exponent for Nit generation in the current                                                                        from known Pb center reaction energies [3], but no other
+   reaction-diffusion (RD) model is supported by many recent ΔVt                                                                      specific defect has been proposed.
+   data [15] as well as DCIV data – although the latter requires
+   correction for the measurement delay and for the defect                                                                                Perhaps the strongest argument against the RD model is the
+   distribution in the band gap [13] in order to achieve quantitative                                                                 experimental observation in TDDS (discussed further in the
+   agreement with the slope and magnitude of ΔVt. Because the                                                                         next section) that the observed recovery steps do not move to
+   measured t1/6 dependence is consistent with the RD theory for                                                                      later times when the stress time is increased, as would be
+   Nit, when this term is subtracted from the total Vt shift data in                                                                  required for a diffusion-driven process. On the contrary,
+   order to extract the other components, namely hole trapping                                                                        although new steps appear for longer stress times (so the
+   (NHT) and oxide trap generation (NOT), it naturally leads to the                                                                   average recovery time increases), those individual steps which
+   conclusion that Nit dominates the degradation since of course                                                                      were present for shorter stress time remain with the same mean
+   the remaining contributions (the residual deviation from pure                                                                      emission time independent of stress time [14], [20].
+   RD dependence) will be small. The data analysis confirms                                                                           B. Defect-centric
+   consistency with the model, but does not prove the physics.
+                                                                                                                                          The Defect-Centric approach focuses attention on the
+       The RD theory is only used to describe interface state (Nit)                                                                   microscopic behavior of individual traps in the recovery
+   generation and passivation. In order to account for the residual                                                                   process, using data from Time-Dependent Defect Spectroscopy
+   deviation, several other empirical components have been added                                                                      (TDDS) [11], [21]. TDDS in nanoscale devices only measures
+   on top of RD, as illustrated in Fig. 2. These comprise [9]:                                                                        discrete de-trapping events. It is argued that interface traps give
+   stretched exponential models for hole trapping in pre-existing                                                                     only a constant offset [11], [14] because they do not passivate
+   bulk traps (NHT) to explain ultra-fast measured NBTI stress                                                                        during the time scale of the measurement. One could therefore
+   data, and for generation of new bulk gate insulator traps (NOT)                                                                    make the case that the focus on repeatable steps biases the
+   to explain stress data at high stress Vg and T conditions, and for                                                                 observation and misses other contributions to recovery that
+   a component (ΔIT_fast in Fig. 2) due to the change of interface                                                                    would be consistent with diffusion. However, this has been
+   state occupancy (referred to as the Transient Trap Occupancy                                                                       addressed in [14], where the total of all relaxation events was
+   Model (TTOM)); plus an effective slowing of diffusivity                                                                            compared to the sum of the fitted clusters, with good agreement,
+   effectively for long recovery times [9], [16], [17]. This last                                                                     indicating that no other significant relaxation contribution was
+   effect has not been debated extensively. The idea of using                                                                         present in the data.
+   different diffusion rates for recovery and for stress is
+                                                                                                                                          Since most of the work involving defect-based models
+   questionable since the RD model is characterized by a balance
+                                                                                                                                      focuses on explaining the temporal kinetics of NBTI recovery
+   between forward and backward reactions. However, since the
+                                                                                                                                      after stress, it has not been demonstrated that it is capable of
+   slowing down has the parameterized form [18]
+                                                                                                                                      modeling ΔVt during stress over a broad range of conditions
+   1/(1+(S×trec/tstr)), it could be argued that during stress (trec=0)
+                                                                                                                                      (bias, temperature, duty cycle and frequency) and across
+   there is no mathematical error incurred in ignoring this term.
+                                                                                                                                      various types of devices (SiON, HKMG, different IL processes,
+       The RD model for Nit generation is built on the standard                                                                       Si and SiGe channels). There are publications showing the
+   picture of silicon dangling bond de-passivation by removal of                                                                      stress kinetics from defect reactions [22] - [24] but these are not
+   hydrogen. Interface state creation is schematically SiH → Si• +                                                                    as complete as the RD publication record [9], [13], [15], [25].
+   H. Interface state recovery (in the current double-interface                                                                       Indeed, the documented ability of the RD model to consistently
+   model [16]) is H2 + Si• ĺ SiH + H at the internal interface,                                                                       explain both stress and recovery temporal kinetics after DC and
+   followed by H + Si• ĺ SiH at the first interface. The authors do                                                                   AC stress over a broad range of conditions (bias, temperature,
+   not claim that the silicon dangling bonds here are necessarily                                                                     duty cycle and frequency) and across various types of devices
+   the same as the canonical Pb centers whose properties have been                                                                    (SiON, HKMG, different IL processes, Si and SiGe channels)
+                                                                                                                                      and multiple data sets is one of the major arguments in favor of
+                                                                                                                                      the RD model and, therefore, against any competing model
+                                -1.4V/1000C                                    1.0                                ΔV T at VGREC=0V
+                                                                                                                                      including the defect-based reaction-limited approach.
+               10
+                    0
+
+                                                     ΔV T
+                                                                               0.8
+                                                                                                         ΔVT
+                                                                                                                                          The defect-centric models attempt to capture the correct
+                                                               ΔV IT                                                                  physics of trapping in insulators, which is a complex process.
+ ΔVT (a. u.)
+                                                                               0.6
+                                                       ΔV HT                                                                          In detailed physical models, the first-order reaction rates follow
+               10-1                                                            0.4               ΔVIT_Slow
+                                                                                                                                      from theoretical potential energy surfaces. The essential
+                                                                  ΔVOT         0.2
+                                                                                                      ΔVIT_Fast
+                                                                                                                           ΔV OT      physics, however, can be visualized in capture-emission time
+               10-2 -5                                                         0.0
+                                                                                          ΔVHT                                        (CET) maps [22], which are 2D histograms of the capture and
+                                                                                     10-5 10-4 10-3 10 -2 10 -1 100 101 102 103 104
+                 10      10-4   10-3   10-2   10-1   100
+                                        stress time (s)
+                                                            101    102   103
+                                                                                                    recovery time (s)
+                                                                                                                                      emission times of all of the defects. An example is shown in
+                                                                                                                                      Fig. 3. Theoretical CET maps can be directly compared to
+    Figure 2. NBTI component decomposition according the RD model. (N.                                                                experimental results, from the second mixed derivative of the
+                      Parihar, private comunication)                                                                                  Vt recovery curves, 2Vt(ts, tr)/log(tr)log(ts). A CET map can
+                                                                                                                                      be derived from any data set, either experimental or model-
+                                                                                                                                      derived. For a first-order reaction model, the CET map
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:53 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                                    2A.1-2
+                                                                                   however, as oxides have become thinner it is possible for other
+                                                                                   mechanisms to come into play [1], [31].
+                                                                                          V.     WHAT IS NEEDED TO RESOLVE THE CONFLICT
+                                                                                      In [3] several suggested actions were listed to aid further
+                                                                                   development of each model toward possible resolution of the
+                                                                                   theoretical debate. These are repeated here for reference:
+
+                                                                                   A. R-D Models
+                                                                                      RD1. Demonstrate consistency of RD model with
+                                                                                           statistical properties of BTI degradation and
+                                                                                           recovery in nanoscale devices using TDDS data.
+                                                                                           Most prominent features to be captured are the
+                                                                                           distributions of the emission times as well as the
+                                                                                           variability of the step heights.
+  Figure 3. CET map obtained from defect simulations using the four-state
+                                                                                      RD2. Provide independent physical confirmation for the
+   NMP model (left) and calculated from measured recovery traces (right)                   parameters used, in particular the extremely low
+    over the experimentally accessible time window, for a Si pMOSFET.                      diffusion constants, the low barrier for Si-H
+   Single traps from nanoscale devices also shown (symbols). (After [26])
+                                                                                           breakage, the strong field dependence required for
+  corresponds directly to the defect density. For other models                             Si-H breakage, as well as the low barrier for the
+  (e.g., RD) the corresponding CET map may not have a simple                               passivation of dangling bonds by H2.
+  physical interpretation, but it would still be a complete                           RD3. Provide a physical model for the stretched
+  mathematical description of the Vt time-dependence for a                                 exponential time dependence of the occupancy of
+  specific voltage and temperature condition.                                              interface states (TTOM) and demonstrate
+      As seen in Fig. 3, the time constants are very broadly                               consistency with Dit measurements (e.g., CP, DCIV,
+  distributed, covering almost the entire space of time constants                          or CV data).
+  from sub-μs (micro=10-6) to Zs (zetta=10+21), and only a small                      RD4. Confirm the validity of the time-dependent effective
+  region is experimentally accessible. Although the CET maps                               diffusion constant used for recovery, e.g., by
+  obtained from simulations show good agreement with the broad                             stochastic modeling. (See [32] for a recent report.)
+  characteristics of maps derived from experimental data [26],
+  this leads to the impression that such a theory is impossibly                    B. Defect-Centric Models
+  complicated, and impossible to completely verify
+  experimentally.                                                                     DC1. Demonstrate quantitative prediction of NBTI Vt
+                                                                                            shift (short- and long-time kinetics of stress and
+      In contrast to the RD model which puts interface states in a                          recovery; voltage and temperature dependence)
+  position of primacy, the defect model treats them as simply
+                                                                                            using physics-based models (not empirical CET
+  another class of defect generated by a first order reaction. In
+  order to account for the observation that interface states and                            maps) for DC and AC stress with various duty
+  positive charges relax at different rates, the model divides the                          factors and frequencies. (For a recent attempt to
+  defects into two classes, with the interface states being quasi-                          address this, see [27])
+  permanent with longer capture and emission times. It is                             DC2. Provide a quantitative prediction of interface traps in
+  admitted that more work is needed to uncover the physics of the                           stress and recovery in large area devices using a
+  creation of this quasi-permanent component, and that it is                                physics-based model and demonstrate consistency
+  sometimes difficult to separate the two components, so the                                with Dit measurements (e.g., CP, DCIV, or CV
+  assignment is vague [27]. The Gate-Sided Hydrogen Release                                 data).
+  model proposes that interface states corresponding to the quasi-
+                                                                                      DC3. Provide the decomposition of stress and recovery
+  permanent component are formed by neutral hydrogen which is
+  released when trapped protons become neutralized at the                                   into components (interface states, trapping/de-
+  cathode [28]. It is well known that hydrogen release and                                  trapping, etc.) and their individual dependence on
+  redistribution occur during positive gate bias stress in NMOS                             voltage, temperature, etc.
+  devices (see [29], and references therein), and is believed to                      DC4. Provide physical description of process dependence
+  occur pFETs biased in inversion [30], but there is no direct                              of NBTI kinetics using consistent model parameters
+  evidence of this under NBTI conditions. The canonical process                             for (a) low and high N in gate stack, (b) different Ge
+  for hydrogen release requires energetic electrons or holes                                percentage in channel (c) Si capped SiGe devices for
+  impinging on the gate and thus depends on the gate current.                               different Si cap, and (c) FinFET vs bulk planar
+  NBTI, on the other hand, is generally considered to be purely                             devices.
+  field driven, independent of current flow through the oxide,
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:53 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          2A.1-3
+     The critical unresolved difference is that of diffusion-                      [15] S. Mahapatra, V. Huard, A. Kerber, V. Reddy, S. Kalpat and A. Haggag,
+                                                                                        “Universality of NBTI-From devices to circuits and products”, in Int.
+  limited vs. reaction-limited processes. Both models cannot                            Reliab. Phys. Symp. (2014) 3B.1.1–3B1.8.
+  continue to be promulgated independently without further                         [16] S. Mahapatra, N. Goel, S. Desai, S. Gupta, B. Jose, S. Mukhopadhyay ,
+  proof of their validity. Merely demonstrating the ability to fit                      K. Joshi, A. Jain, A. E. Islam, and M. A. Alam, “A comparative study
+  data does not prove that the underlying physical model is                             of different physics-based NBTI models”, IEEE Trans. Electron Dev.
+                                                                                        60 (2013) 90 –916.
+  correct. It is imperative for objective researchers to focus
+                                                                                   [17] S. Mahapatra, A. E. Islam, S. Deora, V. D. Maheta, K. Joshi, A. Jain and
+  attention on experimental observations that appear to                                 M. A. Alam, “A critical re-evaluation of the usefulness of RD framework
+  contradict current models, in order to find the correct theory                        in predicting NBTI stress and recovery”, in Int. Reliab. Phys. Symp.
+  (and not merely to patch up their own favorite model by                               (2011) 614–623.
+  ‘adding epicycles’). I hope that by making some of these issues                  [18] N. Parihar, N. Goel, S. Mukhopadhyay, and S. Mahapata, “BTI Analysis
+                                                                                        Tool – Modeling of NBTI DC, AC Stress and Recovery Time Kinetics,
+  clear this paper may encourage other researchers to join in                           Nitrogen Impact, and EOL Estimation”, IEEE Trans. Electron Dev. 65
+  solving this debate.                                                                  (2018) 392–403.
+                                                                                   [19] J. P. Campbell, P.M. Lenahan, C.J. Cochrane, A. T. Krishnan, and S.
+                            ACKNOWLEDGMENT                                              Krishnan, “Atomic-scale defects involved in the negative-bias
+                                                                                        temperature instability”, IEEE Trans. Dev. and Mater. Reliab. 7 (2007)
+    I am indebted to Tibor Grasser and Souvik Mahapatra for                             540–557.
+  many helpful discussions.                                                        [20] T. Grasser, K. Rott, H. Reisinger, M. Waltl, P. Wagner, F. Schanovsky,
+                                                                                        W. Goes, G. Pobegen, B. Kaczer, “Hydrogen-Related Volatile Defects
+                                REFERENCES                                              as the Possible Cause for the Recoverable Component of NBTI”, in Int.
+  [1]  J.H. Stathis and S. Zafar, “The negative bias temperature instability in         Electron Dev. Meeting (2013) 409–412.
+       MOS devices: A review”, Microelectron. Reliab. 46 (2006) 270–286.           [21] T. Grasser, H. Reisinger, P. Wagner, and B. Kaczer, “Time-Dependent
+  [2] D.K. Schroeder, “Negative bias temperature instability: What do we                Defect Spectroscopy for Characterization of Border Traps in Metal-
+       understand?”, Microelectron. Reliab. 47 (2007) 841–852.                          Oxide-Semiconductor Transistors", Phys. Rev. B 82 (2010) 245318-1–
+                                                                                        245318-10.
+  [3] J.H. Stathis, S. Mahapatra, and T. Grasser, “Controversial issues in
+       negative bias temperature instability”, Microelectron. Reliab. 81 (2018)    [22] T. Grasser, P.-J. Wagner, H. Reisinger, Th. Aichinger, G. Pobegen, M.
+       244–251.                                                                         Nelhiebel, and B. Kaczer, “Analytic Modeling of the Bias Temperature
+                                                                                        Instability Using Capture/Emission Time Maps”, in Int. Electron Dev.
+  [4] Y. Miura and Y. Matukura, “Investigation of silicon–silicon dioxide               Meeting (2011) 618–621.
+       interface using MOS structure”, Jpn. J. App.l Phys. 5 (1966) 180.
+                                                                                   [23] T. Grasser, B. Kaczer, W. Goes, T. Aichinger, P. Hehenberger, and M.
+  [5] S.F. Hofstein, “Stabilization of MOS devices”, Solid-State Electron. 10           Nelhiebel, “A Two-Stage Model for Negative Bias Temperature
+       (1967) 657–70.                                                                   Instability”, in Int. Reliab. Phys. Symp. (2009) 33–44.
+  [6] D.J. Breed, “A new model for the negative voltage instability in MOS         [24] T. Grasser, B. Kaczer, H. Reisinger, P.-J. Wagner, and M. Toledano-
+       devices”, Appl. Phys. Lett. 26 (1975) 116–8.                                     Luque, “On the Frequency Dependence of the Bias Temperature
+  [7] K.O. Jeppson and C.M. Svensson, “Negative bias stress of MOS devices              Instability”, in Int. Reliab. Phys. Symp. (2012) XT8.1–XT8.7.
+       at high electric fields and degradation of MNOS devices”, J. Appl. Phys.    [25] N. Parihar, U. Sharma, R.G. Southwick, M. Wang, J H. Stathis, and S.
+       38 (1977) 2004–2014.                                                             Mahapatra, “Ultra-fast Measurements and Physical Modeling of NBTI
+  [8] A.T. Krishnan, S. Chakravarthi, P. Nicollian, V. Reddy, and S. Krishnan,          Stress and Recovery in RMG FinFETs Under Diverse DC-AC
+       “Negative bias temperature instability mechanism: The role of molecular          Experimental Conditions”, IEEE Trans. Electron Dev. 65 (2018) 23–30.
+       hydrogen”, Appl. Phys. Lett. 88 (2006) 153518.                              [26] M. Waltl, G. Rzepa, A. Grill, W. Gös, J. Franco, B. Kaczer, L. Witters,
+  [9] N. Parihar, N. Goel, A. Chaudhary, and S. Mahapatra, “A modeling                  J. Mitard, N. Horiguchi, and T. Grasser, “Superior NBTI in High-k SiGe
+       framework for NBTI degradation under dynamic voltage and frequency               Transistors - Part II: Theory”, IEEE Trans. Electron Dev. 64 (2017)
+       scaling”, IEEE Trans. Electron Dev. 63 (2016) 94 –953, and references            2099–2105.
+       therein.                                                                    [27] G. Rzepa, J. Franco, B. O’Sullivan, A. Subirats, M. Simicic, G. Hellings,
+  [10] V. Huard, M. Denais, and C. Parthasarathy, “NBTI degradation: From               P. Weckx, M. Jech, T. Knobloch, M. Waltl, D. Linten, B. Kaczer, and T.
+       physical mechanisms to modelling”, Microelectron. Reliab. 46 (2006)              Grasser, “Comphy - A Compact-Physics Framework for Unified
+       1–23.                                                                            Modeling of BTI”, Microelectron. Reliab. (2018) in press.
+  [11] T. Grasser, H. Reisinger, P. Wagner, B. Kaczer, F. Schanovsky, W. Gös,      [28] T. Grasser, M. Waltl, Y. Wimmer, W. Goes, R. Kosik, G. Rzepa, H.
+       "The Time Dependent Defect Spectroscopy (TDDS) for the                           Reisinger, G. Pobegen, A. El-Sayed, A. Shluger, and B. Kaczer, “Gate-
+       Characterization of the Bias Temperature Instability", in Int. Reliab.           Sided Hydrogen Release as the Origin of "Permanent" NBTI
+       Phys. Symp. (2010) 16-25.                                                        Degradation: From Single Defects to Lifetimes”, in Int. Electron Dev.
+  [12] T. Grasser, B. Kaczer, W. Goes, H. Reisinger, T. Aichinger, P.                   Meeting (2015) 535–538.
+       Hehenberger, P.-J. Wagner, F. Schanovsky, J. Franco, M. Toledano            [29] J. H. Stathis, “Reliability limits for the gate insulator in CMOS
+       Luque, and M. Nelhiebel, “The Paradigm Shift in Understanding the                technology”, IBM J. Research and Development, 46 (2002) 265–286.
+       Bias Temperature Instability: From Reaction-Diffusion to Switching          [30] D. J. DiMaria and J. H. Stathis, “Anode hole injection, defect generation,
+       Oxide Traps”, IEEE Trans. Electron Dev. 58 (2011) 3652–3665.                     and breakdown in ultrathin silicon dioxide films”, J. Appl. Phys. 89
+  [13] N. Parihar, U. Sharma, S. Mukhopadhyay, N. Goel, A. Chaudhary, R.                (2001) 5015–5024.
+       Rao, and S. Mahapatra, “Resolution of disputes concerning the physical      [31] J.F. Zhang, Z. Ji, and W. Zhang, “As-grown-generation (AG) model of
+       mechanism and DC/AC stress/recovery modeling of Negative Bias                    NBTI: A shift from fitting test data to prediction”, Microelectron. Reliab.
+       Temperature Instability (NBTI) in p-MOSFETs”, in Int. Reliab. Phys.              80 (2018) 109–12.
+       Symp. (2017) XT-1.1–XT-1.11.
+                                                                                   [32] N. Parihar, and S. Mahaptara, “Prediction of NBTI Stress and Recovery
+  [14] T. Grasser, K. Rott, H. Reisinger, M. Waltl, F. Schanovsky, and B.               Time Kinetics in Si Capped SiGe p-MOSFETs”, in Int. Reliab. Phys.
+       Kaczer, “NBTI in Nanoscale MOSFETs-The Ultimate Modeling                         Symp. (2018).
+       Benchmark”, IEEE Trans. Electron Dev. 61 (2014) 3586–3593.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:53 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                             2A.1-4
+

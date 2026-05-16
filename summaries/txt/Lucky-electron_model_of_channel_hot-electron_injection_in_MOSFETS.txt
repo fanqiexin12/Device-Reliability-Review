@@ -1,0 +1,829 @@
+     1116                                                    IEEE TRANSACTIONS ON
+                                                                            ELECTRON                       DEVICES, VOL.NO.
+                                                                                                                        ED-31,                9 , SEPTEMBER 1984
+
+
+            matictest system for VLSI parametric testing,” IEEE nans.                        MOS transistor model for use in computer-aided design,” IEEE
+            Instrum. Meas., vol. IM-31, pp. 198-205, Sept. 1982.                             Trans, Electron Devices, vol. ED-19, pp. 681-690, May 1972.
+      [7] L. Risch, “Electronmobilityinshort-channel      MOSFET’s with                  [9] Y. Tsividis, “Problems with precision modeling of analog MOS
+          series resistance,” IEEETrans.   ElectronDevices, vol. El“,                        LSI,” in IEDM Tech. Dig., pp. 274-276,1982.
+          pp. 959-961, Aug. 1983.                                                      [ 101 -,      “Moderate inversion in MOS devices,” Solid-state
+                                                                                                                                               Electron.,
+      [8] G. Merckel, J. Borel, and N. Z. Cupcea,“An accurate large-signal                    V O ~ .25, pp. 1099-1104,1982.
+
+
+
+
+              Lucky-Electron Model of Channel Hot-Electron
+                         Injection in MOSFET’s
+
+
+      Abstruct-The lucky-electron concept is successfully applied to the     of the CHEI effect in MOSFET’s would be useful for the under-
+    modeling of channelhot-electron injection in n-channel MOSF’ET’S,       standingand design of future VLSI devices. At high enough
+                                                                            drain voltages,CHEI can be measured directly as gate currents
+    although the result can be interpreted in terms of electron temperatlrre as
+    well. This results in a relatively simple expression that can quantitalively
+    predict channel hot-electroninjection current in MOSFET’s. The model     [3]. Indirect measurements down to very small currents uti-
+    is compared with measurements on a series of n-channel MOSFET’s and     lizing floating gateMOSFET’shave also been made [SI although
+    good agreement is achieved. In the process, new values for many Iihysi- results from these measurements are moredifficult to interpret
+    cal parameters such as hot-electron scattering mean-free-path, impact-  due to the complexdevice structures.~     161.            L   J
+
+    ion&ation energy are determined. Ofperhaps even greaterPractical           There are two separable parts in the task of modelingCHEI.
+    significance is the quantitative correlationbetween the gate current and
+    the substrate current thathis model suggests.
+                                                                            The first part is to find the electric field, particularly the maxi-
+                                                                            mum field, in the channel. A more reliable means of finding
+                                                                            the field are 2-D or 3-Ddevice computer simulations [7], [8],
+                             I. INTRODUCTION                                 [9] although good accuracy has also been reported for an ana-
+
+    R     ECENTextensive        studiesonshort-channel        MOSFET’s lytical field model based on pseudo-two-dimensional consider-
+           have made much progress in the development as well as ations [ 101 . The second part is to model CHEI in terms of the
+    the understanding of the limitations ofVLSI circuits [ 11 , [ 2 ] . channel electric field which is the subject of the present paper.
+    One important aspect of the physics of the short-channe1:MOS- A common approach to tackle this problem is based on the
+    FET’s is the injection of hot electrons from the channe‘i into effective electrontemperatureconcept. However no reliable
+    the gate [3] , [4] , [SI . Channel hot-electron injection (CHEI) theory or experiments has yet been developed relating the elec-
+    into the gatecan result in the degradation of device perfor- tric field and the electron temperature                  [ I I ] . Consequently,
+    mance due to the trapping of electrons in the gate oxide and all CHEImodels have beeneitherempiricalin                          nature [3] or
+    the generation of interface traps. The phenomenon of channel computationally complex and untested [ 121 .
+    hot-electron injection is also widely used as the programming              In this paper, we expand on and make a more thorough pre-
+    mechanism in EPROM’s. Therefore asimple quantitative model sentation of a physical model for CHEI in MOSFET’s based
+                                                                                                                     * Direct measurements Of
+        Manuscript received September 7, 1983; revised March 6, 19E4. This On the                    concept
+                                                                                                         [I3]
+     work was sponsored in part by the DARPA Grant N00039-81-K-0251 channel hot-electron injection as MOSFET gate current is used
+      and AFOSR Grant F49620-79-C-0718.                                     to evaluate the model. Studies are made on polysilicon-gate
+       P. K. KO and C. HU are with the Department of Electrical Engineering MOSFET’s with implanted arsenic source-drain regions.
+     and Computer Sciences and the Electronics Research Laborato:y, Uni-                                                                      The
+     versity of
+          California,     Berkeley, CA 94720.                               model to be presented assumes that    maximum
+                                                                                                                  the                     channel
+       s. Tam was with the Department of Electrical Engineering and Com- field in the direction of the channel current is known. In this
+     puter Sciences and the Electronic Research Laboratory, University of
+     California, Berkeley, CA 94720. He is nowwith IntelCorplxation,        paper, the maximum field is deduced experimentally from the
+     Santa Clara, CA 9505 1.                                                measured substrate
+                                                                                          by-product
+                                                                                           current.
+                                                                                             A                                of this study is the
+
+                                                                                0 1984 IEEE
+                                                      0018-9383/84/0900-1116$01.00
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+                          - u
+TAM er al.: LUCKY-ELECTRON MODEL OF ELECTRON INJECTION IN MOSFET’S
+
+
+
+
+         source            i
+                           Y
+                                 gate
+                                                A D
+
+
+
+
+                                                         drain
+Fig. 1. A cross-sectional view of the MOSFET. Thethree scattering
+               probabilities in the modelare illustrated.
+                                                                                                  suc
+                                                                                                      Si 02
+
+                                                                                                      7
+                                                                                                    ource
+
+
+
+                                                                                                                           ...
+                                                                                                                                 ,Redirecting
+
+
+
+                                                                                                                                    collision
+
+
+
+
+reaffirmation,bytheoryandexperiments,ofacorrelation
+between the gate current and the substrate current[14].                                                                                drain
+                                                                                 Fig. 2. A schematic illustration of the injected electron in the potential-
+                                11. MODEL                                          distance space. The lucky electron travels adistance d to gain the
+                                                                                   energy needed to surmount the Si-Si02 potential barrier. The con-
+   The streaming or lucky-electron approach of modeling the                        duction bands for Si and Si02 are included.
+hot-electrondistribution was originated byShockley [ 151 .
+Later Verwey et a2. [16] applied it in their study of substrate
+                                                                      pretation of A will be discussed later but physically, X should
+hot-electron injection in MOSFET’s which was subsequently
+                                                                      depend on both the optical-phonon scattering mean-free-path
+refined and verified by Ning et al. [17] . Hu [ 131 modified
+                                                                      and the impact-ionizationmean-free path. Hence, we can write
+the substrate lucky-electron injection model and applied it to
+CHEI in MOSFET’s.                                                     e-(@bIExh)     as theprobabilitythatanelectron              will acquire
+   Conceptually,thelucky-electronmodel           of CHEIcan be        kinetic energy      greater than the  Si-Si02   potential  barrier.
+described as follows. Inorderforchannelhotelectrons               to    If an electron is to be emitted, its momentum must be re-
+reach the gate, the hot electrons must      gain sufficient kinetic   directed   toward the Si-Si02 interface has      and a sufficientlylarge
+energy from the channelfield and has its momentum redirected          momentum     component         perpendicular    totheinterface.       An
+towards the Si-Si02 interface in order to surmount the Si02           electron  that    possesses   exactly  the  energy  @ b will be emitted
+
+potential barrier. To quantify the probability that these elec- only if its momentum is directed into an infinitesimally small
+trons could eventually be collected by the gate, several types solid angle normal to the Si-Si02 interface. Assuming isotropic
+of scattering have to be considered. The scattering events are re-directionscatterings, onlythegeometryofthe                          emission
+illustratedin Fig. 1. From point A to B achannelelectron              process  have    to  be considered.  Under    this condition,   the prob-
+                                                                      ability for an   electron    possessing   energy  @  (@  = @ b t A@) to
+gains energy from the channel field andbecomes“hot”.At
+B , re-direction of the hot electron takes place. From point B surmount thebarrier is [ 181
+to C, (C is situated at the interface), the hot electron must not
+sufferanyenergy-robbing collision so that it will retain the
+energy required to surmount the Si-Si02 potential barrier. In
+the above, we have made the assumption that the hot electron where (A@/4<Pb)is correct for A@ << @ b . The probability of
+will lose all the kinetic energy after any inelastic collision. The an electron to have the kinetic energy between @ b t A@ and
+hot electron must also suffer no collision in the oxide image- @ b t A@ t d(A@)is
+potential well located between C and D. Once the hot electron            d(1 - e - [ ( @ b + A @ ) / E ~ h l )
+arrives at location D, it will be swept toward thegate electrode                                        d(A@.)
+by the aiding oxide field. Since these processes are statistically                  d(A@)
+independent, the resulted probability is the product of the prob-                 e - [ ( @ b A@t)/Exhl+
+
+ability for eachindividual event.Inthe         following, we shall             -                        d(A@).                              (2)
+analyze them separately.                                                                    EX              x
+                                                                      The probability of an electron having enough normal momen-
+A. Probability o f Acquiring Sufficient NormalMomentum                tum to surmount the Si-Si02 potential           barrier can be evaluated
+   A schematic illustration of the injected hot electron in the       by integrating the product of         (1) and (2) over all A@. Then
+potential-distance space i s shown in Fig. 2 . In order for the       the probability of an electron          acquiring the required kinetic
+hot electron t o surmount the silicon/silicon-dioxide potential energy and retaining the appropriate momentum after redirec-
+barrier (ab in volts), its kinetic energy must be greater than tion can be expressed as
+@ b . If we assume the accelerating electric field ( E x ) to be con-
+stant, the hot electron will have to travel a distance d equal to
+(@b/J!?x)to acquire this kinetic energy. The probability that a
+channel electron will travel this distance d or more without
+suffering any collisioncan be   written as [3]               where A
+is the scattering mean-free-path of the hot electron. The inter-
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+    1118                                                    IEEE TRAN!IACTIONS O N ELECTRON DEVICES, VOL. ED-31, NO. 9, SEPTEMBER 1984
+
+
+    This is slightly different from that in [14] which was derived                    and A, = 3.2 nm [ 191 . Combining the constants, we arrive at
+    using a simpler assumption.                                                       the expression for Pz as
+    B. Probability of Collision-Free Travelto the Barrier Peuk                            p2 = e ( - 3 0 0 / G )                                                 (8)
+      We now evaluate the probability that a hot electron   travels to                where E,, is in V/cm.
+    the Si-Si02 interface without suffering any collision PI after                       We shall define the product ofP1 and P2 as P which is essen-
+    undergoing a re-directing collision at varying depths below the                   tially only a function ofE,, . P(E,,) can be approximated by
+    interface. Here, P1 is a scattering ,probability factor weighted                  ([ 141 and Appendix 11)
+    by the electron concentration in theinversion layer. If we have
+    n ( y ) as the electron concentrationat depth y and position x in
+    the channel, thenP1 can be expressed as
+
+                                                                                                                   1.45 x 105
+
+
+
+
+    The exponential term in (4) is the probability of not suffering
+    any energy-robbing collision as described previously. In order
+    to find .f n ( y ) dy and .f n ( y ) d y ,   we need to findthe
+    potential cp( y ) by solving the Poisson equation
+                                                                                     for E,, 2 0 and
+
+
+    By assuming strong inversion and the gradual channel approxi- for E,, < 0.
+    mation i.e., (aEy/ay) >> (aE,/ax), ( 5 ) canbe solved (see
+    Appendix I) and we have                                       C. Evaluation of the CHEI Gate Current
+                                                                    We can now express the gate current Igate in terms of the
+      P1 = 1 - a e a E l ( a )                                (6) probabilities described in the previous sections, as
+    where
+
+
+
+                                                                      where L is the length of the channel (i.e., from the source to
+                                                                      the drain metallurgical junction or even beyond), hr is the re-
+                                                                      direction scattering mean free path. The factor (dxlh,) can be
+                                                                      interpreted as the probability of re-direction over dx. Hence,
+    where, T is the absolute temperature, X,, is the gate oxide the integral in (10) gives the total probability of CHEI. The
+    thickness, and E , is the exponential integral.' In short-channel parameter h, will be discussed later.
+    devices, we need to include the (aE,/ax) term in ( 5 ) when Vds     From (3), the probability Pa, increases exponentially with
+    is sufficiently high. Appendix I1 shows how this can be done E,. Inthesaturation            region, the channelelectric field E,
+    approximately.                                                    increases almost exponentially with distance from the source
+      The last probability factor we have to consider is the s1:a.t- and peaks at the drain [7], [8], [lo] . Therefore, theintegrand
+    tering in the oxide image-potential well. Here, the probability in (10) is a sharply peaking function and the integral can be
+    P2 can be written as [ 1 8 ]                                      approximated as
+       p2 = e-(Yo/hox)                                                         (7)
+
+    where
+
+       Yo =   dT   16 * rE,, E,
+                                                                                     where AL is the length of the region at ,the drain where signifi-
+                                                                                     cant CHEI occurs. In the case of V, > V,, [P~bP(Eox)],,,ax
+                                                                                     occurs at the drain where P@, or E, is maximum. A L may be
+                                                                                     approximated by [P~,/(dPa,/dx)] evaluated at x = L . (Note
+                                                                                     that dP(E,,)/dx is usually much smaller than dPab/dx.)
+                                                                                       By replacing dx in (IO) by (dx/dE,) dE, and assuming that
+                                                                                     (dE,/dx) to be relatively constant at the drain, (10) can be
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+   TAM et aI.: LUCKY-ELECTRON MODEL OF ELECTRON INJECTION IN MOSFET'S                                                                                                                            1119
+
+
+   integrated
+     and              we have                                                                       Id",       ,       I   ,   I       '      I     ,       I   ,   I       ,   ,lo-'
+
+
+
+
+             = 0.5 X I d s x o x
+                            Xr
+                                     (
+                                     9y          P(E0XIL) e -( @ b /EmA)
+
+                                                                                                                                                                                 IN
+                                                                           (1 2 4
+   where E, is the channel electric field at the drain end and we
+   have used [dEx/dx]L = (E,/2XOx) in (12a) [20]           The as-    .                                                                                                         IO
+
+   sumption that (dE,/dx) is constant at the drain implies that
+   the channel electrons in this region are controlled by the drain
+   field.
+                                                                                                                                                                                16'
+   D. Correlation to Substrate Current                                                                     1       3       5       7         9          1       1       1       3
+                                                                                                                                           Vqs(V)
+      Substrate current in the MoSFET is due to the impact
+                                                                                     Fig. 3. Measured source current (Z,), substrate current (ZSub), and gate
+   zation of the hot electronsin the drain high field region. Since                                                                                                         (v,,)
+
+
+                                                                                                                   -
+                                                                                       current(zgate)versus   thegate-to-sourcevoltage         for a 1.3-llm
+   the hot electrons responsible for CHEI and those responsible                        device from wafer A .
+   for the substrate current are heated by the     same field, there
+correlation
+   a
+   should
+      be
+       between                        these two processes.
+                                                     This        cor-                                                              TABLE' I
+   relation hasbeen studied and verified. The substrate current
+                                                                                        wafer                                                     psub (10~5cm-~1                             ( U E ~
+   is known to be related to B, by [ 141
+                                                                                          A                        82.1                           6.7                                   0.35
+                                                                            (13)          B                        35.8                           6.7                                   0.3
+
+
+   where A i and Bi are the pre-exponential and exponential con-
+                                                                                  111. EXPERIMENTAL     RESULTS AND DISCUSSION
+   stants in the ionization coefficient [21] . By taking (13) to the
+   power (@b/Bi),we can substitute the exponential term involv-             Experiments onCHEI are carried out on aseries of n-channel
+   ing E , in (12) and obtain                                             polysilicon  gate MOSFET's where the processing parameters
+                                                                          of the test devices arelistedinTableI.         The test transistors
+                                                                          have a channel width of 100 pm., In the experiments, thegate
+                                                                          current (Igate), substrate current (Isu,,), and source current (Is)
+                                                                          were measured simultaneously.
+   where                                                                    Fig. 3 is a typical plot of CHEI gate current as a function of
+                                                                          thegate-to-source voltage (5,) atconstant drain-to-source
+                                                                          voltage (V,,). The impact-ionization substrate current is also
+                                                                          shown. Qualitatively, the dependence of the gate current on
+                                                                           5, and V,can be explained as follows. The channel electric
+                                                                          field in the MOSFET is proportional to the difference between
+                                                                          V,and the drain saturation voltage (bsat)        [ l o ] . At low                                                      V,,,
+                                                                           Vdsat is small and hence the channel electric field at the drain
+                                                                          is high.However, due to the fact that at low T&, the oxide
+                                                                          electric field,at the drain end is in a direction that will inhibit
+                                                                          the 'collection of the hot electrons by the gate electrode, we
+                                                                          expect no measurable gate current coming from the portion of
+                                                                          the channel with ?&> V,. When GgS           increases towards V,,,
+                                                                          the oxide field near the drain end becomes more favorable and
+   In obtaining (1 Sa), we have taken [dEx/dx] * (E, /2X0,) as we see asharp increaseingate                   current. When            increases                                     V,,
+   in (12a). 'By substituting the appropriate values (Section IV) further, GSatwill also increase (although at a slower rate due
+   into (15a) and assuming that E, = 2 X lo5 V/cm-' , the con- to the velocity saturation effect [ l o ] )and the peak channel
+   stant K has a value equal to 1.5 X           From (14), the slope electric field decreases, so t h e bell shapedcurve of the gate
+   in the log-log plot of (Igate/I,) versus (Isub/Is) is equal to ( @ b / current results (channel-field limited regime).
+   Bfh). Since the impact-ionization field Bi and the hot-electron           In Fig. 4(a) and (b), the experimental gate current (riormal-
+   scattering mean-free-path h are independent of the oxide field ized to the source current) for the testdevices are shown against
+   E,, , the slope in this plot enables one to determine the depen- b,. The gate-to-source voltage is fixed at 10 V. The depen-
+   dence of @ b on E,, .                                                  dence -of the gate current on the channel length is apparent.
+
+
+
+    Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+    1120                                                       IEEE TRANSACTIONS ON         ELECTRON DEVICES, VOL. ED-31, NO. 9 , SEPTEMBER 1984
+
+
+                                                                               drain                                source
+                         lo-9
+
+
+                         161°                                                                          vw>vds        D       C     H      E      I
+                                                                                                       field-limited
+                                                                                                                      - -------------
+                         16"                                                                                                 (a)
+                    Is
+                         16"
+                                                                                                       Vgsa vds
+                                                                                                                      A _---------
+                                                                                                                             (b)
+
+
+
+
+                                                                                                                      :Pm
+                                4   6      8      10      12      14
+                                            Vds(V)
+                                          (a)
+                                                                                                       :lit:;
+                                                                                                       electrode-
+
+
+                                                                                                                           (4
+                                                                                       Fig. 5. The surface potential across the channelfor three cases are
+                                                                                         shown. (a) Represents the channel-field limited case where the gate-
+                                                                                         to-source voltage is higher than the drain-to-source voltage. Maximum
+                                                                                         CHEI takes place at the drainend. In this condition, gate current
+                                                                                         will increasewith increasing Vdp (b)Illustrates the case where the
+                                                                                         drain-to-source voltage equals the gate-to-source voltage. The oxide
+                                                                                         field is zero at the drain end. The gate current reaches the maximum
+                                                                                         in thiscondition. (c) Represents the electrode-limited condition. Here,
+                                                                                         the drain voltage is higher than the gate voltage. Due to the opposing
+                                                                                         oxide field at positions where the surface potential exceeds the gate
+                                                                                         potential, maximum CHEI will take place where the surface potential
+                                                                                         equals to the gatevoltage.
+
+                                L   6      8         10   12
+                         '"
+                                            Vds(V)
+                                                                  14
+                                                                                         The decrease in gate current in some cases when Vd, >       is       V,,
+                                                                                       attributed to the localized electron trapping at the peak injec-
+                                        (b)
+                                                                                       tion point. Since the totalmeasurement time is relatively short,
+    Fig. 4. Measured Igate (normalized to the source current l,) versus the
+      drain-to-source voltage (Vd,) for the devices from wafer A (a) and               there was no observable change in the thresholdvoltage and the
+      wafer B (b) (Vg! = 10 V and V&, = 0 V). The solid and the dash                   channel currentafterthemeasurement.         However,localized
+      lines are theoretical results using the correlation between the normal-          electron trapping at the peak injection point will reduce the
+      lized gate current and the normalized substrate current.
+                                                                                       local oxide field and injection will move moretowardsthe
+                                                                                       source where the channelfield is even lower.
+    Reduction of the channel length reduces bdsat.       Thereforc: For
+    the same drain-to-source voltage, the channelelectric field,                  IV. ANALYSIS OF EXPERIMENTAL          RESULTS
+    and hence (Igate/ls),  is higher in shorter channel devices. The A. Potential Barrier @ b and Correlation to Isub
+    devices with thinner oxide thickness Fig. 4(b) has higher gate
+    current because the channel-electric field is higher.                  The first parameter we shall consider is the effective poten-
+      Also observed is theflattening-offand in some cases, de-          tial barrier between the silicon conduction band edge and the
+    crease of the gate current when V, approaches and eventually        silicon-dioxide   conductionband edge.This potential barrier
+    exceeds b,. This is the electrode limitedbehavior we described      has  been  found   to be [ 171
+    earlier. Fig. 5(a) and (c) illustrates the band diagrams for the        @ b = 3.2 - / 3G6-        E:f V.                          (1 6 )
+    channel-field limited and the electrode-limited regime. When
+     V, is smaller than Vg, the oxide field at the point of rlaxi- The quantity 3.2 V is the Si-SiOz interface barrier. The sec-
+    mum channel electric field (i.e., the drain end) is in a direction ond term in (16) represents the barrier lowering effect due to
+    favorable to the collectionof the injected electrons by the gate the image field [ 181 . The last term in (16) accounts phenome-
+    electrode. When V, i s equal to Q,,the oxide field is zero at nologically for the finite probability of tunneling between the
+    the drain end of the channel. At this or higher V,,, the oxide silicon and the silicon dioxide [ 171 . For SiOz ,p = 2.59 X IOe4
+    field at the drain will oppose the injection of the hot electrans. (V * cm)'" . The parameter 6 will be determined by compari-
+    In this case, the gate current will be dominated by hot-electron son with our experimental results.
+    injection at locations closer to the source where the channel         Fig. 6 is the log-log plot of the normalized gate current versus
+    field is weaker but the oxide field is still favorable. Therefore, the normalized substrate current using the gate-to-drainvoltage
+    when V,is greater than          V,,,
+                                    we would expect the gate current &d as the parameter. For a constant bd,the oxide electric
+    to' flatten.                                                        field E,, at the location of maximum E,, (i.e., the drain), is
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+TAM et aZ.: LUCKY-ELECTRON MODEL O F ELECTRON INJECTION IN MOSFET’S                                                                                       1121
+
+
+
+
+             *Is                                                                                lgate
+                                                                                                        lo-”
+
+                                                                                                  Is
+                                                                                                        16“
+
+
+
+
+                                       h b                                                              ’” 4     6       8        10   12     1&
+                                       Is                                                                                VdslV)
+Fig. 6 . Experimental results on the correlation between the normalized          Fig. 8. The normalized Zgate versus Vd, for,the data shown inFig. 4(a).
+  Zgate and the normalized Is,b for constant Vgd The solid lines repre-            The solid (directnumerical integration of (10)) and the dash lines
+  sent theoretical results based on (14) and (15).                                 (analytical solution Le., (12)) represent theoretical results.
+
+                                                                      FET model formulated by KO [IO] . The effective re-direction
+                                                                      mean-free-path X, and the hot-electron scattering ,mean-free-
+                                                                      path, X are the only fitting parameters       in the calculation of
+                                                                      (Igate/I,).   The fit is insensitive to the re-direction mean-free-
+                                                                      path X,, which is chosen to be 61.6 nm based on theoretical
+                                                                      consideration as will be discussed in Section V. With this, we
+                                                                      now have h , the hot-electron scattering mean-free-path as the
+                                                                      only fitting parameter. A value of 9..2 nm for h gives the best
+                                                                      fit for all channel lengths considered. We have also included
+                                                                      the calculated gate current curves using the approximate ana-
+                                                                      lytical expression presented in (14) (dash lines). Good agree-
+                                                                      ments are obtainedbetweenthetheoreticalmodelandthe
+                                                                      experimental results.
+                               ~ox(l~’~crn-l~
+                                                                         In Fig. 4(a) and (b), we have used the correlation between
+Fig. 7. Dependence of the Si-Si02 potential barrier @ b and @b/Bih on
+  Eo, at the drain end. The data are derived from the experimental    the   gate current and the substrate current that was presented
+  results shown in Fig. 6 .                                           in Section 11-D equation (14), to calculate the normalized gate
+                                                                      currentfrom measured &,b. The solid lines arecalculations
+constant (parasitic drain diffusionresistance may affect Eo, based on (14) and (15) while the dashlines are calculations
+slightly). As discussed in Section 11, the slope in this plot gives based on (14) and (15a). In all the calculations, the Bi and X
+thequantity(@b/Bih).In          Fig. 7, the experimentallydeter- product of 1.24 V is used. The values of h and h, used here
+mined slopes are plotted against the calculated Eo, (effect of are the same as those used in the calculation shown in Fig. 6.
+drain diffusion resistance included) using the data in Fig. 6 . A The agreement between experimental results and calculations
+best fit to the dependence of @ b on E , is obtained by select- is very good.
+ing 6 so that the calculated Bi and X product will have the              In Fig. 9 , we have shown the calculated normalized gate cur-
+minimum variance over all Eo, considered. By adopting this rent curve for the data shown in Fig. 3. A directnumerical
+procedure, we choose 6 to be 4 X IO-’ V’/3cm2/3. This is in integration approach is used here. The bell shaped dependence
+contrast with the value 1 X IO-’ V’/3cm2/3 suggested by Ning of the normalizedgate current on V, is obtained. There is
+et al. [ 171 . The product Bih then has thevalue of 1.24 V and some discrepancy between the calculated and the experimental
+a variance of -2.7 percent over all Eo,. This value of BtX is results at the high gate current regime. This probably is due to
+then fixed in all subsequent calculations. The theoreticalcurves the effects of electron trapping on the oxide field at the peak
+shown in Fig. 6 are based on (14) where a value o f A i = 1.6 X injection point.
+lo5 V . cm-‘ is assumed. Thedependenceof ab on Eo, is
+also illustrated in Fig. 7.                                           C. Effects of Temperature
+                                                                        In Fig. 10, we have shown the effect of temperature on the
+B. Comparison of Igate      Measurement and Model                     CHEIgate current.The           CHEIgate current decreases with
+   With the Si-Si02 potential barrier determined, we are ready increasing latticetemperature.Thetemperaturecoefficient
+to make direct comparisons between the lucky-electron model [TC = (d(ln(Igate/I,))/dT)] is experimentallyfound                      tobe
+andexperimental results. In Fig. 8, the solid lines represent -0.025 C-’ (i.e., doubling of Igate              for every -28°C decrease
+the gate currents calculated by integrating (10)numerically.          in temperature). This agrees with a previous report [4] where
+The channel-electric field is determined from a quasi-2-D MOS- a TC of -0.0299 C-’ was obtained. The temperature depen-
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+    1122                                                                                         IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-31, NO. 9, SEPTEMBER 1984
+
+
+
+
+                  16i31-th;y r; 1;
+                  KiH
+                            0,A data
+                                                  ,                 ,   ,        ,       I        ,
+                                                                                                                                 0.1
+
+
+
+
+                        1           3        5         7      9              1               1         0
+                                                       Vgs(VI
+
+    Fig. 9. Comparison between calculation and the data shown in Fig. 3.
+      Numerical integration based on (10) is used to obtain the resulis on                                                      0.01
+     Zgate. Equation (13) is used to obtain the results onI,,b.                                                                        20   60       la0     140     180     220
+                                                                                                                                                      TEMP.('C)
+                                                                                                                  Fig. 11. Data shown in Fig. 10 is used to obtain the ratio of the nor-
+                                                                                                                    malized Zgate on temperature. Data obtained from Matsumoto et al.
+                                                                                                 1 2
+                                         I   1
+                                         wofer:A
+                                                  I    I   i   i    1    i   I
+                                                                   Leff : 1 . 4 m
+                                                                                     l
+                                                                                                                    [4]is also plotted.
+                   lgote
+                   -                                                                                   Isu b
+                                                                                                       -
+                    Is
+
+                            10
+                              4
+
+
+                                                                                     i
+                                                                                                  -3
+                                                                                                 10
+                                                                                                       Is
+
+                                                                                                                   [+%I
+                                                                                                                  ratio of the normalized gate current at two temperaturesis
+
+
+
+                                                                                                                  --T1 =               (2)   2
+
+                                                                                                                                                 e -@b/Ern(1/XTi - l / h T o )     (1 7)
+
+
+
+                            1O-l2                                                                14
+                                                                                                  i
+                                                                                                                    [F]    To
+
+                                                                                                                  In obtaining (17), we have assumed the effects of the tempera-
+                                                                        I
+                                                                                                                  ture dependence of X, and X, to be small when compared
+                                         Vgs.12V
+                                                                                                                  to the effects due to X. This is a relatively good assumption
+                                                                                                                  because A enters (12) in an exponential. If the scattering of
+                                                                                                 rn5
+                                                                                                 IV
+                                                                                                                  the hot electrons are dominated by scattering due to optical-
+                                    20       60       KO 140 180 220                                              phonons, then we shall expect the temperature dependenceof
+                   $:+%.                              1EMP. ('C )                                                 X to be similar to that of optical phonon scattering mean-free-
+    Fig. 10. The temperature dependence of the normalized Igateanti the                                           path [21] ,that is
+                              normalized ISub.
+
+
+    dence of the substrate current  is also shown in Fig. 10. The tem-
+    perature coefficient for the substrate current is ~ 0 . 0 1 3 2C-' where ho is thehot-electron scattering mean-free-path as T
+    which is smaller than that for the gate current. ([4] obtained      approaches 0-Kand Ep is the optical-phonon energy. In Fig.
+    a substrate current TC of -0.01036 C-' .) The decrease i!n the 11, we have shown the change in the normalized gate current
+    CHEI gate current is due to the reductionin hot-electron scat- versus temperature obtained from the data presented           in Fig.
+    tering mean-free-path (X), The decrease in the impact-ioniza- 10. The temperature dependence.of our experimental results
+    tion substrate current with temperatureis due to theredu1:tion corresponds very well with that of the optical phonons.       A value
+    in the optical-phonon ,scattering mean-free-path (Xopt) (251. of 9.2 nm is used for the X. at room temperature (i.e., 33'C)
+    From, (14), one expects the two slopes to differ by a factor of and good agreement is obtained when Ep = 0.070 eV. From
+    (Q,/BiX)= 2.1, in good agreement with the temperature coef- (18), X. is calculated to be 10.6 nmb This is in excellent agree-
+    ficients given above. The eventual increase of Igale    and Is,ubat ment with the 10.5. nm determined by Ning et d . [17] but
+    high temperatures is due to the increase of the intrinsic tlher- larger than the 7.6 nm,reported by Crqwell et al. [21]. For
+    mal generation of carriers which results in substrate hot-elec- comparison, we have also included theexperimental results
+    tron injection. In view of the analytical expression for CHEI obtained from Matsumoto et al. [4] in Fig. 11. The excellent
+    gate current presented in (12), .we see that the predominant agreement between the simple approximation shownin(17)
+    temperature dependence of CHEI comes in through X in the and the experimentalresults indicated that theprincipal energy
+    exponential form. As a first-order approximation and for the        lossing mechanism is due to optical-phonon scatterings. Again
+    same biasing condition, we expect the maximum channel elec- the deviation between data and theory at high temperature is
+    tric field E,,, and I , to be independent of temperature. The       believed to be due to substrate hot-electron injection[ 171 .
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+                             V. DISCUSSION                                       may be rewritten as ( q @ b / U I ) ( X p / h ) = (l/y)(hp/X) = (Ily).
+   We shall in this section, try to interpret the         physical meanings In the last step, we have used (21) and assumed X I >> X,. (XI
+of X, the channel hot-electron scattering mean-free-path and was determined by Shockley [I51 to be 88 nm, by Troutman
+X,, the momentum re-direction mean-free-path. Away to esti- E221 to be 40 nm, and by Verwey et al. [16] to be 187 nm.)
+matethechannelimpact-ionizationthreshold                        energy (VI in Experimentallytheslope,             ( a b / B j h ) , and hence y, may be
+eV) will be presented.                                                           determined and we obtained y = 0.429. This in turn implies
+   As pointed out by many authors [12], [14], [16]                       , [22], that VI equals to 1.23 eV.
+the channel hot-electron scattering mean-free-path                  (X) depends VI. RECONCILIATION BETWEENTHE LUCKY -ELECTRON
+on the optical-phonon scattering (mfp = X,) and the impact-                            MODEL AND THE EFFECTIVETEMPERATURE MODEL
+ionization (mfp = XI) mean-free-paths. We see that when the
+hot-electron kinetic energy (KE) is less than V I ,the predomi-                      The CHEI model presentedin this studyis based on the lucky-
+nantscattering mechanism will be due to opticalphonons.                          electron     concept. There is, however, another approach which
+When the KE of the hot electrons becomelarger than VI (i.e.,                     is  based    on the effective hot-electron temperature [3] , Ell] ,
+VI f KE < @ b ) , both the optical-phonon scattering and the                      [29].      In  the effective temperature Te approach,the CHEI
+impact-ionization scattering will be significant. In this energy                 gate    current   can be formulated as
+range, the effective scattering mfp (X*) should be formulated
+as (I/X*) = (l/X,) t XI). Due to Verwey et al. [16] , we
+have the probability for a channel hot electron t o acquire the where k is the Boltzmann's constant and Te is the effective hot-
+energy         to be                                                             electron temperature. A recent experimental study suggested
+    Prob (ab) e  -     (-UI/@xhg) e(-(@b- ( U I / q ) ) / E x h * )              that on very short-channel MOSFET's, the pure ballistic argu-
+                                                                            (19) ment used in the lucky-electron concept probably is less accu-
+By letting (UI/q) = y @ b ,this probability can be written as                     rate than the quasi-thermal equilibrium effective temperature
+                 -
+     Prob (ab) e ( - @ b / E x ) ( l / h p (1 -?')/AI)
+                                       +                                         approach       [ 111. Nevertheless, thelucky-electron based hot-
+                                                                            (20) electron modelwas found t o be ableto describe the hot-electron
+By comparing the above equation with the formulation pre-                         phenomena well. From this, the empirical relationship of Te =
+sented in Section 11-A, we can readily obtain                                     ( q / k )E,h = 1.07 X lo-' E, is proposed [ 1 13 .
+                                                                                     At this point,we like to point out that the        basic lucky-electron
+    _1 - - 1 t-. 1 - y                                                      (21) energy consideration is used mainly to derive the probability
+            X,         XI                                                        Pa in Section 11-A..The formulation on the otherprobabilities
+ Therefore, (21) implies that the channel hot-electron scattering (i.e., PI and P z ) are quite independent of the lucky-electron
+mfp is a combination of X, and X I where the influence of                         energy considerationandthereforeare                 still valid. Theonly
+impact-ionization is weighted by (1 - y). This is different to modification to the model, if the effective electron tempera-
+ the common belief that X-" = X           ; + XI1 [I21 , [22] . In view of ture concept is used, is Pa,, which will be
+this and the large value of XI ( ~ 7 0nm), it may be concluded
+ that the dominant hot-electroninelastic scattering at the chan-
+ nel of the MOSFET is due to optical phonons. This further
+justifies the assumptionwe made in Section IV-C when formu-
+ lating the temperature dependence of X . Using the result that                                             VII.CONCLUSION
+B i h = 1 . 2 4 V a n d X=9.2nm,wehaveBi=1.34X106V*cm-'.
+                                                                                     We have presented a quantitative model for the channel hot-
+ This is believed t o be more accurate than many values found
+                                                                                  electron injection in MOSFET's. The model is based on the
+ in the literature that ranges between I .08 X lo6 V cm-' and
+                                                                                  lucky-electron concept, although the result can be interpreted
+ 1.75 X lo6 V * cm-' [23] -[26].
+                                                                                  in terms of electron temperature as well. Three probabilities
+   The momentum re-direction mean-free-path has been inter-
+                                                                                  are derived to describe the physicalmechanismsresponsible
+ preted as the mfp of scatterings where momentum relaxation
+                                                                                  for CHEI gate current. They are, 1) probability of a hot elec-
+ takes place without significantenergyexchange.                      As pointed
+                                                                                  tron to gain enough kinetic energy and normal momentum,
+ out by Long [27] , the two most likely candidates for elastic
+                                                                                  2) probability of not      suffering any inelastic collision during
+ scatterings in Si areintervalley acoustical-phononscattering
+                                                                                  transport to the Si-SiO' interface, and 3) to suffer no collision
+ (g-scatterings) and long-wavelength acoustical-phononscat-
+                                                                                  in the oxide image-potential well. An important result of this
+ tering. In our calculations, the value of X, is set to the com-
+                                                                                  study is the reaffirmation, by theory and experiments, of a
+ bined mfp for the longwavelength                 acoustic phonon and the
+                                                                                  correlation between the gate current and the substrate current.
+ intervalley acoustic phonon scatteringwhich is equal to6 1.6 nm
+                                                                                  The theoretical modelagrees well with experimental results.
+ as obtained by Duhet al. [28].
+                                                                                     Based on experimental results and theoretical consideration,
+   In our discussion on the correlation between the CHEI gate
+                                                                                  the dependence of Si-Si02effective barrier height on the oxide
+ current and the impact-ionization substrate current, the slope
+                                                                                  electric field is evaluated. A coefficient that accounts phenome-
+ in the log (Igate/Is)    versus log (Isub/ls) plot yields the quantity
+                                                                                  nologically for the finite probability of tunneling           is determined
+ (@b/Bjh). If we interpret      the e                  in the
+                                                            impact-ioniza-        to be 4 X            V'/3cm2/3. This is incontrastwiththe              value
+ tion coefficient as e(-Ur/qExhp)9 then the quantity (@b/BiX) of 1 X                               V1j3cm2I3obtainedby Ning et al. [ 171 .
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+           1124                                                   IEEE TRANSACTIONS ON ELECTRON
+                                                                                          DEVICES,                            VOL. ED-31, NO. 9, SEPTEMBER 1984
+
+
+              From the temperature dependence of CHEI, we concluded
+           that optical-phonon scattering is the dominant inelastic scat-
+           terings suffered by the channel hot electrons. The ef.rect of
+           impact-ionization mean-free-pathon the hot electronsis found
+           to be less significant. A value of 9.2 nm for the hot-electron
+           scattering mean-free-pathat33°C is obtained. Based on the
+           temperature dependence study, we found that an opticd-pho-
+           nonenergy of 70 meVbest describes our results and also agrees
+                                                                                             The denominator in (BI) can be expressed-as
+           with the data presented by Matsumoto et al. [4]. From this,
+           we determined that ho equals to 10.6 nm which is in exc:ellent
+           agreement with that obtained by Ning et al. [17].
+              The momentum re-direction scattering- in the channel lhat is
+           necessary for CHE1 can be characterized by the momentum re-                      where usat is the saturation velocity of the channel electrons
+           directionmean-free-path A.,      Based ontheoreticalconsidera-and                      is the device          The charge controlled bythe gate
+           tion, we attribute this to be the combined mfp for intervalley
+                                                                                            can be approximated as
+           acoustical-phonon scattering and the long-wavelength ac’wsti-
+           cal-phonon scattering (mfp = 61.6 nm). However, the node1
+                                                                                                                              Lox
+           presented in this paper is insensitive to the exactvalue of X.,                      No,    =          nox dy = - C V , , - Kid                           033)
+              Fromthe detailed considerationontheimpact-ionization                                                                4
+           coefficient and the hot-electron scattering mean-free-path,we                    where CAx is the gate capacitance per unit area and (V,, - 5,)
+           derived an impact-ionization energy of 1.23 eV and Bi LO be                      is the voltage across the oxide at thedrain end. Using the result
+           I .34 X IO6 V cm-’ .                                                             fromthestrong      inversion case (6), the firstintegralin   the
+                                                                                            numerator of (Bl)is
+                                    APPENDIXI
+                        DERIVATIONOF P1 I N STRONG INVERSION
+              At strong inversion, the potential along the y-direction (ver-
+           tical) can be expressed as
+
+
+                               -
+                                                                                                                              “I
+                                                                                                                              Lox
+                                                                                                       = [I - aeaEl (a)] - ( 5 s - 6 s ) .                           (B4)
+                   dv              fikni           (~T9/2)                                                               4
+              --         =E’                   e
+                  dY               qLDNsub                                     If we  approximate
+                                                                                          the           charge component nd to be constant
+                                                                               from y = 0 to a critical depth Ym , then the second integral in
+           where cp is the potential, ni is the intrinsic carrier concentra- the numerator of (B2) becomes
+           tion, LD is the intrinsic Debye length and PT = (4/kT). By
+           integrating (Al)fromthe
+              ePT9 =
+                                      surface ( y = 0) t o y , we obtain
+                                          1
+                                                                                     m
+
+
+
+
+                                                                                   ( A21
+                                                                                                iz0        nd (Y) e-”’   @
+
+                                      + f i L Dniy
+                                                Nsub
+
+           The electron densityin the y-directionis
+                                                         l2                                 and
+                                                                                                      = n d h ( l - e-(’m/’))
+
+
+
+                                                                                                           Nmobile - Nox
+                                                                                                                                                                     035)
+
+
+
+                                                                                                Y ,.._=
+                                                                                                                 nd
+
+                                                                                            where nd = (esi/q)l(dEx/dx)IEm.Combining the results from
+                                                                                            above. we have
+           By inserting the result from (A2) and (A3) into (4), we obtain
+                                                                                                           [ l - aeaE1(or)] No, t ndh(l - e (-Ym/ A )
+           (6).                                                                                 P1 =                         __                            I.        (B7)
+                                                                                                                             Nmobile
+                              APPENDIXI1
+                                                                           In the case when 5,d ?&,we shall assume that at thedrain
+               DERIVATIONOF P1 FOR SHORT-CHANNEL
+                                               DEVICES
+                                                                         end,the drain controls all themobile charge, thesubstrate
+           In short-channel devices, we have to take into account 1 he charge (mobile charge no longer >> than substrate charge) and
+         two-dimensional effects in order to achieve reasonable results. the charge at the gate that are associated with the drain (i.e.,
+         This can be accomplished approximately by separating the el% (nd - N s u b ) Ym = Nmobile i- No, where No, = (CA,/4) (Vds -
+         tron concentration (n in (4)) into two components, namelynox 5,)).Then the probability P1may be approximated as
+         and nd. The component      no,is the mobile charge controlled
+                                                                                    h         (-Ym/A)       h
+         bythe gatewhile thecomponent nd is themobile charge con-           pl - (1 - e              ) = -.                        (B8)
+the   by trolled                          (4) becomes                    Ym       Ym
+
+
+
+
+       Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+TAM et al.: LUCKY-ELECTRON MODEL OF ELECTRON INJECTION IN MOSFET’S                                                                                        1125
+
+
+In this case, the oxide field at the drain end is in a direction                   [8] S. Selberherr, A. Shutz,and H. W. Potzl, “MINIMOS-A two-
+that opposes the motion of the injected electrons. The proba-                           dimensional MOS transistoranalyzer,”         IEEE Trans. Electron
+                                                                                       Devices, vol. ED-27, pp. 1540-1550, 1980.
+bility factor P2 then becomes                                                      [9] A. Husain and S. G. Chamberlain,“Three-dimensional simula-
+                                                                                        tion of VLSI MOSFET’s: The three-dimensional           simulation
+                                                                                        program WATMOS,” IEEE Trans. Electron Devices, vol. ED-29,
+                                                                                        pp. 631-638, 1982.
+The Si-Si02 potential barrier is increased to              CP,
+                                                 = 3.2 + (V,, -                  [ 101 P. K. KO, R. S. Muller, and C. Hu, “A unified model for hot-elec-
+V,,)( in volts).                                                                        tron currents inMOSFET’s,” in IEDM Tech. Dig., p. 600, 1981.
+                                                                                 [ 111 S. Tam, F.-C. Hsu, C. Hu, R. S. Muller, and P. K. KO,“Hot-elec-
+  The expression for P I in (B7) requires the knowledge of the                          tron currents in very short-channel MOSFET’s,” IEEE Electron
+channel-field gradient. A reasonable fit to PI when Eo, 2 0 is                          Device Lett., vol. EDL-4, July, 1983.
+                                                                                 [ 121 K. Narita and K. Yamaguchi, “IGFET hot electron emission
+                 5.66 X               -
+                                                                                        model,” Solid-state Electron.,vol. 23, pp. 721-725, 1980.
+   PI =                                                                          [ 131 C. Hu,“Lucky-electron         model of hot-electron emission,” in
+
+                [I ’              -1
+                       1.45 X IO6..
+                                                                                       ZEDM Tech. Dig., p. 22, 1979.
+                                                                                 [14] S. Tam, P. KO,C. Hu, andR. S. Muller, “Correlationbetween
+                                                                                        substrate and gate currents in MOSFET’s,” ZEEE Trans. Electron
+                                                                                       Devices, vol. ED-29, pp. 1740-1744, Nov. 1982.
+                                  1                                              [ 151 W. Shockley,“Problemsrelated           to p-n junctionsin silicon,”
+          K
+          I \
+
+
+                          x                                                             Solid-state Electron.,vol. 2, pp. 35-67, 1961.
+
+                                                       1
+                                          (-EoxXox/ 1.5)
+                                      e                                          [ 161 J. F. Verwey, R. P. Kramer, and B. J. de Maagt, “Mean free path
+                          Leff                                                          of hot electrons at the surface of boron-doped silicon,” J. Appl.
+                                                                                       PhyS.,vol. 46, pp. 2612-2619, 1975.
+          + 2.5 X lo-’                                                           [ 171 T. H. Ning, C. M. Osburn, and H. N. Yu, “Emission probability of
+                                                                                        hot electrons from silicon into silicon dioxide,” J. Appl. Phys.,
+and equals to 2.5 X              when Eo, < 0.                                          V O ~ .48, pp. 286-293, 1977.
+                                                                                 [ 181 C. N. Berglund and R. J. Powell, “Photoinjection intoSO’. Elec-
+                                                                                        tron scattering in the image force potential well,” J. Appl. Phys.,
+                      ACKNOWLEDGMENT                                                    V O ~ .42, pp. 573-579, 1971.
+                                                                                 [ 191 D. R. Young, “Electron current injected into Si02 from p-type
+  Encouragement from Prof. R. S . Muller is greatly appreci-                            Si depletion regions,” J. Appl. Phys., vol. 47, pp.2098-2102,
+ated. The support of the FP Design-Aids Groups, Cupertino,                              1976.
+CA is gratefully acknowledged.                                                   [20] T. N. Nguyen and J. D. Plummer, “Physical mechanisms respon-
+                                                                                        sible for short-channel effects in MOS devices,” in IEDM Tech.
+                              REFERENCES
+                                                                                        Dig., pp. 596-599, 1981.
+                                                                                 [21] C. R. Crowell and S. M. Sze, “Temperature dependence of ava-
+ [ 11 H. N. Yu, A. Reisman, C. M. Osburn, and D. L. Critchlow, “1-pm                    lanche multiplication in semiconductors,” Appl. Phys. Lett., vol.
+      MOSFET VLSI technology: Part 1-An overview,” IEEE J. Solid-                       9, no. 6, p. 242, 1966.
+      State Circuits, vol. SC-14, pp. 240-246, 1979.                             [22] R. R. Troutman, “Silicon surface emission of hot electrons,”
+ [2] T. H. Ning, P. W. Cook., R. H. Dennard, C. M. Osburn, S. E.                        Solid-state Electron.,vol. 21, pp. 283-289, 1978.
+      Schuster, and H. N. Yu, “1-pm MOSFET VLSI technology: Part 5-              [ 231 R. Van Overstraeten and H. De Man, “Measurement of the ioniza-
+      Hot-electron design constraints,” ZEEE Trans. Electron Devices,                   tion rates in diffused silicon p-n junctions,” Solid-state Electron.,
+      V O ~ .ED-26, p. 346, 1979.                                                       V O ~ . 13, pp. 583-608, 1970.
+ [3] P. E. Cottrell, R. R. Troutman,andT. H. Ning, “Hot-electron                 [ 241 W.N. Grant, “Electron and hole ionization rates in epitaxial sili-
+      emission in n-channel IGFET’s,” IEEE Trans. Electron Devices,                     con at high electricfields,” Solid-StateElectron., vol. 16, pp.
+      V O ~ .ED-26, pp. 520-533, 1979.                                                  1189-1203,1973.
+ [4] H. Matsumoto, K. Sawada, A. Asai, M. Hirayama, and K. Nagasawa,             [25] J. L. Moll and R. Van Overstraeten, “Charge multiplication in
+      “Effects of long-term stress on IGFET degradation due to hot-                     silicon p-n junctions,” Solid-State Electron.,vol. 6, pp. 147-157,
+      electrontrapping,” IEEE Trans. ElectronDevices, vol. ED-28,                       1963.
+      p. 923, 1981.                                                              [ 261 S. M. Sze, Physics of Semiconductor Devices. New York: Wiley,
+ [5] B. Eitan and D. Frohman-Bentchkowsky, “Hot-electron injection                      1969.
+                                                                                        ~~   ~~
+
+
+
+
+      intooxide in n-channel MOS devices,” IEEE Trans. Electron                    271 D. Long, “Scattering of conduction electrons by lattice vibrations
+      Devices, vol. ED-28, p. 328, 1981.                                                in silicon,”Phys. Rev., vol. 120, pp. 2024-2032, 1960.
+ [6] F. H. Gaensslen and J. M. Aiken, “Sensitive techniques for mea-               281 C. Y. Duh and J. L. Moll, “Temperature dependence of hot elec-
+      suring small MOS gate currents,” IEEEElectronDeviceLett.,                         tron drift velocity in silicon at high electricfield,” Solid-state
+      V O ~ .EDL-1, pp. 231-233, 1980.                                                  Electron., vol. 11, pp. 917-932, 1968.
+ [7] T. Toyabe, K. Yamaguchi, S. Asai, and M. Mock, “A numerical                   291 E. Takeda, H. Kume, T. Toyabe,and S. Asai, “Submicrometer
+      model of avalanche breakdown in MOSFET’s,” IEEE Trans. Elec-                      MOSFET structure for minimizing hot-carrier generation,” IEEE
+      tron Devices, vol. ED-25, pp. 825-832, 1978.                                      Trans. Electron Devices, vol. ED-29, pp. 611-618, 1982.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:20:21 UTC from IEEE Xplore. Restrictions apply.
+

@@ -1,0 +1,305 @@
+                 IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 12, DECEMBER 2019                                                                      5399
+
+
+
+
+                   Enhanced Reliability of 7-nm Process
+                       Technology Featuring EUV
+ Kihyun Choi , Hyun Chul Sagong, Wonchang Kang, Hyunjin Kim, Jiang Hai, Miji Lee, Bomi Kim, Mi-ji Lee,
+    Soonyoung Lee, Hyewon Shim, Junekyun Park, Youngwoo Cho, Hwasung Rhee, and Sangwoo Pae
+
+
+    Abstract — In this article, we report the reliability charac-
+ terization of 7-nm technology, in which the highly scaled
+ sixth generation of FinFETs and 256-Mb static random
+ access memory (SRAM) cells were newly developed by
+ featuring extreme ultraviolet (EUV). The intrinsic reliability
+ mechanisms of 7-nm FinFET including hot carrier injection
+ (HCI), bias temperature instability (BTI), and time-dependent
+ dielectric-breakdown (TDDB) are similar to that of the pre-
+ vious nodes, and would not be degraded by introducing
+ the scaled FinFET. Moreover, we found that the use of EUV
+ single patterning of middle of line (MOL) and back end of
+ line (BEOL) improves reliability distribution remarkably as
+ compared to the previous nodes using argon fluoride (ArF)
+ multiple patterning techniques. We successfully demon-
+ strated SRAM and logic high-temperature operating life
+ (HTOL) up to 500 h, indicating the robustness of product-                         Fig. 1. 2-D pattern fidelity of EUV is improved by 70% compared to ArF
+ level reliability. These findings strongly suggest that the                       in terms of line corner, tip, and corner rounding.
+ 7-nm technology featuring EUV is fully ready for high-
+ volume manufacturing as well as providing a near future
+ logic production with high-quality reliability.                                   The 7-nm FinFET technology utilizing EUV has been suc-
+    Index Terms — 7-nm technology, back end of line (BEOL),                        cessfully developed, making it possible for achieving the
+ bias temperature instability (BTI), extreme ultraviolet (EUV),                    smallest logic transistors and static random access memory
+ FinFET, hot carrier injection (HCI), middle of line (MOL),                        (SRAM) cell dimension [6], [7]. EUV would lead to process
+ reliability, ring oscillator (RO), self-heating, static random                    improvements (Fig. 1), especially in the minimum feature
+ access memory (SRAM) high-temperature operating life
+ (HTOL), time-dependent- dielectric-breakdown (TDDB).                              sizes, and the characterization has been performed extensively.
+                                                                                   FinFET device architecture has been carried out from the
+                        I. I NTRODUCTION                                           previous FinFET technology generations, 14 and 10 nm and
+                                                                                   more recently in 8-nm nodes [8]–[12]. However, reliability
+ F    INFET technology has been developed extensively and it
+      became a predominant technology for advanced CMOS,
+ enabling higher performance with low power consump-
+                                                                                   characterization of the 7-nm FinFET fabricated by EUV has
+                                                                                   not been studied as thoroughly, especially in terms of reliabil-
+ tion [1]–[4]. In order to deliver process scaling, multiple                       ity variation improvement.
+ optical lithography techniques have been utilized. Further                           Vdd, Tinv, and gate length are being scaled down in
+ scaling with conventional argon fluoride (ArF) multiple pat-                      order to boost device performance from the 32-nm HK–MG
+ terning induces process complexity, which may also result in                      technology, as shown in Fig. 2. From 14-nm technology that
+ reliability risk for mass-production.                                             is the first FinFET technology in Samsung, Tinv is not scaled
+    Extreme ultraviolet (EUV) lithography is the most promis-                      and Vdd of 7 nm is the same as that of 10 nm. In addition
+ ing candidate technique for facilitating the development                          to the reduced gate length in 7 nm, scaling fin profile with
+ of 7-nm process having tighter critical dimensions [5].                           high aspect ratio results in increased lateral field and hot
+                                                                                   carrier injection (HCI), including self-heating, which should
+   Manuscript received August 2, 2019; revised September 21, 2019 and              be studied precisely [13].
+ October 21, 2019; accepted October 24, 2019. Date of publication                     This article reports the reliability of the true EUV 7-nm
+ November 13, 2019; date of current version November 27, 2019. This
+ article is an enhanced version of the conference paper, “Enhanced                 FinFET technology. First, intrinsic reliability of 7-nm FinFET
+ Reliability of 7-nm Process Technology featuring EUV,” presented at the           technology in terms of increased self-heating effect (SHE),
+ 2019 Symposium on VLSI Technology. The review of this article was                 fin variability, layout effect, and introduction of the EUV
+ arranged by Editor K. Uchida. (Corresponding author: Sangwoo Pae.)
+   The authors are with Samsung Electronics Company, Ltd., Samsung                 is discussed by comparing 10-nm FinFET results. Second,
+ Foundry Business, Samsung Electronics, Yongin 17113, South Korea                  most importantly, significant improvement on the reliability of
+ (e-mail: kh15.choi@samsung.com; sangwoo.pae@samsung.com).                         middle of line (MOL) and back end of line (BEOL) with EUV
+   Color versions of one or more of the figures in this article are available
+ online at http://ieeexplore.ieee.org.                                             single patterning will be verified. In addition, circuit-/product-
+   Digital Object Identifier 10.1109/TED.2019.2950008                              level reliability including 256-MB SRAM high-temperature
+
+                     0018-9383 © 2019 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                          See http://www.ieee.org/publications_standards/publications/rights/index.html for more information.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:03:15 UTC from IEEE Xplore. Restrictions apply.
+ 5400                                                                       IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 12, DECEMBER 2019
+
+
+
+
+ Fig. 2. (a) Vdd and Tinv are continuously scaled for power consumption
+ and device performance, respectively. (b) Gate length scaling-down for
+ gate controllability. Corresponding lateral E-field is increased.
+                                                                                   Fig. 3. (a) FinFet self-heating temperature is increasing with technol-
+ operating life (HTOL) result will also be presented. Compari-                     ogy scaling [13]. (Inset) Self-heating temperature in 7-nm FinFET with
+ son analysis between 7 and 10 nm in terms of time-dependent-                      different numbers of fins and fingers. (b) DC stressed at Isub peak HCI of
+                                                                                   logic devices. The increase of pMOS HCI is more obvious with technology
+ dielectric-breakdown (TDDB) leakage, time-to-failure (TTF)                        scaling due to Fin height scaling that increases the fin self-heating (FSH).
+ distribution, and gate-to-contact breakdown voltage (VBD)                         Net degradation with and without FSH is shown. The HCI of 7-nm devices
+ across misalignment is discussed in detail, as an extended work                   is still below the end-of-life 10% spec. Although lateral field is increased,
+                                                                                   HCI becomes comparable by dose optimization.
+ of our conference paper [14]. TDDB beta and self-heating
+ with different numbers of fin and finger are also included
+ for a better quantitative study, and detailed discussions are
+ presented.
+
+                   II. R ESULTS AND D ISCUSSION
+ A. Front end of line (FEOL) Reliability
+    The area of single FinFETs in 7 nm is scaled down by
+ about 40%, which leads to increased SHE by 1.3× compared
+ to 10-nm technology at the same power, because of worse
+ heat dissipation as shown in Fig. 3(a) [13]. The generated
+ heat was modeled and embedded into the design considering
+ the aging portion. Fig. 3(b) shows HCI at the end of life
+ (EOL) across FinFET technology. It was found that 7-nm
+ HCI is degraded compared to previous 14 and 10 nm nodes,
+ especially on pMOS because of its higher Ea sensitivity.
+ However, correction by decoupling SHE (i.e., stress tempera-                      Fig. 4. 101-stage RO frequency degradation (DDB). Both 10 and 7 nm
+ ture = Tchuck + TSHE ) [11] results in the significant reduction                  have similar degradation level, which is attributed to comparable NBTI
+                                                                                   properties.
+ in HCI and subsequently a comparable value to the previous
+ 10-nm FinFETs.
+    To further elucidate HCI and bias temperature instability                      by BTI, rather than HCI, inferring comparable BTI properties
+ (BTI) intrinsic reliability in terms of real circuit operation,                   between 7 and 10 nm.
+ 101 stages of ring oscillator (RO) structure were stressed.                          Fig. 5 shows a similar BTI behavior across FinFET tech-
+ Fig. 4 shows the frequency degradation of both 7 and 10 nm,                       nology generations. positive BTI (PBTI) is constant with fixed
+ where the level of degradation can be translated into increased                   HK thickness, while negative BTI (NBTI) is degraded with
+ self-heating. It indicates that HCI in 7-nm FinFET does not                       fin (110) sidewall because NBTI is more degraded by differ-
+ degrade intrinsic reliability. The frequency degradation is also                  ent Si surface plane. Dielectric interface properties through
+ simulated by aging simulation, taking into account HCI and                        nitridation and gate oxide (GOX) anneals are intrinsically
+ BTI aging model. As shown in Fig. 4, it predicts experimental                     identical to that of 10/14 nm, resulting in a very similar BTI
+ data very well and reveals that the degradation is dominated                      degradation.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:03:15 UTC from IEEE Xplore. Restrictions apply.
+ CHOI et al.: ENHANCED RELIABILITY OF 7-nm PROCESS TECHNOLOGY FEATURING EUV                                                                                 5401
+
+
+
+
+ Fig. 5. nMOS PBTI and pMOS NBTI of 14-, 10-, and 7-nm logic devices.
+ BTI Δ Vth-shift (mV) shows similar degradation values across the nodes.
+ Note that the level of BTI degradation does depend on the metal work
+ function [10]. Here the regular Vth-devices at 125 ◦ C, 10 years at dc, are
+ shown.
+
+
+
+
+                                                                                   Fig. 7. BTI of SDB, DDB structures as a function of SASB (diffusion
+                                                                                   length). (a) PBTI has no SASB length dependence and HCI also shows
+                                                                                   no effect (not shown). (b) NBTI DDB shows 1.3× degradation at minimum
+                                                                                   SASB compared to SDB due to increased hole trapping in shifted valance
+                                                                                   band induced by reduced compressive strain in DDB.
+
+
+                                                                                   on SDB might be higher compared with that on DDB because
+                                                                                   it could be related to integration flow. Therefore, the initially
+                                                                                   built-in compressive stress might be high and would not be
+                                                                                   dependent on SASB length for SDB. This situation makes
+                                                                                   the hole capture barrier larger, leading to a smaller NBTI in
+                                                                                   pMOS. BTI of pMOS DDB structure shows 1.3× degradation
+                                                                                   at minimum SASB compared to SDB structure, while nMOS
+                                                                                   PBTI has no SASB dependence for both structures as shown in
+                                                                                   Fig. 7. This is attributed to that the compressive strain in DDB
+                                                                                   structure at minimum SASB is strongly modified [16]. Note
+                                                                                   that the SASB dependence for the different diffusion break is
+                                                                                   empirically modeled and implemented into aging simulation,
+                                                                                   so that designers can play with SDB, DDB, and varying SASB,
+ Fig. 6. (a) pMOS NBTI versus the number of fins, showing that the aging
+ variation is increased with the reduced number of fins while mean shift
+                                                                                   depending on the reliability margins.
+ is similar. (b) NBTI STD/mean shows a similar trend and is proportional
+ to the fin dimension, suggesting randomly generated traps.                        B. EUV Impact on Gox/MOL/BEOL Reliability
+                                                                                      Fig. 8(a) shows Weibull plot of the TDDB of 7-nm devices,
+    Fig. 6(a) shows NBTI degradation as a function of the                          which matches very well with that of 10 nm, indicating that
+ number of fins. A larger number of fins have smaller variation                    the reliability characteristics of GOX are comparable. Similar
+ on BTI (or vice versa) while mean shift is similar. NBTI                          leakage level and time-to-breakdown between 7 and 10 nm are
+ STD/mean in Fig. 6(b) shows similar trend to the results of                       observed in Fig. 8(b), indicating that EUV patterning process
+ 10 nm and is proportional to the fin dimension, suggesting                        does not influence the GOX quality.
+ BTI variability is attributed to randomly generated traps [15].                      The adoption of EUV single patterning for MOL and BEOL
+ Note that the fin variability is implemented in the BTI and                       process significantly improves not only process uniformity but
+ HCI aging models.                                                                 also reliability variation. Fig. 9 shows VBD distribution of
+    The 7-nm technology provides different types of diffusions                     gate-to-contact. Even though mean values of VBD are reduced
+ such as double diffusion break (DDB) and single diffusion                         as spaces are scaled, the distributions are largely improved
+ break (SDB). A recent study shows intrinsic reliability has                       compared to previous node in which ArF is used. The mean
+ local layout effect (LLE) dependence [16]. A different SASB                       VBD has about 2-V gain at 0.3 ppm (∼5.5 sigma) compared to
+ modifies the strain in the FinFET; for instance, a larger SASB                    10 nm, assuming ArF is used in 7 nm instead of EUV (simply
+ increases compressive strain in pMOS, resulting in the shifting                   using same distribution of VBD distribution of ArF 10 nm).
+ of valance band edge upward. The channel compressive stress                       MOL Vramp is used for the critical process monitoring test,
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:03:15 UTC from IEEE Xplore. Restrictions apply.
+ 5402                                                                       IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 12, DECEMBER 2019
+
+
+
+
+                                                                                   Fig. 10. VBD of gate-to-contact reduces but saturates across the
+                                                                                   misalignment, which is attributed to the adoption of SAC scheme. Right
+                                                                                   schematic shows SAC SiN suppresses the gate-to-contact short against
+                                                                                   contact misalign.
+
+
+
+
+ Fig. 8. (a) Weibull TDDB distribution of 7-nm nMOS gate edge intensive
+ structures. (b) Gate leakage versus stress time showing similar behavior
+ to 10 nm, suggesting that EUV patterning process does not influence the
+ Gox quality.
+
+
+
+
+                                                                                   Fig. 11. (a) Slope of via-to-metal (MxVx) VBD distribution showing
+                                                                                   similar benefit with EUV at 1× minimum space design rule. (b) Weibull
+                                                                                   TDDB distribution of MxVx TDDB. The use of true EUV technique
+                                                                                   improves TDDB beta significantly (Beta: 0.8→1.21).
+
+
+
+                                                                                   misalignment. As shown in Fig. 10, when the contact posi-
+                                                                                   tion is misaligned, the VBD is reduced, but would not be
+                                                                                   further lowered even across the increased misalignment. This
+                                                                                   is attributed to the adoption of SAC scheme. When contact is
+ Fig. 9. (a) VBD slope of gate-to-contact Vramp distribution showing
+ significant improvement with EUV process. More than > 2-V gain was
+                                                                                   formed along the SAC nitrides, the shortest distance between
+ achieved at 100 ppm, which translates into 2-nm space gain. The median            gate and contact can be kept with the constant spacing even
+ shift of 10 nm versus 7 nm is physical dimension scaling due to gate-             with larger misalignment, in contrast to the conventional
+ contact space scaling. (b) Vramp is part of high-volume manufacturing
+ production monitor tests, which shows a stable trend.
+                                                                                   contact etch process in the previous nodes.
+                                                                                      The use of EUV on BEOL also improves metal-to-via
+                                                                                   reliability in the same way with MOL. Fig. 11(a) shows Vramp
+ which shows a stable trend, indicating that the 7-nm process                      VBD distribution of metal-to-via test structures. Although
+ featuring EUV is ready for high-volume manufacture.                               VBD mean value is reduced due to space scaling in 7 nm,
+   Self-aligned contact (SAC) process of MOL also provides                         the distribution slope is notably improved, which is a con-
+ benefits in terms of contact misalignment. Vramp test is con-                     sistent result when compared to the results of MOL VBD in
+ ducted with test structures having intentional gate-to-contact                    Fig. 9(a). Fig. 11(b) also shows improvement of the Weibull
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:03:15 UTC from IEEE Xplore. Restrictions apply.
+ CHOI et al.: ENHANCED RELIABILITY OF 7-nm PROCESS TECHNOLOGY FEATURING EUV                                                                                   5403
+
+
+
+
+                                                                                   TDDB shows incensement of beta by 1.5×, which is similar
+                                                                                   to 20–28 nm nodes with 200-mV Vmax gain. The intrinsic
+                                                                                   reliability including HCI, BTI, Gox TDDB, and fin variabil-
+                                                                                   ity showed comparable capability with the existing 10-nm
+                                                                                   technology in production. The product-level reliability is also
+                                                                                   verified including SRAM & ModAP HTOL, indicating that
+                                                                                   7-nm EUV technology is ready for high-quality and high-
+                                                                                   volume manufacturing.
+                                                                                                                    R EFERENCES
+                                                                                    [1] E.-Y. Jeong et al., “High performance 14nm FinFET technology for low
+                                                                                        power mobile RF application,” in Proc. Symp. VLSI Technol., Kyoto,
+                                                                                        Japan, Jun. 2017, pp. T142–T143.
+                                                                                    [2] H.-J. Kim et al., “Highly manufacturable low power and high perfor-
+                                                                                        mance 11LPP platform technology for mobile and GPU applications,”
+                                                                                        in Proc. IEEE Symp. VLSI Technol., Honolulu, HI, USA, Jun. 2018,
+                                                                                        pp. 213–214.
+                                                                                    [3] H.-J. Cho et al., “Si FinFET based 10nm technology with multi Vt gate
+                                                                                        stack for low power and high performance applications,” in Proc. IEEE
+                                                                                        Symp. VLSI Technol., Honolulu, HI, USA, Jun. 2016, pp. 1–2.
+                                                                                    [4] H. Rhee et al., “8LPP logic platform technology for cost-effective high
+                                                                                        volume manufacturing,” in Proc. IEEE Symp. VLSI Technol., Honolulu,
+                                                                                        HI, USA, Jun. 2018, pp. 217–218.
+                                                                                    [5] R. Xie et al., “A 7nm FinFET technology featuring EUV patterning
+                                                                                        and dual strained high mobility channels,” in IEDM Tech. Dig., San
+                                                                                        Francisco, CA, USA, Dec. 2016, pp. 2.7.1–2.7.4.
+                                                                                    [6] D. Ha et al., “Highly manufacturable 7nm FinFET technology featuring
+                                                                                        EUV lithography for low power and high performance applications,” in
+                                                                                        Proc. Symp. VLSI Technol., Kyoto, Japan, Jun. 2017, pp. T68–T69.
+ Fig. 12. (a) Vmin of 256-Mb SRAM before and after HTOL stress shows
+                                                                                    [7] W. Jeong et al., “True 7nm platform technology featuring smallest
+ superb reliability performance. (b) Die-to-die level Δ Vmin-shift of up to
+                                                                                        FinFET and smallest SRAM cell by EUV, special constructs and 3rd
+ 500 h stress on 7-nm SRAM. It was within ∼50 mV variation.
+                                                                                        generation single diffusion break,” in Proc. IEEE Symp. VLSI Technol.,
+                                                                                        Honolulu, HI, USA, Jun. 2018, pp. 59–60.
+                                                                                    [8] S. W. Pae et al., “Considering physical mechanisms and geometry
+ distribution of via-to-metal’s TDDB TTF; the beta is increased                         dependencies in 14nm FinFET circuit aging and product validations,” in
+                                                                                        IEDM Tech. Dig., Dec. 2015, pp. 557–560.
+ by 1.5× compared to 10 nm (0.8→1.21), which provides the                           [9] C. Liu et al., “Systematical study of 14nm FinFET reliability: From
+ TDDB lifetime more margins than 200-mV Vmax gain. The                                  device level stress to product HTOL,” in Proc. IEEE Int. Rel. Phys.
+ results strongly suggest that the adoption of EUV single pat-                          Symp., Monterey, CA, USA, Apr. 2015, pp. 2F.3.1–2F.3.5.
+                                                                                   [10] M. Jin et al., “Reliability characterization of 10nm FinFET technology
+ terning considerably improves the reliability lifetime from the                        with multi-VT gate stack for low power and high performance,” in IEDM
+ variation point of view, compared to ArF multiple patterning.                          Tech. Dig., San Francisco, CA, USA, Dec. 2016, pp. 15.1.1–15.1.4.
+                                                                                   [11] M. Jin et al., “Hot carrier reliability characterization in consideration of
+                                                                                        self-heating in FinFET technology,” in Proc. IEEE Int. Rel. Phys. Symp.
+ C. Product-Level Reliability                                                           (IRPS), Apr. 2016, pp. 2A.2.1–2A.2.5.
+                                                                                   [12] J. J. Kim, M. Jin, H. Sagong, and S. Pae, “Reliability assessment of
+   Fig. 12 shows the Vmin distribution of 7-nm 256-MB                                   10nm FinFET process technology,” in Proc. IEEE Int. Symp. Phys.
+ SRAM before and after 500 h HTOL stress. T0 and Vmin                                   Failure Anal. Integr. Circuits (IPFA), Singapore, Jul. 2018, pp. 1–6.
+                                                                                   [13] H. C. Sagong et al., “Modeling of FinFET self-heating effects in
+ shifts of SRAM intellectual property (IP) satisfy the mass                             multiple FinFET technology generations with implication for transistor
+ production requirement within 50-mV shift. It means that 7-nm                          and product reliability,” in Proc. IEEE Symp. VLSI Technol., Honolulu,
+ EUV logic process is robust and reliable. The 7-nm ModAP                               HI, USA, Jun. 2018, pp. 121–122.
+                                                                                   [14] K. Choi et al., “Enhanced reliability of 7nm process technology fea-
+ product is currently under production with no HTOL failure                             turing EUV,” in Proc. Symp. VLSI Technol., Kyoto, Japan, Jun. 2019,
+ up to 500 h (guaranteeing over 10 years).                                              pp. T16–T17.
+                                                                                   [15] C. Liu et al., “New insights into 10nm FinFET BTI and its variation
+                                                                                        considering the local layout effects,” in Proc. IEEE Int. Rel. Phys. Symp.
+                            III. C ONCLUSION                                            (IRPS), Monterey, CA, USA, Apr. 2017, pp. XT2.1–XT2.4.
+                                                                                   [16] H. Jiang, H. Sagong, J. Kim, J. Park, S. Shin, and S. Pae, “Localized
+    We have introduced EUV process on 7 nm to extend                                    layout effect related reliability approach in 8nm FinFETs technology:
+ technology scaling beyond immersion (ArF) patterning. With                             From transistor to circuit,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS),
+ EUV, benefits in critical reliability are especially verified for                      Monterey, CA, USA, Mar./Apr. 2019, pp. 1–5.
+                                                                                   [17] T. Grasser, “Stochastic charge trapping in oxides: From random tele-
+ MOL and BEOL metal via. MOL gate-to-contact VBD margin                                 graph noise to bias temperature instabilities,” Microelectron. Rel.,
+ provides more than 2 V, with six-sigma gain. Also, IMD                                 vol. 52, no. 1, pp. 39–70, Jan. 2012.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:03:15 UTC from IEEE Xplore. Restrictions apply.
+

@@ -1,0 +1,381 @@
+   Consideration of BTI Variability and Product Level Reliability
+       to Expedite Advanced FinFET Process Development
+                                   Y.-H. Lee, J.H. Lee, Y.F. Wang, R. Hsieh, Y.S. Tsai, and K. Huang
+       Taiwan Semiconductor Manufacturing Company, 121, Park Ave. 3, Hsinchu Science Park, Taiwan, yhleey@tsmc.com
+
+
+  Abstract—In this study, the variability of conventional planar                   in SRAM and Logic products could give process development
+  (20nm System-on Chip, 20SoC) and FinFET (16nm FinFET,                            guidance for FinFET process and reliability optimization.
+  16FF) time-zero Vt and Bias-Temperature Instability (BTI)
+                                                                                                    II.    EXPERIMENTAL AND RESULTS
+  induced aging is investigated, as well as its impact on SRAM
+  and Logic product reliability. For 16FF, the Vt after aging is                   A. Device level Vt sigma and BTI variability
+  dominated by initial Vt distribution rather than BTI induced                         Transistor level Vt sigma/BTI variability and SRAM cell
+  Vt shift, and their Vt sigmas are also superior to planar                        Vmin are studied on 20SoC (HK/MG planar) and 16FF
+  20SoC. NBTI (Negative Bias Temperature Instability)                              (HK/MG FinFET) process technologies. Fig. 1 shows the
+  relaxation between 20SoC and 16FF are comparable, while                          time-zero Vt variation for 20SoC and 16FF. For both N and
+  16FF shows less PBTI (Positive Bias Temperature Instability)                     PFETs, 16FF initial Vt sigma are smaller than 20SoC,
+  recovery due to the local high field on fin top. Correlation                     particularly in PFET. This phenomenon could be attributed to
+  between SRAM static noise margin (SNM) and NBTI                                  better gate control in FinFET device in terms of the fully-
+  induced Vt shift concurs with the domination of initial Vt                       depleted channel, thus the σVt is superior to planar technology
+  sigma for SNM drift. Chip and bit level High-Temperature                         nodes [3]. 16FF BTI induced Vt shift is shown in Fig. 2. It is
+  Operating Life (HTOL) burn-in test with recovery phases                          noted that the Vt shift is quite parallel, which means that the
+  demonstrates all the recovery occurs right after stress, so                      final Vt distribution is dominated by initial Vt variability. To
+  there is no Vt mismatch to make more Vmin tailing. Bit level                     further study the correlation between time-zero Vt and its
+  AC and DC HTOL Vmin sigma concurs with the additional                            variation after stress, Fig. 3 shows NBTI induced Vt shift as
+  Vt mismatch by DC stress. Logic Vmin recovery at higher                          function of initial Vt. For both planar and FinFET devices, the
+  temperature demonstrates the signature of BTI contribution in                    largest Vt shift appears on statistical medium Vt position.
+  Vmin. These results indicate that even some of the BTI                           Moreover, 20SoC shows more Vt spread than 16FF but the Vt
+  features of 16FF are different from 20SoC, the adequate                          shift after NBTI stress remains at the medium level. It could
+  process optimization for initial Vt sigma tightening still                       be attributed to the random impact by doping fluctuation and
+  dominates SRAM/Logic HTOL Vmin shift rather than BTI                             work function difference [4-5]. It also demonstrates that the
+  aging.                                                                           probability of highest Vt is dominated by time-zero Vt sigma
+                                                                                   rather than BTI induced Vt shift variability, as shown in Fig.
+     Keywords: FinFET, BTI, HTOL, Vt, Vmin                                         2. Fig. 4 shows the BTI AC-to-DC factors (by Vt shift) as a
+                                                                                   function of duty ratio for 20SoC and 16FF. Even FinFET has
+                             I.    INTRODUCTION
+                                                                                   unique interface state orientation including <100> and <110>
+      Transistor sizes have been kept shrinking for decades to                     as compared to planar transistor [6], NBTI recovery signature
+  relentlessly realize Moore’s Law and making better device                        between 20SoC and 16FF is still comparable as demonstrated
+  performance and higher circuit density. Conventional planar                      by the universal relaxation model [7]. Likewise, the frequency
+  transistor scaling had reached limitation up to 20nm due to the                  dependence of NBTI AC-to-DC factors is also identical for
+  short-channel effect. Fortunately, we have successfully                          both 20SoC and planar, as illustrated in Fig. 5. Fig. 6 shows
+  developed 16FF tech node and demonstrated its excellent                          the amount of FinFET PBTI relaxation is less than planar,
+  electrostatic and short-channel control abilities, which enables                 which is consistent with Fig. 4. The less PBTI recovery of
+  low voltage operation for low power and high performance                         FinFET could be attributed to the higher field in the fin top
+  applications [1-2]. However, Vt mismatch resulted from                           region at PBTI stress. Fin top region is more depleted than fin
+  device variation of those ultra-scaled MOSFETs by dopant                         body since it is truly surrounded by gate, and it makes the
+  and oxide trap variation could affect the circuit performance                    threshold voltage in fin top to be lower than fin body. And
+  and stability. Furthermore, the BTI induced Vt shift and                         therefore, the electric field cross on gate stack on fin top
+  variability could possibly worsen it. In this work, we                           region will be locally higher than fin sidewall during PBTI
+  extensively study the impact of initial and post-stress Vt sigma                 stress, the more electron traps on fin top HK make less PBTI
+  of 16FF, and interpret its unique characters as compared to                      relaxation than conventional planar devices.
+  20SoC planar devices, as well as BTI relaxation difference.
+  Correlation among SRAM static noise margin stability, time-                      B. SRAM cell level static noise margin and Vmin
+  zero device Vt spread and BTI aging dispersion is also                               To understand the correlation between device aging
+  addressed. Finally, the management of Vmin and its recovery                      variability with product reliability, SRAM degradation is
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:49:33 UTC from IEEE Xplore. Restrictions apply.
+978-1-5090-3902-9/16/$31.00 ©2016 IEEE                                                                                                                 IEDM16-384
+                                                                             15.2.1
+      helpful to study the impact of BTI degradation on SRAM                          Vmin shift, which the time slope of DC stress (~0.22) is larger
+      static noise margin changes. Fig. 7 shows the butterfly curve                   than AC (~0.16). It is believed that the time exponent of AC
+      of 16FF SRAM, revealing the devices involved in                                 stress is dominated by NBTI degradation so that the Vmin
+      determining the static noise margin for time-zero and post-                     time slope is close to NBTI time slope (~0.167 derived by
+      stress. To mimic burn-in conditions, AC stress is applied on                    Reaction-Diffusion model). The reason that DC stress with
+      the nodes of SN1 and SN2 (as shown in the inset of Fig. 7),                     higher time exponent and larger sigma is due to more device
+      which means the stress voltage will be applied on PU (pull-up)                  mismatch so that leading to more Vmin shift and tailing. Since
+      and PD (pull-down) devices at both sides, and thus the device                   recovery is the unique character of BTI, it is worthwhile
+      degradation leads to SNM reduction on both sides as well, as                    taking this advantage to study the amount of BTI aging in
+      shown in Fig. 7. PU and PD Vt shift could be measured and                       product Vmin shift. Fig. 17 shows device level NBTI
+      compared during the stress. Fig. 8 shows PD and PU                              relaxation with respect to different temperatures. To emulate
+      transistors Vt distribution for time-zero and after stress, both                HTOL test, the transistor is originally stressed at 125oC (for 8
+      graphs are with the same x-axis scale to compare the                            hr) and then cooled down to room temperature. It takes around
+      degradation difference. For PD, the PBTI induced Vt shift is                    1 hr to stabilize the temperature, and then the stress bias is
+      significantly smaller than NBTI in PU devices. It suggests the                  turned off to 0V and starts to record Vt recovery. The recovery
+      PBTI degradation for 16FF is negligible as compared to                          rate of Vt shift is approximately 35% after 200hr relaxation.
+      NBTI, by means of FinFET HK gate stack process                                  Then the temperature is raised back to 125oC for 24hr, to
+      optimization. Also, the superior PBTI implies that the less                     accelerate the NBTI recovery. The final Vt is recorded at
+      recovery fraction of 16FF PBTI (Fig. 4) is insignificant in                     room temperature and the overall recovery rate reaches 62%.
+      real product operation. Fig. 9 shows the normalized Vt                          This feature could also be projected by the empirical recovery
+      distribution of PU1 and PU2 for time-zero and post-stress. It                   model [7]. It suggests that the amount of BTI recovery is
+      is noticed that the Vt sigma of post-stress does not increase as                manageable and predictable by adequate recovery thermal
+      compared to time-zero. In reality, the post-stress Vt sigma of                  activated conditions. Fig. 18 shows the Logic Vmin recovery
+      PU1 even becomes less than pre-stress. This phenomenon is                       as a function of Vmin shift for HTOL 500hr. By 150oC bake
+      similar to past work [8]. To further investigate the impact of                  for 48hr or IR reflow at 260oC procedures, the Vmin shift
+      time-zero Vt variation and BTI aging variability on SRAM,                       could be almost returned to time-zero, which also means the
+      Figs. 10 and 11 show the correlation between SNM shift and                      product Vmin shift is significantly dominated by BTI
+      BTI induced Vt shift. It reveals that the correlation between                   degradation. This approach is not only able to measure the
+      PD PBTI degradation is independent of SNM shift, while the                      amount of BTI aging in product level Vmin shift, but also
+      magnitude of PBTI degradation is also insignificant. In Fig.                    offers the BTI improvement guideline for FinFET process
+      11, the linearity of SNM change and PFET Vt increase is not                     development, to reach process control optimization and
+      obvious, and the correlation slope between SNM drift and                        reliability balance.
+      NBTI shift is only around 0.3 to 0.4, which is much smaller
+                                                                                                                  III. CONCLUSION
+      than earlier work (~0.6 in [9]). Besides, the post-stress Vt
+      sigma becomes equal or smaller than time-zero, it indicates                         In this paper, we comprehensively investigate the superior
+      that the BTI degradation variation is less dominant than time-                  time-zero Vt variation of 16FF and its recovery features as
+      zero Vt variation in SRAM, which is consistent with the                         compared to planar devices. Through AC stress on SRAM,
+      discrete device finding shown in Fig. 3.                                        initial Vt variability has been proofed to be more dominated
+                                                                                      than BTI aging dispersion for the SNM shift. Management of
+      C. Vmin shift and recovery on SRAM and Logic products                           Vmin shift and recovery in SRAM and Logic products gives
+                                                                                      helpful guidance to have promising FinFET process control
+          To examine the impact of recovery in 16FF SRAM, chip                        for reliability optimization.
+      level (128MB, 50ea) Vmin obtained after HTOL stress is
+      compared with two relaxation phases, as shown in Fig. 12.                                                ACKNOWLEDGMENT
+      The Vmin distribution of delay T1 (relaxed for 20hr) and T2                         The authors would like to thank the RD at TSMC for
+      (further relaxed for 62hr) are comparable with Vmin after                       providing the material. They are also grateful to Dr. N.S. Tsai
+      HTOL stress. It indicates that even 16FF PBTI recovery                          for the managerial support.
+      fraction is quite different from NBTI (Fig. 4), all of the
+      recoverable part in both PBTI and NBTI could be fully                                                         REFERENCES
+      relaxed right after HTOL stress so that there is negligible                     [1] S.-Y. Wu et. al., IEDM Tech. Dig., pp. 224-227, 2013. [2] S.-Y. Wu et.
+      Vmin difference between different relaxation phases. Bit level                  al., IEDM Tech. Dig., pp. 48-51, 2014. [3] S. Natarajan et al., IEDM Tech.
+      (1000bits) HTOL relaxation also behaves similarly with chip                     Dig., pp. 3.7.1-3.7.2, 2014. [4] S. Pae et al., IEEE TDMR, vol. 8, no. 3, pp.
+      level, as shown in Fig. 13. Vmin shift of AC HTOL stress on                     519-525, 2008. [5] S. Ramey et al., IRPS., pp. 3B2.1-3B2.6, 2015. [6] S.
+                                                                                      Ramey et al., IRPS., pp.4C.5.1.-4C.5.5, 2013. [7] S. Ramey, et al., IRPS., pp.
+      bit level is shown in Fig. 14, where the Vmin shift sigma does                  XT2.1-XT2-6, 2014. [8] A.T Krishnan et al., IEDM Tech. Dig., pp. 1-4, 2006.
+      not change much during stress. On the contrary, Vmin under                      [9] C. Liu et al., IEDM Tech. Dig., pp. 277-280, 2015
+      DC HTOL stress shows significant sigma increase (Fig. 15).
+      Fig. 16 shows the time evolution of AC and DC bit level
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:49:33 UTC from IEEE Xplore. Restrictions apply.
+IEDM16-385
+                                                                                   15.2.2
+                           99.9                                                                                        99.9
+                            99       (a)                      (b)                                                                 99         (a)                          (b)
+                            95                                                                                                    95
+
+
+
+
+                                                                                                                                                                                                      Vt Shift (a.u.)
+  Cum. (%)                                                                                      Cum. (%)
+                            80                                                                                                    80
+                            60                                                                                                    60
+                            40                                                                                                    40
+                            20                                                                                                    20
+                             5                                                                                                     5
+                                             20SoC                                20SoC                                                                                                                                                    20SoC
+                             1               16FF                                 16FF                                             1                    Pre-Stress               Pre-Stress
+                                                                                                                                                                                                                                           16FF
+                                                                                                                                                        Post-Stress              Post-Stress
+                            0.1                                                                                                   0.1
+                                     T0 Vt (a.u.) ΔVt (a.u.)                                                                                                Vt (a.u.)                                                                         T0 Vt (a.u.)
+ Fig. 1 Time-zero Vt cumulative probability plot of                                                Fig. 2 (a) NFET PBTI and (b) PFET NBTI induced                                                  Fig. 3 NBTI induced Vt shift of 20SoC and 16FF as
+ 20SoC and 16FF (a) NFET and (b) PFET                                                              Vt shift of 16FF. For both PBTI and NBTI stress,                                                a function of initial Vt (both are normalized to mean
+ (normalized to mean values). For both N/PFET,                                                     the Vt sigma remains almost the same with stress                                                values). The largest Vt shift appears on statistical
+ 16FF Vt sigma is better than 20SoC, while PFET is                                                 time and does not increase after stress. It means the                                           medium Vt position. Vt shift is independent of initial
+ particularly better.                                                                              Vt dispersion after BTI stress is dominated by time-                                            Vt and the dispersion of 20SoC initial Vt is larger
+                                                                                                   zero σVt, rather than BTI variability.                                                          than 16FF.
+
+
+
+
+                                                                                                    Lifetime AC/DC Ratio (a.u.)
+                                                                                                                                                                                                                               1.0
+                           1.0
+
+
+
+
+                                                                                                                                                                                                    Recovery Fraction (a.u.)
+                                        20SoC NBTI
+
+
+
+
+  ΔVt AC/DC Ratio (a.u.)
+                                        20SoC PBTI
+                                        16FF NBTI
+                           0.8
+                                        16FF PBTI                                                                                      3
+                                                                                                                                  10                                                                                           0.8
+                           0.6
+
+                           0.4
+                                                                                                                                                                           20SoC NBTI                                          0.6
+                                                                                                                                       2                                   16FF NBTI                                                       20SoC PBTI Recovery
+                                                                                                                                  10
+                           0.2                                                                                                                                                                                                             16FF PBTI Recovery
+                                                                                                                                            -1          1             3            5           7
+                                 0     20     40              60          80        100                                            10              10           10            10         10                                      10
+                                                                                                                                                                                                                                      -7
+                                                                                                                                                                                                                                              10
+                                                                                                                                                                                                                                                   -5
+                                                                                                                                                                                                                                                        10
+                                                                                                                                                                                                                                                             -3
+                                                                                                                                                                                                                                                                     10
+                                                                                                                                                                                                                                                                          -1
+
+                                            Duty Ratio (%)                                                                                         Frequency (Hz)                                                                            Trecovery/Tstress (a.u.)
+                Fig. 4 PBTI and NBTI AC/DC factors (by Vt                                          Fig. 5 NBTI AC/DC ratio (by lifetime) of 20SoC
+                                                                                                                                                                                                   Fig. 6 PBTI relaxation signatures of 20SoC and
+                shift) as a function of duty ratio for 20SoC and                                   and 16FF at different stress frequency. AC/DC ratio
+                                                                                                   between 20SoC and 16FF are comparable, which                                                    16FF. The recovery amount and recovery rate of
+                16FF. NBTI relaxation between 20SoC and 16FF                                                                                                                                       20SoC are higher than 16FF, which could be due to
+                are identical, while 16FF PBTI shows less                                          means the relaxation fraction is identical, even 16FF
+                                                                                                   interface state contains <100> and <110> surface                                                high local electric field at HK gate stack on fin top
+                recovery than 20SoC. Both PBTI and NBTI                                                                                                                                            region, leading to more electron traps and less
+                                                                                                   orientations.
+                relaxation could be modeled by universal                                                                                                                                           relaxation, as compared to PBTI in planar transistor.
+                relaxation model.
+                                                                                                              99.9                                                                                                             99.9
+                                                   BL                 VDD                 BLB
+                                                                                                                                  99
+                                                                                                                                     (a)                              (b)                                                       99     (a)                   (b)
+                      0.8                               WL                          WL
+                                                                                                                                           Pre-Stress                 Pre-Stress
+                                                               PU1          PU2                                                   95                                                                                            95
+                                                              SN1            SN2    PG2
+                                                                                                                                                                                                                                      Pre-Stress             Pre-Stress
+                                                        PG1
+                                                                                                                                  80                                                                                            80
+
+
+                                                                                                Cum. (%)
+                      0.6                                      PD1          PD2
+
+
+
+
+                                                                                                                                                                                                   Cum. (%)
+                                                                                                                                  60                                                                                            60
+
+SN2 (V)
+                                                                      VSS
+                                                                                                                                  40                                                                                            40
+                      0.4                                                                                                         20                                                                                            20
+                                                                                                                                                                                                                                               Post-Stress
+                                                                                                                                   5                                                                                             5
+                                        Pre-Stress                                                                                                                                                                                                                 Post-Stress
+                      0.2               Post-Stress                                                                                1                                                                                             1
+                                                                                                                                                   Post-Stress                  Post-Stress
+                                                                                                                          0.1                                                                                                   0.1
+                            0.0        0.2     0.4                  0.6            0.8                                                      PD Vt (a.u.)                  PU Vt (a.u.)                                                 PU1 Vt (a.u.) PU2 Vt (a.u.)
+                                              SN1 (V)                                                                                                                                              Fig. 9 Normalized Vt distribution of pre- and post-
+                                                                                                 Fig. 8 (a) PD and (b) PU transistor Vt for time-zero
+        Fig.7 Butterfly curve of 16FF SRAM SNM before                                            and after stress, both graphs are with the same x-                                                stress for (a) PU1 (PU Left) and (b) PU2 (PU Right).
+        and after stress. Schematic SRAM cell is shown                                           axis scale to compare the degradation difference.                                                 After stress, Vt sigmas for both PU1 and PU2
+        in the inset. The AC stress is applied on the SN1                                        For PD, the PBTI induced Vt shift is significantly                                                become smaller as compared to time zero σVt. It is
+        and SN2, to emulate real SRAM burn-in                                                    smaller than NBTI in PU devices. It suggests the                                                  similar to past work [8] and suggesting the NBTI
+        condition. SNM shift is the consequence of BTI                                                                                                                                             induced variation is minor than initial variation.
+                                                                                                 PBTI degradation is less than NBTI, even with
+        degradation in PU/PD transistors.                                                        smaller relaxation.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:49:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                                                                                                   IEDM16-386
+                                                                                                                                                            15.2.3
+                                                                                                                                                                99.9
+                                        PD1                                                          PU1                                                                     99
+                                        PD2                                                          PU2
+                                                                                                                                                                             95
+
+
+
+
+                SNM Shift (a.u.)
+                                                                   SNM Shift (a.u.)
+                                                                                                                                                                             80
+
+
+                                                                                                                                                 Cum. (%)
+                                                                                                                  Slope=1
+                                                                                                                                                                             60
+                                                                                                                              Slope=0.3~0.4                                  40
+                                                                                                                                                                             20
+                                                                                                                                                                                                     HTOL Stress
+                                                                                                                                                                              5                      T1 Recovery
+                                                                                                                                                                              1                      T2 Recovery
+                                                                                                                                                                         0.1
+                                   PBTI-Induced Vt Shift (a.u.)                                                                                                                          Vmin (a.u.)
+                                                                                            NBTI-Induced Vt Shift (a.u.)
+                    Fig. 10 SNM shift with respect to PD1 and PD2                                                                                Fig. 12 Vmin distribution of 16FF 128MB SRAM chip
+                                                                             Fig. 11 SNM shift as a function of PU1 and PU2
+                    PBTI induced Vt shift. Correlation between PBTI                                                                              level HTOL stress and with two relaxation phases (T1:
+                                                                             NBTI induced Vt shift. The linearity of SNM
+                    degradation on both PD1 and PD2 and SNM shift                                                                                relaxed for 20hr; T2: further relaxed for 62hr). The
+                    is quite weak. This independence could be                change and PU Vt increase is not obvious, and the
+                                                                                                                                                 Vmin between T1 and T2 are comparable, means all of
+                    presumably caused by the relatively small amount         correlation slope between SNM drift and NBTI
+                                                                                                                                                 the recoverable part in both PBTI and NBTI could be
+                    of PBTI degradation, as compared to NBTI                 shift is only around 0.3 to 0.4, which is much
+                                                                                                                                                 fully relaxed right after HTOL stress so that there is
+                    degradation.                                             smaller than earlier work (~0.6 in [9]).
+                                                                                                                                                 negligible Vmin difference between different relaxation
+                                                                                                                                                 phases.
+
+                    99.9                                                               99.9                                                                       99.9
+                      99                                                                 99                                                                         99
+                      95                                                                 95                                                                         95
+                      80                                                                 80
+
+
+                                                                       Cum. (%)
+                                                                                                                                                                    80
+
+
+    Cum. (%)                                                                                                                                     Cum. (%)
+                      60                                                                 60                                                                         60
+                      40                                                                 40                                                                         40
+                      20                                                                 20                                                                         20
+                       5                          HTOL Stress                             5                                                                          5
+                       1                                                                  1                                   Pre-Stress                             1                               Pre-Stress
+                                                  T1 Recovery
+                     0.1                          T2 Recovery                           0.1                                   Post-Stress                          0.1                               Post-Stress
+                    0.01                                                               0.01                                                                       0.01
+                                           Vmin (a.u.)                                                             Vmin (a.u.)                                                           Vmin (a.u.)
+             Fig. 13 Vmin distribution of 16FF bit level                     Fig.14 Vmin distribution of 16FF bit level SRAM Fig. 15 Vmin distribution of 16FF bit level SRAM
+             (1000bits) SRAM HTOL relaxation stress and                      HTOL with AC stress for 168hr. The Vmin sigma HTOL with DC stress for 168hr. The Vmin sigma
+             with T1/T2 relaxation. The result is similar to                 for pre- and post-stress do not change much during for post-stress significantly increases as compared to
+             chip level, while the bit level Vmin sigma is                   stress. The x-axis scale is the same as Fig. 15 for pre-stress. The AC post-stress Vmin sigma increase
+                                                                             comparison.
+             smaller than chip level.                                                                                            is larger than DC stress (Fig. 14).
+
+
+                                                                                                               o
+                                     AC HTOL                                                30              125 C recover                                                                        o
+                                                                                                                                                                                     IR Reflow 260 C
+
+
+
+
+                                                                                                                                                      Vmin Recovery (a.u.)
+                                                                                                            for 24hr                                                                     o
+                                     DC HTOL                                                                                                                                         150 C Bake 48hr
+
+
+
+
+     Degradation (a.u.)
+                                                                                            25
+
+
+
+
+                                                                            Vt Shift (mV)
+                                       n~0.22                                               20
+                                                                                                                     35%              62%                                                            Slope=1
+                                                                                                                                      Recovery
+                                                                                            15                       Recovery
+                                                                                                        o
+                                                                                                     125 C stress
+                                                                                                       Cool down with stress bias
+                                                                                            10               o
+                                                                                                          25 C recover
+
+                                                n~0.16                                       5       Vstr=-1.4V
+                                                                                                                      Vrec=0V
+                                                                                             0
+                                     Burn-In Hour (a.u.)                                         0             100            200      300                                        Vmin Shift for T500 (a.u.)
+                                                                                                                   Time (hr)                        Fig. 18 Logic Vmin recovery as a function of Vmin
+                Fig.16 Time evolution of AC and DC bit level
+                Vmin degradation, which the time slope of DC             Fig. 17 Transistor NBTI relaxation at different                            shift for HTOL 500hr. By 150oC bake for 48hr or
+                                                                         temperatures. The transistor is originally stressed at                     IR reflow at 260oC procedures, Vmin shift could be
+                stress (~0.22) is larger than AC (~0.16). It is
+                                                                         125oC (for 8 hour) and then cool down to room                              almost returned to time-zero, suggesting the Logic
+                believed that the time exponent of AC stress is
+                                                                         temperature. Then the stress bias is turned off to 0V                      product Vmin shift is significantly dominated by
+                dominated by NBTI degradation so that the Vmin           and starts to record Vt recovery. The recovery rate of
+                time slope is close to NBTI time slope (~0.167                                                                                      BTI degradation.
+                                                                         Vt shift is approximately 35% after 200 hours
+                derived by Reaction-Diffusion model).                    relaxation. Then the temperature is raised back to
+                                                                         125C for 24 hours, to accelerate the NBTI recovery.
+                                                                         The final Vt is recorded at room temperature and the
+                                                                         overall recovery rate reaches 62%.
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:49:33 UTC from IEEE Xplore. Restrictions apply.
+IEDM16-387
+                                                                                   15.2.4
+

@@ -1,0 +1,269 @@
+     162                                                                             IEEE ELECTRON DEVICE LETTERS, VOL. EDL-5,, NO. 5 , MAY 1 9 8 4
+
+
+
+                  Evaluation of LDD‘MOSFET’sBased on
+                           ectron-Induced Degradation
+
+      Abstract-Hot-electron-induceddevicedegradationin         LDDMOS-               generation [SI [ 9 ] , while the effect of these interface states
+                                                                                                         ~
+
+
+
+
+    FET’s is thoroughly studied. Conventional ways to characterize device            is quite different in LDD MOSFET’s compared to that in con-
+    degradation, Le., threshold shift and transconductance reduction, are
+    not suitable for LDD MOSFET’s due to the nature of degradation in
+                                                                                     ventional devices [ l o ] . In conventional MOSFET’s, the degra-
+    such devices. Using a current-drive degradation criterion, it is shown           dation mainly comes from reduced carrier mobility and mo-
+    that LDD MOSFET’s have little     net advantage over conventionalMOS-            bile charges;whileincreased          series resistance is themajor
+    FET’s in terms of hot-electron-induced long-term degradation.                    manifestation in LDD devices [ l o ] .
+                                                                                         Fig. 1 showstypicalcharacteristics(thresholdandsmall-
+                                                                                     signal transconductance) before and after degradation in con-
+                               I. INTRODUCTION                                       ventionalandLDD          devices.In both cases? there is noreal
+           OT-ELECTRON effects inMOSFET’s have been of serious                       (parallel) threshold shift. The main degradation characteristic
+           concern and have caused actual occurrences of circuit fail-               isreducedcurrent-drivecapability           in thetrioderegion      (ex-
+    ures: performancelosses,andreliabilityproblems                in recent          tendingintothesaturationregion)andlowerdrainoutput-
+    VLSIcircuits [ l ] . Recentexperimentalresults            suggest that           resistance (Rout),as shown in Fig. 2. The main impact o f h o t -
+     these hot-electron-induced problems persisteven at verylow                      electron-induced degradation, therefore, is lower pull-up/pull-
+     biases [2], [3]. Consequently, we shouldexpect even more                        down speed, higher output LOW level (degraded noise margin)
+     serious hot-electron-induced problems in scaled devices where                   in digital circuits and lower gain in analog circuits,
+    the channel electric fieldwill be very high if the supply voltage                    Traditionally,theevaluationof         MOSFET degradationhas
+    is notproperly scaled [ l ] . .                                                  been made by comparing threshold shift (at low or high drain
+        To improve this situation, many structures have been pro-                    biases) andpeaktransconductancereduction                 [ l 11 , [12] ,
+    posed to reducethechannelelectric             field and thus the hot-            From Fig. 1 it can be seen that neither method is adequate in
+    electroneffectssuch        as buriedchannel,lightlydopeddrain                    comparing devices withdifferentstructures.Althoughthe
+    (offset-gate) structure, As-P double implants, and phosphorus                    LDDdevice(Figs. l(b): 2(b) shows very little degradation at
+    junctions.Amongthesestructures,thelightlydopeddrain                              low gate bias comparedt o conventional device (Figs. l(a), 2(a)),
+    (LDD) structure offers the widest design freedom and has been                    thepercentagereduction          in current-drivecapabilityat       high
+     studiedandevaluatedbymanyauthors[4]                   -[7]. Thefull             gate bias is actually worse. This is mainly due to the effect of
+     evaluation of LDD MOSFET, however, is a very complicated                        increased resistance in LDD MOSFET’s [IO] .
+    issue mainly because there are many different parameters in-
+                                                                                           111. EXPERIMEKT ASD DISCUSSIOS
+    volved. Through reduced channel electric field, the LDD struc-
+    turehasbeendemonstratedtogreatlyreducethesubstrate,                          Fig. 3 shows the experimental degradation versus time data
+    gate,andminoritycurrents,andincreasethesource-drain                      of LDD      devices with different n- implanted doses. The LDD
+     breakdown voltage [4] - [7]. The structure also offers smaller          region   is formed by implanting Pf at 80 keV followed by 0.3-
+     gate-to-drain/sourceoverlapcapacitancewhichhelps                The de- um oxide spacer and As’ S/D implantation. The stressing was
+    vice’s frequencyresponse.Ithas           alsobeen reported to help done at 3-V gate bias (where the degradation is most severe),
+    threshold and punchthroughcontrol.Inadditiontoadded                      0-V substrate bias and varyingdrainbiases to yield the same
+     process complexity, the main tradeoff of the           LDD structure substrate current level (Le., with the same hot-electron popula-
+    has been the reduced current-drive capability (transconductance tion) [ l ], [9] -[1 I]. The two sets of data correspond to two
+    reduction) for a given device size.                                      differentlotswithdifferent          S/D junctiondepths(cf.Table
+          In this letter, our emphasis will be on the less obvious and I). Itcan be seen thatthedegradationratedecreasesmono-
+    little discussedaspect in evaluating LDD MOSFET‘s, i.e.,             the tonically with increasing n- dose and approaches that of con-
+    hot-electron-induced device degradation.                                 ventional device.This comparison,however,underestimated
+                                                                             the effect of degradation in LDD devices based on the discus-
+                11. MECHANISM AND CHARACTERISTICS                            sion in the previous section.      If we adopt the criterion of 10-
+        Ithasbeenproposedthatchannelhot-electron-induced                     percent   current-drive reduction   at 5-V gate   bias and low (50-
+     degradation inMOSFET’s           is mainlyduetointerface-state          m v ) drain bias after stressing, thatwill correspond to about40-
+                                                                             mV threshold shift in LDD and 235 mV in conventional MOS-
+       Manuscript received February 24, 1984; revised March 1, 1984.         FET for the devices used in this study. (The quantitative rela-
+                                                                             tionshipbetweenthresholdshiftandcurrent-drivereduction
+       The authors are with Hewlett-Packard Laboratories, Palo Alto, CA 94304.
+
+                                                     0741-3106/84/0500-0162$01.00 0 1984 IEEE
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:21:55 UTC from IEEE Xplore. Restrictions apply.
+                                                  VGjq
+HSU AND CHIU: EVALUATION O F MOSFET‘S BASED O K DEGRADATION
+
+                                            0 ..6
+
+
+
+
+                                            0.4
+                                                8
+
+
+
+
+                                                                      /
+                                                                                                  ImUl
+                                                                                                         0.1
+                                                                                                                                     after
+                                                                                                                                                            163
+
+
+
+
+                                            0.2
+                                                              /
+                                                                  ,
+                                                          I
+    conv.                                                                           conv.
+                                              0                                                           0
+                                                  0   1               2        3      4     5                  0   1   2         3     4     5
+
+                                                                          v g (VI                                          v g IV)
+
+                                                                                            (a)
+
+
+
+
+                                        Fig. 1. Typical threshold and small-signal transconductance (measured at
+                                           50-mV drain bias) degradation characteristics for (a) conventional and
+                                           (b) LDD MOSFET’s after channel hot-electron injection.
+
+
+                                                                                 will depend on processing parametersand device geometry.)
+                                                                                 Based on this 10-percent current-drive reduction criterion, the
+                                                                                 device lifetimeinconventionalandLDD          deviceswillbe the
+                                                                                 time required t o reach the 235/40-mVthreshold shift markers
+                                                                                 as shown in Fig. 3 which indicates even faster actual degrada-
+                                                                                 tion rate in LDD MOSFET’s.
+                                                                                    Table I lists the comparison of LDD devices with different
+                                                                                n-doses to conventional devices. More than 1-5-V drain voltage
+                                                                                advantage can be obtained in some of the medium-dose devices
+                                                                                atl-pA/pmsubstratecurrent         level (the V, column). When
+                                                                                compared at the samedeficelifetimeunderhot-electronin-
+                                                                                jection, however, the LDD      devicescan only withstand lower
+                                                                                substrate currents, and the corresponding drain voltages (V,,’)
+                                                                                 are much reduced. The net advantage      (VD‘ - V D ’ conv), un-
+                                                                                fortunately, is very little evenin the bestcase. On the other
+                                                                                hand: all theseLDDdevicessufferfromlowercurrent-drive
+                                                                                capability as shown in Fig. 4.
+                                                                                    It should be noted, however:thatthe        above comparison
+                                                                                was made at some arbitrary dc stress lifetime. Allowing shorter
+                                                                                lifetime (which means higher tolerable substrate current), the
+                                                                                advantage of LDD devices canbe slightly bigger,. Unfortunately,
+                                                                                a more realistic dc lifetime does not yet exist as there has been
+                                                                                no quantitative correlation between dc stressing and actual cir-
+                                                                                cuit stressing.
+                                                                                    Two other factors may also affect the comparison between
+                                                                                conventional and LDD devices. Firstly, different treatment of
+                                                                                the oxide interface on top of the LDDregion mayvarythe
+                                                                                degradation rate in LDD devices with respect to th,a conven-
+                                                                                tionaldevice,butitwill       notaffectthe    relative degradation
+Fig. 2 . Typical
+              drain
+                 I-Vcharacteristics        for (a)
+                                                conventional
+                                                           and          (b) LDD rate a*nong LDD devices’                more          dopedphos-
+ MOSFET’Sbefore (thin line) and after (thick line) hot-electron injection.      phorus n-junction may actually be deeper than the arsenic S/D
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:21:55 UTC from IEEE Xplore. Restrictions apply.
+            164                                                                                           IEEE ELECTRON DEVICE LETTERS, VOL. EDL-5, NO. 5 > MAY 1 9 8 4
+
+                            1v                                                                                                 I                         ---
+                                                                                                                                                         - can".
+                                                                                                                                                             LDD
+                                                                                                                                                       vg = V d = 6V
+                                                                                                                                                       W = lOOum
+                                                                                                                                                       To, = ZOnm
+
+
+                     100mV
+
+                                                                                             LDO
+                   "VT
+
+                                                                                                                         'd
+                         1 OrnV                                                                                         lmAl
+
+
+
+
+                          1 mV
+                             10'
+                              10'               10'                          1'
+                                                                              0             101
+                                                         Time isec.1
+
+            Fig. 3. Degradation-time characteristics for LDD devices with different n-
+               doses. All devices are stressed at3-V gate bias with varying drain biases
+
+
+
+
+                                                                                                   TABLE I
+                                                                                        COMPARISON OF LDD MOSFET'S
+
+
+
+
+                                                                                                                                   I
+
+
+
+
+                                      ( 1 ) Lifetime
+                                               defined     at            --\ID                            =   10% at VD = 50 mV.
+                                                                            ID      '    vg = 5v
+
+                                  I
+                                  I
+                                      (2) Projected value C 9 , 1 1 1.                                            (31 Tox = 20nm.. WIL = 100/2pm,L,.   = 0.3pm
+
+
+
+                                  (X, is the SiD n - junction depth, mini-overlap devicewas discussed in [IO])
+
+
+
+             junction and gives additional drain voltage advantage due to breakdown are directly related to the hot-electron population,
+hot-electron-induced
+    thewhile
+       junction
+        deeper
+        itself.
+             the
+               degradation
+                   depends                                                                                                               also on
+                As discussed in the introduction, the hot-electron currents -details o f device structure. The relative significance of each ad-
+             have many adverse effects, Most of them such as substrate, verse effect is governed by the particularcircuitinvolved,and
+             gate,minoritycurrents,photongenerationandsource-draineachcanbethelimitingmechanism.Thechoiceof                               device
+
+
+
+
+        Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:21:55 UTC from IEEE Xplore. Restrictions apply.
+HSU AND CHIU: EVALUATION OF MOSFET’S BASED OK DEGRADATION                                                                                                  165
+
+
+structureandparameter          is, therefore,determinedbythat                         ZEDM Tech. Dig., p. 718, 1982.
+                                                                                 [6] S . Rathnam et at., “An optimized 0.5 micronLDDtransistor?”
+particular limiting mechanism.                                                        ZEDM Tech. Dig., p. 231, 1983.
+   If in a circuit the absolute number of hot electrons        is of             [7] Y . Matsumoto et at., “Optimized and reliable LDD structure for 1 pm
+paramount importance, certainly the LDD structure can offer                           NMOSFET based on substrate current analysis,” ZEDM Tech. Dig.,
+                                                                                      p. 392, 1983.
+quite a lot improvement with moderate current-drive penalty.
+On the other hand, if the hot-electron induced degradation be-
+                                                                                  __
+                                                                                 181 F-C. Hsu and S. Tam, “Relationshiu between MOSFET degradation
+                                                                                      and hot-electron-induced interface-siate generation,” ZEEEklectron
+comesthemost          severe constraint,thenthe      LDD structure                    Device Lett., vol. EDL-5, pp. 50-52, Feb. 1984.
+                                                                                 [9] S . Tam,  F-C.
+                                                                                                 Hsu,
+                                                                                                   and                C. Hu, “A physical      model
+                                                                                                                                                for
+really doesnotoffermuchadvantage              over theconventional                    hot-electron-inducedMOSFETdegradation,”presentedatIEEE
+structure.                                                                            SemiconductorInterfaceSpecialistConf.,(Ft.Lauderdale,FL),
+                                                                                      1983: “A physical model of channel hot-electron injection induced
+                            REFERENCES                                                degrqdation in MOSFET’s,” to be published.
+ [1] C. Hu, “Hot-electron effects in MOSFET’s,” ZEDM Tech. Dig., p.             [lo] F-C. Hsu and H. R. Grinolds, “Structure-dependent MOSFET degra-
+       176, 1983.                                                                     dationduetohot-electroninjection,”         ZEDM Tech. Dig., p. 742,
+ [2] S. Tam et at., “Hot-electroncurrentsinveryshort-channelMOS-                      1983; “Structure-enhanced MOSFET degradation dueto hot-electron
+       FET’s,” ZEEEEIectron DeviceLett., vol. EDL-4, p. 249, 1983.                    injection,” IEEE Electron Device Lett., vol. EDL-5, pp. 71-74,
+ [3] E. Takeda ef at.,“Device performance degradation due to hot-carrier              1984.
+                                                            ZEDM Tech.
+       injection at energies below the Si-Si02 energy barrier,”                 [11] E. Takeda and N. Suzuki, “An empirical model for device degrada-
+       Dig., p. 396, 1983.                                                            tion due to hot-carrier injection,” ZEEE Electron Device Lett., vol.
+ [4] S. Ogura et at.: “Designandcharacteristics     of thelightly-doped               EDL-4, p. 111, 1983.
+       drain-source (LDD) IGFET,” ZEEE Trans. Electron Devices, vol.            [12] H.Matsumoto et at., “Effects of long-term stress on IGFET degrada-
+       ED-27, p. 1359, 1980.                                                          tions due to hot-electron trapping,” ZEEE Trans. Electron Devices,
+ [ 5 ] -,      “A half micronMOSFETusingdoubleimplantedLDD,”                          V O ~ .ED-28, p. 923, 1981.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:21:55 UTC from IEEE Xplore. Restrictions apply.
+

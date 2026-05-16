@@ -1,0 +1,556 @@
+             Variability- and Reliability-Aware Design for
+                  16/14nm and Beyond Technology
+      R. Huang1,2*, X. B. Jiang1, S. F. Guo1, P. P. Ren1, P. Hao1, Z. Q. Yu1, Z. Zhang1, Y. Y. Wang1,2, R. S. Wang1,2
+                      1
+                      Key Laboratory of Microelectronic Devices and Circuits (MOE), Institute of Microelectronics,
+                               Peking University, Beijing 100871, China (*Email: ruhuang@pku.edu.cn)
+               2
+                 National Key Laboratory of Science and Technology on Micro/Nano Fabrication, Beijing 100871, China
+
+ Abstract—Device variability and reliability are becoming                         parameters are found in FinFETs, such as subthreshold swing
+ increasingly important for nano-CMOS technology and                              (SS) and Vth, as shown in Fig. 3. This is because that FER and
+ circuits, due to the shrinking circuit design margin with the                    GER have significant impacts on the device electrostatics by
+ downscaling supply voltage (Vdd). Therefore, robust design                       directly modulating the effective Fin width and effective
+ should have the awareness of both variability and reliability.                   channel length, respectively [8]. This new feature should be
+ In FinFET technology, strong correlation between the                             well modeled in order to give an accurate description of
+ variations of device electrical parameters is found, due to the                  FinFET variations. We have proposed predictive compact
+ larger impacts of line-edge roughness (LER) in FinFET                            models [8] which can be easily embedded into BSIM-CMG
+ structure. Accurate compact models and new design                                and is adequate for capturing both statistical distribution of
+ methodology for random variability in FinFETs were                               each electrical parameters and the correlations between them,
+ proposed for the variation- and correlation-aware design. For                    as well as a simple extraction or calibration method with the
+ the reliability awareness, the impacts of BTI-induced temporal                   experimental silicon data of 16/14nm node [8-10], as shown in
+ shift and the layout dependent aging effects should be taken                     Fig. 3.
+ into account for the optimization of end-of-life (EOL)                              Due to the negative correlation between SS and Vth, as
+ performance/power/area (PPA). New-generation aging model                         shown in Fig. 4, the variation of both the OFF and ON current
+ and circuit reliability simulator for FinFETs were proposed                      in FinFETs will deviate from the planar technology where Vth
+ and developed in industry-standard EDA tools. Future                             variation were dominated by MGG and random dopant
+ challenges are also pointed out, such as statistical BTI and                     fluctuation (RDF) [10]. This could lead to an under- or over-
+ RTN. The results are helpful for the robust and resilient design                 estimation of the impacts on the circuit level if not considering
+ for 16/14nm and beyond.                                                          the correlation between SS and Vth. Fig. 5 shows the results of
+                         I. INTRODUCTION                                          SRAM cells, indicating a significant over-estimation of static
+                                                                                  noise margin (SNM) variation without considering the
+    With the continuous scaling of CMOS technology, spatial
+                                                                                  correlation between the electrical parameters.
+ process variability and device reliability-induced temporal
+                                                                                  B. Variation- and Correlation-Aware Design Methodology
+ shift have caught a lot of attentions, especially in advanced
+                                                                                  for Low-Voltage Circuits
+ technology nodes [1-7]. Among the process variation
+                                                                                     The strong correlation between the electrical parameters
+ categories, random variations have become much significant
+                                                                                  should be considered in variation-aware circuit design
+ [1-5], making the conventional corner-based design
+                                                                                  especially for low Vdd applications. Here we take near-
+ methodology inadequate for variation-aware circuit design [4].
+                                                                                  threshold-voltage (NTV) design for example. In NTV design,
+ On top of it, device reliability, especially the bias temperature
+                                                                                  circuits are biased around the near- or sub-Vth region to save
+ instability (BTI) increases the threshold voltage (Vth) of
+                                                                                  energy consumption at the cost of performance. Variability is
+ MOSFETs during circuit aging, resulting in the degradation of
+                                                                                  the key challenge in NTV design due to the fact that sub-Vth
+ circuit performance and further shrinkage of the design margin
+                                                                                  current suffers much more variations than super-Vth current
+ towards the end of life [5-7]. Therefore, accurate models and
+                                                                                  [11-12]. Subthreshold current is sensitive not only to Vth, but
+ effective design methodologies should be developed for a
+                                                                                  also to SS, which makes the above mentioned strong
+ better description of the electrical behaviors of the device
+                                                                                  correlation between Vth and SS crucial for the FinFET NTV
+ variability and reliability, especially with the new features
+                                                                                  design.
+ found in FinFET technology.
+                                                                                     Fig. 6 shows the framework of the proposed correlation-
+    This paper summarizes our recent studies on the variability-
+                                                                                  and variation-aware design methodology for FinFET NTV
+ and reliability-aware design for FinFET technology. The
+                                                                                  circuits [9]. For Vdd optimization, new efficient corner
+ impacts of variability and reliability on circuit design are
+                                                                                  methods are used with the target function of (Vdd-Vth)/SS
+ investigated and new methodologies are proposed accordingly,
+                                                                                  specifically defined with FinFET features, which takes
+ as shown in Fig. 1.
+                                                                                  account of both Vth and SS variation, along with their
+         II. VARIABILITY-AWARE DESIGN FOR FINFETS                                 correlation, instead of the conventional Vth-only method. As
+ A. Characteristics and Compact Modeling of Random                                for device gate sizing, in order to match the threshold current
+ Variations in FinFETs                                                            of NMOS and PMOS, statistical matching approach is adopted
+    The major random variation sources in FinFETs are metal                       and improved to account for the correlation between Vth and
+ gate granularity (MGG) and line-edge roughness (LER) [1-3],                      SS.
+ including fin-edge roughness (FER) and gate-edge roughness                          The whole design methodology is demonstrated based on a
+ (GER), as shown in Fig. 2. First of all, unlike planar devices,                  50-stage inverter chain [9], in comparison with conventional
+ strong correlation between the variations of device electrical                   methodology. The design flow is shown in Fig. 7 (a). Three
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:32 UTC from IEEE Xplore. Restrictions apply.
+  978-1-5386-3559-9/17/$31.00 ©2017 IEEE                                     12.4.1                                                                 IEDM17-298
+  combinations of design methods are considered for                                 our findings with similar results in 14nm FDSOI [18] and
+  comparison as shown in Fig. 7 (b), with the corresponding                         10nm FinFET [19] technologies.
+  energy-delay product (EDP) and circuit balance results shown                      2) Cross-layer reliability-aware design. With our developed
+  in Fig. 7 (b)-(d). Benchmark results in Fig. 8 indicate that, the                 compact model, the time-dependent LDE can be added to
+  proposed methodology can choose Vdd and device sizes more                         assess the EOL circuit PPA, in addition to conventional static
+  properly with a better knowledge of FinFET variation features,                    layout dependencies, as shown in Fig. 15.
+  thus achieving better performance, energy efficiency, variation                      Using the standard cell design of inverter as an example,
+  control and circuit balance.                                                      different layout configurations are simulated, with layout
+          III. RELIABILITY-AWARE DESIGN FOR FINFETS                                 dependent aging (LDA) or conventional layout independent
+                                                                                    aging (LIA). As shown in Fig. 16(a) and (b), compared with
+  A. Impacts of BTI-induced Temporal Shift
+                                                                                    LIA, EOL delay and power for most layout configurations will
+     The BTI-induced temporal shift of device Vth is a limiting
+                                                                                    increase when considering LDA. For some layout, the EOL
+  factor of circuit resilience and EOL performance. One major
+                                                                                    delay can be largely underestimated, as shown in Fig. 16(c).
+  challenge of reliability-aware design comes from the fast
+                                                                                    Therefore, to ensure enough design margin at end of life,
+  recovery feature of BTI, which complicates the aging
+                                                                                    layout dependency of device aging cannot be neglected.
+  prediction. For example, as illustrated in Fig. 9, the history
+                                                                                       Due to the layout dependency of device aging, layout
+  effect of BTI is a typical feature caused by the accumulation
+                                                                                    should also be optimized for EOL PPA. For example, as
+  of recovery phases, which can cause the abnormal frequency
+                                                                                    shown in Fig. 17, with an EOL delay and power constrains,
+  under/over-shoot [13,14] in dynamic voltage scaling (DVS), a
+                                                                                    the area of optimal layout with LIA and LDA can be deviated
+  common technique for low power design, which must be
+                                                                                    as large as 38% [17], which indicates the necessity of taking
+  included in the guardband design. However, the recovery
+                                                                                    LDA into consideration for the cross-layer resilient design.
+  effect was not included (or roughly predicted only by a
+                                                                                    Another example is to utilize the LDA effect in standard cell
+  reduction ratio) in BTI-aware design with conventional EDA
+                                                                                    placements for reliability-aware timing optimization [20]. A
+  tools.
+                                                                                    new framework has been proposed for FinFET cell placement,
+  1) New features of BTI characteristic in FinFETs. The BTI
+                                                                                    which generates much better EOL timing than a conventional
+  results in FinFETs deviates from conventional compact
+                                                                                    greedy approach.
+  models for planar technology with either power-law or log-
+  law. Two-stage behavior is observed in both degradation and                               IV. LOOKING AHEAD: STATISTICAL BTI AND RTN
+  recovery phases (e.g., Fig. 10), which originates from two                           As CMOS technology going into 7nm node and beyond, the
+  types of traps. As a result, the traditional linear extrapolation                 BTI variation (statistical BTI) and random telegraph noise
+  method is no longer valid for circuit reliability simulation.                     (RTN) should be considered in further reliability-aware design
+  2) New-generation aging model and circuit reliability                             [21], due to the stronger impacts of single trap (larger Vth shift
+  simulator. Based on the new features above and with detailed                      or Id degradation caused by one carrier trapping) with device
+  recovery behaviors, we have proposed accurate compact BTI                         area scaling.
+  model for FinFETs [15], validated by 16/14nm silicon data as                         The impacts of statistical BTI include both the device-to-
+  shown in Figs. 10 and 11 for examples. Based on the new                           device variation (DDV) [8] and the cycle-to-cycle variation
+  compact aging model, in collaboration with Cadence, we have                       (CCV) [22-25]. And statistical BTI can have interplays with
+  developed new-generation circuit reliability simulator of                         process variations. Take RO circuits for example, the impacts
+  RelXpert [15], including history effect and new methodology                       of statistical BTI are shown in Fig. 18.
+  for long-term degradation prediction for arbitrary waveforms.                        RTN can cause the transient probabilistic failure of digital
+  3) Examples of circuit workload dependence. Fig. 12 shows                         circuits, further narrowing the design margin. Especially, we
+  an example of NBTI-induced Vth shift of a PMOS FinFET in an                       found that RTN characteristics under AC workload (i.e., AC
+  inverter under different workloads. Simulation results are                        RTN) deviates from conventionally studied RTN under
+  consistent with experiments. If recovery effect is not included,                  constant bias (i.e., DC RTN), and is frequency dependent [26-
+  the prediction is largely overestimated and have no frequency                     28]. Take SRAM cells for example, Fig. 19 shows the read
+  dependence, which will cause over-design. 13-stage ring                           failure probabilities with the impacts of RTN and process
+  oscillators (RO) are taken as a simple circuit demonstration.                     variations [29], leading to a non-negligible degradation of
+  The impacts of BTI on DVS are examined, as shown in Fig.                          SRAM Vmin.
+  13. The undershoot can be clearly observed when the supply                                                 V. CONCLUSION
+  voltage of circuit scaling from a higher VDD to a lower VDD,
+                                                                                       Device variability and reliability are emerging as important
+  and the non-monotonic trend in the second stage can also be
+                                                                                    design considerations in nano-CMOS circuits’ performance/
+  observed, which are due to the history effect of BTI.
+                                                                                    power/area/yield optimization for both early-life and end-of-
+  B. Layout Dependence of Reliability                                               life. New characterization method and experimental results,
+  1) Experimental results. Recently, we found that the device                       compact models, EDA solutions, and design methodologies
+  degradation is actually layout dependent [16,17]. For example,                    have been presented for 16/14nm and beyond technologies.
+  Fig. 14 shows the experimental results of NBTI in PMOS with
+  the length of diffusion (LOD) and metal boundary effect
+  (MBE) layout effects: with reducing S/D length (SA), NBTI                                                   ACKNOWLEDGMENT
+                                                                                      This work was supported in part by the NSFC (61421005 and
+  becomes worse under the same gate overdrive voltage, while it
+                                                                                    61522402) and 863 Project (2015AA016501). The authors would like to
+  improves with the closer proximity of N/P metal boundary.                         thank SMIC, Cadence and Synopsys for collaborations, thank D.Z. Pan,
+  More results can be found in [16]. Although our first study                       X. Xu, A. Asenov, X. Wang, B. Cheng, Y. Cao, P. Ren, J. Zou, C. Liu, D.
+  was in 28nm HKMG technology, follow-up reports confirmed                          Mao, M. Luo for the input and discussions.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:32 UTC from IEEE Xplore. Restrictions apply.
+IEDM17-299                                                                       12.4.2
+                                                                    REFERENCES                                                                                                                        [16] P. Ren, et al., “Adding the missing time-dependent layout dependency
+  [1]                                   K. Kuhn, “Reducing variation in advanced logic technologies:                                                                                                       into device-circuit-layout co-optimization—New findings on the layout
+                                        approaches to process and design for manufacturability of nanoscale                                                                                                dependent aging effects,” IEDM Tech. Dig., pp. 293-296, 2015.
+                                        CMOS,” in IEDM Tech. Dig., pp. 471-474, 2007.                                                                                                                 [17] P. Ren, et al., “Layout dependent BTI and HCI degradation in nano
+  [2]                                   A. Asenov, et al., “Simulation based transistor-SRAM co-design in the                                                                                              CMOS technology: a new time-dependent LDE and impacts on circuits
+                                        presence of statistical variability and reliability,” in IEDM Tech. Dig.,                                                                                          at end of life”, ICICDT, pp.1-3, 2016.
+                                        pp. 818-821, 2013.                                                                                                                                            [18] C. Ndiaye, et al., “Reliability compact modeling approach for layout
+  [3]                                   X. Wang, et al., “Statistical variability and reliability in nanoscale                                                                                             dependent effects in advanced CMOS nodes,” IRPS, pp. 4C.4-1 -4C.4-7,
+                                        FinFETs,” in IEDM Tech. Dig., pp.103-106, 2011.                                                                                                                    2017.
+  [4]                                   T. McConaghy, et al., Variation-Aware Design of Custom Integrated                                                                                             [19] C. Liu, et al., “New insights into 10nm FinFET BTI and its variation
+                                        Circuits: A Hands-on Field Guide, Springer, 2013.                                                                                                                  considering the local layout effects,” IRPS, pp. XT.2-1 -XT.2-4, 2017.
+  [5]                                   S. Ghosh, et al., “Parameter variation tolerance and error resiliency:                                                                                        [20] C.-L. Hsu, et al., “Layout-dependent aging mitigation for critical path
+                                        New design paradigm for the nanoscale era,” Proc. IEEE, vol.98, no.                                                                                                timing,” ASP-DAC, 2018, submitted.
+                                        10, pp. 1718–1751, 2010.                                                                                                                                      [21] R. Wang, et al., “A unified approach for trap-aware device/circuit co-
+  [6]                                   J. Stathis, et al., “Reliability challenges for the 10nm node and beyond”,                                                                                         design in nanoscale CMOS technology,” IEDM Tech. Dig., pp. 834-837,
+                                        IEDM Tech. Dig., pp. 522-525, 2014.                                                                                                                                2013.
+  [7]                                   A. Zhang, et al., “Reliability Variability Simulation Methodology for IC                                                                                      [22] C. Liu, et al., “Towards the systematic study of aging induced dynamic
+                                        Design: An EDA Perspective,” in IEDM Tech. Dig., pp. 285-288, 2015.                                                                                                variability in nano-MOSFETs: Adding the missing cycle-to-cycle
+  [8]                                   X. Jiang, et al., “Predictive compact modeling of random variations in                                                                                             variation effects into device-to-device variation,” IEDM Tech. Dig., pp.
+                                        FinFET technology for 16/14nm node and beyond,” in IEDM Tech.                                                                                                      571–574, 2011.
+                                        Dig., pp. 727-730, 2015.                                                                                                                                      [23] C. Liu, et al., “New observations on AC NBTI induced dynamic
+  [9]                                   X. Jiang, et al., “New insights into the near-threshold design in                                                                                                  variability in scaled high-ț/metal-gate MOSFETs: characterization,
+                                        nanoscale FinFET technology for sub-0.2V applications,” in IEDM                                                                                                    origin of frequency dependence, and impacts on circuits,” IEDM Tech.
+                                        Tech. Dig., pp. 695-698, 2016.                                                                                                                                     Dig., pp. 466-469, 2012.
+  [10]                                  X. Jiang, et al., “A device-level characterization approach to quantify                                                                                       [24] P. Ren, et al., “New insights into the design for end-of-life variability of
+                                        the impacts of different random variation sources in FinFET                                                                                                        NBTI in scaled high-k/metal-gate technology for the nano-reliability
+                                        technology,” IEEE EDL, vol. 37, no. 8, pp. 962-965, 2016.                                                                                                          era,” in IEDM Tech. Dig., pp. 816-819, 2014.
+  [11]                                  R.G. Dreslinski, et al., “Near-threshold computing reclaiming Moore’s                                                                                         [25] R. Wang, et al., “Understanding NBTI-induced dynamic variability in
+                                        law through energy efficient integrated circuits,” Proc. IEEE, vol. 98,                                                                                            the nano-reliability era: from devices to circuits,” IPFA, pp.119-121,
+                                        no. 2, pp. 253-266, 2010.                                                                                                                                          2015.
+  [12]                                  H. Kaul, et al., “Near-threshold voltage (NTV) design— Opportunities                                                                                          [26] J. Zou, et al., “New insights into AC RTN in scaled high-ț/metal-gate
+                                        and challenges,” DAC, pp. 1149-1154, 2012.                                                                                                                         MOSFETs under digital circuit operations,” VLSI, pp. 139-140, 2012.
+  [13]                                  K.B. Sutaria, et al., “Accelerated aging in analog and digital circuits                                                                                       [27] J. Zou, et al., “Deep understanding of AC RTN in MuGFETs through
+                                        with feedback,” IEEE TDMR, vol. 15, no. 3, pp. 384-393, 2015.                                                                                                      new characterization method and impacts on logic circuits,” VLSI, pp.
+  [14]                                  S. Satapathy, et al., “A revolving reference odometer circuit for BTI                                                                                              186-187, 2013.
+                                        induced frequency fluctuation measurements under fast DVFS                                                                                                    [28] R. Wang, et al., “Too noisy at the nanoscale?—the rise of random
+                                        transients,” IRPS, pp. 6A.3.1-6A.3.5, 2015.                                                                                                                        telegraph noise (RTN) in devices and circuits,” INEC, pp. 1-2, 2016.
+  [15]                                  S. Guo, et al., “Towards reliability-aware circuit design in nanoscale                                                                                        [29] D. Mao, et al., “Deep understanding of random telegraph noise (RTN)
+                                        FinFET technology—New-generation aging model and circuit                                                                                                           effects on SRAM stability,” VLSI-TSA, pp.1-2, 2016.
+                                        reliability simulator,” ICCAD, 2017, to be published.
+                                                                                                                                                                                                                                                                         Vth
+                                                                                                                                                                                                                                      Vth (mV)
+                                         16/14nm and Beyond FinFET Technology                                                                                                                                                                                                                 ȡExp. = -0.65 ȡExp. = -0.86 ȡExp. = -0.98
+                                                                                                                                                                                                                                                                                              ȡSPICE = -0.67 ȡSPICE = -0.89 ȡSPICE = -0.98
+                                                                                                                                                      GER: Gate Edge                                       FER: Fin Edge
+                                                                                                                                                        Roughness                                           Roughness
+
+
+
+
+                Variability Awareness                                                                                        Reliability Awareness
+                                                                                                                                                                                                                                                                     Experiment
+                                        Metal Gate                                               Bias Temperature                                                                                                                                    75                                                                                  SS
+                                                                                                                                                                                                                                      SS
+                                                                                                                                                                                                                                                                     SPICE
+                                                                                                                                                                                                                                                                                                                                                ȡExp. = 0.68                               ȡExp. = 0.76
+                                        Granularity           Variability-                           Instability                                                                                                                                     70
+                                                                                                                                                                                                                                                                                                                                                ȡSPICE = 0.64                              ȡSPICE = 0.80
+                                                                 and                                                                                                                                                                (mV/dec)         65
+                                         Fin-Edge             Reliability-                            Layout                                                                                                                                        0.40                Experiment
+                                                                                                                                                                                                                                                                        SPICE                                                                                            Ion
+                                        Roughness               Aware                             Dependent Aging
+                                                                                                                                                                                                                                      Ion (mA)
+                                                                                                                                                                                                                                                    0.35                                                                                                                                   ȡExp. = 0.86
+                                                                Circuit                                                                                                                                                                                                                                                                                                                    ȡSPICE = 0.90
+                                                                                                                                                                                                                      Fin                           0.30                                                                             Experiment
+                                        Gate-Edge              Design                                   Statistical BTI                                                                                                                               -8
+                                                                                                                                                                                                                                                                                                                                     SPICE
+
+                                        Roughness                                                         and RTN                                                                                                                                                       Experiment
+                                                                                                                                                                                                                                                                        SPICE                                                                                                                                Ioff
+
+                                                                                                                                                                                                                                      log10(Ioff)
+                                                                                                                                                                                                               Oxide
+                                                                                                                                                                                                                                                      -9
+                                                                                                                                                               Gate
+                                                                  Circuit                                                                                                                                                                           -10
+                                                                                                                                                                                                                                                                                                                                     Experiment                  Experiment
+                                         Compact                                                              Design                                                                                                                                                                                                                 SPICE                       SPICE
+                                                                Simulation                                                                                                                             MGG: Metal Gate
+                                         Modeling                                                           Methodology                                                                                                                                    150    200    250                      65                          70         75        0.30       0.35                  0.40 -10            -9          -8
+                                                               Methodology                                                                                                                               Granularity                                             Vth (mV)                     SS (mV/dec)                                           Ion (mA)                                log10(Ioff)
+  Fig. 1. Framework of variability- and reliability-aware circuit design for Fig. 2. Illustrations of the major Fig. 3. Comparison between the measured data from 16/14nm
+  16/14nm and beyond FinFET technology.                                      random variation sources in FinFET and the SPICE simulation results of the distributions of
+                                                                             FinFET: MGG, FER and GER.          key electrical parameters and the correlations between them.
+                                                                                                                                                                                                                                                                                                                        0.4 Need 42% extra area to achieve
+
+
+
+
+ Drain Current Variation (A)
+                                             Above Vth                                                      ıSNM (mV)     ı / ȝ (%)                                                                   All-region Compact Variation Models                                                                                       the same EDP under Vdd,conv
+
+
+
+
+                                                                                                                                                                                                                                                                          Energy Efficiency
+                                1E-5                                                                16                                                     10
+                                                                                                                                                                                                                                                                                                                                                                                           # Vdd,opt Sizing
+
+
+
+                                                                                                                                                                                                                                                                                              Probability
+                                                                                                                                                                                                                                                                                                                        0.3
+                                                                      over-est.                                                                                                                       Calibrated from direct electrical measurements
+
+
+                                                                                      Variation
+                                1E-6                                                                             41%                                 47%                                                   based on device-level characterization                                                                       0.2
+                                                                                                                                                                                                                                                                                                                                    #3
+                                                                                                                                                                                                                                                                                                                                                                         #1
+                                                                                                                                                                                                                                                                                                                                                                                           1 Conv. Conv.
+
+
+
+
+                                                                                                                                                                Variation and Correlation Awareness
+                                                                                                                                                                                                                                                                                                                                                   #2                                      2 New Conv.
+                                                    Calculated by σVth                                                                                                                                      9 FER        9 GER          9 MGG                                                                           0.1
+                                1E-8                                                                    8                                                  5                                                                                                                                                                        Vdd,new                Vdd,conv                        3 New New
+                                                    Measured                                                                                                                                                                                                                                                            0.0
+                                1E-9                                                                                                                                                                                                                                                           (b)                                       2.0            2.5                         3.0           3.5             4.0
+                                                                                                                                                                                                      Logic Design Space Optimization                                                                                                Energy Delay Product (×10-22J·s)
+                                                                                                                                                                                                                                                                                                                        0.4
+                                                                    under-est.                                                                                                                            Key FoMs for subthreshold region                                                                                                                                     20
+
+
+                                                                                                                                                                                                                                                                                                                                                                     ȝ and ı (ns)
+                               1E-10                                                                                                                                                                                                                                                                                                                                                                    ı
+                                                                                                    20                                                                                                      • Vth • SS • ʌ(Vth, SS)
+
+                                                                                                                                                                                                                                                                                              Probability
+                                             Below Vth                                                           σVth-only                                                                                                                                                                                                                                                     10
+                               1E-11                                                                                                                                                                                                                                                                                    0.2                                                                        |ȝ|
+                                                                                                                 Model
+                                                                                                                 New                                                                                     9energy        9delay 9functional
+                                         0             1            2             3                                                                                                                                                                                                                                                                                                 0
+
+                                                                                                                                                                                                                                                                          Vdd,opt
+                                                                                                                 model
+
+
+
+
+                                                                                      Probability (%)
+                                             Variation Level of Interest (ı)                                                                                                                             efficiency    variation  yield                                                                                                                                                    #1      #2        #3
+                               (a)                                                                  15                                                                                                                                                                                            0.0
+                                                                                                                                                                                                                                                                                                                                                                                                 Method #1
+                                                                                                                                                                                                        • Supply • Logic           • Activity                                                  (c) -0.05                                            0.00                                  0.05                    0.10
+                                                                                                             #Sample                                                                                      Voltage  Depth             Factor                                                                                                    TR – TF per stage (us)
+
+
+ Drain Current (a.u.)
+                                                                                                                                                                                                                                                                                                                        0.3                                     0.3
+
+
+
+
+                                                                                                                                                                                                                                                                                               min NML in chain (Vdd)
+                                                                                                    10       =1000
+                                                                                                                                                                                                                                                                          Sizing
+                                                              over-estimation                                                                                                                                                                                                                                                                                                               NMH=NML
+                                                                                                                                                                                                               Statistical Gate Sizing                                                                                                                                                      #3
+                                                              ࡿࡿ variation w/                           5                                                                                               Optimized Key FoMs for subthreshold region
+                                                                                                                                                                                                                                                                                                                        0.2                                     0.2                                          #2
+                                                              neg. corr. with                                                                                                                                                                                                                                                                                                               #1
+
+
+     (log scale)
+                                                                                                                                                                                                          • Vdd      • Vth • SS • ʌ(Vth, SS)
+                                                               ࢂ࢚ࢎ variation
+                                                                                                                                                                                                                                                                          SPICE
+                                                                                                                                                                                                                      Statistical Matching                                                                                                                                                   symbol: center
+                                                             under-estimation                           0                                                                                                9 energy efficiency 9 TR-TF matching
+                                                                                                                                                                                                                                                                                                                                                                                             solid line: 1-ı
+                                                                                                                                                                                                                                                                                                                                                                                             dash line: 3-ı
+                                                                                                                                                                                                                                                                                                                        0.1                                     0.1
+                                                                                                             120       160      200                                                                      9 delay variation 9 Noise margin                                                                                     0.1         0.2             0.3      0.1                           0.2              0.3
+               (b)                       ࢂ࢚ࢎ variation Gate Voltage (a.u.)                                  Static Noise Margin (mV)                                                                     9 Functional yield 9 area constraint                             (a) (d) min NMH in chain (Vdd) min NMH in chain (Vdd)
+                                                                                                                                                                                                                                                                                                                                               A
+  Fig. 4. (a) ON current variation is over- Fig. 5. SRAM SNM variations                                                                                         Fig. 6. Framework of variation- and                                                                       Fig. 7. (a) Flow chart of design targeting at
+  estimated by the conventional ıVth-only considering Vth variation only, or                                                                                    correlation-aware design methodology for                                                                  energy efficiency. Simulated (b) energy-delay
+  model, while OFF current variation is under- considering both Vth and SS                                                                                      FinFET NTV circuit design. Vth and SS                                                                     product (EDP), (c) TR TF mismatch and (d)
+  estimated. (b) This is due to the negative variation along with their correlation                                                                             variations, along with their correlations are                                                             noise margin, considering three design method
+  correlation between SS and Vth.              (i.e., our newly-proposed model).                                                                                considered in the Vdd optimization and gate                                                               combinations(insert of (b)).
+                                                                                                                                                                sizing.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:32 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                         12.4.3                                                                                                                                                                                                            IEDM17-300
+                                                                          VGS2 VG                                   History effect
+                 Conv. V            New V                   New Vdd,opt
+                 Methoddd,opt
+                          #1        Methoddd,opt
+                                             #2             Method  #3                                                                                                                                                                                                                                                 Symbol: FinFET
+                 Conv. Sizing       Conv. Sizing            New Sizing
+                                                                          VGS3                                                                                              Stage 1                                                                                      1.0                                                    silicon data
+                                                                          VGS1                                                                                                                                                                                                                                            Line: Model
+
+
+
+                                                                                                                                                             ΔVTH (a.u.)                                                                                      ΔVTH/ΔVTH0
+                                                                                                                                                                                                                                                                         0.8                                                      Vstress=
+                                                                                                                                             Pattern 1                                                                                 Stage 2 (a)                                                                                -1.0V:-0.2V:-1.6V
+                                  avg. EDP                                VGR1                                                                                                                                                          NBTI stress                      0.6
+                                     1                                                                                                       Pattern 2                                              Symbol: FinFET
+                                                                                                                                                                                                                                          T=125°C
+                                                                                                                                                                                                                                                                                                 Vg           Δ VTH0                            (a)
+                                                                          VGR2                                                                                                                      silicon data                                                         0.4
+                                                                                                                                                                                                    Line: Model                                                                                                Vstress Vrecovery
+                                   0.5
+                                                                          (a)                                                                                               Vg=-1.3V, -1.4V, -1.5V, -1.6V                                                            0.2
+                                                                                                  t1 t2                       t12 t22 Time
+                                                                                                                                                                            Stage 1                                               Stage 2                            1.0                                                Symbol: FinFET
+              avg.
+                                     0                       Area                                                                                                                                                                                                                                                               silicon data
+            |TR-TF|
+                                    Ideal
+                                                                          ѐVTH                                                                                                                                                    NBTI Recovery                      0.8                                                  Line: Model
+
+
+
+                                                                                                                                                             ΔVTH (a.u.)                                                                                    ΔVTH/ΔVTH0
+                                                                                                                                                                                                                                  T=125°C                                                                                              Ts=100m s
+                                                                                                                                                                                                                                                      (b)            0.6                                                                 to 100 s
+                                                                                                                                                                                                                                                                                                 (b)
+                                                                                                                                                                           Vg=0V, -0.2V,                                                                             0.4
+                                                                                                                                                                                                                                                                                                Vg
+                                                                                                                                             Pattern 1                     -0.4V, -0.6V                                                                                                           T s Vstress
+                                                                                                                                                                            Symbol: FinFET Line: Model                                                               0.2
+                                                                                                                                             Pattern 2                                                                                                                                                            V recovery        Time
+                                                                                                                                                                            silicon data
+                                                                                                                                                                                                                                                            0.0
+                                                                          (b)                                                                                   1E-5                               1E-3                     0.1              10         1000 1E-8 1E-6 1E-4 0.01
+                                                                                                                                                                                                                                                                         Time(s)
+                                                                                                                                                                                                                                                                                                                                            1       100
+                                                                                                  t1 t2                       t12 t22 Time                                                                            Time (s)
+  Fig. 8. Benchmarks of the three combinations of Fig. 9. (a) Two different three-stage Fig. 10. Verification of new NBTI Fig. 11. Verification of modeling of FinFET
+  different design methods. Energy efficiency and circuit VG waveforms for NBTI aging. (b) model for FinFET under different normalized recovery curves after BTI with
+  balance can be well improved by the proposed                                                                                          different stress (a) voltage and (b) time.
+  methodology.                                            Illustration of the history effect of BTI. VG at (a) stress and (b) recovery.
+    0.20                         0.360
+                                   0.36
+                             (a) 0.355                                           Dynamic Voltage Sacling (DVS)                 pFETs                                           pFETs
+
+
+
+
+                                                                                        Frequency (GHz) VDD (V)
+                   Type A        0.350 (b)          1.6V              1.2
+         Vg                      0.345                                            Higher VDD                                   NBTI                                            NBTI
+                                 0.340
+                                   0.34 Solid: w/o recovery
+           0                     0.335                                                                Lower VDD
+    0.16 Vg        Type B                                             1.0
+
+
+                                                                                                                                                                                                                              µΔVthµ (mV)
+                                 0.330 Hollow: w/ recovery
+
+
+                                                                                                                                                                                                                                                                                                         µΔVthµ (mV)
+                   0                                                                                              9.7
+                                         Tage
+                                                ΔVth(V)
+                                                                          1.4V
+ ΔVth (V)
+                                                     0.15       1.6V                                                                                         w/o aging
+       0.12                       Type A                                                                          9.6                                        effect
+                                                                                1.2V
+                                                     0.10                                                                    w/ aging
+                 Type B                                                                                           9.5
+                                                                                                                             effect
+       0.08                                                                1.4V                                   8.2
+                                                     0.05
+                 Degradation results
+                                                                                                                             Undershoot
+                                                                                                                                                                                                                                        VGstr-Vth=-1.3V                                                                    VGstr-Vth=-1.3V
+                                                            1.2V                                                              Undershot
+                 @3years                                                                                          8.1         observed                                                                                                  T=85 C
+                                                                                                                                                                                                                                              o
+                                                                                                                                                                                                                                                      (a)                                                                  T=85 C
+                                                                                                                                                                                                                                                                                                                                 o
+                                                                                                                                                                                                                                                                                                                                       (b)
+       0.04                                          0.00
+          103 104 105 106 107                           10-1 101 103 105 107 109
+                                                                    0                   1                 1000                                                                                                                              0.1               1                                                          0.1       1
+            Frequency (Hz)                                    Frequency (Hz)        Time (s)                                                                                                                                                        SA (μm)                                                                       SPM (μm)
+     Fig. 12. The RelXpert simulation results of AC NBTI Fig. 13. The simulated frequency of RO circuit with                                                                                                                          Fig. 14. Examples of measured layout dependent aging
+     (a) under type A/B signals and (b) with/without DVS from 1.2V to 1.0V. Undershoot of frequency                                                                                                                                   (LDA) effects: the dependences of NBTI degradation on
+     recovery effect, showing clear/weak frequency can be observed when VDD switching, and clear                                                                                                                                      (a) SA in pFETs of length of diffusion effect (LOD), and
+     dependence under different VDD.                     history effect can be observed by the end of stress.                                                                                                                         (b) SPM in pFETs of metal boudary effect (MBE).
+           Conventional                “New”            LDE only(time-zero)          LDE+LIA(EOL)                                                                                                                                1                                                                            1
+                                                                                (a)                                                                    LDE+LDA(EOL)                                                         10                                    (a) LIA                             10                                     (b) LDA
+                  As-fabricated
+                                                                                                                                                 (c)
+
+
+
+
+                                                                                                                                                                                                           EOL power (mW)
+                   (time-zero)                       Time-dependent                                                                                                                                                                                         Area inc.                                                                     Area inc.
+                                                                                                                                                                                                                                 0                                                                            0
+
+
+
+
+                                                                                                                                Delay (ps)
+                                                                                                                                                 11.5%                                                                      10                                                                        10
+              Layout dependent                                                                                                               6
+                                                                                  0                      6              12
+                                Static             Layout-dependent                    ΔDelay (%)                                                                                                                           10
+                                                                                                                                                                                                                              -1
+                                                                                                                                                                                                                                                                                                      10
+                                                                                                                                                                                                                                                                                                            -1
+            Parasitics                                                          (b)
+                                 LDE                 Aging (LDA)
+                                                                                                                                                                                                                              -2                                                                            -2
+                                                                                                                                                                                                                            10              Optimal                                                   10               Optimal layout
+           End-of-life PPA                                                                                                                                                                                                                  layout
+     (Performance/Power/Area)                      Time-dependent LDE            -70               0                70        140                      L54                     L207                                                           5         6                7                           8                        5       6         7      8
+                                                                                       ΔPower (%)                                                        Layout                                                                               EOL delay (ps)                                                                   EOL delay (ps)
+   Fig. 15. The newly-found time-dependent layout Fig. 16. The distributions of (a) Δ(delay) and (b)                                                                                                                        Fig. 17. The power and delay Pareto curves of inverter with
+   dependency of device aging adds to assess the circuit Δ(power) considering EOL layout independent aging                                                                                                                  varying layout areas considering (a) LDE on time-zero device
+   end-of-life (EOL) PPA, in addition to conventional effects (LIA) and EOL LDA effects (normalized to time-                                                                                                                performance and EOL layout independent aging (LIA), (b) LDE
+   layout dependency of parasitics and static LDE. The zero inverter with LDE only). (c) Delay of two typical                                                                                                               time-zero device performance and EOL layout dependent aging
+   performance/power/area (PPA) of circuits are studied in layouts of inverter considering LDE only (time-zero),                                                                                                            (LDA). Constained to power<0.1mW and delay<7ps, the area of
+   this framework.                                         LDE+LIA (EOL), and LDE+LDA (EOL), respectively.                                                                                                                  the optimal layout will be under-estimated by 38% with LIA.
+                       As fabricated   After three years                                                                                                                                          1.2                                                                                          1.2
+     120                                      Vdd=0.8V
+                                                                                                                                                                                                      Curves: different percentiles                                                                  Curves: different percentiles
+                          Vdd=0.8V 250
+                        VDD=0.8V           VDD=0.8V                                                                                                                                                                  Solid: w/o RTN
+                        T=75 °C °C         T=75 °C °C
+                                              T=75                                                                                                                                                1.0                                                                                          1.0
+                          T=75                                                                                                                                                                                       Hollow: w/ RTN                                                                                                          99%
+
+            90
+
+
+
+
+                                                                                                                                                                            Failure Probability
+                                                 200                                                                                                                                              0.8                                                                                          0.8
+
+
+
+
+                                                                                                                                                                                                                                                                         Failure Probability
+                                                                                                                                                                                                                                                    99%
+                                                                                                                                                                                                  0.6                                                                                          0.6
+                                                 150                                                                                                                                                                                                                                                                                  90%
+
+ Count
+            60                                                                                                                                                                                                                                                                                                                90%
+                                                                                                                                                                                                                                                                                                                        50%
+                                                                                                                                                                                                  0.4                                             90%                                          0.4
+                                                 100                                                                                                                                                                                                                                                                                99%
+                                                                                                                                                                                                                                                                                                           50%
+                                                                                                                                                                                                  0.2                            50%                                                           0.2
+            30                                                                                                                                                                                                                                          (b)                                          (c)
+                                                   50                                                                                                                                                   100%
+                                                                                                                                                                                                  0.0                                                                                          0.0
+                                                                                                                                                                                                         w/o process variation                                                                         w/ process variation
+             0
+              0.0 0.1 0.2 0.3 0 0 10 20 30                                       40                                                                                                                     0.42 0.45 0.48 0.51 0.54 0.57                                                                0.42 0.45 0.48 0.51 0.54 0.57
+             RO frequency shift (f/f0)                                                                                                                                                                                               VCS (V)                                                                              VCS (V)
+                                       RO jitter (ps)
+   Fig. 18. The simulated (a) RO frequency shift and (b) jitter                        Fig. 19. (a) Illustration of the transient read failure probability of SRAM with the impacts of RTN: ideal and practical
+   with the impacts of the statistical BTI and process variation                       cases are compared. (b)&(c) Comparisons of the simulated failure probabilities of SRAM cells with the impacts of
+   when as fabricated and after three years’s aging.                                   statistical RTN: (b) without (c) with the impacts of process variation considered.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:32 UTC from IEEE Xplore. Restrictions apply.
+IEDM17-301                                                                       12.4.4
+

@@ -1,0 +1,528 @@
+    Characterization of Self-heating Leads to Universal
+      Scaling of HCI Degradation of Multi-Fin SOI
+                         FinFETs
+                 Hai Jiang1,2+, SangHoon Shin1, Xiaoyan Liu2, Xing Zhang2, and Muhammad Ashraful Alam1*
+                                    1
+                                      Department of Electrical and Computer Engineering, Purdue University,
+                                                           West Lafayette, IN 47907, USA
+                                  2
+                                    Institute of Microelectronics, Peking University, Beijing 100871, P.R. China
+                                  Phone: +1-765-494-5988, E-mail: +jiang431@purdue.edu, *alam@purdue.edu
+
+
+
+  Abstract—SOI FinFETs and other Gate-all-around (GAA)
+  transistors topologies have excellent 3-D electrostatic control
+  and therefore, have been suggested as potential technology
+  options for sub-14 nm technology nodes. Unfortunately, the
+  narrow gate geometry and reduced gate pitch suppress heat
+  dissipation and increase thermal cross-talk, leading to severe
+  self-heating of these transistors. Self-heating degrades
+  performance and makes the classical reliability theories based
+  on ~         irrelevant. In this paper, first, we propose a physics-
+  based thermal circuit compact model for multi-fin SOI FinFETs
+  to characterize self-heating and validate the results by AC
+  conductance method. Next, we analyze HCI degradation varying
+  with the number of fin (         ), chuck temperature (       ) and
+  AC frequency ( ). The results show that HCI degradation                            Figure 1. The evolution of surround gate technology and schematics of
+  dependent variables (         ,     , ) can be correlated to the                   bulk FinFET, UTB, SOI FinFET and III-V GAA-FET.
+  lattice temperature (        = (       ,      , ) ) and obey the
+  universal degradation curve ( ∆ ( ) = ( ( ) × ) ). Si-O
+  bond-dispersion model explains the universal curve; therefore,                   integrated circuit. The circuit speed may reduce due to SH-
+  the model can be used for a long term reliability projection with                induced reduction in the drain current [5], while reliability
+  arbitrary combination         ,      , , etc.                                    may degrade [6-8] due to temperature-enhanced hot carrier
+                                                                                   injection (HCI) [9], bias temperature instability (BTI) [10, 11],
+  Index Terms—Self-heating, Hot carrier injection, Thermal                         time-dependent dielectric breakdown (TDDB) [12],
+  circuit model, universal degradation, Gate-all-around                            electromigration (EM) [13], electrostatic discharge (ESD) [14]
+  transistors                                                                      and so on. Among these, here we will focus on the physics of
+                                                                                   SH-induced hot carrier degradation and methodologies for
+                             I.     INTRODUCTION                                   lifetime projection. Our approach is general; therefore, the
+      The continued scaling of modern MOSFETs has increased                        developed methodologies should apply to other degradation
+  both packing density and the speed of ICs. However, the                          modes as well.
+  reduction of channel length below a critical dimension has led                       Despite the significant reduction in the supply voltage,
+  to a commensurate increase in the short channel effects                          HCI degradation remains an important reliability issue even
+  (SCEs), such as drain-induced barrier lowering (DIBL) [1].                       for the 16-nm technology node [7]. The degradation has been
+  The evolution of surround gate transistors (FinFET/ETSOI to                      correlated to the injection of field-heated channel electrons
+  SOI FinFET to GAA-FET, Fig.1) promise increasingly                               into the gate dielectric. These energetic electrons break
+  effective gate control for the state-of-the-art CMOS                             chemical bonds (Si-H, Si-O etc.) and create defects [15],
+  technologies[2].      Unfortunately,     the     short    channel                thereby degrading the on-current and noise performance of
+  controllability is obtained at the expense of increasing process                 transistors. For long channel planar MOSFETs, the maximum
+  complexity and channel self-heating ( ) exacerbated by                           HCI degradation occurs at         ~ /2, because the voltage
+  narrow gate geometry and reduced gate pitch that prevent                         combination maximizes hot carrier injection. Indeed, the
+  effective heat dissipation [3]. Thus, the channel temperature                    classical hot carrier theories (i) assume a constant power law
+  becomes significantly higher compared with the                                   exponent       for threshold voltage degradation ( ∆         =
+  substrate/chuck temperature (       )[4]. Significant self-heating                 (     ) ) [16], (ii) use the voltage-dependent substrate
+  (SH) will affect both the performance and the reliability of an                  current ( ) as a ‘thermometer’ for field-dependent heating of
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+ 978-1-4673-9137-5/16/$31.00 ©2016 IEEE                                                                                                                   2A-3-1
+  the channel electrons so as to characterize the voltage-
+  acceleration for HCI degradation, and finally (iii) vary the
+  substrate/chuck temperature (           ) for a given biasing
+  configuration to measure of temperature accelerated HCI
+  degradation. Unfortunately, these techniques do not apply to
+  ultra-short channel transistors as follows.
+       For short channel surround gate transistors, the maximum
+  degradation occurs at      ~     [17], where trapping of hot
+  electron and kinetic dissociation of Si-O bonds by hot
+  electrons dictate HCI degradation [18]. Meanwhile,         ~
+  bias condition presents severe self-heating of the channel,
+  which in turn further increases the HCI degradation of short                                         10-3                                                          VDS=1.5V
+                                                                                                                 Line: Experiment
+  channel transistors with activation energy                >0 .                                                 Scatter: Simulation
+                                                                                                            -5
+  Unfortunately, the self-heating depends sensitively on channel                                       10
+                                                                                                                                                                     VDS=0.05V
+  geometry and the operating conditions, making the classical                                                     (b)
+                                                                                                            -7                                0              Channel
+  theories that rely on the presumption ~            irrelevant. If                                    10
+
+
+                                                                                                                                Energy (eV)
+                                                                                                                                                   Source
+                                                                                             IDS (A)
+                                                                                                                                                                            Drain
+                                                                                                                                                        Ext.         Ext.
+  so, we can no longer determine the voltage and temperature                                                                                  -1
+  acceleration using the methodologies we are familiar with,                                           10-9                                                                  EC
+  which in turn compromises our ability to predict device                                                                                     -2
+                                                                                                                                                   VGS=VDS=1.5V              EV
+  lifetime ( , , ).                                                                               10-11
+                                                                                                                                              0.0      0.1     0.2     0.3        0.4
+      We anticipate that the failure of the classical theories will                                     -13                                            position (μm)
+                                                                                                  10
+  be most apparent for Gate-all-around transistors topologies,                                                     0.0    0.3             0.6 0.9               1.2          1.5
+  such as III-V GAA-FET and Si SOI FinFET. A close                                                                                         VGS (V)
+  examination of these devices, especially for HCI-degradation
+  (where carrier temperature ≫ ≫                 ), would help us
+  develop a new class of self-heating ( , )-aware reliability
+  models for sub-10nm technologies. Towards this goal, in this
+  paper, we will explore the number of fin (          ), frequency
+  ( ), and temperature ( ,              ) dependencies of HCI
+  degradation of Si SOI FinFET. We will find that despite the
+  complex interdependence among these variables, a universal
+  scaling theory describes the data and allows lifetime
+  prediction even when             . Specifically, we will
+       • Develop a physics-based compact model describing
+           self-heating in multi-fin SOI FinFET;
+       • Analyze HCI degradation of various transistor
+                                                                                     Figure 2. (a) A schematic image of a multiple-fin SOI FinFET. (b) The
+           parameters and stress conditions;                                         experimental and simulated transfer characteristics of SOI FinFET
+       • Find the distinct universality for HCI degradation                          (Lg=90nm) with self-heating and the band diagram at VGS=VDS=1.5V
+           accounting for self-heating temperature              =                    shown in the insert (b). (c) Simulated lattice heat flux distribution in
+             (     ,     , ) that enables a long term reliability                    Silicon. The heat dissipates through source, drain, gate and BOX.
+           projection with arbitrary combination of these
+           variables; and finally                                                  °C and capped with 100-nm-thick poly-Si. Finally, device
+       • Interpret the universal curve by a bond-dispersion                        fabrication was completed with a conventional single-level
+           model;                                                                  metal (Al-Si) back-end-of-line (BEOL) process. The fixed
+  to conclude that the self-heating (local) is dependent on the                    gate length ( = 90 ) with 58-nm fin height (           ) and
+  geometry parameters of SOI FinFET (          ), the measurement
+                                                                                   20-nm fin width (       ) are used with varying number of fin
+  frequency ( ) and the substrate/chuck temperature (            ),
+                                                                                   (      = 6, 10, 50 ). The doping concentration in the Si-fin
+  which should be accounted for accurate lifetime projection.
+                                                                                   is 2 × 10 /      .
+                                                                                   Device simulation
+                      II.    SELF-HEATING MODELING                                     The Sentaurus-based TCAD simulator is used to solve the
+   Device configuration                                                            three-dimensional (3D) electrostatic potential and lattice
+                                                                                   temperature. 3D hydrodynamic transport models with lattice
+     The n-channel multiple-fin SOI FinFETs used in this study
+                                                                                   temperature equation are realized. Quantum confinement
+  were fabricated on (100) SOI wafers with 150-nm-thick buried
+                                                                                   effect is taken into consideration through density gradient
+  oxide (BOX) described in [19]. For the structures (Fig. 2a), a
+                                                                                   quantum correlations. To capture the heat flux through various
+  2-nm gate dielectric of SiO2 was grown by in situ steam
+                                                                                   interconnect lines and interlayer dielectric (ILD) regions [20],
+  oxidation at 975 °C. A 7-nm-thick TiSiN gate layer was                           SOI FinFET with single-level BEOL definition is adopted.
+  deposited by low-pressure chemical vapor deposition at 600
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                        2A-3-2
+  The heat generation is calculated by energy balance equations         respectively; and               are thermal resistances of source and
+  from the hydrodynamic model.                                          drain, respectively;           is the thermal resistance of gate oxide
+       Regarding the parameterization of the thermal model, we and gate;                   is the thermal resistance of BOX. This network
+  recall that the thermal conductivity ( ) of thin films                of  thermal     resistances      is excited by the thermal power
+  (nanowires) decreases with film thickness (nanowire diameter)         subject   to  the  boundary      condition of the channel temperature
+  due to surface phonon scattering[4]. Accordingly, we have                 and    reference      temperature        . To calculate the overall
+  reduced to account for this thickness dependence implicitly, thermal performance of                           SOI FinFETs and the account
+  and the parameters are calibrated to reproduce the for Fin-to-Fin thermal cross-talk, we use the single-Fin SOI
+  experimental data. Note that a single set of parameters explain FinFET compact model to represent each Fin of the
+  all the measurements involving the different number of fins, transistors. Now,                     represents the total thermal resistance of
+  fin widths, etc.; therefore, the model is predictive. Specifically,       _ ,       _ ,       ,     and        , which is equal to ( _
+  for this technology, we find that the ~23.5                   for the    )//       //( _              ). is the coupled thermal resistance
+  surround-gate Silicon channel and ~62                             for between fins through the gate. is the thermal power per fin,
+  (wider and more heavily-doped) Silicon source/drain which is equal to /                                   . Obviously, the compact model
+  (cf.        ~148                 )[21]. Similarly, the thermal simplifies the complex heat dissipation pathways of a SOI
+  conductivities of the SiO2 gate dielectric and the BOX were FinFET, and yet we find that the model captures the essential
+  taken to be 0.4                 and1.1               , respectively, physics of the self-heating problem.
+  compared to the bulk value of 1.4                       [22]. These
+  modified parameters define the compact model to be discussed                       150
+  below. The self-consistent electro-thermal simulation allows                                                  Average ΔTL in device
+  us to get the energy band diagrams, currents, lattice heat flux,                   120
+  and increase in the channel temperature.
+
+                                                                                            ΔTL (°C)
+                                                                                       90
+       Fig. 2b shows the transfer characteristics of the transistor
+  associated with the 1D band diagram. The good agreement
+  between the simulation data (scatter) and the experiment data                        60
+  (line) validates this simulation method. The maximum energy
+  drop occurs near the edge of channel and drain extension (Fig.                       30                       PF=0.1mW
+  2b insert). The simulated lattice heat flux distribution in
+  silicon material is illustrated in Fig. 2c. In this geometry, most                     0
+  of the heat are dissipated through drain contact.                                             0      10      20     30     40       50
+                                                                                                         Fin Number (NFIN)
+  Self-heating obtained by equivalent circuit modeling
+                                                                          Figure 4. Simulated temperature rise (∆TL) based on the model shown in
+       The single-Fin SOI FinFET information presented in the             Fig.3 along with each number of fin and average ∆TL in SOI FinFETs.
+  previous subsection and               extracted from the AC             The average ∆TL trends to saturation with the number of fin increasing.
+  conductance method [23] are used to construct a physics-
+  based compact model [24, 25], necessary to develop the                               30
+  thermal equivalent circuit for            ≫ 1 (see Fig.3). Each                           III-V Nanowire[28]:
+  channel is self-heated through generated heating, followed by
+
+
+
+
+                                                                                            Temp. Rise (a.u.)
+                                                                                            VDS=1.0V                  SOI-FinFET:
+  heat dissipation through the source/drain/gate contacts and
+  BOX. The equivalent thermal circuits for single-Fin are                              20   V GS  =0.5V               VDS=VGS=1.5V
+  demonstrated in the top part of Fig. 3.            _ and       _ are                                                Red line: model
+  thermal resistances of the source and drain extensions,
+                                                                                       10
+                                                                                                                           IBM Nested SOI-FinFET[29]:
+                                                                                                                           OFF state: VDD=1.4V
+
+                                                                                                                0
+                                                                                                                     0  10    20   30    40   50
+                                                                                                                    Number of Nanowire/Fin/Finger
+                                                                                     Figure 5. Temperature rise caused by self-heating vs. number of
+                                                                                     Fin/Nanowire/Finger in multi-fin SOI FinFETs, III-V GAA-FET and
+                                                                                     Nested SOI-FinFETs at off-state. The temperature caused by self-heating
+                                                                                     effect trends to saturation with number of nanowire/fin/finger increasing
+                                                                                     in these devices.
+
+
+                                                                                      Based on the multiple-Fin SOI FinFET thermal compact
+   Figure 3. Equivalent thermal circuit for single-Fin SOI FinFET (top) and        model, Δ for each fin and the average Δ in the devices
+         SOI FinFET (bottom). Each thermal resistance represents one of            with different   are illustrated in Fig. 4. The thermal power
+   heat dissipation paths in multiple-Fin SOI FinFETs.                             in each fin is around 0.1 mW (obtained from TCAD
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          2A-3-3
+  simulation, see above). The maximum Δ is observed in the
+                                                                                                       (a) Expt.                                                 (b) Expt.
+  center fin of the multiple fin arrays. Δ appears to reach the                                                                 Scaled curve                                    Scaled curve
+                                                                                                      Tsub=25 °C                                                NFIN=6
+  maximum value when the number of fin is around 20.
+
+                                                                                    ΔVth (mV)
+  Therefore, the average Δ in the devices with the different                                 102
+  number of fin saturates with the number of fin increasing
+  beyond        ~20. While the exact number depends on the fin
+  pitch and transistor geometry, it is important to note that the                                             NFIN=6,                                              Tsub=25,
+                                                                                             101
+  temperature does not saturate for typical          ~2 − 4 per                                               10,50                                                55,85 °C
+  transistor [26].
+                                                                                                       (c) Expt.                Scaled curve                     (d) Expt.      Scaled curve
+      To validate the theory, we can experimentally determine                                         NFIN=10                                                   NFIN=50
+
+
+
+                                                                                     ΔVth (mV)
+  the average temperature rise (red circle) as a function of                                    102
+        by AC conductance method [27], see Fig. 5. A
+  comparison between the results of the compact thermal model
+  (red line, the average temperature in the device) and                                                    Tsub=25,                                               Tsub=25,
+  experiment data indicates a close match. We compared                                          101
+                                                                                                           55,85 °C                                               55,85 °C
+  average temperature because our experimental method (AC                                                                        1        2     3       4                    1  2  3   4
+                                                                                                   101 102 10310 10 10 10                                       101 102 10310 10 10 10
+  conductance approach) cannot resolve fin-specific
+  temperature, but rather measure the average temperature of the                                                                              stress time (s)
+  device.
+                                                                                    Figure 6. (Left sub-figure of (a)~(d)), Time evolution of ∆Vth depending on
+      Besides, we benchmarked the temperature rise varying                          (a) NFIN (6, 10, 50) at Tsub=25°C, and Tsub at (b) NFIN=6, (c) NFIN=10, (d)
+  with the number of nanowire/finger in III-V GAA-FET [28]                          NFIN=50 under VGS=VDS=2.5V.         (Right side of (a)~(d)) Laterally scaled
+                                                                                    curves of their left hand of figures in the log-log plot to get universal
+  under      = 1.0 ,        = 0.5 condition and IBM Nested                          degradation curves.
+  SOI-FinFET under off-state condition (        = 1.4 ) [29]. As
+  expected, the GAA-topology transistors have similar trends
+  for temperature rise caused by self-heating, demonstrating the                           (a) Classical                                                                             2.5V
+                                                                                                                                VStress =  (b)
+  importance of self-heating and the ability of the analytical                           ∆Vth                                   VGS=VDS
+  mode to capture the trends quantitatively. Therefore, the                                                                     (Low Freq)                                            0V
+  parameters affecting self-heating not only involve channel
+                                                                                                                                VStress =
+  materials (Si, III-V, Ge, and so on, through       , see Fig. 3),
+                                                                                                                                VGS=VDS
+  but also relate to the geometry of channel (number of fin, fin                                                                (High Freq)
+  width, and fin height) and substrate type (bulk or SOI).                                        Freq.
+                                                                                                  increase                      TL
+                                                                                                                                (Low Freq)
+              III.   UNIVERSALITY OF HCI DEGRADATION                                      Stress time                           (High Freq)
+
+  Measurement of hot carrier injection                                                                                 (c)SOI FinFET                        Scaled curve
+      An automated measure-stress-measure (MSM) setup                                                                   Expt.
+  measures HCI degradation at           =       = 2.5 for DC and                                               10
+                                                                                                                   2
+
+
+
+
+                                                                                                       ΔVth (mV)
+  AC stresses with various geometric parameters. From our
+  previous degradation data [9, 30], we extrapolate the data into
+  log stress time scale. Fig. 6 (left sub-figures in (a-d)) shows
+  HCI degradation varying with                at      = 25 ° and                                               101                                                     DC
+       at       = 6, 10, 50. We observe that the degradation                                                                NFIN=50                                    1KHz
+                                                                                                                                                                       100KHz
+  increases (implying        > 0 ) with increasing            and                                                           Tsub=25 °C
+                                                                                                                                                                       10MHz
+         due to higher           = (        ,      , ) in larger                                               10  0
+                                                                                                                            1             2         3       1      2      3   4
+        devices. In this context, it is important to remember that                                                     10            10        10 10 10 10 10
+  effective HCI activation ( ) depends on channel length and                                                                          stress time (s)
+  transistor type, therefore, increasing self-heating can in
+                                                                                    Figure 7. (a) The schematic of the time evolution of ∆Vth depending on
+  principle, increase or decrease HCI degradation. For longer                       different AC frequency in a classical device with long channel planar
+  channel transistors, the negative temperature coefficient of                      structure. (b) Schematic of ∆TL in low and high AC frequency. (c) Time
+  impact ionization rendered        < 0, so that HCI degradation                    evolution of ∆Vth depending on AC frequency (left) and theirs universal
+  decreased with temperature[31]. For the shorter channel                           curves (right).
+  surround gate transistors, the experiments show that          >
+  0 [32], associated with the positive activation necessary to                         To further investigate this hypothesis, AC HCI
+  dissociate Si-O bonds. For these transistors, self-heating                       measurement is explored in Fig. 7. In the conventional device
+  degrades performance. These results lead to the hypothesis                       with long channel planar structure, AC HCI degradation
+  that self-heating activates bond dissociation at a rate faster                   increases with increasing frequency because AC HCI is
+  than the classical theory.                                                       correlated to pulse transitions, where    =    /2 condition is
+                                                                                   satisfied (see Fig. 7a) [33]. Remarkably and in sharp contrast,
+                                                                                   HCI degradation in SOI FinFET decreases with increasing
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                           2A-3-4
+  frequency, as shown in Fig. 7c. The reason is that although the                            ( ), and the relationship between and these variables is
+  average     ∝ ∝        is the same for all frequencies,                                    demonstrated in Fig. 9a. The relationship between 1⁄ with
+  increases at lower frequencies, see Fig. 7b. HCI degradation                               variables (     ,       , ) has the same shape as that of
+  depends exponentially on transient       , and therefore, is                               with       ,     , and . Note that for a specific degradation
+  dictated not by the average for stress period, but by         ;                            (∆ ), the transistors with higher       need smaller stress time
+  and thus the anomalous frequency dependence.                                               to reach, suggesting a smaller 1⁄ . Therefore, the relationship
+                                                                                             between these variables (          ,     , ) and ∆       can be
+                                                         NFIN=6                              bridged by     = (          ,     , ) using the modified model:
+                                                                          NFIN=50
+                       3 T sub=25,55,85°C                NFIN=10                              ∆ ~         (− ⁄( )) , but the power law exponent (n)
+                  10                                                      Tsub=25 °C         itself is now time-dependent. For example, the device with
+                                                         NFIN=50
+                                                                                                    = 10 under        = 85 ° has the similar degradation of
+
+
+     1/S (a.u.)
+                                                                                             the device with         = 50 under        = 25 ° , because they
+                  102                                                                        have very similar        , shown in Fig. 9b. Hence, the time
+                                                                                             evaluation of ∆      can be written as:
+                                                                          DC
+                                                                                             ∆      (                 ,        , )= ( (                 ,     , )× )                        (1)
+                             (a)                 (b)                      (c)
+                  10   1
+                                                                                             where ( ) is the universal degradation curve and
+                                                            -1    2   5   8
+                                                                                              (     ,     , ) is the variables dependent scaling factor.
+                       0          20 40 60        30 60 9010 10 10 10                        Also, this formula can be written as:
+                                   NFIN           Tsub(°C)     Freq. (Hz)
+                                                                                             ∆      ( )= ( ( )× )                                                                            (2)
+   Figure 8. Summary of acceleration factors for (a) different NFIN at a
+   specific Tsub, (b) different Tsub at a specific NFIN, (c) different AC                     ( ) is the lattice temperature ( ) dependent scaling factor,
+   frequency at NFIN=50 and Tsub=25 °C.                                                      and     = (        ,   , ) . Therefore, HCI degradation
+                                                                                             dependencies on these variables (           ,     ,   ) are
+                                                                                             characterized by a universal curve, shown in Fig. 10, which
+                                                                                             enables a long term reliability projection with arbitrary
+  Universality of self-heating induced hot carrier injection                                 combination of these variables.
+      When we account for self-heating during HCI degradation,
+  it is observed that the HCI degradation increase with                                                           10
+                                                                                                                          3
+
+  increasing        ,     and reducing AC frequency, suggesting
+  the possibility of universal scaling. Specifically, analogous to
+  the scaling theory of HCI degradation [18, 34], a new                                                                   2
+  phenomenological theory of self-heating ( , )-aware HCI                                                         10
+
+                                                                                                        ΔVth (a.u.)
+  degradation can be developed as follows: individual
+  degradation curves, shown in Fig. 6a~d(left) and Fig. 7c(left),                                                                                 NFIN=50 diff. freq. scaled
+  for different       (fixed       ), different       (fixed      )                                                       1                       NFIN=6 diff. Tsub scaled
+                                                                                                                  10
+  and different AC (fixed          ,      ) can be scaled in a log-                                                                               NFIN=10 diff. Tsub scaled
+  log plot to form the universal curve shown in Fig. 6a~d(right)                                                                                  NFIN=50 diff. Tsub scaled
+  and Fig. 7c(right) to obtain the scaling factors                                                                                                Si-O bond-dispersion model
+  (1⁄ ~        /          at fixed ∆ ) in Fig. 8. The scaling                                                     100              1        2      3     4     5     6        7        8
+                                                                                                                              10       10        10 10 10 10             10       10
+  factors used to construct the universal curves are proportional
+                                                                                                                                                stress time (a.u.)
+  to the degradation rate for various device structures (         )
+  and stress conditions (         , different AC ). All these                                    Figure 10. The universal curve of SOI FinFET in different NFIN under
+  variables (      ,     , ) are correlated in lattice temperature                               different Tsub, DC and AC frequency stress conditions. The line is
+                                                                                                 simulated by Si-O bond-dispersion model.
+
+                   TL (a)                                     80
+                                                                    (b)
+                      ∆Vth~Ae-Ea/kTL×tn
+                                                              60
+                                                                                                               IV.             THEORY OF UNIVERSAL DEGRADATION
+                                                                                                 A bond-dispersion model has previously been used to
+                                                                                             explain the universal degradation in high voltage drain
+                                   Tsub                NFIN   40          Similar TL, ΔVth
+                                                                                             extended transistors [35]. We find the same model,
+                                                              20
+                                                                                             appropriately modified and reinterpreted, can explain the time
+                                    TL                                                       evolution of universal degradation curve ( ) and its
+                           NFIN           Freq
+                                                                                             continuously saturating power-law exponents of HCI
+                                                               0
+                                                                                             degradation of self-heated surround-gate transistors with    >
+                                                                0     25 50 75 100
+                            Tsub, NFIN, Freq                            Tsub (°C)            0, as follows.
+                                                                                                 From our previous work [30], we find that there is no
+   Figure 9. (a) Schematic of the relationship between TL and stress
+   conditions (Tsub,NFIN,AC frequency). (b) The equivalent relationship                      obvious recovery of HCI degradation during the recovery
+   between NFIN and Tsub in the same HCI degradation due to the same TL.                     phase. We may, therefore, write a first order kinetic equation
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                           2A-3-5
+  to describe the forward bond dissociation of ≡Si-O bond [36],                    We also acknowledge the resources provided by Birck
+  without invoking the recovery term. The corresponding rate                       Nanotechnology Center at Purdue and financial support from
+  equation is given by                                                             NSF NEEDS Center that made this work possible.
+       ( )
+             = ( )(                 −            ( ))                      (3)
+  where      is the initial number of ≡ Si-O bonds,       is the                                                 REFERENCES
+  number of broken bonds and               is the forward bond
+  dissociation rate determined by lattice temperature ( ). The                     [1]  T. Yuan, D. A. Buchanan, C. Wei, D. J. Frank, K. E. Ismail, L. Shih-
+  differential rate equation is solved to obtain                                        Hsien, et al., "CMOS scaling into the nanometer regime," Proceedings
+                                                                                        of the IEEE, vol. 85, pp. 486-504, 1997.
+      ( )=                          (        )
+                      (1 −                       )                         (4)     [2] V. Subramanian, "Multiple Gate Field-Effect Transistors for Future
+                                                                                        CMOS Technologies," Iete Technical Review, vol. 27, pp. 446-454,
+  The energy dependence of precursor density and reaction rate                          Nov-Dec 2010.
+  is assumed to be similar to that used in bond-dispersion model                   [3] C. Prasad, L. Jiang, D. Singh, M. Agostinelli, C. Auth, P. Bai, et al.,
+                                                                                        "Self-heat Reliability Considerations on Intel's 22nm Tri-Gate
+  [37]:
+                                                                                        Technology," 2013 Ieee International Reliability Physics Symposium
+                        (               )/                                              (Irps), 2013.
+    ( )=                    (           )/ )     , for | −         |<      (5)     [4] E. Pop, S. Sinha, and K. E. Goodson, "Heat generation and transport in
+                  (
+                                                                                        nanometer-scale transistors," Proceedings of the Ieee, vol. 94, pp.
+    ( ,      )=                 ⁄                                                       1587-1601, Aug 2006.
+                                                                           (6)
+                                                                                   [5] L. T. Su, J. E. Chung, D. A. Antoniadis, K. E. Goodson, and M. I. Flik,
+       ( ,    )=                             ( )(1 −         ( ,   )
+                                                                       )   (7)          "MEASUREMENT AND MODELING OF SELF-HEATING IN SOI
+                                                                                        NMOSFETS," Ieee Transactions on Electron Devices, vol. 41, pp. 69-
+                                                                                        75, Jan 1994.
+  When equations (5)-(7) are solved numerically (with =                            [6] C. Chang, S. Liu, B. Lin, C. Chiu, Y.-H. Lee, and K. Wu, "Thermal
+  0.12       and      = 2.25 ), the resulting degradation                               behavior of self-heating effect in FinFET devices acting on back-end
+  characteristics reproduces the time evolution of the universal                        interconnects," in Reliability Physics Symposium (IRPS), 2015 IEEE
+  degradation over several orders of magnitude in time, as                              International, 2015, pp. 2F. 6.1-2F. 6.5.
+  demonstrated in Fig. 10 (line). Therefore, the bond-dispersion                   [7] S. E. Liu, J. S. Wang, Y. R. Lu, D. S. Huang, C. F. Huang, W. H.
+                                                                                        Hsieh, et al., "Self-Heating Effect in FinFETs and Its Impact on
+  model successfully explains the kinetics of ≡ Si-O bonds                              Devices Reliability Characterization," 2014 Ieee International
+  breaking and the continuously saturating time exponents of                            Reliability Physics Symposium, 2014 2014.
+  self-heating induced degradation. The theory suggests that the                   [8] S. Mittl and F. Guarin, "Self-heating and its implications on hot carrier
+  lateral shift necessary to create the universal curve is                              reliability evaluations," in Reliability Physics Symposium (IRPS), 2015
+  correlated to the degree of self-heating of the transistors, and                      IEEE International, 2015, pp. 4A. 4.1-4A. 4.6.
+                                                                                   [9] H. Jiang, X. Liu, N. Xu, Y. He, G. Du, and X. Zhang, "Investigation of
+  once this device specific variable is accounted for, the physics                      Self-Heating Effect on Hot Carrier Degradation in Multiple-Fin SOI
+  of HCI degradation is not different from that of traditional                          FinFETs," Ieee Electron Device Letters, vol. 36, pp. 1258-1260, Dec
+  long channel transistors.                                                             2015.
+                                                                                   [10] H. Jiang, K. Wei, J. Wang, B. Chen, N. Xu, Y. He, et al., "Local
+                                                                                        heating effect on negative bias temperature instability in multiple-fin
+                                                                                        SOI FinFETs," in Silicon Nanoelectronics Workshop (SNW), 2014
+                                        V.           CONCLUSION                         IEEE, 2014, pp. 1-2.
+      In this paper, we have systematically analyzed self-heating                  [11] U. Monga, S. Khandelwal, J. Aghassi, J. Sedlmeir, and T. A. Fjeldly,
+                                                                                        "Assessment of NBTI in Presence of Self-Heating in High-k SOI
+  and its impacts on the HCI degradation with various structures                        FinFETs," Ieee Electron Device Letters, vol. 33, pp. 1532-1534, Nov
+  and stress conditions in multiple-fin SOI FinFETs. We                                 2012.
+  propose the thermal circuit compact model to characterize the                    [12] S. Shin, M. A. Wahab, M. Masuduzzaman, K. Maize, J. Gu, M. Si, et
+  self-heating in multiple-fin SOI FinFETs. HCI degradation                             al., "Direct Observation of Self-Heating in III-V Gate-All-Around
+  increases with increasing         ,     and reducing AC . We                          Nanowire MOSFETs," Ieee Transactions on Electron Devices, vol. 62,
+  find that self-heating can apparently enhance the HCI                                 pp. 3516-3523, Nov 2015.
+                                                                                   [13] R. Verma, S. Bhattacharya, and S. Mahapatra, "Theoretical Estimation
+  degradation due to self-heating activating bond dissociation at                       of Electromigration in Metallic Carbon Nanotubes Considering Self-
+  a rate faster than the classical theory. Further, the universality                    Heating Effect," Ieee Transactions on Electron Devices, vol. 59, pp.
+  of self-heating (local) impact on HCI degradation with                                2476-2482, Sep 2012.
+  dependent components (              , ) and uniform heating                      [14] S. Kolluri, K. Endo, E. Suzuki, K. Banerjee, and Ieee, "Modeling and
+  component (       ) is obtained. We explain the time kinetics of                      analysis of self-heating in FinFET devices for improved circuit and
+                                                                                        EOS/ESD performance," 2007 Ieee International Electron Devices
+  degradation based on bond-dispersion model and this model                             Meeting, Vols 1 and 2, pp. 177-180, 2007.
+  can be used for a long term reliability projection with an                       [15] M. Cho, P. Roussel, B. Kaczer, R. Degraeve, J. Franco, M. Aoulaiche,
+  arbitrary combination of these variables (          ,     , ) in                      et al., "Channel Hot Carrier Degradation Mechanism in Long/Short
+  short channel device with HCI        > 0.                                             Channel n-FinFETs," Ieee Transactions on Electron Devices, vol. 60,
+                                                                                        pp. 4002-4007, Dec 2013.
+                                                                                   [16] H. Kufluoglu, M. A. Alam, and ieee, "A geometrical unification of the
+                                                                                        theories of NBTI and HCI time-exponents and its implications for ultra-
+                                    ACKNOWLEDGMENT                                      scaled planar and surround-gate MOSFETs," Ieee International
+                                                                                        Electron Devices Meeting 2004, Technical Digest, pp. 113-116, 2004.
+     Hai Jiang gratefully acknowledges financial support from                      [17] E. Amat, T. Kauerauf, R. Degraeve, A. De Keersgieter, R. Rodriguez,
+  China Scholarship Council, and Dr. N. Xu, who was from                                M. Nafria, et al., "Channel Hot-Carrier Degradation in Short-Channel
+  U.C. Berkeley, for providing the samples for characterization.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          2A-3-6
+       Transistors With High-k/Metal Gate Stacks," Ieee Transactions on                 Reliability of Gate-all-around III-V MOSFETs," 2013 Ieee
+       Device and Materials Reliability, vol. 9, pp. 425-430, Sep 2009.                 International Electron Devices Meeting (Iedm), 2013.
+  [18] D. Varghese, M. A. Alam, B. Weir, and Ieee, "A Generalized, I(B)-           [29] S. O. Koswatta, N. Mavilla, M. Bajaj, J. Johnson, S. Gundapaneni, C.
+       independent, Physical HCI Lifetime Projection Methodology based on               Scott, et al., "Off-state self-heating, micro-hot-spots, and stress-induced
+       Universality of Hot-Carrier Degradation," 2010 International                     device considerations in," in 2015 IEEE International Electron Devices
+       Reliability Physics Symposium, pp. 1091-1094, 2010.                              Meeting (IEDM), Washington, DC, USA, 2015, pp. 539-542.
+  [19] N. Xu, X. Sun, W. Xiong, C. R. Cleavelin, T.-J. K. Liu, and Ieee,           [30] H. Jiang, L. Yin, Y. Li, N. Xu, K. Zhao, Y. He, et al., "Comprehensive
+       "MuGFET Carrier Mobility and Velocity: Impacts of Fin Aspect Ratio,              understanding of hot carrier degradation in multiple-fin SOI FinFETs,"
+       Orientation and Stress," 2010 International Electron Devices Meeting -           in Reliability Physics Symposium (IRPS), 2015 IEEE International,
+       Technical Digest, 2010.                                                          2015, pp. XT. 6.1-XT. 6.4.
+  [20] M. Shrivastava, M. Agrawal, S. Mahajan, H. Gossner, T. Schulz, D. K.        [31] P. Heremans, G. Vandenbosch, R. Bellens, G. Groeseneken, and H. E.
+       Sharma, et al., "Physical Insight Toward Heat Transport and an                   Maes, "TEMPERATURE-DEPENDENCE OF THE CHANNEL HOT-
+       Improved Electrothermal Modeling Framework for FinFET                            CARRIER DEGRADATION OF N-CHANNEL MOSFETS," Ieee
+       Architectures," Ieee Transactions on Electron Devices, vol. 59, pp.              Transactions on Electron Devices, vol. 37, pp. 980-993, Apr 1990.
+       1353-1363, May 2012.                                                        [32] E. Amat, T. Kauerauf, R. Degraeve, R. Rodriguez, M. Nafria, X.
+  [21] E. Pop, "Energy Dissipation and Transport in Nanoscale Devices,"                 Aymerich, et al., "Competing Degradation Mechanisms in Short-
+       Nano Research, vol. 3, pp. 147-169, Mar 2010.                                    Channel Transistors Under Channel Hot-Carrier Stress at Elevated
+  [22] S. M. Lee and D. G. Cahill, "Heat transport in thin dielectric films,"           Temperatures," Ieee Transactions on Device and Materials Reliability,
+       Journal of Applied Physics, vol. 81, pp. 2590-2595, Mar 15 1997.                 vol. 9, pp. 454-458, Sep 2009.
+  [23] W. Jin, W. D. Liu, S. K. H. Fung, P. C. H. Chan, and C. M. Hu, "SOI         [33] K. R. Mistry and B. Doyle, "AC VERSUS DC HOT-CARRIER
+       thermal impedance extraction methodology and its significance for                DEGRADATION IN N-CHANNEL MOSFETS," Ieee Transactions on
+       circuit simulation," Ieee Transactions on Electron Devices, vol. 48, pp.         Electron Devices, vol. 40, pp. 96-104, Jan 1993.
+       730-736, Apr 2001.                                                          [34] S. Shin, M. Wahab, W. Ahn, A. Ziabari, K. Maize, A. Shakouri, et al.,
+  [24] E. Pop, R. Dutton, K. Goodson, and I. Ieee, "Thermal analysis of ultra-          "Fundamental trade-off between Short-Channel Control and Hot
+       thin body device scaling," 2003 Ieee International Electron Devices              Carrier Degradation in an Extremely-thin Silicon-on-Insulator (ETSOI)
+       Meeting, Technical Digest, pp. 883-886, 2003.                                    Technology.", in 2015 IEEE International Electron Device Meeting
+  [25] B. Swahn and S. Hassoun, "Electro-thermal analysis of multi-fin                  (IEDM), Washington, DC, USA, 2015, pp. 543-546.
+       devices," Ieee Transactions on Very Large Scale Integration (Vlsi)          [35] D. Varghese, V. Reddy, S. Krishnan, and M. A. Alam, "OFF-state
+       Systems, vol. 16, pp. 816-829, Jul 2008.                                         degradation and correlated gate dielectric breakdown in high voltage
+  [26] S. W. Pae, H. C. Sagong, C. Liu, M. J. Jin, Y. H. Kim, S. J. Choo, et            drain extended transistors: A review," Microelectronics Reliability, vol.
+       al., "Considering Physical Mechanisms and Geometry Dependencies in               54, pp. 1477-1488, Aug 2014.
+       14nm FinFET Circuit Aging and Product Validations " in 2015 IEEE            [36] M. A. Alam and S. Mahapatra, "A comprehensive model of PMOS
+       International Electron Device Meeting (IEDM), Washington, DC,                    NBTI degradation," Microelectronics Reliability, vol. 45, pp. 71-81,
+       USA, 2015, pp. 557-560.                                                          Jan 2005.
+  [27] H. Jiang, N. Xu, B. Chen, L. Zeng, Y. He, G. Du, et al., "Experimental      [37] K. Hess, A. Haggag, W. McMahon, B. Fischer, K. G. Cheng, J. J. Lee,
+       investigation of self heating effect (SHE) in multiple-fin SOI FinFETs,"         et al., "Simulation of Si-SiO2 defect generation in CMOS chips: From
+       Semiconductor Science and Technology, vol. 29, pp.115021, Nov 2014.              atomistic structure to chip failure rates," International Electron Devices
+  [28] S. H. Shin, M. Masuduzzaman, J. J. Gu, M. A. Wahab, N. Conrad, M.                Meeting 2000, Technical Digest, pp. 93-96, 2000.
+       Si, et al., "Impact of Nanowire Variability on Performance and
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:41:47 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            2A-3-7
+

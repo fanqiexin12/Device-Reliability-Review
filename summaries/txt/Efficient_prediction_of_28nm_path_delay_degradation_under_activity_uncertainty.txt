@@ -1,0 +1,303 @@
+ Efficient Prediction of 28nm Path Delay Degradation under Activity Uncertainty
+     Devyani Patra1, Ankita Bansal1, Richard Rao2, Anu Ramamurthy2, Wencheng Li2, Eskinder Shimelis2, Yu Cao1
+                    1
+                        School of ECEE, Arizona State University, Tempe, AZ; 2Microsemi Cooperation, Camarillo, CA
+                                                      E-mail: devyani.patra@asu.edu
+
+  Abstract- Determining aging and End of Lifetime (EOL) for                                                70
+  VLSI circuits can be a slow and cumbersome process. A                                                              SPICE with PDK model
+
+
+
+
+                                                                                   Simulation Time (min)
+  simple extrapolation of aging results, under statistical                                                 60
+                                                                                                                     Proposed method
+  variations and other uncertainties, may cause large errors
+                                                                                                           50       (SyRA-X)
+  in EOL prediction and over-margining. This work provides
+  a fast and effective simulation solution to determine guard
+  band against aging in a design. In this paper, we present an
+                                                                                                           40
+  improved version of System Reliability Analyzer (SyRA),                                                  30
+  SyRA-X, to provide: (1) circuit aging calculation which is
+  reliable under various switching activities at each node, (2)                                            20
+  device, gate, and path level analysis of aging with dynamic
+  inputs, and (3) verification of SyRA-X with a minimum                                                    10
+  guard band to give prediction over 99% accuracy.                                                                       1minute with SyRA-X
+  Keywords-Aging, Circuit simulation, Bias temperature                                                     0
+  instability, VLSI reliability
+                                                                                                                50     100    150   200   250       300   350
+                             I. Introduction                                                                          Number of Gates
+      The efficiency and accuracy of path delay degradation are
+                                                                                                                         In                     Out
+                                                                                                                                          MUX
+  increasingly important as design size keeps scaling up and
+  delay margins become tighter [1]. If the design does not
+
+
+
+
+                                                                                   Delay Shift (a.u.)
+  account for aging within a realistic margin, it may not function                                         3            CLK
+  correctly for its designed lifetime. Yet such needs are not
+  sufficiently managed by existing PDK models. Fig. 1
+  illustrates the reliability analysis at 28nm high-K metal-gate
+  (HKMG) with SPICE, which is inefficient for large-scale                                                  2
+  digital design. As the scale and the complexity of VLSI design
+  increase, the time taken to calculate aging increases linearly.
+  Additionally, the physics of recovery in BTI is not well                                                                          Inverter
+  described by existing models in the PDK, causing a significant                                           1
+  overestimation of path delay degradation (ΔTd), as shown in
+  Fig. 1. In design practice, such erroneous aging prediction may                                                   PDK model        SyRA Tstress=3ns
+  lead to inappropriate optimization and tradeoffs among
+  performance, power and reliability.                                                                           1        2          3           4         5
+      To provide an effective simulation solution, our previous                                                              Trecovery (ns)
+  work, System Reliability Analyzer (SyRA), was implemented
+                                                                                   Fig. 1. Aging simulation at SPICE level is expensive, especially when
+  to integrate device aging models, standard gate library, large-                  design size increases (top). In addition, current PDK model at 28nm
+  scale static timing analysis and the management of switching                     does not capture the recovery effect (bottom).
+  activity (α), where α is defined as the average portion in a
+  clock cycle when a signal stays ‘on’ (Fig. 2) [2]. It consists of                    One of the shortcomings of SyRA is the estimation of α.
+  running the design benchmark to determine Į at each node,                        During realistic circuit operations, α is an application-
+  based on which ¨Vth of the gates are calculated. Using standard                  dependent variable and therefore, an empirical value,
+  cell library at two different VDD, the delay due to change in                    generated from specific design benchmarks, is neither accurate
+  VDD (¨VDD) is determined, which is used in Eq. 1 to generate                     nor efficient. Therefore, SyRA-X is developed as an
+  the overall shift in delay caused by aging.                                      improvement over SyRA. The aforementioned model proposes
+                                                                                   to use a fixed switching activity in ΔTd prediction, instead of a
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:54 UTC from IEEE Xplore. Restrictions apply.
+978-1-5090-6641-4/17/$31.00 ©2017 IEEE                                                                                                                        CR-5.1
+                                                                                                   3.3     PMOS NBTI (T=105oC)
+                                                                                                                                              Vgs=1.1V
+                                                                                                   3.0
+                                                                                                   2.7
+
+
+
+                                                                                    ΔVth (a.u.)
+                                                                                                   2.3
+                                                                                                                                              Vgs=1.0V
+                                                                                                   2.0
+                                                                                                   1.7
+                                                                                                                                              Vgs=0.9V
+                                                                                                   1.3
+                                                                                                   1.0                                    PDK model
+                                                                                                                                          SyRA calibration
+
+  Fig. 2. SyRA-X removes the estimation and propagation of switching                                       0      1      2      3   4     5    6      7     8
+  activities in SyRA, which requires empirical benchmarking of the                                                           Time (a.u.)
+  activity and logic analysis through the netlist.
+                                                                                               4.0         NMOS PBTI + HCI
+  dynamic α. This will reduce the runtime substantially without                                            Vgs=Vds=1.1V
+  compromising the aging results for the design. SyRA-X
+                                                                                               3.5
+  method is possible because of the co-existence of PBTI plus
+  HCI and NBTI in NMOS and PMOS, respectively, in this
+
+
+                                                                                     ΔVth (a.u.)
+  28nm HKMG technology, as explained in next section. This                                     3.0             125oC
+  paper is structured as: section II describes the inputs and                                                  105oC
+  computation used in SyRA-X method; the detailed description                                  2.5             85oC
+  and rationale behind this method is explained in section III;
+  Section IV presents the results and validation of using this                                 2.0
+  method for 28nm design; eventually section V concludes the
+  paper. The efficacy of SyRA-X is fully validated in a 28nm                                                                              PDK model
+                                                                                               1.5
+  design.                                                                                                                                 SyRA calibration
+                                                                                               1.0
+                        II. Aging models for SyRA-X                                                        0     1      2       3   4     5    6      7      8
+      SyRA-X flow begins with Static Timing Analysis (STA)                                                                   Time (a.u.)
+  which generates a fresh timing report without aging with timing                  Fig. 3. At the device level, SyRA calibrates static models with 28nm
+  information for all gates in the design. Unlike SyRA, where Į                    PDK, including NBTI (top) and PBTI and HCI (bottom). Additional
+  is calculated for each node, a value of Į=0.5 is assigned to all                 calibration is needed for dynamic aging models.
+  nodes for dynamic stress; node voltage is assigned in case of
+  static stress. The clock transition time is used to compute the
+  HCI contribution to aging. ¨Vth is calculated for the gates using                                                   T=105oC       T=26oC                5.0
+                                                                                          2.3
+  long term NBTI, PBTI and HCI models. Furthermore, the gate
+  delay shift ¨Td,VDD due to change in supply voltage VDD is
+  calculated either directly from the standard cell library                               2.0                                                             4.0
+  characterized at two closely spaced VDD values or using
+  SPICE simulation. Eventually, the shift in delay ¨Td,Vth caused
+
+                                                                                   Td (a.u.)
+                                                                                                                                                            ΔTd (a.u.)
+  by change in ¨Vth due to aging can be computed as                                       1.7                                                             3.0
+                        ௏஽஽        ο்೏ǡೇವವ
+      οܶௗǡ௏೟೓ ൌ െ ቀ           ቁቀ             ቁ οܸ௧௛                        (1)
+                        ௏೟೓         ο௏஽஽
+                                                                                          1.3
+                                                                                                                                                          2.0
+      Long term RD models are used to calculate ¨Vth [2]. For
+  complex gates, ¨Vth is calculated by considering the weightage
+  of switching gates and number of gates traversed from input to                          1.0
+                                                                                                                                                          1.0
+  output. Also, based on the Td,VDD Vs VDD graph, slope from a
+  relatively linear region should be chosen.                                                             0.8      0.9         1.0       1.1     1.2
+                                                                                                                             VDD (V)
+                                                                                   Fig. 4. At the gate level, the sensitivity analysis converts Td
+         III. Model Calibration and Simulation in SyRA-X
+                                                                                   dependence on VDD to Vth [3].
+     Fig. 2 presents the simulation flow with SyRA-X. The
+  cornerstones are device aging models, an aging-aware library
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:54 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           CR-5.2
+               1.6                                VDD=1.1V, T=105oC                                    0.6
+                                                            PDK                    α                   0.4
+               1.4
+                                                            Model
+                                                                                                       3.0
+
+
+
+
+                                                                                   Path Delay (a.u.)
+               1.2
+                                                                                                                 Random activity
+
+
+  ΔTd (a.u.)
+                                                   SyRA                                                          Average activity
+               0.9                                                                                     2.0
+                                                                                                                                              Path 1
+               0.7           PMOS                               NMOS
+                             NBTI                               PBTI                                   1.0
+               0.5                                                                                                                            Path 2
+               0.2                                  NMOS HCI                                           0.0
+
+                     0.0     0.2        0.4       0.6        0.8        1.0                                  0   1    2    3    4     5      6      7      8
+                           Switching Activity (α)                                                                         Time (a.u.)
+                                                                                   Fig. 6. For one switching node, an average Į is sufficient to predict
+                           NAND       VDD=1.1V, T=105oC                            long-term aging.
+                           NOR
+           2.0                                                                     essential factors for predicting gate delay shift in a VLSI
+                                                                                   design.
+                                                                                       On the other hand, the dynamic switching activity
+                                   PDK                                             complicates the calculation due to the mixture of stress and
+
+
+  ΔTd (a.u.)
+                                   Model                                           recovery [1-3]. If only NBTI exists, the impact of Į on Td is
+           1.5                                                                     monotonic, as observed in Fig. 5; but with contribution of
+                                                                                   PBTI, the effect of Į at the input node of each gate is more
+                                                                                   uniform and can be estimated for worst case in order to get an
+                                                                                   accurate prediction [2-3].
+                                   SyRA
+                                                                                       For gates like NAND and NOR, SyRA model with its
+           1.0                                                                     account for recovery, shows much less variation in ¨Td as
+                                                                                   compared to the existing PDK model. Even for complex gate
+                                                                                   like D-flip-flop, the decomposition of NBTI and PBTI as
+                     0.0     0.2       0.4        0.6        0.8       1.0         calculated with SyRA shows an averaging effect. However with
+                                                                                   both NBTI and PBTI occurring together at 28nm HKMG, their
+                           Switching Activity (α)                                  interaction leads to the peak degradation at Į~0.5 in various
+  Fig. 5. Examples of gate delay shift: D-FF (top), NAND and NOR                   circuits. The effect of Į becomes insignificant when this
+  (bottom). Due to the co-existence of NBTI and PBTI in 28nm HKMG,                 analysis is carried out for a number of timing path as shown in
+  the peak of ΔTd is around α=0.5.                                                 Fig 6. Note that for a specific node, we only need its long-term
+                                                                                   average of Į for aging analysis [2].
+  and the integration with static timing analyzer, while using a                       The aforementioned observation is the physical basis of
+  constant switching activity for critical path analysis. At the                   SyRA-X: we propose to apply Į=0.5 to input nodes of all gates,
+  device level, SyRA-X leverages static aging models provided                      without acquiring Į at numerous primary path inputs and then
+  by the 28nm PDK. The calibration includes voltage,                               propagating them to each gate on the path as was done in SyRA.
+  temperature and time dependence for NBTI, PBTI and HCI, as                       Depending on the relative strength of PBTI and NBTI, as well
+  shown in Fig. 3. Additional parameters in the recovery phase                     as the path structure, an extra guard band (Ș) is added for safe
+  are extracted from dynamic aging data, as the existing PDK is                    prediction of EOL (Fig. 7). This guard band can be adjusted
+  relatively insensitive to the recovery time (Fig. 1). To include                 according to the required design specification at any stage of
+  aging effects into the standard gate library without resorting to                designing order to avoid over or under optimization.
+  expensive library characterization or silicon test, SyRA-X
+  exploits the sensitivity analysis, based on the assumption that                                IV. Demonstration with 28nm Design
+  the shift of Vth (ΔVth) and gate delay is still much smaller than
+                                                                                      The full SyRA-X is implemented into a realistic 28nm
+  their nominal values [2-3]. Fig. 4 presents the calculation of
+                                                                                   design. The timing analysis is performed with a commercial
+  ΔTd as a function of Vth shift and the sensitivity of Td to VDD,                 tool at the gate level [4]. The guard band is empirically
+  which can be obtained from an existing library for NAND2.                        determined by sampling 1038 paths. Fig. 8 presents the result:
+  The device ΔVth model and standard cell library, providing Td                    with a small margin of 2.3%, SyRA-X achieves 99% accuracy
+  with changing supply voltage, readily generate two of the                        in ΔTd prediction, compared to SyRA with random input Į’s;
+                                                                                   only 4 paths have the underestimation of ΔTd.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:54 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          CR-5.3
+                                                                                                       1.32
+                                                                                                                         Fresh timing
+                                                                                                                         Aging under dynamic activity
+                                                                                                       1.28
+
+
+
+
+                                                                                   Slack Time (a.u.)
+                                                                                                                        (1.1V, 105oC)
+                                                                                                       1.24              SyRA-X prediction
+   SyRA: α of each path input is estimated from design benchmarks and then
+                                                                                                                        (η=2.3%, 99% accuracy)
+   propagated to each gate on the path.                                                                1.20
+
+                                                                                                       1.16
+
+                                                                                                       1.12
+
+  SyRA-X: α of each gate at 0.5. Then a guardband (η) is added to the path
+                                                                                                       1.08
+  delay:
+                      οܶௗ ൌ οܶௗ ሺߙ ൌ ͲǤͷሻ ή ͳሺ൅Kሻ                                                             0   200     400        600        800       1000
+                                                                                                                    Path Number
+  Fig. 7. SyRA-X simplifies the calculation of α for each gate, using              Fig. 8. SyRA-X well predicts Td change in 10 years. There are totally
+  0.5 to approximate.                                                              1038 paths.
+                                                                                                                    References
+            ΔTd Accuracy      90%          95%    99%        99.5%                 [1] V. Huard, C. R. Parthasarathy, A. Bravaix, C. Guerin, and E. Pion,
+                                                                                       “CMOS device design-in reliability approach in advanced nodes,” in Proc.
+            Guardband η       0.02%       1.2%    2.3%        2.8%                     IEEE Int. Rel. Phys. Symp., Apr. 2009, pp. 624–633.
+                                                                                   [2] Y. Cao et al., “Cross-layer modeling and simulation of circuit reliability,”
+                                                                                       IEEE Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 33, no. 1,
+             28nm                                                                      pp. 8–23, Jan. 2014.
+                         1      2     3      4     5     6       7
+             design                                                                [3] J. B. Velamala et al., “Compact modeling of statistical BTI under
+                                                                                       trapping/de-trapping,” IEEE Trans. Electron Devices, vol. 60, no. 11, pp.
+           # of Gates    40    42     52     45   55     49     50                     3645–3654, Nov. 2013. PrimeTime, Synopsys Inc.
+           Error (%) -0.23 -0.95 0.45 0.22 0.10 0.29 -0.74                         [4] Synopsys, Inc., PrimeTime Suite, 2014.12
+
+
+  Table 1. The evaluation of SyRA-X: (top) SyRA-X is a safe and tight
+  prediction of ΔTd; (bottom) the maximum error in the prediction of
+  critical path ΔTd compared to full SyRA with random input switching
+  activities.
+       More comprehensive evaluation is summarized in Table 1.
+  Based on required accuracy in delay shift, a value of guard band
+  can be chosen for the design. Indeed, since ΔTd peaks around
+  Į=0.5 at the gate level (Fig. 5), a small Ș is sufficient to improve
+  the accuracy. Even though negative prediction error happens
+  (Table 1), indicating an underestimation of aging, the error is
+  still much smaller than other design margins in practice.
+  Benefiting from the efficiency of parallel timing analysis at the
+  gate level, SyRA-X only needs <1 minute to predict path delay
+  shift (Fig. 1). As a comparison, SyRA needs more than 3
+  minutes to generate switching activities at each node using a
+  benchmark.
+
+                         V. Conclusions
+     This work develops SyRA for gate-level aging prediction
+  with more robust analysis under activity uncertainty. The co-
+  existence of both NBTI and PBTI at 28nm enables aging
+  analysis of path delay with fixed Į at each gate, rather than
+  pursuing more expensive and less reliable activity estimation.
+  The new tool has been demonstrated at 28nm design practice,
+  confirming the effectiveness of SyRA-X.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:54 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            CR-5.4
+

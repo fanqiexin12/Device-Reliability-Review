@@ -1,0 +1,319 @@
+                                                                                                                                                          Reliability on Evolutionary FinFET CMOS
+                                                                                                                                                                    Technology and Beyond
+                                                                                                                                          Kihyun Choi, Hyun Chul Sagong, Minjung Jin, Jiang Hai, Miji Lee, Taeyoung Jeong, Myung Soo Yeo, Hyewon Shim,
+                                                                                                                                                     Da Ahn, Wooyeon Kim, Yongjeung Kim, JuneKyun Park, Hwasung Rhee, and Euncheol Lee
+                                                                                                                                                           Samsung Foundry Business, Samsung Electronics, Gi-Heung gu, Yong-in si 17113, Republic of Korea,
+
+
+
+
+2020 IEEE International Electron Devices Meeting (IEDM) | 978-1-7281-8888-1/20/$31.00 ©2020 IEEE | DOI: 10.1109/IEDM13553.2020.9371930
+                                                                                                                                                                                          email: kh15choi@samsung.com
+
+                                                                                                                                         Abstract—During the past decades, FinFET has been the main                             failure rate reduction. In order to improve the accurate TDDB
+                                                                                                                                         device architecture to accelerate transistor performance. Since                        reliability model, the power law is demonstrated for the critical
+                                                                                                                                         FinFET should be scaled down with multi-function replace                               FEOL and BEOL process, which could be the guideline for the
+                                                                                                                                         metal gate (RMG) and narrow and taller fin shape, the                                  extremely scaled FinFET technology and beyond.
+                                                                                                                                         reliability issues have been concerned as well. It is very
+                                                                                                                                                                                                                                    RESULTS AND DISCUSSION
+                                                                                                                                         important to address the current reliability consideration on
+                                                                                                                                         evolutionary FinFET and would be helpful to consider the new                               A. FEOL GATE DIELECTRICS REABILITY
+                                                                                                                                         device architecture like gate all around device beyond FinFET.                              Fig. 1 shows a BTI trend of 28nm planar and 14nm~5nm
+                                                                                                                                         The baseline reliability on gate dielectric TDDB and BTI is less                       FinFET logic devices. PBTI is identical across the FinFET
+                                                                                                                                         impacted by work-function modulation for scaled FinFET. In                             generations, and the improved PBTI in FinFET is attributed to
+                                                                                                                                         order to meet the wide range of Vt, the additional dipole is                           scaled thickness of HK compared to 28nm’s. Fabricating fin
+                                                                                                                                         utilized resulting in TDDB improvement. The self-heating                               more vertical causes the area increase of (110) channel direction,
+                                                                                                                                         effect (SHE) should be considered for the intrinsic reliability                        so that NBTI could be degraded in recent nodes. However,
+                                                                                                                                         with very narrower vertical fin structure. The layout dependent                        optimizing the dielectric interface properties through nitridation
+                                                                                                                                         self-heating characterization and its model are presented. The                         and high-temperature anneals results in suppressing degradation
+                                                                                                                                         BEOL electro-migration needs to add the transistor level self-                         in NBTI although the devices is scaling down. Fig. 2 shows
+                                                                                                                                         heating in the thermal aware EM model. Since MOL and BEOL                              Weibull TDDB distribution of gate edge intensive structures.
+                                                                                                                                         pitch is aggressive reduced, the intrinsic reliability and extrinsic                   Although the time-to-breakdown is somewhat degraded because
+                                                                                                                                         reliability should be considered at the same time. For the high-                       of Tox scaling from 28nm to 14nm, TDDB is comparable for all
+                                                                                                                                         volume products, the extrinsic failures should be suppressed                           generations of FinFET, indicating similar characteristics of the
+                                                                                                                                         below ppm level. Since the physical spacing all across the                             gate dielectric. Since the subthreshold leakage is suppressed by
+                                                                                                                                         critical is very close to direct tunneling regime, the TTF based                       fin structure, the gate leakage is the main leakage contributor.
+                                                                                                                                         reliability model should be considered with power law for                              Therefore, the Tox scaling would not be aggressively utilized to
+                                                                                                                                         FEOL, MOL and BEOL for FinFET technology and beyond.                                   lift up the device performance, resulting in comparable TDDB
+                                                                                                                                                                                                                                for FinFET regime. Multiple Vt scheme for FinFET is important
+                                                                                                                                           INTRODUCTION                                                                         for intrinsic reliability, the use of metal work function results in
+                                                                                                                                             FinFET has been utilized for advanced CMOS logic process                           electric field-dependent reliability properties [2]. Fig. 3 depicts
+                                                                                                                                         because of its superior performance, power and area (PPA)                              7nm BTI for different Vt flavors showing degradation by
+                                                                                                                                         benefit over traditional planar FET. The reliability                                   vertical electric field increases at low Vt. Similar to BTI, Fig. 4
+                                                                                                                                         characterization and production level consideration on high                            shows NMOS TDDB Vmax degradation with Vt lowering,
+                                                                                                                                         volume manufacturing from 14nm to 7nm FinFET featuring                                 while PMOS TDDB depends on metal work function
+                                                                                                                                         extreme ultra violet (EUV) lithography have been reported [1,                          modulation process which can be explained by Oxygen
+                                                                                                                                         2]. We review the reliability issues on the existing evolutionary                      scavenging reaction of metal layer [2]. The extremely wide
+                                                                                                                                         FinFET process and propose the further reliability consideration                       range of Vt could be achieved by combining dipole with HfO
+                                                                                                                                         for more scaled extreme FinFET and the new device architecture                         based high K. BTI and TDDB would not be degraded for the
+                                                                                                                                         like gate all around (GAA) FET. The gate dielectric relevant                           given Vt flavors by adapting a dipole. In terms of TDDB, the
+                                                                                                                                         TDDB and BTI need to be evaluated multi-work function                                  dipole incorporated gate dielectric could help to improve TDDB
+                                                                                                                                         application with wide range of Vt coverage. In order to build up                       behavior with the optimized metal gate thickness. This suggests
+                                                                                                                                         the accurate reliability model, the self-heating effect should be                      that introducing dipole is very effective knob for the more scaled
+                                                                                                                                         very carefully characterized with the narrow and taller tiny fin                       devices even with the new device architectures like GAA.
+                                                                                                                                         even including EM model. In order to predict and control the
+                                                                                                                                                                                                                                    B. SELF-HEATING FOR FINFET
+                                                                                                                                         failure for the high volume product, it is very important to
+                                                                                                                                         suppress the relevant extrinsic defects before the final chip or                           The geometry nature of FinFET makes heat dissipation
+                                                                                                                                         package level testing such as EDS and ATE, respectively. The                           difficult and its higher aspect ratios for Fin scaling increases n
+                                                                                                                                         intrinsic TDDB could evaluate the failure rate from the wafer-                         self-heating temperature compared to planar transistor as shown
+                                                                                                                                         level intrinsic reliability mass testing, resulting in ppm level                       in Fig. 5. Fig.6 describes the FinFET self-heating temperature
+
+
+
+
+                                                                                                                                          Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:07:43 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                          978-1-7281-8888-1/20/$31.00 ©2020 IEEE                                        9.3.1                                                                    IEDM20-183
+ (TSHE) trend which increases with technology scaling at a same                           in Fig. 1, and reasonable when considering RO degradation is
+ power [3]. TSHE was characterized with pulsed IV measurements                            dominated by BTI, rather than HCI [7]. Stress tests on chip-level
+ on RF test structures. TSHE of 7nm NMOS devices is increased                             RO is also performed as shown in Fig. 16, which is well
+ by 1.3x compared to 10nm as previous node. The large SHE                                 described by aging simulation (BTI+HCI). Time component of
+ should be took into account to reliability analysis especially on                        the degradation (both of wafer-level and chip-level) is
+ HCI while it does not affect the BTI under no transistor                                 comparable of NBTI’s also indicates BTI is a dominant factor
+ conduction. When considering SHE (i.e., Stress Temperature =                             for RO degradation.
+ Tchuck + TSHE), the net degradation of HCI without SHE can be
+                                                                                             E. EXTRINSIC RELIABILITY FOR PRODUCT FAILURES
+ calculated in Fig.7 [4]. The intrinsic delta Idsat (%) portion after
+ SHE decoupling increases with performance increase in Fig. 8.                                Fig. 17 is global trend of gate-to-contact (MOL) space, Vdd,
+ It is attributed to natural degradation mechanism by electron-                           and corresponding electric field between gate and contact from
+ electron scattering that HCI lifetime is reversely proportional to                       45nm to 5nm. Continuous scaling of the MOL space for device
+ performance (Fig.8) [5]. In order to improve continuous                                  performance and footprint area induces TDDB Vmax
+ performance, it is necessary to adjust HCI and BTI spec, not                             degradation due to increased electrical field as shown in Fig. 18.
+ affecting Vmin aging guard-band in circuit level. SHE can be                             Vmax degradation can be suppressed in 7nm~5nm with self-
+ more critical because heat dissipation is interacted and modified                        aligned contact scheme and EUV lithography. The previous
+ by neighboring transistors. TSHE considering layout proximity                            experimental results from planar to FinFET indicates that
+ can be properly predicted by the interactive thermal resistance                          ≤14nm TDDB data on FEOL, MOL, and BEOL follows power
+ (Rth) matrix method as shown in Fig.9 [6]. Fig. 10 shows the                             law model, which is summarized in TABLE I. Fig. 19 shows
+ demonstration of neighboring 7-PCs as example. When all of                               gamma E (Field acceleration factor) vs. TEM space extracted
+ the gates are turned on, maximum of the TSHE is located around                           from MOL, MIM, and BEOL [8]. The gamma E is constant in
+ center (4th PC). Interestingly, when the 4th PC is power-off, the                        wide range of space while the certain space (under ~20nm) does
+ TSHE is not “0” because of heat dissipation from neighboring PCs                         not hold constant. It means to change the model from field
+ working. This layout-aware SHE is modeled and implemented                                driven to voltage driven [8]. It is demonstrated that the long-
+ into the aging model.                                                                    term evaluation for BEOL and MOL follow power model in Fig.
+                                                                                          20 and Fig. 21, respectively. The power model is more
+    C. BEOL TDDB AND EM REABILITY                                                         compatible in ≤7nm scaled nodes. For high-volume mass
+      Fig 11 shows IMD TDDB trend of Mx-Mx and Vx-Mx for                                  product, MOL failures would be the main reliability issue for
+ planar and FinFET (28nm~5nm). With CPP scaling, TDDB                                     scaled gate-to-contact spacing. The baseline MOL TDDB
+ Vmax values are increased 7nm and 5nm at the given same                                  Weibull slope could be used for intrinsic reliability model. We
+ pitch, which is attributed to the uniformity improvement by                              have measured mass TDDB evaluation of ~20k samples as
+ EUV patterning. EM lifetime trend of Mx up and down flow for                             shown in Fig. 22, the extrinsic MOL outliers are obtained,
+ each technology nodes (28nm~5nm) is analyzed in Fig. 12. EM                              indicating that the level is estimated below 2 digit-ppm level. As
+ lifetimes were projected at 100C and Juse for each technology                            predicted, HTOL shows no hard failures even after 500h with
+ node. Some EM performance uplift is achieved due to process                              only small amount of Vmin shift which is well calculated with
+ optimization such as Co capping, etc. BEOL joule heating effect                          the previous aging model (Fig. 23).
+ is also considered with thermal simulation. The Joule heating
+                                                                                             CONCLUSIONS
+ temperature ratio between different metal layers along the
+ vertical direction by the simulation as shown in Fig. 13. The heat                          Extensive analysis from intrinsic to extrinsic reliability on
+ generated at M1 has thermal interaction through upper metal                              evolutionary FinFET CMOS technology was demonstrated.
+ layers. Since the FEOL SHE and BEOL JHE are severe in                                    FinFET SHE and BEOL Joules heating were characterized with
+ advanced technology, the thermal-aware reliability mechanisms                            measurement and simulation. The extrinsic failure could be
+ HCI, ON-state TDDB and EM should be considered. The EM                                   predicted by wafer level TDDB mass testing.
+ lifetime dramatically decreases with increase of temperature (Fig.
+ 14). Thus the accurate BEOL JHE coupled with FEOL SHE is                                 REFERENCES
+ important for EM lifetime prediction.                                                    [1] K. Choi et al., IEEE VLSI T16 (2019).
+    D. CIRCUIT LEVEL AGING                                                                [2] M. Jin et al., IEEE IEDM, 15.1.1 (2016).
+                                                                                          [3] H. Sagong et al., IEEE VLSI, T11-5 (2018).
+     Circuit level reliability has been characterized using ring                          [4] M. Jin et. al., IEEE IRPS, 2A.2.1 (2016).
+ oscillator (RO) as a fundamental circuit. Fig. 15 shows 101-                             [5] S. Rauch et. al., IEEE Dev. Mat. Rel., 5, 701 (2005).
+ stages RO frequency degradation analysis on 7nm, 10nm, and                               [6] H. Jiang et. al., IEEE IRPS, 1-5 (2020).
+ 14nm FinFET (wafer-level), the degradation level and time                                [7] Y. Kim et. al., IEEE IRPS, 4C-2.1 (2017).
+ slopes shows similar behavior. This results are consistent with                          [8] T. Jeong et. al., IEEE IITC, 1-3 (2017).
+ the fact that comparable BTI properties of the FinFETs as shown
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:07:43 UTC from IEEE Xplore. Restrictions apply.
+IEDM20-184                                                                         9.3.2
+                                                                                                                                                                              BTI ∆Vth (A.U.)
+                                                                                                                                                                                                                    NMOS
+                                                                                                                                                                                                                    PMOS
+                                                                                                                                                                                                SLVT
+                                                                                                                                                                                                        LVT
+                                                                                                                                                                                                               RVT
+
+
+                                                                                                                                                                                                       Vth (A.U.)
+                                                                                                                                                                          Fig.3. BTI degrades with lowering Vt
+Fig. 1. BTI trend from 28nm planar to            Fig. 2 (a)-(b). Weibull distribution of NMOS and PMOS TDDB. TDDB                                                         because of increased vertical electrical
+14nm~5nm FinFET logic devices. The ΔVth-         shows consistent behavior due to similar EOT within Fin generations                                                      field. No additional degradation is
+shifts across the process node with CPP          although the time-to-breakdown is slightly scaled compared to planar                                                     observed in some Vt flavors in which Vt
+scaling are identical.                           device.                                                                                                                  are tuned by adding dipole.
+
+                                                                                                                                                                         60
+
+
+
+
+                                                                                                                                                   ∆Temperature (A.U.)
+                                                                                                                                                                                         NMOS
+                                                                                                                                                                         40
+
+
+                                                                                                                                                                         20
+
+
+                                                                                                                                                                         0
+                                                                                                                                                                                      28nm      14nm   10nm   7nm    5nm
+Fig. 4. NMOS TDDB degrades with Vt flavor lowering             Fig. 5. Higher aspect ratios of FinFET scaling across                           Fig. 6. FinFET self-heating temperature increased
+similarly to BTI trend, while PMOS TDDB depends on p-          multiple Fin technology nodes. Taller and narrower                              with technology scaling at same power. The
+WF thickness. Introducing the dipole does not have             Fin for better performance due to gate controllability                          temperature was characterized with pulsed IV on
+additional degradation.                                        improvement.                                                                    RF test structures.
+
+               15
+                        NMOS    PMOS
+
+
+
+
+   HCI %Idsat (%)
+                               SH Decouple
+               10              HCI
+
+
+                    5
+
+
+                    0
+
+
+Fig. 7. HCI trend of logic devices stressed at   Fig. 8. Intrinsic %Idsat (PMOS) after                    Fig. 9. (a) Heat dissipation paths in FinFET with and without thermal
+Isub peak. Net degradation with and without      self-heating decoupling is related to                    interaction. (b) Model(1) is the baseline model built by the heat dissipation
+self-heating is shown.                           performance        increase.   PMOS                      paths in (a); Model(2) accounts for the heat spreading to the dummy PCs;
+                                                 performance      tuned      by  eSiGe                    Model(3) depicts the interactive Rth between heater and its proximal device.
+                                                 concentration optimization.
+                                                                        2                                           150
+
+
+
+
+                                                                                                                          Minimum pitch (nm)
+                                                                       1.5
+
+
+
+
+                                                           TDDB Vmax
+                                                                                                                    100
+
+                                                                        1
+
+                                                                                                                    50
+                                                                                    Mx-Mx
+                                                                       0.5
+                                                                                    Vx-Mx
+                                                                                    Min. pitch
+                                                                        0                                           0
+Fig. 10. Self-heating effect (TSHE) distribution in                          28nm     14nm       10nm   7nm   5nm
+different PCs can be predicted by Rth-matrix           Fig. 11. IMD TDDB trend of Mx-Mx and Vx-Mx for 28nm
+                                                       planar and 28nm~5nm FinFET technology nodes with                                        Fig. 12. EM lifetime trend of Mx up and down flow
+method. The center PC displays higher TSHE due to                                                                                              for each technology nodes (28nm~5nm). EM
+stronger thermal interaction in case 1. The TSHE of    pitch scaling. TDDB Vmax values are increased 7nm and
+                                                       5nm, which is attributed to the uniformity improvement by                               lifetimes were projected at 100C and Juse for each
+4th dummy PC is not “0” because of thermal                                                                                                     technology node.
+interaction from its neighbors in case 2.              EUV patterning.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:07:43 UTC from IEEE Xplore. Restrictions apply.
+                                                                                             9.3.3                                                                                                              IEDM20-185
+                                                                                                                  1.6
+
+
+
+
+                                                                                              EM Lifetime(A.U.)
+                                                                                                                  1.2
+
+
+                                                                                                                  0.8
+
+
+                                                                                                                  0.4
+
+
+                                                                                                                  0.0
+                                                                                                                     95    100 105 110 115 120 125
+                                                                                                                                          ο
+                                                                                                                              Temperature( C)
+                                                                           Fig. 14. The EM lifetime as a function of temperature                                                    Fig. 15. 101-stage RO frequency degradation on
+ Fig. 13. Joule heating temperature ratio between                                                                                                                                   wafer-level. Comparable frequency degradation
+                                                                           shows lifetime dramatically decreases with increase of
+ different metal layers along the vertical direction by                                                                                                                             across FinFET nodes is attributed to similar
+                                                                           temperature.
+ the simulation. The heat generated at M1 has thermal                                                                                                                               transistor reliability.
+ interaction through upper metal layers. Inset shows
+ 3D thermal simulation.
+                             10                                                                5                                                      1.5
+                                        Si data
+
+
+
+
+      Frequency drift (%)
+                                                                                                                                                            Vdd (V), Field (A.U.)
+                                        Simulation                                                                        45nm
+                                                                                               4
+
+                                                                            Gate-to-contact
+                                                                                                                           28nm
+                              1
+                                                                                                                               20nm                   1
+                                                                                               3                                  14nm
+                                                                                                                                         10nm
+                                                          n=0.25
+                                                                                                                                           7nm 5nm
+
+
+                                                                             space (A.U.)
+                             0.1   RO                                                          2
+                                                                                                                                                      0.5
+                                   500hrs stress                                                                             Space
+                                   170samples                                                  1
+                                                                                                                             Vdd
+                            0.01                                                                                             E-field
+                                   0          1           2            3
+                              10          10          10              10                       0                                                      0
+                                       Stress time (hrs)                                                                                                                              .
+                                                                           Fig. 17. Gate to contact space and Vdd are continuously
+ Fig. 16. Chip-level RO frequency degradation                                                                                                                                       Fig. 18. Although MOL TDDB Vmax degrades
+                                                                           scaled down for device performance and power
+ during 500hrs stress is well described by aging                                                                                                                                    with scaling down, Vmax degradation is
+                                                                           consumption, while corresponding E-field between gate
+ simulation, which uses BTI and HCI aging model.                                                                                                                                    suppressed in 7 and 5nm taking advantages of the
+                                                                           and contact is increasing.
+                                                                                                                                                                                    self-aligned contact and EUV lithography. Vmax
+                                                                                                                                                                                    calculated with power model.
+ TABLE I. Reliability model. With scaling, power
+ model has experimentally best fit rather than
+ conventional field driven model. Under 7nm, all
+ the mechanisms follow power law.
+
+                            Items      28nm       14nm        ≤7nm
+                            FEOL       Power      Power       Power
+                            MOL        Sqrt E     Power       Power
+                            BEOL       Sqrt E     Power       Power
+
+                                                                           Fig. 19. gamma E (Field acceleration factor) vs. TEM space                                               Fig. 20. IMD TDDB vs. stress field trends of 14nm
+                                                                           extracted from TDDB experiments for various structures.                                                  and 10nm technology nodes from long-term (~8
+                                                                           gamma E is constant in wide range of space while space                                                   months) and HTOL results, which follows power
+                                                                           under ~20nm does not hold constant.                                                                      model.
+
+
+
+
+ Fig. 21. Long-term MOL TDDB result on 7nm
+                                                                           Fig. 22. Through mass TDDB evaluation
+ (Over 6 months) also follows power law rather than                                                                                             Fig.23. (a) Logic A (b) SRAM A (c) Logic B (d) SRAM B Vmin after
+                                                                           of ~20k samples, the MOL fail rate can                               HTOL 500hrs stress allows relatively higher Vmin shift at the lower time
+ conventional sqrt E model.
+                                                                           be estimated up to 2 digit-ppm level.                                zero Vmin, attributed to the device centering difference
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:07:43 UTC from IEEE Xplore. Restrictions apply.
+IEDM20-186                                                                         9.3.4
+

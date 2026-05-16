@@ -1,0 +1,618 @@
+  558                                                              IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+
+              Design-in-Reliability Approach for NBTI and
+              Hot-Carrier Degradations in Advanced Nodes
+                    Vincent Huard, C. R. Parthasarathy, Alain Bravaix, T. Hugel, Chloé Guérin, and E. Vincent
+
+
+                                                                            (Invited Paper)
+
+
+
+     Abstract—A practical and accurate Design-in-Reliability
+  methodology has been developed for designs on 90–65-nm
+  technology nodes to quantitatively assess the degradation due to
+  hot carrier and negative bias temperature instability. Simulation
+  capability has been built on top of an existing analog simulator
+  ELDO. Circuits are analyzed using this methodology, illustrating
+  the capabilities of the methodology as well as highlighting the
+  impacts of the two degradation modes.
+     Index Terms—Author, please supply your own keywords or send
+  a blank e-mail to keywords@ieee.org to receive a list of suggested
+  keywords.
+
+                              I. I NTRODUCTION
+
+
+  R      ELIABILITY issues are becoming increasingly difficult
+         to optimize in the latest technology nodes due to di-
+  verse device offerings, complex products, and overdrive re-
+  quirements. Design in Reliability (DiR) seeks to provide a
+  quantitative assessment of reliability at design stage, thereby
+  enabling judicious margins to be taken beforehand. As a
+  methodology, it refers to the ensemble of modeling, providing
+  a simulation capability and analyzing designs—all with respect
+                                                                                       Fig. 1. General scheme of the NBTI degradation made up of permanent and
+  to reliability, which is CMOS device reliability in this case. A                     recoverable parts.
+  good discussion of DiR can be found in [1], and it typically
+  has addressed degradation due to hot-carrier injection (HCI).                        both the NBTI and the HCI. First, the modeling aspects of
+  Recently, negative-bias-temperature-instability (NBTI) degra-                        the PMOS NBTI will be thoroughly described, emphasizing
+  dation of p-channel transistors has emerged as a prominent                           the recovery modeling and our differences with the conven-
+  degradation mechanism, and its impact on circuits is increas-                        tional reaction–diffusion (RD) model [5]. Second, the NMOS
+  ingly being discussed [2]–[4].                                                       HCI modeling aspects will be described. Subsequently, an
+     In this paper, we provide details of the DiR methodol-                            implementation of an efficient and user-friendly reliability-
+  ogy developed for designs in 90–65-nm technology nodes,                              simulation engine inside the analog simulator ELDO is elabo-
+  including input/output (I/O) devices, addressing the effects of                      rated. Application of the methodology on typical cases in these
+                                                                                       technology nodes is then presented.
+
+     Manuscript received August 2, 2007; revised September 4, 2007.
+     V. Huard, C. R. Parthasarathy, T. Hugel, and E. Vincent are with the                  II. M ODELING OF NBTI AND HCI D EGRADATIONS
+  STMicroelectronics, 38926 Crolles, France (e-mail: vincent.huard@st.com;
+  chittoor.parthasarathy@st.com).                                                        A large set of the NBTI and HCI experiments was conducted
+     A. Bravaix is with the Laboratoire Matériaux et Microélectronique de              on various devices and oxide thicknesses present in these tech-
+  Provence (L2MP)—Institute Superieur de l’Electronique et du Numerique
+  (ISEN), UMR CNRS 6137, Maison des Technologies, 83000 Toulon, France                 nology nodes using different experimental methodologies from
+  (e-mail: alain.bravaix@isen.fr).                                                     conventional stress-stop-measure to on-the-fly (OTF) method-
+     C. Guérin is with the Reliability Group, Central R&D, STMicroelectronics,         ology [6], [7].
+  38926 Crolles, France, and also with the Laboratoire Matériaux et Microélec-
+  tronique de Provence (L2MP)—Institute Superieur de l’Electronique et du Nu-            The degradation models will be described next as well as the
+  merique (ISEN), UMR CNRS 6137, Maison des Technologies, 83000 Toulon,                global approach (including required methodologies) to extract
+  France (e-mail: chloe.guerin@st.com).                                                model parameters. The parameter ∆D chosen to represent the
+     Color versions of one or more of the figures in this paper are available online
+  at http://ieeexplore.ieee.org.                                                       degradation forms the bridge between the physical degradation
+     Digital Object Identifier 10.1109/TDMR.2007.911380                                and the evolution of MOS parameter. The models are linearized
+                                                                    1530-4388/$25.00 © 2007 IEEE
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                          559
+
+
+
+
+Fig. 2. For various stress conditions (Vstress , dc/ac, and stress time), the Vth
+measured after CP keeps recovering after one week to reach a constant Nit           Fig. 4. Models benchmarked against experiments for both the stress and
+level when the Nit level stays constant over a week.                                recovery phases using four device under tests (DUTs) per stress/recovery
+                                                                                    conditions, i.e., a total of 12 DUTs in this case.
+
+
+
+
+Fig. 3. 1 : 1 correlation between Nit and Vt is only obtained after one week
+of recovery independently to the CP-induced recovery.
+                                                                                    Fig. 5. Frequency impact on the Idsat shift during the ac stress compared
+                                                                                    with the (lines) model predictions.
+in time for being suitable for integration during circuit simu-
+lation. The boundaries of the integrals represent the window
+during which the stress assessment is made (during the circuit                         The major milestone of our approach is to consider that
+simulation).                                                                        the NBTI degradation is based on two components [9]–[11]
+                                                                                    (cf. Fig. 1).
+A. NBTI Modeling                                                                      1) A recoverable part ∆DR which is most likely due to
+   By applying a careful look to all available NBTI data in                              trapping/detrapping of holes in the oxide.
+literature, we have noted the following characteristics of NBTI                       2) A permanent part ∆DP which is related to Si–H bond
+degradation, which are common to all groups.                                             breaking.
+   1) Conventional methodology loses some amount of degra-                             It is widely admitted that the threshold voltage Vth is the
+       dation. In this context, either OTF or fast methodologies                    best monitor of the NBTI degradation. As a consequence, Vth
+       are required to capture nearly all the degradation.                          is taken as the degradation parameter ∆D_NBTI.
+   2) Recovery is present in post-NBTI stress.                                         Several models have been proposed to explain the gen-
+   3) There is some permanent damage, which is referred to as                       eration of interface traps through the Si–H bond-breaking
+       “lock-in” damage [8], that cannot be recovered. This is                      phenomenon. In spite of the various differences, there is a
+       the value of the degradation after long times of recovery.                   general agreement to describe the permanent component as a
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  560                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+
+  Fig. 6. Duty cycle impact on the Vt shift during the ac stress compared with
+  the (lines) model predictions.
+
+
+
+
+                                                                                   Fig. 8. (a) HCI degradation in thick-oxide NMOS transistors for two bias
+  Fig. 7. Percent change in currents sensed at different (Vds , Vgs ) operating    conditions. (b) Vgs dependences between the (open symbols) thin-oxide
+  conditions after given stress conditions related either to the (left) NBTI in    (1.6 nm) and (filled symbols) thick-oxide (3 nm) NMOSFETs. Three param-
+  PMOS or to the (right) HCI in NMOS.                                              eters are tracked, respectively: (red symbols) threshold-voltage shift, (black
+                                                                                   symbols) Idlin relative variation, and (blue symbols) Idsat relative variation.
+  power law in stress time and voltage which translates in our
+  modeling as
+
+           NBTI
+         permanent                      ∆DP ≈ KP Vga tbs                    .
+            part
+
+     It is now commonly admitted that the NBTI degradation
+  recovers quickly once the stress is stopped [7], [9]. Never-
+  theless, the question whether the recovery is induced by the
+  passivation of interface traps by the back-diffusion of released
+  hydrogenated species [5], [12], [13] as predicted by the RD
+  model remains open.
+     This viewpoint is in disagreement with the experimental                       Fig. 9.   Schematics of the reliability-simulation flow.
+  results which show that the interface traps monitored using
+  charge-pumping (CP) methodology do not recover [14]. This                        interface-trap density by CP, and finally Vth again. As shown
+  discrepancy is generally solved out by considering that all the                  in Fig. 2, the CP measurements introduce some Vth recovery,
+  recoveries occurred quickly during the CP experiments down to                    as already mentioned by other authors. Nevertheless, it is worth
+  the permanent damage.                                                            noting that the Vth value cannot still be fully explained by Nit
+     We present here new experimental evidences proving that                       level only. What is new in this set of experiments is that the
+  the interface traps do not recover. Since it is impossible to                    devices were left recovered over one week and then measured
+  get rid of the Vth recovery induced by the CP experiments,                       again. During one week of recovery, the Vth keeps recovering
+  we propose here a way to bypass this issue. An NBTI stress                       down, as commonly observed. These experiments are a clear
+  is applied to some transistors without interruptions. At the                     demonstration that in spite of various stress conditions, the
+  end of the stress, we consecutively measure Vth , then the                       Nit level stays constant when the Vth keeps recovering, thus
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                              561
+
+
+
+
+Fig. 10. Example illustrating instantaneous stress computation for an arbitrary stimulus at an inverter input.
+
+providing another experimental evidence that the Vth shift is                         As a consequence, the global degradation (and recovery) is
+not fully explained by the Nit creation. This set of experiments                   modeled by assuming a cumulative and independent contribu-
+demonstrates that there is no link between the “slow” long-term                    tion of both components in such a way that ∆D = ∆DP +
+Vth recovery and the interface-trap density. Furthermore, it also                  ∆DR . Fig. 4 shows the good agreement of this approach to
+shows that the level of interface-trap density remains constant.                   model both (black lines) the stress and recovery phases.
+It was already demonstrated that the “fast” recovery dynamics                         Finally, the results of our quasi-static modeling approach are
+could not be explained by interface-trap passivation [15]. The                     benchmarked with ac-stress conditions which would be more
+permanent damage observed by many authors is then directly                         representative of digital circuitry. First, we do confirm the lack
+related to the Nit level only, as shown in Fig. 3, where it can                    of frequency dependence from 1 Hz up to 2 GHz based both
+be seen that a 1 : 1 correlation between the Vth shift and the                     on the ac-stressed dummy inverter (i.e., within ring oscillator
+Nit level is reached only after a long recovery (one week in                       surrounding) and real ring oscillators. Fig. 5 shows both the
+this case). This 1 : 1 correlation between the interface traps and                 absence of frequency dependence for the experimental results
+the permanent-damage component was recently demonstrated                           and the good agreement of the model. This result is true not
+in NMOS subjected to PBTI stress (i.e., the equivalent test of                     only for one intracycle duty factor but also for the duty factor
+NBTI on PMOS) [16]. From all these experimental evidences,                         ranging from 100% (pure dc case) down to 0.1% (cf. Fig. 6).
+we conclude that the interface traps are created during the NBTI
+degradation in a permanent way (i.e., no recovery when the
+                                                                                   B. HCI in NMOS
+stress is stopped), which constitute at the end the so-called
+“permanent damage.” Consequently, the interface-trap creation                         The equation for channel hot carrier is a classical one moni-
+is only stress-time-dependent.                                                     tored using the substrate current [19]
+   On the contrary, the recoverable part is stress-duty-dependent
+(i.e., dependent on both the stress and the recovery times).                                                                      Id                       
+                                                                                                                          
+                                                                                                                         tstop
+                                                                                                                                   W ∗[( Ib
+                                                                                                                                         Id )]
+                                                                                                                                                 m
+It has been already reported that this component is weakly                              HCI         (∆D_HCI)1/n α                   l_factor         ∗ dt
+temperature-activated and strongly dependent on the nitrogen                                                            tstart
+dose [6], [7], [14]. It was also recently shown that the recovery
+dynamics is strongly voltage-dependent [4], which cannot be                        where l_factor represents the length dependence [20], and this
+explained by the RD model predicting gate-bias-independent                         has been implemented as
+recovery [15]. All these facts lead to the conclusion that the
+recoverable part is related to hole trapping/detrapping phenom-                                          l_factor = A · (L/Lmin )N                              (1)
+enon. Following the pioneer work of Tewksbury [17], it is
+                                                                                   where Lmin is the minimum (nominal) length, and L is the
+possible to show that the recoverable part can be described as
+                                                                                   length of the device. A and N are empirically determined.
+                                                                                   The saturation level for HCI, when present, is usually the
+          NBTI                                                                   same for different stress conditions. The transconductance peak
+       recoverable             ∆DR ≈ KR Vgc ln 1+ ttrs .τe
+                                                       .τc                         Gm_ max is taken as the degradation parameter ∆D_HCI.
+           part
+                                                                                   C. Degradation Mapping to Compact Models
+where ts stands for “stress” time, and tr stands for “recovery”
+time. In this case, “recovery” means the time period when the                         Fig. 7 shows the data on time evolution of percentage change
+gate voltage is lowered below the gate voltage of the previous                     in the degradation of the Ids –Vds curve (for different Vgs ’s)
+activity phase. More details of the physical background behind                     for the (left) NBTI and the (right) HCI, each under a given
+the NBTI degradation can be found in [18].                                         set of stress conditions. These degradations of the I–V curves
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  562                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+
+  Fig. 11. Verification of stressed inverter and measured for different input
+  stimuli at 125 ◦ C.
+
+  were mapped to BSIM4 and BSIM3 MOS models. In the case
+  of NBTI, the complete I–V curve set can be derived from
+  variations in the threshold voltage (Vth0 ) and weak inversion
+  slope. In the BSIM (3/4) models, the shift of Vth0 automatically
+  represents a mobility degradation due to the effective mobil-
+  ity having (Vgs + Vth )-like dependence (MOBMOD = 1, 3 in
+  BSIM3), and a separate mobility adjustment is not found to be
+  necessary.
+     In the case of HCI, it may be observed that the linear regime
+  degrades very rapidly, conforming to the view of localized                       Fig. 12.   Delay-change components due to degradation in an inverter.
+  degradation around the drain region which is screened when op-
+  erating in the saturation region. The HCI requires adjustments
+  in Vth0 , U0, UA, and NFACTOR MOS parameters. However,
+  as evident from Fig. 7, the very big shifts in the linear regimes
+  need to be artificially compensated to emulate the very small
+  shifts seen in the saturation regime.
+     It is also worth noting that both thick-oxide (typically, the
+  I/O devices) and thin-oxide devices present singularly different
+  Vgs behaviors in the HCI degradation. In thick-oxide PMOS,
+  the HCI degradation at low Vgs (channel-length shortening) is
+  quickly compensated by the NMOS degradation which leads
+  the degraded CMOS cells. In contrast, in thin oxide, both
+  devices show a reduction in speed performances due to the
+  saturation-current degradation (and Gm_ max ) (Fig. 8). In this
+  case, the model is customized by enabling MOS-parameter
+  adjustments in different ways in each of the regime.                             Fig. 13.   NAND logic-gate schematic.
+     Both degradations (the NBTI and the HCI) might present
+  saturation effects at long stress times, and the amount of this                  hot-carrier-like degradation for short channel lengths, is not
+  saturated degradation might be dependent on the applied stress                   discussed in this paper and can be found in another work [4].
+  and can be viewed as the maximum damage that a given set
+  of stress conditions can create. Saturation can be taken into
+                                                                                                      III. R ELIABILITY S IMULATION
+  account during the simulation by changing the time exponent
+  partly (piecewise linear) or continuously (emulating a logarith-                    The existing analog simulator ELDO has been enhanced to
+  mic behavior). This paper presents a simpler approach where                      communicate with a proprietary application programming in-
+  the degradation has a fixed-time exponent for a certain amount                   terface, which is named user-defined reliability model (UDRM)
+  of stress time followed by saturation. The effect of Vds on                      [21], [22]. The models described in the previous section are
+  PMOS, which reduces the NBTI degradation and creates a                           encoded into this UDRM, providing flexibility in terms of stress
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                          563
+
+
+
+
+Fig. 14. Reliability impact of choosing an input of a NAND gate as a static input. (a) If ML receives the static input, MU will undergo a large degradation.
+(b) If MU receives the static input, both MU and ML will undergo only a very small degradation.
+
+                                                                                      and parameter update modeling. For example, for the NBTI
+                                                                                      mode, the instantaneous Vgs and temperature given by equation
+                                                                                      and the time for which the NBTI stress is present (up to a
+                                                                                      certain fraction of the PMOS bulk voltage) are recorded during
+                                                                                      the circuit simulation, which are then used to compute the
+                                                                                      saturation level.
+                                                                                         Fig. 9 shows the reliability-simulation flow. During the
+                                                                                      “fresh” simulation, operating conditions present on the different
+                                                                                      transistors in the circuit are monitored, and the stress present
+                                                                                      on the devices is computed as a function of their respective
+                                                                                      operating conditions. This stress assessment is done OTF in
+                                                                                      parallel to a normal analog simulation, minimizing CPU time
+                                                                                      consumption and requirements of data management. Before
+                                                                                      starting the “aged” run, the stress seen during the simulation
+                                                                                      is extrapolated to the required aging time, and corrections are
+Fig. 15. Distribution of delay changes (timing arcs) due to the NBTI stress           provided to each device’s MOS model corresponding to its
+in different cells in a 700 cell-core library. “delay_cell” refers to the time from   stress. When simulations are rerun using these degraded MOS
+50% input to 50% output for two categories of “rise” and “fall” outputs. “rising
+edge” refers to the time for the output to go from 10% to 90% change for both         models, the effect of aging on the circuit operation becomes
+the “rise” and “fall” outputs.                                                        apparent.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  564                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+
+  Fig. 16. Opamp in (top left) stress configuration. The resulting impact analyzed in transient analysis in a (bottom left) voltage-follower configuration and in
+  small signal ac analysis to examine the (bottom right) open-loop configuration.
+
+     By using a simple syntax, the designer can specify at which
+  “AGE” the circuit must be resimulated, how many intermediate
+  steps are used for sampling the stress evolution, and the time
+  window in the simulation used to calculate the stress
+
+  .AGE TAGE = value [NBRUN = value]
+                             + [TSTART = value] [TSTOP = value].
+
+    The tool allows storing the library of degraded device models
+  and reloading it in a future simulation
+
+              + [MODE = AGEsim|AGEload|AGEsave]
+              + [AGELIB = file_name].
+
+     This is useful when the stress in the circuit is in one mode
+  and the impact is in another mode, e.g., a power-down mode
+  followed by a start-up mode.
+     The implementation is such that the designer can choose
+  the combination of degradation (HCI/NBTI) to be analyzed by
+  setting a variable in the simulation netlist. An example stress
+  simulation is shown in Fig. 10, showing the HCI and NBTI
+  components for an arbitrary input on an inverter. This trace
+  happens at the same time as the simulation and helps the de-
+  signer to view the operating conditions around the occurrences
+  of stress.
+
+
+                       IV. S ILICON V ERIFICATION                                  Fig. 17.   Effect of the NBTI recovery in a simple current reference.
+
+     The simulation results are verified first at transistor level,
+  ensuring that the I–V curves during the simulation emulates                      operating as circuits. Validation of NBTI is reasonably straight-
+  the I–V curves of the degraded transistor. Subsequently, they                    forward when it is a dc stress. Validation of HCI damage
+  are applied on an inverter tested on silicon, which serves to                    during switching is difficult due to the high ratios of switching
+  validate device-level (PMOS and NMOS) degradation while                          time to frequency (lengthening the time required for having a
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                          565
+
+
+
+
+Fig. 18. Top: PFD inside a PLL. Degradation of UP and DN signals after operating at (bottom left) room temperature and after a power down at (bottom right)
+high temperature.
+
+
+
+
+Fig. 19. (a) Degradation of VCO frequency at high and low VCONT values. (b) Relative change in frequency at two VCONT values.
+
+
+degradation), corner, and spread of device. In order to facilitate                currents were measured during stress by biasing input and
+a minimum set of validation, some nonstandard pulses were                         output at zero for PMOS and at nominal VDD for NMOS.
+provided at the input of the inverter at 125 ◦ C. Saturation                      Examples of correlation data are shown in Fig. 11. The good
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  566                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+  correlation obtained particularly for the NBTI is due to the
+  measurements at the device (Section II) and inverter levels
+  having been done under similar conditions (i.e., measurement
+  done with a given time lag after stress interruption). It is seen
+  that the frequency does not play a role until the high level of
+  the amplitude is less than about VDD/2, which means that the
+  NBTI can be computed quasi-statically. In addition, the effect
+  of frequency and duty cycle at low gate bias remains to be
+  verified. For these reasons, the NBTI degradation is treated
+  quasi-statically for stress around nominal VDD.
+                                                                                   Fig. 20. Gain of the VCO is seen to be constant despite the degradation at a
+                                                                                   given VCONT.
+
+  A. Analysis of Circuits                                                             If the static input is fed to the lower NMOS, which is the ML,
+                                                                                   as it will be always on, it will discharge the internal node Vint ,
+     Circuits have been treated extensively to analyze hot-carrier
+                                                                                   and hence, Vint will tend to remain at zero. The Vds on the upper
+  effects [23], [24]. In this paper, the aim is to analyze both the
+                                                                                   NMOS, which is the MU, will swing between zero when MU is
+  HCI and the NBTI and examine their contributions interact with
+                                                                                   off to VDD when it switches on. The Vds swing will be equal to
+  each other. The inverter was simulated with the two switching
+                                                                                   VDD, and consequently, the degradation in MU will be large,
+  configurations—fast (small rise time) and slow (big rise time)
+                                                                                   whereas no degradation will occur in ML [Fig. 14(a)]. In the
+  inputs under given conditions of supply (which determine the
+                                                                                   second choice, the static input is fed to MU. In this case, when
+  stress) and temperature. The delay contributions due to the HCI,
+                                                                                   ML is off, M3 is on and charges the output Z to VDD. The MU
+  the NBTI, and the net delay degradation measured at nominal                      acts as an incorrect pass gate (as usually VDD is passed through
+  VDD are shown in Fig. 12. It is seen that the delay degradations                 a PMOS) and can allow Vint to an intermediate voltage such
+  for HCI and NBTI add up, and in the case of slow input, they                     that Vgs of MU (= VA − Vint = VDD − Vint ) is small enough
+  are in opposite directions and tend to compensate one another.                   to cut the MU off. When the lower transistor becomes on, the
+  This is caused by both PMOS and NMOS that are remaining                          Vds swing for both the transistor is not VDD but an intermediate
+  on and interacting during the transition. In the simulation tool,                value less than VDD. In this case, there would be a degradation
+  we can turn on the effects individually. If only the NBTI is                     on both the ML and MU transistors, but they are much lesser
+  considered, the PMOS is weakened. As a result, the output fall                   than the previous case [Fig. 14(b)].
+  transitions are faster than before (negative change) since the                      This is particularly important when designing a ring oscil-
+  NMOS can discharge faster, whereas the output rise transitions                   lator to test the ac to dc ratio for HCI. If the NAND gates are
+  are slower since the PMOS is weaker. If only the HCI on                          used in inverter configuration mode, with all the upper NMOS
+  NMOS is considered, the situation is the opposite—the output                     transistors as enable signal, the net degradation will be far lower
+  fall transitions are slower as the NMOS is weaker, whereas                       and can give rise to a nonrepresentative ac to dc ratio. An
+  the output rise transitions driven by the PMOS against a weak                    important fallout [25] of this result is that even if both the inputs
+  NMOS are faster (again, negative delays). The net delay is                       are switching, it is better to design a skew such that the MU
+  the sum of these changes, and in this case, it is seen to be                     becomes on before the ML.
+  dominated by the HCI damage on the NMOS. In case of input                           This technique of introducing a transistor with a constant
+  with fast transitions (fast input), the transitions are determined               bias in series between the output and the MOS dealing with
+  only by one of the transistors since the fast transitions switch                 the signal is referred to as cascoding. Although cascoding is
+  on one transistor and switch off the other transistor rapidly. In                associated with analog designs in order to increase the overall
+  this case, the net delay change is dominated by the damage on                    output resistance seen from the drain of the cascoding MOS,
+  the transistor which is switched on—NMOS in the case of the                      this configuration is used regularly in digital applications as a
+  output fall transitions and PMOS in the case of the output rise                  means to alleviate the HCI stress due to its property of reducing
+  transitions.                                                                     the Vds swing, as previously described.
+     The overall implication is that the effect of the combination                    2) Application to Digital Design Flow: One of the needs
+  of device degradation on circuit performance cannot be pre-                      in the case of the digital circuits is to propagate the timings
+  dicted generically, but instead, it is a function of the operating               upward into the design hierarchy, where reliability issues can
+  conditions of the circuit. It is also seen in this case that hot-                be treated as a yet another verification corner [26]. To do so,
+  carrier damage could dominate the change in delay. Finally, the                  the timings originate from the characterization of standard cells.
+  example serves to illustrate the possibility of negative changes                 The various timing arcs in a logic gate as a function of loading,
+  in delays due to degradation.                                                    input slopes, supply, and temperature corners are characterized
+     1) Signal Optimization in NAND Gate: Consider a design                        by a simulation for each of the gates. The degradation was
+  choice for a two-input (A and B) NAND gate, as shown in                          characterized for the various timing arcs for a 700 cell-core (LP
+  Fig. 13, where one signal will be static and ON(= VDD), and                      90-nm 2-nm gate oxide) transistor-based library operating at
+  the other input will be switching. We need to feed them to A and                 1.1 V. In this case, the HCI degradation was evaluated to have
+  B. We need to analyze from a reliability viewpoint of making                     a negligible impact, and only the NBTI impact was estimated.
+  the choice of which input will receive the switching signal.                     Fig. 15 shows the distribution of the degradation of the various
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                          567
+
+
+
+
+Fig. 21. Initially, the PMOS was able to drive the shared node to the VDD. As the NBTI stress got accumulated, it was no longer able to do so when the VDD
+was low, leading to a stuck-at-zero fault.
+
+
+timings, which formed a new corner for timing assessment                          Hence, the SNM is seen to degrade but stays within acceptable
+at the gate level. The negative timings are not a surprise as                     limits [27], [28].
+they result in places where the NMOS has to pull down a                                 c) Current mirror: Simulating recovery of degradation is
+node balanced by a PMOS which is weakened by the NBTI.                            quite a new concept within the reliability simulation. Fig. 17
+Tests on calibration critical paths brought up 3%–5% additional                   shows the simulation of NBTI recovery during low bias opera-
+timing margin requirements. This is an example of large-scale                     tion of simple resistor-based current mirror. The NBTI degrada-
+deployment of the reliability simulation which critically views                   tion occurred during high bias operation on both transistors M1
+any overhead that the methodology possesses.                                      and M2. Subsequently, when the voltage is lowered, recovery
+   3) Custom Design Blocks:                                                       sets in and some of the damage is recovered [27], [28]. Never-
+      a) Two-stage operational ampliﬁer (opamp): The relia-                       theless, a correct assessment of recovery dynamics is important
+bility analysis was also applied to certain custom blocks, and                    since issues could arise from the lower than expected worst case
+in this case, the flexibility of the tool with respect to different               current, particularly for short time right after the stress. This
+types of analysis plays a role. A two-stage opamp with a PMOS                     could ultimately lead to initialization-related malfunctions.
+differential input is stressed with asymmetric input voltages                           d) Voltage-controlled oscillator (VCO) in a phase-locked
+for a given operating conditions and extrapolation time. In this                  loop (PLL): Another example is a phase-frequency detector
+case, the degradation is mainly due to the NBTI (long length                      which is typically the input block in a PLL which compares
+devices are used for mismatch control; thus, the HCI can be                       the incoming and generated low-frequency clock and generates
+neglected). The effect of this stress can be seen in different                    correction signals to set the output frequency to the charge
+ways, as shown in Fig. 16. The dc operating point calculation                     pump. Any drift in this block, as slow drifts under aging, would
+shows an input offset which is approximately equal to the                         directly result in a drift of the output frequency, which means
+threshold shift of the MOS under stress. A transient simulation                   that a jitter would be introduced. Fig. 18 shows the degradation
+of this opamp as a voltage follower highlights this input offset.                 in the correction pulses when the signals are locked. The simu-
+The ac analysis shows that if this offset is taken into account,                  lated VCO was constructed in a 65-nm gate-length technology.
+the open-loop gain and its gain and phase margins do not                          The initial voltage-to-current conversion was performed by
+alter much [27], [28]. The NMOS devices in analog circuits                        the 5-nm gate-oxide devices working at 2.5 V, whereas the
+could be susceptible to the HCI if their lengths are not long                     oscillator and buffers are constructed from the 1.7-nm gate-
+enough.                                                                           oxide devices working at 1 V. We study the stress at a value
+      b) Static-random-access-memory (SRAM) cells: SRAM                           VH under power-down conditions. When the PLL is woken up,
+cells form an important component in a chip. In a classical 6-T                   the VCO will see the degradation which relaxes with operating
+SRAM cell, one of the two PMOSs is under the NBTI stress                          time. This is shown in Fig. 19 where the change in frequency
+configuration. The stored data are also susceptible to the NBTI,                  evolution at the high and low values of input voltage, the
+and the worst case would be when it needs to read nonchanging                     VCONT, is shown.
+data inducing mismatch between both PMOSs which could                                In the case of VCO, we need to see its response in terms
+deteriorate the sensing function. In the case of SRAMs, the                       of its role in the PLL. When the PLL starts after power-down
+analysis at the level of memory cell is to examine its tendency                   signal, it undergoes a phase of “locking” to the input signal
+to fail in terms of static noise margin (SNM) as well as the read                 which can be typically about 1 ms. The initial relaxation rate
+and write margins. It is noted that usually, in the case of NBTI,                 of VCO could be high and could cause a jitter since the value
+the read margin tends to decrease, whereas, analogous to the                      of VCONT, at which the right frequency is obtained, would be
+delay improvements in logic buffers, the write margin is seen to                  changing. Eventually, the relaxation slows down, the PLL starts
+increase. At a global level, the impact of the stress is assessed                 seeing an almost quasi-static state of the VCO, and the PLL
+based on changes in timings, such as access times, since these                    locks to a given value of VCONT to achieve its loop balance.
+are specification-driven and need to remain within a fixed range.                 For this VCONT, the frequency will change slowly (1%) due
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  568                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+
+  Fig. 22. Stimuli used to reproduce the problem faced on silicon. When stress was interrupted to make measurements, progressively, the node was not able to rise
+  to VDD and eventually remained stuck at a low value. (b) is a zoom of (a) showing how the node gets progressively worse with time.
+
+  to the relaxation. A small change of VCONT would tend to                         where Kpd is the net gain of the phase detector and the charge
+  change the frequency by its gain factor. The changed frequency                   pump, KVCO is the gain of the VCO, Zlf describes the filter,
+  then gets reflected as an error at the input which gets corrected.               and N is the divider ratio. The change of frequency due to the
+  In doing so, the VCONT is changed by a delta so as to retain                     recovery can be thought of as a noise source θVCO (s) at the
+  the original frequency.                                                          output of VCO. The transfer function of this noise referred to
+     The open-loop transfer function of the PLL is given as                        the output phase noise is given as [29]
+
+                                  Kpd · KVCO · Zlf (s)                                                       θout (s)       1
+                     Hol (s) =                                                                                        =
+                                         N ·s                                                               θVCO (s)    1 + Hol (s)
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+HUARD et al.: DiR APPROACH FOR NBTI AND HOT-CARRIER DEGRADATIONS IN ADVANCED NODES                                                                              569
+
+
+
+which is high pass in character. Hence, apart from the initial                    the development and demonstrated the powerful abilities of a
+abrupt recovery, small and gradual changes, such as due to the                    practical DiR methodology in providing quantitative reliability
+degradation and recovery effects, act like low-frequency signals                  assessment for CMOS designs by taking into account both
+which can be corrected by the PLL loop. This would be the                         the HCI and NBTI degradations. The importance of flexible
+case as long as there is no change in the gain of the VCO.                        tools was demonstrated to introduce new items such as NBTI
+We find that in our case, there is virtually no shift of the VCO                  recovery, which plays a crucial role in a certain number of
+gain (KVCO ) [27], [28] (about 1%), as shown in Fig. 20. In                       analog circuits.
+general, the amount of degradation would depend on the VCO
+architecture details.
+                                                                                                                 R EFERENCES
+      e) Debugging of failing block: We present an instance
+where the degradation was present and showed up in simulation                      [1] Y. Leblebici and S. M. Kang, Hot-Carrier Reliability of MOS VLSI
+                                                                                       Circuits. Norwell, MA: Kluwer, 1993.
+as well as on silicon. Quite often, the IPs are run as test vehicles               [2] R. Thewes et al., “MOS transistor reliability under analog operation,”
+in the developing process. These are also subjected to reliability                     Microelectron. Reliab., vol. 40, no. 8, pp. 1545–1554, Aug. 2000.
+tests so that the products using them have another way of                          [3] V. Reddy et al., “Impact of negative bias temperature instability on digital
+                                                                                       circuit reliability,” in Proc. IEEE IRPS, 2002, pp. 248–254.
+reducing high-temperature operating-life burden. In case of any                    [4] C. R. Parthasarathy et al., “Designing in reliability in advanced CMOS
+problems, the reliability simulation can be used to assess (if not                     technologies,” Microelectron. Reliab., vol. 46, no. 9–11, pp. 1464–1471,
+done before) the cause of the failures.                                                Sep.–Nov. 2006.
+                                                                                   [5] S. Chakravarthi et al., “A comprehensive framework for predictive
+   In this instance, failures were observed progressively with                         modeling of negative bias temperature instability,” in Proc. IEEE IRPS,
+time in a specific test vehicle subjected to reliability assess-                       2004, pp. 273–282.
+ment for 90-nm technology. The stress was carried out at an                        [6] M. Denais et al., “On-the-fly characterization of NBTI in ultra-thin gate
+                                                                                       oxide PMOSFET’s,” in IEDM Tech. Dig., 2004, pp. 109–112.
+overdrive voltage VDDOV , and the stress was interrupted to                        [7] V. Huard et al., “NBTI degradation: From physical mechanisms to
+make measurements at various low voltages. The failure was                             modelling,” Microelectron. Reliab., vol. 46, no. 1, pp. 1–23, Jan. 2006.
+a “stuck-at-zero” fault below a certain supply voltage. As the                     [8] S. Rangan et al., IEDM Tech. Dig., 2003, p. 41.
+                                                                                   [9] H. Reisinger et al., “Analysis of NBTI degradation- and recovery-behavior
+transistor architecture around the spacer region had recently                          based on ultra fast VT-measurements,” in Proc. IEEE IRPS, 2006,
+changed in the process, it was important to understand the                             pp. 448–453.
+origin of these failures. However, debugging beyond identifying                   [10] D. Schroder et al., J. Appl. Phys., vol. 94, 2003.
+                                                                                  [11] V. Huard et al., “Physical modeling of negative bias temperature instabili-
+approximately the location of the fault has been proven difficult.                     ties for predictive extrapolation,” in Proc. IEEE IRPS, 2006, pp. 733–734.
+Hence, the reliability simulation is used to simulate a chunk of                  [12] S. Ogawa et al., “Generalized diffusion–reaction model for the low-
+block, including the aforementioned identified cell. The normal                        field charge-buildup instability at the Si−SiO2 interface,” Phys. Rev. B,
+                                                                                       Condens. Matter, vol. 51, no. 7, pp. 4218–4230, Feb. 1995.
+SPICE simulation did not show any failures in this cell at differ-                [13] M. A. Alam et al., “A comprehensive model of PMOS NBTI degradation,”
+ent PVT corners. Then, the reliability simulation was employed                         Microelectron. Reliab., vol. 45, no. 1, pp. 71–81, Jan. 2005.
+to assess the cause of the failures. First, it was checked that                   [14] V. Huard et al., “Hole trapping effect on methodology for DC and AC
+                                                                                       negative bias temperature instability measurements in PMOS transistors,”
+the hot-carrier effects did not cause a significant degradation                        in Proc. IEEE IRPS, 2004, pp. 40–45.
+in the devices. The main reason was the low frequency used                        [15] T. Grasser et al., “The universality of NBTI relaxation and its impli-
+for the stress test, causing a large ac/dc ratio. Subsequently,                        cations for modeling and characterization,” in Proc. IEEE IRPS, 2007,
+                                                                                       pp. 268–280.
+the block was analyzed for the NBTI. In this case, it was seen                    [16] V. Huard et al., “Novel positive bias temperature instability (PBTI) of
+that, indeed, there were some conditions where the performance                         n-channel MOSFETs with plasma nitrided oxide,” in Proc. IEEE IRPS,
+was normal, but due to the NBTI degradation, an imbalance                              2007, pp. 686–687.
+                                                                                  [17] T. Tewksbury, Ph.D. dissertation, MIT, 1992.
+resulted between the PMOS and the NMOS driving the node.                          [18] Huard et al., IEDM Tech. Dig., 2007.
+As already seen in the previous section, the inverter response                    [19] C. Hu et al., “Hot-electron-induced MOSFET degradation—Model, mon-
+to degradation under practical circumstances is a result of                            itor, and improvement,” IEEE Trans. Electron Devices, vol. ED-32, no. 2,
+                                                                                       pp. 375–385, Feb. 1985.
+the balance changes between the NMOS and the PMOS. In                             [20] K. Mistry and B. S. Doyle, “An empirical model for the Leﬀ dependence
+this case, the balance equation was between the NMOS and                               of hot-carrier lifetimes of n-channel MOSFET’s,” IEEE Electron Device
+the PMOS from different cells of the circuit, as shown in                              Lett., vol. 10, no. 11, pp. 500–502, Nov. 1989.
+                                                                                  [21] ELDO User’s Manual, 2005. Mentor Graphics Version 6.5_1 Release
+Fig. 21. Initially, the PMOS was able to drive the node to                             2005.1.
+VDD. With the NBTI degradation, the NMOS progressively                            [22] P. Raynaud et al., “Reliability simulation in CMOS 90 nm design using
+becomes stronger, and it was increasingly difficult for the                            Eldo,” in Proc. MOS-AK Workshop, 2004.
+                                                                                  [23] K. Mistry et al., “Circuit design guidelines for n-channel MOSFET
+PMOS to drive the node to VDD, resulting in a stuck-at-zero                            hot carrier robustness,” IEEE Trans. Electron Devices, vol. 40, no. 7,
+fault. The weakness of the PMOS was accentuated at lower                               pp. 1284–1295, Jul. 1993.
+supply voltages. Through simulations, as shown in Fig. 22,                        [24] W. J. Hsu et al., “Advanced integrated-circuit reliability simulation includ-
+                                                                                       ing dynamic stress effects,” IEEE J. Solid-State Circuits, vol. 27, no. 3,
+it was possible to show both evolutions with time as well                              pp. 247–257, Mar. 1992.
+as dependence on a critical minimum voltage for the fault to                      [25] Y. Leblebici et al., Hot-Carrier Reliability of MOS VLSI Circuits.
+occur.                                                                                 Norwell, MA: Kluwer, 1993.
+                                                                                  [26] T. Takayanagi, “A dual-core 64-bit ultraSPARC microprocessor for dense
+                                                                                       server applications,” IEEE J. Solid-State Circuits, vol. 40, no. 1, pp. 7–18,
+                                                                                       Jan. 2005.
+                            V. C ONCLUSION                                        [27] C. R. Parthasarathy et al., Proc. PATMOS, 2007.
+                                                                                  [28] C. R. Parthasarathy, Ph.D. dissertation, 2006.
+   The DiR methodology has become a sought-after capability                       [29] K. Shu et al., CMOS PLL Synthesizers: Analysis and Design. New York:
+for the current generation technologies. We have described                             Springer-Verlag, 2005.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+  570                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 7, NO. 4, DECEMBER 2007
+
+
+
+                              Vincent Huard received the B.S. degree in physics       T. Hugel, photograph and biography not available at the time of publication.
+                              and the M.S. degree in electrical engineering from
+                              the Institut National Polytechnique de Grenoble,
+                              Grenoble, France, in 1996 and 1997, respectively,
+                              and the Ph.D. degree in physics from the University                               Chloé Guérin received the B.Eng. degree in materi-
+                              of Grenoble, Grenoble, in 2000.                                                   als and microtechnologies from the Institut National
+                                 He was with the French Atomic Energy Com-                                      des Sciences Appliquées, Toulouse, France, and the
+                              mission (CEA), Grenoble, working on the MBE                                       M.S. degree in nanophysics from the Université Paul
+                              growth of II–VI-based doped heterostructures and                                  Sabatier, Toulouse, in 2005. She is currently working
+                              their magneto-optical and electrical characteriza-                                toward the Ph.D. degree with the Reliability Group,
+                              tions. From 2000 to 2001, he was a Visiting Scholar                               Central R&D, STMicroelectronics, Crolles, France,
+  with the University of California, working on devices made of ferromagnetic                                   in collaboration with the Laboratoire Matériaux et
+  materials on top of semiconductors. In 2002, he joined Philips Semiconductors                                 Microélectronique de Provence (L2MP)—Institute
+  as a Reliability Engineer, working on oxide and device reliability. Since 2007,                               Superieur de l’Electronique et du Numerique, UMR
+  he has been with STMicroelectronics, Crolles, France, working on design-                                      CNRS 6137, Maison des Technologies, Toulon,
+  in Reliability, reliability modeling, and product operating lifetime tests. His     France.
+  research interests include NBTI, hot-carrier degradation both at the wafer and        Ms. Guérin research interests include device reliability and modeling.
+  product levels, and design for reliability.
+
+
+  C. R. Parthasarathy, photograph and biography not available at the time of
+                                                                                      E. Vincent, photograph and biography not available at the time of publication.
+  publication.
+
+
+                            Alain Bravaix received the Bachelor’s degree from
+                            the University of Sciences of Paris, Paris, France, and
+                            the Ph.D. degree in microelectronics and informatics
+                            from the R&D Research Laboratory, BULL, Paris,
+                            France, in 1991. His Ph.D. dissertation addressed the
+                            hot-carrier effects in submicrometer PMOSFETs.
+                               From 1991 to 1993, he was a Postdoctorate Fel-
+                            low with the Solid-State Physics Research Group,
+                            Institut d’Electronique et de Microctronique du Nord
+                            (IEMN), Villeneuve d’Ascq, France. Since 1994, he
+                            has been developing research activities and teach-
+  ing engineering and Master’s-degree courses with the Institut Supérieur
+  d’Electronique et du Numque (ISEN), Toulon, France. Since 2000, he has
+  been a member of the Laboratoire Matériaux et Microctronique de Provence
+  (L2MP)-Institute Superieur de l’Electronique et du Numerique (ISEN), UMR
+  CNRS 6137, Maison des Technologies, Toulon. He is a Reviewer of several
+  journals, including Microelectronics Reliability and Solid-State Electronics. His
+  research interests are device and circuit reliability and developing electrical
+  characterization techniques for novel and ultrasmall CMOS nodes.
+     Dr. Bravaix is a member of the IEEE Electron Devices Society. He is a
+  Reviewer of the IEEE TRANSACTIONS ON ELECTRON DEVICES and the IEEE
+  TRANSACTIONS ON DEVICE AND MATERIAL RELIABILITY.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:31:17 UTC from IEEE Xplore. Restrictions apply.
+

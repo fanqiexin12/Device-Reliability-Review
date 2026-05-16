@@ -1,0 +1,1660 @@
+  98                                                                   IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+
+             Compact Modeling of MOSFET Wearout
+            Mechanisms for Circuit-Reliability Simulation
+                         Xiaojun Li, Member, IEEE, Jin Qin, and Joseph B. Bernstein, Senior Member, IEEE
+
+
+                                                                            (Invited Paper)
+
+
+
+     Abstract—The integration density of state-of-the-art electronic                   each other for most of the time, but both are vital for survival
+  systems is limited by the reliability of the manufactured integrated                 and growth in this market. A possible way to improve reliability
+  circuits at a desired circuit density. Design rules, operating volt-                 without compromising time-to-market is pushing reliability
+  ages, frequencies, and temperatures are precisely chosen to ensure
+  correct product functional operation over its intended lifetime.                     characterization and analysis upfront in initial product-design
+  Thus, in order to obtain the overall performance and functionality                   stages. As computer techniques become more mature and pow-
+  bounded by various design and manufacturing constraints, the                         erful, most aspects of modern chip design have been modeled
+  integrated circuit reliability must be modeled and analyzed at                       and simulated before committing designs to silicon. However,
+  the very beginning of design stages. This paper reviews some of
+                                                                                       nowadays, there is a clear gap and roadblock between product
+  the most important intrinsic wearout mechanisms of MOSFETs
+  (including hot-carrier injection, time-dependent dielectric break-                   reliability characterization and circuit design. One of the main
+  down, and negative bias temperature instability) and introduces                      reasons for this situation is that there are no effective SPICE
+  new accelerated-lifetime and SPICE compact models of these                           compact models capable of reliability simulation and charac-
+  wearout mechanisms. Based on these circuit-aging models, a new                       terization in truly dynamic-circuit-simulation environments.
+  SPICE reliability simulation approach is proposed and demon-
+  strated with a simplified SRAM design on a commercial 90-nm
+                                                                                          The engine of any circuit-reliability simulation is without
+  technology to help designers understand device-failure behaviors,                    doubt the device-failure models. However, the advancement of
+  predict circuit reliability, and improve product robustness.                         device-failure modeling has fallen behind the development of
+     Index Terms—Circuit reliability simulation, device modeling,                      CMOS technology and raised many new issues related to both
+  hot-carrier (HCI), negative bias temperature instability (NBTI),                     circuit performance and reliability. This result is attributable to
+  reliability modeling, SPICE, time-dependent dielectric breakdown                     the complexity of MOSFET failure physics and the uncertainty
+  (TDDB), wearout mechanisms.                                                          of failure statistics.
+                                                                                          With the scaling of MOSFETs into deep-submicrometer
+                              I. I NTRODUCTION                                         regime, negative bias temperature instability (NBTI) is be-
+                                                                                       coming a resurgent hot topic in the reliability community.
+  A      DVANCED very large scale integration (VLSI) chips (mi-
+         croprocessors, Flash memories, graphics drivers, wireless
+  modules, etc.) have been extensively used in the state-of-the-art
+                                                                                       In recent years, NBTI has attracted a lot of research interest
+                                                                                       and industry investment toward further understanding of its
+  consumer electronic products (for example, iPhone). Reliability                      degradation physics and circuit-level impacts. There are many
+  of these advanced VLSI circuits becomes more and more im-                            publications focusing on NBTI mechanism itself, however, at
+  portant as both product designers and manufactures relentlessly                      circuit level, NBTI is convoluted with many other intrinsic
+  pursue technology advantages and stretch device physical limits                      wearout mechanisms. These mechanisms may interact with,
+  to capitalize the consumer electronic market, which has recently                     interfere with, or reinforce each other during normal circuit
+  been growing explosively. Competitors in this market would re-                       operations. By introducing a set of accelerated-lifetime and
+  lentlessly force any players out of the field if they did not “time-                 SPICE compact models of the most important intrinsic wearout
+  to-market” their products quickly enough. Even if a player                           mechanisms in advanced MOSFETs, this paper brings some
+  survived from its competitors, customers would shoot him                             new concepts in reliability modeling and tries to integrate
+  down if his products were not “reliable” enough to meet versa-                       NBTI-specific reliability simulation practice into a broader en-
+  tile applications. “Time-to-market” and “reliability” contradict                     vironment with a holistic method for circuit-reliability design.
+                                                                                       The wearout mechanisms to be addressed include hot-carrier
+     Manuscript received July 6, 2007; revised September 8, 2007.
+                                                                                       injection (HCI), time-dependent dielectric breakdown (TDDB),
+     X. Li is with the Quality and Reliability Engineering, Technology Manu-           and NBTI. Based on the new accelerated-lifetime and SPICE
+  facturing Group, Intel Corporation, Folsom, CA 95630 USA (e-mail: xiaojun.           compact models of these wearout mechanisms, a simple but ef-
+  m.li@intel.com).
+     J. Qin and J. B. Bernstein are with the Reliability Engineering, Department
+                                                                                       fective SPICE reliability simulation approach is developed and
+  of Mechanical Engineering, University of Maryland, College Park, MD 20740            demonstrated by aging simulations of an SRAM design with
+  USA (e-mail: qjin@umd.edu; joey@eng.umd.edu).                                        reliability model parameters extrapolated from a commercial
+     Color versions of one or more of the figures in this paper are available online
+  at http://ieeexplore.ieee.org.                                                       90-nm technology to help designers accurately predict circuit
+     Digital Object Identifier 10.1109/TDMR.2008.915629                                reliability and failure rate from the system point of view.
+
+                                                                    1530-4388/$25.00 © 2008 IEEE
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                  99
+
+
+
+     II. HCI L IFETIME AND SPICE-C IRCUIT M ODELING                               as a result, the parameter n falls within the range between 0.5
+                                                                                  and 1 [6].
+A. Accelerated-Lifetime Model
+                                                                                     The most important parameter in (1) is the electric field
+   HCI is the phenomenon that carriers at MOSFET’s drain                          Em (Em cannot be determined accurately by simple cal-
+end gain sufficient energy to inject into the gate oxide and                      culation). A semiquantitative analytical Em model has been
+cause degradation of some device parameters. Channel carriers                     given in [6]
+become “hot” as they shoot out from the source of a MOSFET,
+accelerate in the channel, and experience impact ionization                                                      Vds − Vdsat
+                                                                                                             Em =                                          (2)
+near the drain junction due to high lateral electric field [1].                                                      3tox xj
+Under favorable conditions, some high-energy electrons and/or
+holes produced by the impact ionization are redirected and                        where tox is the gate oxide thickness and xj is the drain-junction
+accelerated to the interface of oxide and silicon surface. A                      depth. 3tox xj is the characteristic length which models the
+few “lucky” carriers overcome the surface energy barrier, in-                     effective thickness of the√channel “pinchoff”
+                                                                                                                              √        region whose
+ject into the oxide, and generate interface states and oxide                      typical values
+                                                                                                  are  within   100   nm  to   300  nm.  The factor
+charges, which are the main mechanisms for degradation of                         three in 3tox xj derives from the ratio of si /si o2 [8].
+some MOSFET parameters such as channel mobility, threshold                           In (2), Vdsat is the potential at the channel “pinchoff” point.
+voltage, transconductance, and drain saturation current. The                      There are many models for Vdsat ; among which, the simplest
+shifts in threshold voltage and transconductance are propor-                      one is Vdsat = Vgs − Vt , where Vgs is gate-to-source voltage
+tional to the average trap density, which in turn is inversely                    and Vt is the threshold voltage. For short-channel devices,
+proportional to the effective channel length [2]. Therefore,                      Vdsat is channel-length (L)-dependent, and the relation is often
+reducing the channel length will exacerbate hot-carrier effect.                   modeled as [6]
+For future CMOS technologies, even though the power-supply
+voltage will be reduced to 1 V or below, HCI is still a signif-                                                    (Vgs − Vt )LEcr
+                                                                                                        Vdsat =                                             (3)
+icant reliability concern due to the scaling of device-channel                                                     Vgs − Vt + LEcr
+lengths [3].
+   Among the three wearout mechanisms discussed in this                           where Ecr is the critical field for velocity saturation and its
+paper, HCI is the most thoroughly investigated one, and quite                     value is about 5 × 104 V/cm.
+a few hot-carrier lifetime models and SPICE failure-circuit                          In the earlier discussion, the only unknown parameter in (1)
+models have been proposed in the past two decades. While                          is the coefficient C1 (a process determined as constant). For
+some of the HCI lifetime models are based on the simple                           each technology, it only needs to be characterized once. The
+drain-voltage-accelerating law, most other successful lifetime                    typical values of C1 are within 1.9–2 [7].
+models characterize HCI effect with peak substrate current for                       Besides the interface-trap generation model given by (1), the
+nMOSFETs and peak gate current for pMOSFETs. These semi-                          other two important models for hot-carrier effects are substrate
+empirical models are valid at least down to 0.25-µm technology.                   current (Isub ) model and gate current (Igate ) model
+In the generations beyond (0.25−0.07 µm), research has shown                                                                    
+                                                                                                                            Φi
+that existing lifetime models remain more or less applicable at                                       Isub = C2 Ids exp −                                   (4)
+low voltages [4]. In order to characterize HCI effects in circuit                                                         qλe Em
+                                                                                                                                
+environment, many HCI SPICE equivalent models have been                                                                     Φb
+proposed and integrated into reliability simulation tools.                                           Igate = C3 Ids exp −                                   (5)
+                                                                                                                          qλe Em
+   Most HCI lifetime models are based on the “lucky electron”
+model, in which the hot carrier stress on an nMOSFET, in terms                    where Φi is the minimum energy (in electronvolts) for a hot
+of generated interface traps ∆Nit , can be related to the electric                electron to create an impact ionization (Φi = 1.3 eV) and Φb
+field Em at the drain, the drain-to-source current Ids , and stress               is the barrier energy (also in electronvolts) at the Si−SiO2
+time t in a simple power-law relation [5]                                         interface.
+                                                                                     By defining the device hot-carrier lifetime tf as the time to
+                                                  n                           reach a fixed amount of interface-trap density, we can combine
+                                  Ids        Φit,e
+               ∆Nit = C1              exp −         t                      (1)    (1) and (4) into a very useful lifetime equation
+                                  W         qλe Em
+                                                                                                                         −Φit,e /Φi
+                                                                                                       tf Ids        Isub
+where W is the channel width, Φit,e is the critical energy for                                                = C4                    .                     (6)
+                                                                                                        W             Ids
+electrons to create an interface trap (Φit,e = 3.7 eV [6]), λe is
+the hot-electron mean-free path (λe = 6.7 nm [7]), and C1 is                         Equation (6) is used in many hot-carrier reliability simulation
+a process constant. The dynamics of interface-trap generation                     tools derived from BERT (Berkeley Reliability Tool) [9]. From
+is similar to the rate of thermal oxide growth: at initial stage,                 this equation, a very simple accelerated-lifetime model for HCI
+interface-trap generation rate is reaction-limited; therefore,                    can be obtained
+Nit (t) ∝ t and n = 1; at later stage, the generation is diffusion-                                                       
+limited, then Nit (t) ∝ t1/2 and n = 0.5. The overall process is                                                         θ
+                                                                                                        tf = C5 exp                              (7)
+the compromised result of these two competing processes, and                                                           Vds
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  100                                                                 IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  where C5 and θ are technology-related constants whose values                     earlier nMOSFET’s accelerated-lifetime model can be applied
+  are determined from accelerated-lifetime tests and Vds is the                    to pMOSFETs.
+  drain-to-source voltage. Equation (7) relates a device’s HCI                                                             −m                      
+  lifetime to only one operating parameter that can be directly                                                     Igate                   EaHCI,p
+                                                                                                tf = AHCI,p                       exp                       (12)
+  calibrated from SPICE simulation. The main problem for this                                                        W                        κT
+  simple relation is that it is only valid for a small range of gate
+  voltages near the maximum substrate current [5].                                 where EaHCI,p is the apparent activation energy (EaHCI,p is
+     To better capture hot-carrier stress profiles in real circuit                 within −0.1–−0.2 eV) and W is the device gate width. m and
+  environment, a substrate current (Isub ) model was proposed                      AHCI,p are technology-related constants.
+  in literature. Isub has been identified as the best hot-carrier
+  reliability monitor for nMOSFETs. According to [10], the
+                                                                                   B. Failure-Equivalent Circuit Model
+  device-parameter degradation due to HCI can be modeled as
+                                         α                                          To simulate the effect of device hot-carrier damage on cir-
+                                     Isub                                          cuit functionality, the device-level wearout effects have to be
+                       ∆P = C6                tβ                 (8)
+                                      W                                            characterized with some additional circuit elements in device
+                                                                                   SPICE model. Essentially, SPICE-circuit simulation is no more
+  where Isub /W is the normalized substrate current and α, β, and                  than solving a group of device-model equations to predict the
+  C6 are technology-related constants.                                             interactions of all these devices upon external stimuli. There-
+     Temperature acceleration is often treated as a minor effect                   fore, circuit functionality is determined by individual device
+  in most HCI models. However, if there are large temperature                      models. Circuit degradation or failures can be viewed as the
+  excursions, we have to include temperature acceleration effects                  results that device-level wearout effects express themselves at
+  in the HCI lifetime models [1]. The combination of temperature                   circuit level by changing their model structures. If the change of
+  effect and (8) produces a more comprehensive HCI lifetime                        device model structures due to wearout effects can be correctly
+  model                                                                            modeled with the inclusion of additional circuit elements and
+                                         −n                                    the relations between these additional elements and the time-
+                                   Isub                   EaHCI                    dependent wearout parameters can be built and calibrated with
+                 tf = AHCI                      exp                         (9)
+                                    W                      κT                      simple testing work, then it is foreseeable that circuit-reliability
+                                                                                   simulation will become a natural and simple step of the overall
+  where EaHCI is the apparent activation energy (EaHCI can                         circuit functional simulation.
+  be negative or positive depending on device technology, but                         Failure-equivalent circuit models emulate degradation of de-
+  the typical values of EaHCI are within −0.1–−0.2 eV), W is                       vice parameters with some additional lumped circuit elements
+  the device gate width, κ is Boltzmann’s constant (κ = 8.62 ×                     (resistors, transistors or dependent current sources, etc.). The
+  10−5 eV/K), T is the temperature in kelvin, n is a technology-                   values of these additional lumped elements are determined
+  dependent constant, and AHCI is the model prefactor.                             by device-wearout parameters (such as HCI-induced interface
+     There are two ways to determine Isub : one is from (4) and                    traps ∆Nit ), which are time-dependent, and by device terminal
+  the other is from BSIM3 model equations as follows:                              voltage and current waveforms. Therefore, at any time t, values
+                                                                                   of these lumped elements can be accurately predicted, and their
+                        α0 + α1 Leﬀ                                               magnitude reflects the device-wearout degree. The larger the
+              Isub =                Vds
+                            Leﬀ                                                    magnitude of these values, the severer the damage to circuit
+                                              
+                                −β0 Ids0 (1 + Vds /VA )                            functionality. As a result, circuit designers can quickly analyze
+                        × exp                                             (10)    circuit-reliability behaviors at any given time with these failure-
+                                Vds 1 + Rds Ids0 /Idseﬀ
+                                                                                   equivalent circuit models.
+                 
+               Vds = Vds − Vdseﬀ .                                         (11)       Several HCI failure-equivalent circuit models have been
+                                                                                   developed in the past years and some of them have been built
+     The meaning of the earlier model parameters is given in                       into commercial reliability simulation tools. BERT is up to now
+  BSIM3 Model User Manual [11]. This BSIM3 Isub model is                           the most successful circuit-reliability simulation tool. BERT
+  quite similar to the Isub model proposed in iProbe-d [12].                       directly models nMOSFET hot-carrier damage in drain–current
+     The degradation of pMOSFETs under hot-carrier stress is                       degradation. The drain–current degradation ∆Id results from
+  becoming one of the important contributors to circuit relia-                     channel-mobility degradation, which again results from HCI-
+  bility. The hot-carrier-induced pMOSFET degradation effect                       induced interface traps ∆Nit . ∆Nit is modeled with the famous
+  on circuit performance is different from that of nMOSFET in                      Age parameter. In BERT, ∆Id is implemented as an asym-
+  that it may lead to reverse shifts (as compared to nMOSFET)                      metrical voltage-controlled current source in parallel with the
+  in device and circuit parameters due to significant negative-                    original nMOSFET. The pMOSFET HCI effect is modeled with
+  charge trapping in oxide. The circuit-performance degradation                    the concept of channel shortening and drain-resistance increase
+  can be characterized more accurately if pMOSFET HCI effect                       [9]. The BERT ∆Id model is shown in Fig. 1, which captures
+  is also considered. Even though the wearout dynamics and                         the asymmetrical forward and reverse I–V characteristics and
+  device-parameter degradation trends of pMOSFETs are differ-                      allows simulation of devices undergoing bidirectional stresses
+  ent from those of nMOSFETs, with minor modifications, the                        (such as devices in a transmission gate).
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                     101
+
+
+
+
+Fig. 1. BERT nMOSFET HCI failure-equivalent circuit model. (a) Bidirec-
+tional interface-trap generation near both drain and source. Lf and Lr represent
+forward and reverse hot-carrier damaged regions. (b) HCI drain–current ∆Id
+failure-equivalent circuit model [13], [14].
+
+   BERT ∆Id model is capable of characterizing bidirectional
+hot-carrier stress effects. It requires extraction of six process
+                                                                                   Fig. 2. UIUC nMOSFET HCI two-transistor series model. (a) Triangular
+parameters from device-testing experiments.                                        oxide-charge distribution profile used in model derivation. (b) Cross-sectional
+   Experiments have proved that HCI-induced interface traps                        view of nMOSFET with hot-carrier damage (L1 is the undamaged channel
+in nMOSFET is localized above the channel near the drain                           region and L2 is the damaged channel region). (c) Two-transistor series failure-
+                                                                                   equivalent circuit model. The parasitic transistor has different channel mobility
+junction. More specifically, these interface traps are localized                   and threshold voltage with the channel length L2 set to 0.1 µm [7], [12], [16].
+in the vicinity within 100 nm from the drain [6]. Based on
+this observation, Leblebici and Kang [7], [15] at University of                    QM and L2 . Therefore, the model-parameter-extraction work
+Illinois at Urbana-Champaign (UIUC) developed a two-                               is greatly reduced. The drawbacks of this model are in two
+transistor HCI failure-equivalent circuit model which consists                     aspects: the triangular charge-density distribution is over sim-
+of an HCI-damaged parasitic transistor with fixed channel                          plified and it is not easy to extrapolate QM value.
+length L2 (L2 ≈ 0.1 µm) in series connection with the original                        Up to now, the simplest HCI failure-equivalent circuit model
+transistor whose channel length is shrunk to L−L2 . The pri-                       is the hot-carrier-induced series-resistance enhancement model
+mary assumption for this model is that all generated interface                     (HISREM), which is also named as ∆Rd model [17]. Based on
+traps are occupied by electrons, which equals to considering                       the fact that the increase of HCI-induced series drain resistance
+only negative fixed charge. The model is shown in Fig. 2.                          is due to the injection of hot carriers close to the drain edge,
+   From Fig. 2(a), the interface-trapped charge Qit due to HCI                     a series resistance ∆Rd can be added to the drain of the
+can be readily derived as                                                          nMOSFET to emulate the process of hot-carrier-induced
+                                                                                   interface-trap generation, the channel-mobility reduction, and
+                                Qit (x) = 0                               (13)     threshold-voltage drifts. HISREM consists of a voltage-
+                                                                                   dependent drain resistor ∆Rd connected in series with the
+when (0 ≤ x < L1 )
+                                                                                   original nMOSFET. ∆Rd is a function of the applied voltages
+                                     QM                                            and the HCI-induced interface-trapped charge ∆Nit . The be-
+                        Qit (x) =       (x − L1 )                         (14)     havior of the damaged nMOSFET is emulated by the original
+                                     L2
+                                                                                   undamaged device operated with a reduced drain-to-source
+when (L1 ≤ x < L), where QM denotes the largest interface                          voltage, which is controlled by this additional drain resistor
+charge, L1 = L − L2 , and L2 represents the length of the dam-                     ∆Rd . Because ∆Nit is a time-dependent parameter, ∆Rd
+aged channel region. This two-transistor model characterizes                       model is able to predict drain–current degradation at any given
+the amount of hot-carrier damage with only two parameters                          time. HISREM is capable of modeling self-limiting effects of
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  102                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+                                                                                     In Fig. 3, nMOS is the undamaged device with mobility µ0
+                                                                                   and threshold voltage Vt . The current from node D to S is
+                                                                                                                               
+                                                                                                    W                 Vds − VRd
+                                                                                      Ids = µ0 Cox        Vgs − Vt −              (Vds − VRd )
+                                                                                                     L                     2
+                                                                                                                                              (18)
+                                                                                   where VRd is the voltage drop across ∆Rd . Combining (17) and
+                                                                                   (18) and, then, solving for VRd , we have
+
+                                                                                   VRd = −Vgdx
+                                                                                          
+                                                                                          
+                                                                                                        α Vgdx + V2ds    q
+                                                                                        + Vgdx2 + 2V ∆N
+                                                                                                     ds                +                                    (19)
+                                                                                                           1 + α∆N       Cox
+
+                                                                                   where Vgdx = Vgs − Vt − Vds for the linear region and Vgdx =
+  Fig. 3. HCI failure-equivalent circuit model in SPICE. In the model: Vgdx =      0 for the saturation region.
+  Vgs − Vt − Vds and VRd = Ids ∆Rd . Vt is threshold voltage, and Ids is the
+  current from node D to S.                                                           From (17), when ∆N = 0 at t = 0, we have the undamaged
+                                                                                   drain–current Ids0 flowing through the nMOS
+  hot-carrier damage, because the increase in series drain resis-                                                               
+  tance of an nMOSFET suppresses hot-carrier stress. The main                                                W               Vds
+                                                                                              Ids0 = µ0 Cox       Vgs − Vt −       Vds .    (20)
+  feature of HISREM model is that there is only one parameter                                                 L               2
+  ∆Nit to be extrapolated from experiments.
+                                                                                      If ∆N is small, from (17) and (20), we can get a simple
+     For advanced technologies, we add an additional HCI-
+                                                                                   relation between fresh and degraded drain-to-source current
+  related factor, oxide-trapped charge ∆Nox , in ∆Rd to increase
+  accuracy in SPICE reliability simulation. Then, ∆Rd value is                                                             Ids0
+  determined by both interface-trapped charge ∆Nit and oxide-                                                  Ids =            .                           (21)
+                                                                                                                        1 + α∆N
+  trapped charge ∆Nox . The contribution of ∆Nox to device
+  wearout is often neglected, but recent experimental work recog-                      From the earlier equations, we can solve for ∆Rd as
+  nizes that they can account for some of the observed enhanced-                                                       1 + α∆N
+  degradation effects in nMOSFETs which cannot be explained                                                 ∆Rd =              VRd                          (22)
+                                                                                                                          Ids0
+  solely by ∆Nit generation.
+     This new HCI failure-equivalent circuit model is shown in                     where Ids0 is given by (20) and VRd is given by (19). In quasi-
+  Fig. 3. The derivation of ∆Rd is carried out under the assump-                   static operation, ∆N is a time-dependent parameter. Thus,
+  tions that all interface traps are acceptorlike and occupied by                  ∆Rd is also time-dependent. At any time t, if ∆N is known,
+  electrons, and channel-mobility degradation µ is caused by both                  ∆Rd will be solely determined.
+  ∆Nit and ∆Nox . The first assumption means that the net charge                      The modeling of ∆Nox starts from a simple injection-current
+  in interface traps is a fixed negative charge for nMOSFET in                     model Iei , which describes 1-D process of electron injection
+  strong inversion operation. The second assumption leads to the                   into oxide based on quasi-elastic scattering assumption.
+  following:                                                                                                                         
+                                     µ0                                                              1 Ids tox 2                    1
+                           µ=                                (15)                              Iei =          R Pi (Eox ) exp −               (23)
+                                 1 + α∆N                                                             2 W L λr                       R
+  where ∆N = ∆Nit + ∆Nox (in per square centimeter), µ0 is                         where L is the channel length, W is the channel width, Em
+  the original channel mobility, α is a process-dependent con-                     is given by (2), λr is the redirection mean-free path (λ =
+  stant, and α ≈ 2.4 × 10−12 cm2 [17].                                             61.6 nm), and tox is the oxide thickness. R = λEm /ϕb , where
+     The charge in conducting channel Qch (y) is modeled as                        λ is the scattering mean-free path of the hot electron (λ =
+                                                                                 9.2 nm) and ϕb denotes the silicon and oxide energy barrier
+                                     q∆N
+        Qch (y) = −Cox Vgs − Vt −          − Vch (y)        (16)                   (ϕb ≈ 3.2 eV for nMOSFET).
+                                      Cox
+                                                                                      The most important term in (23) is Pi (Eox ), which denotes
+  where Cox is the gate-oxide-capacitance per-unit area, Vch (y)                   the probability that a hot electron can enter the gate oxide
+  is the potential along the channel, and y is the horizontal axis                 by surmounting the surface potential barrier. An empirical
+  pointing to the drain and along the channel.                                     expression for Pi (Eox ) is given by
+     Applying gradual channel approximation (GCA) and com-                                              αEox                 1
+  bining (15), we can write the drain–current Ids in the following                     Pi (Eox ) =               ×     γ                    +η
+                                                                                                      1 + Eox /β   1 + L exp(−Eox tox /1.5)
+  format:
+                                                                                                                                           (24)
+                µ0         W               q∆N        Vds
+     Ids =             Cox      Vgs − Vt −         −         Vds .
+           1 + α∆N         L                Cox        2                           where Eox = (Vgs − Vds )/tox [7]. Equation (24) is for the case
+                                                               (17)                of Eox ≥ 0; if Eox < 0, then it is simplified to Pi (Eox ) = η.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 103
+
+
+
+   A two-term kinetic equation is given by (25) to model the                      ing between drain and source. This kind of failure mechanism is
+relationship between oxide-trapped charge density Nox and                         known as TDDB. The TDDB stress and gate-dielectric leakage
+electron-injection current                                                        current increase as the thickness of the gate oxide decreases
+                                                                                  with continued device scaling. The International Technology
+           Nox = N1 (1 − e−σ1 Iei t ) − N2 (1 − e−σ2 Iei t ).            (25)     Roadmap for Semiconductors 2006 Update [21] predicts the
+                                                                                  equivalent oxide physical thickness for high-performance logic
+   This new ∆Rd model inherits all the merits of HISREM
+                                                                                  technology to be smaller than 1 nm in 2009 and beyond. Gate
+model, and it is physically more comprehensive in characteriz-
+                                                                                  leakage current of oxides with such thin thicknesses will pre-
+ing hot-carrier damages. The drawback of this improved ∆Rd
+                                                                                  vent further scaling and may lead to early oxide soft breakdown
+model is the inclusion of one more parameter ∆Nox , which
+                                                                                  [22]. Therefore, TDDB becomes a reliability showstopper in
+complicates parameter-extraction work.
+                                                                                  sub-100-nm CMOS integrated circuits.
+   HCI physical damages on pMOSFETs are weaker than those
+                                                                                     TDDB defect-generation mechanism and device-wearout dy-
+on nMOSFETs. However, with further scaling of CMOS de-
+                                                                                  namics have been extensively investigated in the past, and there
+vices, pMOSFET may suffer from more HCI damage than
+                                                                                  are many different models having been proposed in literature.
+before [18]. Therefore, in future work, we will also develop new
+                                                                                  After many years of development, three successful models,
+pMOSFET HCI failure-equivalent circuit model.
+                                                                                  thermochemical model, anode-hole-injection (AHI) model, and
+   With the models and equations presented in this section, the
+                                                                                  voltage-driven model, have received wide applications.
+process of device/circuit HCI lifetime prediction and SPICE
+                                                                                     Thermochemical model, also known as E model, assumes
+reliability simulation with HCI failure-equivalent circuit model
+                                                                                  a direct correlation in existence between the electric field and
+are straightforward. With proper settings, SPICE simulator can
+                                                                                  the oxide degradation. The weak chemical bonds (Si–Si bonds)
+predict Ids for each nMOSFET from fresh SPICE simulation
+                                                                                  in SiO2 associated with oxygen vacancies experience heavy
+with the original circuit schematic/netlists. Since Ids is known,
+                                                                                  strains due to the high electric field applied across the oxide,
+Isub can be calculated by (4). If AHCI is set to one in (9),
+                                                                                  and some bonds may obtain enough thermal energy to break
+then device normalized HCI lifetime tf can be predicted. All
+                                                                                  off and create defects or traps which, when accumulated to
+these predicted lifetime values are then sorted from low to high
+                                                                                  large amount, will lead to oxide breakdown. According to
+to help identify the most degraded devices. Finally, the HCI
+                                                                                  thermochemical model, if the logarithm of time-to-failure tf
+failure-equivalent circuit model, as shown in Fig. 3, is incorpo-
+                                                                                  is plotted against applied electric field E, a straight line will be
+rated in the schematic/netlists to substitute these identified most
+                                                                                  observed. Therefore, lifetime tf can be modeled as
+degraded devices, and second-round SPICE simulation is per-
+formed to analyze the circuit-reliability behaviors. The detailed
+                                                                                                   tf = B1 exp(−γEox ) exp(Ea /κT )                       (26)
+simulation algorithm and examples have been published in [19]
+and [20].
+                                                                                  where Eox is an externally applied electric field across the di-
+   Because ∆Rd of each identified nMOSFET is determined
+                                                                                  electric (in megavolts per centimeter), γ is the field-acceleration
+by its terminal voltage and current stresses up to the time
+                                                                                  factor (with typical value of 1.1 decade/MV/cm [23], [24]), Ea
+t, designers can investigate circuit-failure behaviors at any
+                                                                                  is the thermal-activation energy (Ea = 0.6−0.9 eV [1]), and
+interested time and check circuit functionality, which may be
+                                                                                  B1 is a technology constant. The E model has been proved
+tampered by hot-carrier effect. Moreover, designers can sweep
+                                                                                  to provide a good fit to data from long-term low field TDDB
+∆Rd value in SPICE simulation and identify the critical value
+                                                                                  stresses.
+at which the circuit fails to operate as expected. The magnitude
+                                                                                     AHI model assumes that the gate-oxide breakdown is trig-
+of this critical ∆Rd value reflects circuit-reliability margin,
+                                                                                  gered by the trapping of holes at localized regions in oxide,
+because it is directly related to device hot-carrier damage level.
+                                                                                  which either enhances the cathode field or leads to the oxide
+As a result, SPICE simulation with the ∆Rd model makes
+                                                                                  electron-trap generation. This increases the local current den-
+it possible to properly tradeoff performance and reliability in
+                                                                                  sity and facilitates local hole trapping and trap generation in
+product design stage.
+                                                                                  a positive loop. The positive loop eventually leads to sudden
+                                                                                  breakdown of oxide [25]. Lifetime tf function in an earlier
+   III. TDDB L IFETIME AND SPICE-C IRCUIT M ODELING                               version of AHI model derived a reciprocal electric-field depen-
+                                                                                  dence (1/E) from the functional form of Fowler–Nordheim
+A. Accelerated-Lifetime Model
+                                                                                  (FN) electron tunneling current, which is the driving force
+   Gate-oxide breakdown is the most important failure mech-                       for oxide-defect generation and impact-ionization coefficient in
+anism in CMOS technologies. When electric field is applied                        SiO2 . In this case, tf can be approximated as
+to the dielectric-isolated gate of a MOSFET, the progressive
+degradation of the dielectric material will result in the formation                                tf = B2 exp(β/Eox ) exp(Ea /κT )                       (27)
+of conductive paths in oxide and may short the anode and the
+cathode. When this happens, continuous stress of electric field                   where β is the electric-field acceleration factor (with typical
+on gate oxide may lead to excessive energy dissipated, or even                    value of 350 MV/cm) and B2 is a process-dependent prefactor
+thermal runaway, within breakdown paths. The electrical after                     [1]. The 1/E model has been proved to provide a good fit to
+effects of oxide breakdown are abrupt increase in gate current                    data from long-term high field TDDB stresses. It is important to
+and loss of gate-voltage controllability on device current flow-                  note that AHI model does not predict a strict 1/E dependence
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  104                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  [25], and there exists a model which predicts a much stronger                    law acceleration factor θ (as shown in (28) and defined as
+  1/E effect (tf ∝ exp(β/Eox )(1/Eox    2
+                                          ) [26]).                                 θ = −∂ ln tf /∂Vgs ) is temperature-dependent at a fixed gate
+     Each of the two models (E and 1/E) can only fit data in                       voltage and voltage-dependent at a fixed temperature. Due to
+  a limited range of electric field, which may lead to significant                 these new oxide time-to-breakdown voltage and temperature
+  errors in lifetime extrapolation if we exclusively use only one of               dependencies and the complicated interaction between voltage
+  them in reliability analysis. Researchers have proposed parallel                 and temperature, TDDB lifetime modeling becomes much more
+  competing models (i.e., combined models) in terms of E and                       difficult than ever before. In another perspective, however, the
+  1/E models trying to account for TDDB data in a larger                           power-law voltage dependence and non-Arrhenius temperature
+  electric-field range [25], [27].                                                 acceleration provide possible relief in circuit-reliability margin,
+     The applicability of E and 1/E models is mainly valid for                     which has quickly diminished due to the scaling of oxide
+  oxides thicker than 5 nm, where nonballistic electron injection                  thickness [34].
+  due to FN tunneling is dominant. When gate oxide thickness is                       An improved TDDB accelerated-lifetime model is developed
+  smaller than 5 nm (i.e., ultrathin oxide), gate oxide lifetime dra-              on the basis of Wu’s model [31], [33]. The improvements
+  matically shortens with the increase in direct-tunneling current.                include the addition of oxide Poisson area scaling statistics
+  In this situation, the validity of electric-field-1driven models                 and cumulative-failure percentile law. The original Wu model
+  becomes problematic, because the injected electrons will travel                  (power-law voltage acceleration and non-Arrhenius temper-
+  ballistically through oxide without entering oxide conduction                    ature acceleration) has been implemented in the Reliabil-
+  band, and the electron energy at the anode is controlled by the                  ity Aware Micro-Processor design tool jointly developed by
+  applied gate voltage. This new phenomenon of electron injec-                     UIUC and IBM for long-term processor-reliability prediction
+  tion in ultrathin oxides prompts to the generation of voltage-                   [35], [36].
+  driven breakdown models. The dependence of lifetime tf on                           According to extensive experimental work, ultrathin-oxide-
+  gate voltage Vgs is given by [28]–[30]                                           lifetime dependence on voltage (power-law acceleration) can
+                                                                                   be accurately captured by two simple empirical formulas
+                   tf = B3 exp(−θVgs ) exp(Ea /κT )                        (28)    [31], [33]
+
+  where θ is the voltage-acceleration factor and B3 is a technol-                                                  Vgs ∂tf
+                                                                                                                           = n(T )                          (29)
+  ogy constant.                                                                                                    tf ∂Vgs
+     All of the earlier TDDB lifetime models are based on expo-                                                    
+                                                                                                         d   1 ∂tf
+  nential law for field or voltage acceleration and Arrhenius law                                                          =0                               (30)
+                                                                                                        dT tf ∂Vgs tf (%)
+  for temperature acceleration. Recent work shows that these two
+  acceleration laws may be not accurate as gate oxide thickness                    where n(T ) denotes the temperature-dependent voltage-
+  scales below 5 nm, and the extrapolation of ultrathin oxide                      acceleration factor, T is the absolute temperature (in kelvin),
+  lifetime with these exponential relations may produce erro-                      and tf (%) means lifetime for a fixed cumulative percentile of
+  neous or even absurd results. According to experimental data,                    failure (for example, 63%).
+  the exponential law for time-to-breakdown voltage dependence                        Equation (29) reflects the power-law dependence of time-
+  cannot hold over a wide range of gate voltage. Otherwise,                        to-breakdown on voltage. If tf = t0 V n(T ) , then ∂tf /∂V =
+  the extrapolation of lifetime down to normal use conditions                      n(T )t0 V n(T )−1 = n(T )tf /V , so (V /tf )(∂tf /∂V ) = n(T ).
+  will predict as follows: 1) the lifetime of smaller area struc-                  Equation (29) also reflects the experimental fact that θ(θ =
+  tures would be shorter than that of larger area structures and                   −∂ ln tf /∂V ) is a voltage-dependent voltage-acceleration
+  2) the lifetime of thinner oxide devices would ultimately exceed                 factor: θ = −n(T )/V . Equation (29) shows that power-law
+  that of thicker oxide device, both of which contradict oxide-                    voltage-acceleration factor n(T ) is temperature-dependent, and
+  degradation physics [31]. Therefore, new TDDB acceleration                       for simplicity, we assume a linear relation n(T ) = a + bT
+  laws for voltage and temperature must be explored in conjunc-                    (note: n(T ) should be always less than zero). This leads to the
+  tion with CMOS-technology development.                                           first part of our TDDB accelerated-lifetime model
+     Voltage- and temperature-acceleration laws of oxide break-
+  down and their interrelationship are critical factors for under-                                                tf ∝ Vgsa+bT .                            (31)
+  standing ultrathin oxide reliability. Recent experimental data
+  show that oxide time-to-breakdown evolution with temperature                        Equation (30) reflects the experimental fact that at a
+  does not exactly follow an Arrhenius law. The activation energy                  fixed accumulative-failure percentile lifetime; exponential-law
+  increases with temperature. This behavior may be explained                       voltage-acceleration factor θ is temperature-independent. In
+  either by nonthermochemical origin for the breakdown mech-                       reliability test, we normally stress a large number of samples
+  anism or by a competing model involving two distinct mech-                       to a high cumulative percentile of failure (e.g., F = 63%) and
+  anisms with different activation energies [29]. Wu et al. [32],                  calculate lifetime at this percentile [e.g., tf (63%)], then we
+  [33] at IBM proved with convincing data that the voltage de-                     extrapolate lifetime to a low cumulative percentile of failure
+  pendence of time-to-breakdown follows a power law behavior                       (e.g., F = 0.01%) at normal use condition. In order to take into
+  rather than an exponential law, as commonly assumed. The ul-                     account the effect that different cumulative-failure percentiles
+  trathin oxide power-law dependence of lifetime on gate voltage                   may be selected in use conditions for different devices even
+  is consistent with the experimental fact that voltage exponential                though they are tested to the same high cumulative-failure
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 105
+
+
+
+percentile, we need to incorporate Weibull statistics of oxide                    parameter, F is cumulative-failure percentile at use condition
+breakdown in the accelerated-lifetime model development.                          (assuming the same cumulative-failure percentile at test condi-
+  According to Weibull distribution, the cumulative-failure                       tions), Vgs is gate-to-source voltage, T is the temperature, and
+probability F (t) is                                                              a, b, c, d, and ATDDB are model-fitting parameters determined
+                                                                                from experimental work. A set of typical values of these
+                      F (t) = 1 − exp −(t/α)β                            (32)     parameters are as follows: β = 1.64, F = 0.01%, a = −78,
+                                                                                  b = 0.081, c = 8.81 × 103 , and d = −7.75 × 105 [35], [36].
+where α is the characteristic life (i.e., lifetime at 63%) and                       It is important to note that (37) is applied to the cases when
+β is the slope parameter and represents trends of failure rate.                   the gate-oxide thickness is thinner than 5 nm (for 0.25-µm
+Weibull distribution is an extreme-value distribution in ln(t)                    technology and beyond). If the gate-oxide thickness is larger
+and can model weakest link type of failure mechanisms. TDDB                       than 5 nm, to simplify parameter-extrapolation work, we should
+is a weakest link mechanism, because the first breakdown of                       use (28) in lifetime prediction. If the gate-oxide thickness is
+any small portion in the gate oxide of a device will lead to the                  much larger than 10 nm, E or 1/E model [(26) and (27),
+failure of the device and the whole circuit [37].                                 respectively] should be used depending on the magnitude of
+   Equation (32) can be rearranged and modified to                                power-supply voltage.
+                                                  β1
+                                          1                                       B. Failure-Equivalent Circuit Model
+                         tf = α ln                       .               (33)
+                                         1−F
+                                                                                     It is an onerous work to develop an effective equivalent
+   At normal use conditions, lifetime is often defined as the                     circuit model for gate-oxide breakdown, because device-
+time to a very small cumulative percentile of failure (e.g., F =                  postbreakdown behaviors are extremely complicated, some-
+0.01%). If applying logarithmic approximation law on (33), we                     times even perplexing. Device I–V characteristics after
+can obtain the second part of the TDDB accelerated-lifetime                       gate-oxide breakdown relies on many parameters including
+model                                                                             breakdown location, transistor type, voltage polarity, device-
+                                                                                  operation mode (accumulation or inversion), oxide area, and
+                                           1
+                                 tf ∝ F β .                              (34)     even polygate doping type. Nevertheless, literature review re-
+                                                                                  veals an interesting phenomenon that TDDB failure-equivalent
+   Another effect we have to consider in TDDB accelerated-                        circuit modeling is a very active area and more than a dozen
+lifetime model is that the gate-oxide areas of sampled devices                    of circuit models have been developed by various research
+in accelerated tests are normally different from those of devices                 institutes and industrial laboratories. All this work attempts to
+in circuits. Experimental observations prove that the lifetime of                 develop quantitative methodologies for predicting the response
+TDDB is a function of the total gate-oxide surface area due                       of circuits to device’s gate-oxide-breakdown events [38]. In this
+to the weakest link character of oxide breakdown [31]. This                       section, we first review some of the most successful TDDB
+gate-oxide area effect has been modeled in [31], [34], and [37],                  failure models, which is necessary due to the obvious absence
+which is the third part of the TDDB accelerated-lifetime model                    of papers of this kind in literature, then we introduce a new
+                                                                                  TDDB SPICE-circuit model.
+                                               β1
+                                         1                                           Starting from the fact that a CMOS inverter’s trans-
+                             tf ∝                                        (35)     fer curve under gate-oxide stresses can be fitted by a
+                                        WL
+                                                                                  combination of a threshold-voltage shift (caused by charge
+where W is the channel width and L is the channel length.                         trapping prior to breakdown) and a gate-to-drain leakage-
+   Finally, for the temperature-acceleration effect, a non-                       current model which follows the form of a power-law relation
+                                                                                                p
+Arrhenius model has been proposed in [31] and [33], which is                      as I = KVgd     , Rodriguez et al. [39]–[41] at IBM developed
+the fourth part of the TDDB accelerated-lifetime model                            a simple TDDB-damaged equivalent circuit model consisting
+                                                                                  of voltage-dependent current sources at gate-to-drain or gate-
+                                                     
+                                         c   d                                    to-source (as shown in Fig. 4). This current source allows the
+                         tf ∝ exp          + 2                           (36)     oxide-breakdown leakage current in a transistor to be simulated
+                                         T  T
+                                                                                  in a circuit. The effects of gate-oxide breakdown on the stability
+where c and d are voltage-dependent constants. In (36), the sec-                  of SRAM cells and ring oscillators have been analyzed with
+ond term d/T 2 empirically inserts non-Arrhenius temperature                      this power-law leakage-current model. Results show that, for
+effects in the lifetime model.                                                    SRAM cells, oxide breakdown at different locations (drain,
+   Combining (31), (34)–(36), we obtain a complete TDDB                           p-source, and n-source) leads to different trends in noise-
+accelerated-lifetime model for ultrathin oxides                                   margin degradation, while for ring oscillators, oxide breakdown
+                   β1                                                         changes the loading of neighboring inverter stages and degrades
+                  1      1
+                            a+bT       c   d                                      the voltage-transfer characteristics [39].
+      tf = ATDDB        F Vgs
+                         β       exp     + 2                             (37)
+                  A                    T  T                                          Rodriguez et al. [41] noted that a linear ohmic oxide-
+                                                                                  breakdown resistance is not sufficient to model the experimen-
+where A = W × L is the transistor’s gate-oxide area (W is the                     tal data. The ohmic model only provides good results for hard
+channel width and L is the channel length), β is Weibull slope                    breakdown, but the power-law leakage-current model predicts
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  106                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+
+                                                                                   Fig. 5. TDDB GOS model for gate-to-channel breakdown of nMOSFET with
+                                                                                   n+ polygate. The channel lengths of nMOS1 and nMOS2 follow the relation:
+  Fig. 4. Power-law leakage-current model. The exponent p varies from five         L1 + L2 = L, where L is the undamaged nMOSFET channel length. The
+  to two as the degradation level increases. K reflects the “size” of the break-   parameter RGOS is related to the size and location of the breakdown path.
+  down spot.                                                                       A value of RGOS as low as 3 KΩ was used in the simulation in [43].
+
+  progressive oxide-breakdown behaviors much better prior to the
+  final hard breakdown.
+     In a MOSFET, the oxide breakdown changes isolations of the
+  device’s internal structures by forming an abnormal conduction
+  path, and this effect can be modeled with parasitic ohmic or
+  rectifying device elements depending on the relative doping
+  of the internal structures being shorted. Based on the fact that
+  oxide-postbreakdown behavior depends on breakdown location
+  (gate-to-channel, gate-to-drain, and gate-to-source), transistor
+  type (nMOSFET and pMOSFET), and polygate doping type
+  (n+ polygate and p+ polygate), Segura et al. [42], [43] de-
+  veloped a complete set of gate-oxide-short (GOS) electrical
+  models (altogether, 12 different GOS models) to account for all
+  the combinations of these location and doping effects. Among
+  these models, the most important one is the model for gate-to-
+  channel breakdown of nMOSFET with n+ polygate. For this
+  kind of device, the gate-to-channel breakdown path between
+  n+ polygate and n-type inversion channel can be modeled                          Fig. 6. TDDB RF equivalent circuit model. Model parameters for simulation
+  as a gate-to-channel resistance RGOS . The formation of this                     in [45] are set as follows: RG = 85.4 Ω, RD = RS = 12.14 Ω, RGD =
+                                                                                   6.88 KΩ, RGS = 23 KΩ, CGDO = CGSO = 15.3 fF, CjDB = CjSB =
+  resistancelike breakdown path splits the whole channel into                      7 fF, RDSB = 80 KΩ, RDB = RSB = 49.37 Ω.
+  two parts, which is physically equivalent to two transistors
+  connected in series. This model is shown in Fig. 5. For other                       Gate-oxide-breakdown equivalent circuit models for analog
+  combinations of location and doping effects, the models can be                   circuits and RF circuits are also developed in an attempt to
+  readily deduced with the similar principle. For example, when                    expand model applicability and explore oxide-breakdown effect
+  the breakdown path appeared between the gate and the drain (or                   beyond digital circuits. For typical analog circuits, oxide break-
+  the source) terminals of the nMOSFET, an n++ − n+ barrier                        down changes parameters of transistors in differential pairs
+  (i.e., n+ polygate to n+ drain/source diffusion) will form. In                   in an asynchronous way and, therefore, leads to mismatches,
+  this case, the breakdown is modeled with a resistance between                    which accelerates the offset generation and compromises circuit
+  gate-to-drain/source.                                                            functionality [44]. As for RF circuits, they are very sensitive
+     With these GOS electrical models, Segura et al. [42] ex-                      to device parameter’s drift. Therefore, oxide breakdown is
+  plored testing considerations at circuit level to sensitize GOS                  expected to have more severe impact on their functionality and
+  under various logic-fault situations (stuck-at, stuck-open, and                  performance [45].
+  stuck-on faults) and concluded that GOS does not behave as                          Yang et al. [45], [46] developed an RF failure-circuit model
+  a bridge in normal cases, and stuck-at-based automatic test-                     for gate-oxide breakdown and investigated the effect of TDDB
+  pattern generation may not detect GOS depending on the gate                      on a low-noise amplifier (LNA) circuit. This RF equivalent
+  topology.                                                                        model is shown in Fig. 6 and consists of the original nMOSFET,
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 107
+
+
+
+the terminal series resistances (RG , RD , and RS ), the substrate
+parasitic resistances (RDB , RSB , and RDSB ), gate-overlap
+parasitic capacitances (CGDO andCGSO ), the junction capaci-
+tances (CjDB andCjSB ), and the two interterminal resistances
+(RGD andRGS ). RG and the “H”-type substrate RC network
+are included for more accurate RF modeling. The two resis-
+tances RGD and RGS vary in opposite directions, representing
+different breakdown locations along the channel from source-
+to-drain. If one of them is significantly smaller than the other,
+breakdown is gate-to-source or gate-to-drain depending on
+which resistance is dominant. Based on this TDDB RF circuit
+model, the performance degradation of 0.16-µm nMOSFET
+devices and a 1.8-GHz LNA circuit is analyzed [45]. For the
+device S-parameters, the inclusion of RGD and RGS changes
+device input impedance S11, provides an additional connec-
+tion between gate and drain, and therefore, degrades reverse-
+transmission coefficient S12, changes the output impedance
+S22 at the drain, and also decreases transconductance gm ,
+which is equivalent to forward-transmission coefficient S21.                      Fig. 7. TDDB equivalent circuit model for nMOSFET with hard gate-oxide
+For the LNA circuit, oxide breakdown has significant impact                       breakdown and operated in positive gate voltage. (a) Cross-sectional view
+on its performance. Most S-parameters drift dramatically and                      of breakdown structure. (b) Equivalent circuit model. Model parameters for
+                                                                                  simulation in [47] are set as follows: RG = 1 KΩ, LMS + LMS = 0.09 µm,
+fail to meet usual performance requirements; input-impedance                      WMS = WMS = 0.25 µm, and RD and RS vary from 2.5 KΩ (at source and
+matching is disturbed due to increased gate leakage current;                      drain) to 12.5 KΩ (at the middle of the channel).
+and noise figure obviously deteriorates with the breakdown path
+forming across the gate oxide, which adds another noise source
+to the transistor.                                                                and therefore, it can be treated as an additional drain in the
+   Up to now, the most frequently discussed TDDB failure-                         middle of the channel. Based on this microscopic picture,
+equivalent circuit model is the one proposed by Kaczer et al.                     an equivalent electrical circuit for nMOSFET with hard gate-
+[47]–[52] at IMEC. In this model, the breakdown path is                           oxide breakdown and operated in positive gate voltage is
+assumed to be formed by n-type silicon, and a microscopic                         constructed and shown in the Fig. 7. Apart from the original
+structure of the device is explored to investigate the exact                      nMOSFET (nMOS), the model contains a constant resistance
+configuration and connection of device internal parts after gate-                 (RG ) corresponding to breakdown path, two adjacent parasitic
+oxide breakdown. For an nMOSFET (n+ polygate/p-substrate/                         nMOSFETs (MS and MD , characterized by level-1 SPICE
+n+ drain and source diffusion) with an oxide-breakdown path                       models), and two resistors (RS and RD ) characterizing the
+formed between gate and substrate, if the gate voltage is                         resistance in the source and the drain extensions, respectively.
+negative (VG < 0), the device is in accumulation state and no                     The effects of breakdown location are represented by varying
+inversion layer is developed below the Si−Si2 interface. The                      the gate lengths of MS and MD . Gate-to-channel breakdowns
+contact region of the breakdown path (n-type) and the substrate                   in the vicinity of the drain or the source are represented by
+(p-type) is a forward-biased p-n junction. Electrons emit from                    logarithmically varying extension resistances RS or RD [47].
+n+ polygate, flow through n-type breakdown path, diffuse along                    For gate-to-source (or gate-to-drain) breakdowns, the model
+the substrate, and are collected by the source and the drain                      can be simplified to a circuit containing only RG , RS (or RD ),
+junctions. This mechanism is exactly that of a bipolar transistor                 and the original nMOS transistor.
+with emitter at the breakdown path, base at the substrate, and                       This model has been used in a CMOS ring-oscillator oxide-
+collector at the source and the drain. Therefore, nMOSFET with                    breakdown analysis [48]. The simulation shows that gate-to-
+oxide breakdown and operated at negative gate voltage can be                      channel breakdowns have minor effect on circuit operation,
+modeled with a gate resistor, two bipolar transistors, and the                    but breakdowns at the very edges of the gate significantly
+original nMOSFET [47], [49]. Because nMOSFETs rarely op-                          damage the circuit performance. This observation reveals that
+erate in negative-gate-voltage-bias situation, this complicated                   progressive breakdown (i.e., soft breakdown) occurs mainly in
+two-bipolar-transistor model for (VG < 0) is not of primary                       the transistor channel, while hardest circuit-killing breakdowns
+interest.                                                                         occur above the source and the drain extension regions [50].
+   When gate voltage is positive enough such that nMOSFET                         This conclusion can be explained with the help of the Kaczer
+is in strong inversion state, an n-type conduction channel will                   model. In the extension regions where contact resistances are
+form under the gate oxide connecting the source and the drain.                    low, the power dissipation during the breakdown is very high
+Now, the contact region of the breakdown path (n-type) and                        and leads to accelerated wearout of the breakdown path, this
+the channel (n-type) is an ohmic connection. The positive                         corresponds to hard-breakdown behaviors. If breakdown hap-
+gate voltage forces the electric field to penetrate through the                   pens in the transistor channel region, where resistance (i.e.,
+breakdown path and deplete the contact region of breakdown                        channel resistance) of the discharge path is higher, soft break-
+path and substrate. This contact region serves as electron sink,                  down will be triggered.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  108                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+     Even though a lot of work has been done to maturate this
+  model, careful evaluations in [45] and our critical examinations
+  have identified several limitations of this Kaczer model: 1) The
+  level-1 MS and MD models are obsolete. 2) The model only
+  applies to linear-operation situation, if breakdown path forms
+  above the saturation region where channel has “pinched-off,”
+  the inclusion of the two parasitic transistors, i.e., MS and MD ,
+  is not valid. 3) MS and MD bring two more drain-diffusion
+  regions, which do not physically exist. 4) Simulator cannot
+  handle the breakdown position from zero to the whole channel
+  length. 5) It is problematic to preserve the original nMOSFET
+  in the model if MS and MD are included, because they already
+  represent all device internal structures after oxide breakdown.
+  Specifically, the whole conducting channel has been physically
+  characterized by MS and MD . Therefore, it is erroneous to keep
+  the original nMOSFET in the postbreakdown TDDB circuit
+  model. 6) The prime assumption that the breakdown path is
+  n-type silicon is arbitrary and not physically justified. The last
+                                                                                   Fig. 8. TDDB equivalent circuit model for nMOSFET with hard gate-oxide
+  two points are the most important ones, and they prompted us                     breakdown. IOX = IS − ID is a voltage-dependent current source represent-
+  to develop a physically justifiable circuit model for gate-oxide                 ing breakdown-path current-injection effect. RD and RS characterize the
+  breakdown.                                                                       resistance in the source and the drain extensions, respectively. L1 represents
+                                                                                   breakdown location away from the source edge.
+     Besides what have been briefly reviewed earlier, there
+  are many other successful models worth mentioning [53],
+  [56]–[60]. A pMOSFET gate-to-channel breakdown model is                          channel surface can be defined as follows: x = L1 , y = 0, and
+  proposed in [53] and used to investigate its effect on logic                     z = W1 [43]. The drain–current ID of a defect-free MOSFET
+  gate failures. A pair of breakdown models for nMOSFET and                        is as follows:
+  pMOSFET (only gate-to-diffusion breakdowns) is proposed                                               W
+  and used to transform the effect of oxide breakdown into a delay                              ID =      [f (Ψ(x = L)) − f (Ψ(x = 0))]                     (38)
+                                                                                                        L
+  fault or a logic fault [56]. Yeoh et al. [57], [58] conducted a thor-
+  ough investigation of oxide-breakdown modes and developed                        where Ψ(x) is the channel surface potential at x, and f is
+  a set of complex models by combining resistors, diodes, and                      a function of channel mobility, oxide capacitance, threshold
+  transistors in different ways to model device internal connec-                   voltage, and device-terminal voltages.
+  tions after oxide-breakdown path formed at different locations.                    If the breakdown defect located at (x = L1 , y = 0, and z =
+  Based on the work of linear nonsplit MOS model and nonlin-                       W1 ) is considered, the 2-D channel can be divided into two
+  ear 2-D channel split MOS model [59], a nonlinear nonsplit                       regions, and similar to (38), the drain and source currents of the
+  MOS oxide-breakdown model is developed in [60] with an                           damaged MOSFET can be written as [43]
+  attempt to enable circuit simulation of gate-to-channel effect on
+  minimum-length transistors. Even though these models cannot                                         W
+                                                                                            ID =           [f (Ψ(x = L)) − f (Ψ(x = L1 ))]                  (39)
+  characterize all aspects of oxide breakdown, the fundamental                                      L − L1
+  concepts, physical principles, and new modeling techniques in
+  these models are very important for developing any advanced                                       W
+                                                                                            ID =       [f (Ψ(x = L1 )) − f (Ψ(x = 0))]                      (40)
+  TDDB circuit models.                                                                              L1
+     From physics point of view, we cannot always assume the
+  breakdown path as n-type silicon diffusion because they are                      where Ψ(x = L1 ) is the surface potential under the breakdown
+  not physically equivalent. The oxide-breakdown path is es-                       path. Equations (39) and (40) show that an nMOSFET with
+  sentially a defect-assisted electron-conduction path rather than                 gate-oxide breakdown is equivalent to the series connection
+  a reliable physical connection. Therefore, we could not only                     of two devices with gate geometries of (W , L1 ) and (W ,
+  use resistance to model gate-to-channel and gate-to-diffusion                    L − L1 ).
+  breakdowns. The correct modeling method should base on                              No matter what the breakdown path is made of in an
+  the channel-potential redistribution concept. Oxide-breakdown                    nMOSFET, its electrical effect is that it provides a conduction
+  path disturbs device-channel surface potential in the vicinity                   path to inject electrons from channel to gate. Therefore, we
+  below the breakdown path, where GCA is broken and new                            can use a voltage-dependent current source IOX connecting
+  3-D channel potential model has to be developed for this                         between gate and channel to model this effect. Based on the ear-
+  purpose. According to Segura et al. in [43], if we define a                      lier discussion, a new TDDB failure-equivalent circuit model
+  3-D coordinate system in terms of the gate-oxide surface with                    was proposed and shown in Fig. 8. It seems that this model
+  x along the channel length L direction from source-to-drain,                     requires two model parameters (L1 and Vi , which is the voltage
+  y perpendicular to the gate oxide, and z along the channel width                 at the connection point of M1 and M2 ), but with some practical
+  W direction, then the contact point of the breakdown path to                     simplifications, Vi can be reduced to a function depending on
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 109
+
+
+
+L1 . Therefore, there is only one independent model parameter
+left and required to be calibrated.
+   Suppose that the original drain-to-source current of a fresh
+nMOSFET to be IDS0 and neglecting the effect of RD , RS and
+short-channel effect (in order to simplify equation derivation),
+we can write IDS0 as
+                                                  
+                      W                      1 2
+       IDS0 = µn Cox       (VGS − Vt )VDS − VDS .           (41)
+                       L                     2
+  Applying Kirchhoff’s current law to Fig. 8 (neglecting RD
+and RS ), we can get the following:
+
+  IOX = IS − ID                                       (42)
+                                                   
+               W                         1
+    ID =µn Cox     (VG −Vi ) (VD − Vi )− (VD −Vi )2 (43)
+               L2                        2
+                                                  
+               W                         1
+    IS =µn Cox     (VGS −Vt )(Vi −VS )− (Vi −VS )2    (44)
+               L1                        2
+
+where L2 = L − L1 is the channel length of M2 , VG = VG −
+Vt2 , and Vt2 is the original threshold voltage Vt plus body
+bias (Vsb = Vi )-induced enhancement effect. Vi represents the
+channel potential at the breakdown location.
+   The main effects of gate-oxide breakdown on device char-
+acteristics are abrupt gate-current and substrate-current gener-
+ation and the gate voltage cannot control and sustain channel                     Fig. 9. Relationship between effective gate resistance RG and oxide-
+                                                                                  breakdown location L1 . The bias condition is VG = 1.5 V, VD = VS = 0.
+current as strong as before, which leads to degradation of                        (a) Reproduced from [48] with illustrative data. (b) Cross-sectional view of
+drain current. Therefore, a good assumption in Fig. 8 is that                     breakdown location.
+the source current IS maintains its value as before, whereas
+injection of IOX degrades ID current at the drain. This means                     [48], the relation between RG and breakdown location L1 can
+that IS = IDS0 . So, from (41) and (44), we can solve for Vi :                    be plotted, as shown in Fig. 9. It is clearly shown that effect of
+                                                     
+                                                                                  oxide breakdown is rather insensitive to breakdown locations if
+                                            2IDS0 L1                             L1 is far away from the drain and source edges. This prompts
+ Vi = VGon − VG2on − VS2 + 2Vov VS +                        (45)                  us to make a practical simplification that, for gate-to-channel
+                                             µn Cox W
+                                                                                  breakdown, we do not need to accurately determine L1 , and this
+where VGon = VG − Vt and Vov = VGon − Vs is the gate-                             will not introduce intolerable errors in simulation. The reason
+overdrive voltage. If VS is tied to the ground, (45) is reduced to                for this insensitivity is as follows: if L1 increases, then Vi also
+                                                                                 increases [by (46)], but in the middle range of the channel
+                                             2IDS0 L1                             (0  L1  L), ID and IS do not change monotonically with
+     Vi = (VG − Vt ) − (VG − Vt )2 −                    .     (46)                Vi ; their combined effect maintains a roughly constant IOX
+                                             µn Cox W
+                                                                                  level. This effective gate-resistance insensitivity is valid for L1
+   In this model, the body effect of M2 in Fig. 8 must be                         in the wide middle part of the channel. When L1 is very close to
+considered, otherwise calculations would produce erroneous                        the ends of channel, ID and IS will change dramatically which
+results. Equation (46) [or (45) if VS = 0] shows that Vi is solely               corresponds to the abrupt decreases in effective gate resistance
+determined by L1 . Therefore, the number of model parameters                      RG at both ends of the channel, as shown in Fig. 9.
+is reduced from two to only one. If the breakdown location                           For a quick TDDB SPICE reliability simulation focusing on
+parameter L1 is characterized from experimental work, from                        effects of gate-to-channel breakdown on circuit functionality,
+(41)–(46), the voltage-dependent current source IOX can be                        designers can arbitrarily select an L1 value (i.e., L1 = 1/2L)
+obtained.                                                                         and calculate IOX from device terminal voltage and current
+   The earlier nMOSFET TDDB failure-equivalent circuit                            waveforms. RD and RS can be included to account for series-
+model can be easily extended to pMOSFET by properly chang-                        resistance effects due to source/drain extensions.
+ing current flowing directions in Fig. 8 and voltage/current signs                   The model shown in Fig. 8 is not valid if L1 approaches to
+in model equations.                                                               upper or lower boundaries. When L1 approaches zero or L, IOX
+   Circuit designers may be baffled when they first see L1                        will bypass or sustain all current flowing through the transistor
+parameter and try to characterize it. The systematic work per-                    M2 or M1 . This is not physically correct, and SPICE-circuit
+formed in [47]–[52] provide insight on how to deal with L1                        simulator cannot handle this situation where a transistor’s chan-
+in circuit-reliability simulation. If effective gate resistance after             nel length is approaching zero. Therefore, in the case of gate-
+gate breakdown is defined as RG (RG = VG /IG ), according to                      to-diffusion breakdowns, the two-transistor model collapses
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  110                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  into one-resistor-shortening model (gate-to-source resistor RGS
+  or gate-to-drain resistor RGD ). Even though gate-to-diffusion
+  breakdown has much severe impact on circuit functionality,
+  from statistic point of view, these events should rarely happen
+  (they only occupy very limited portion of the horizontal axis in
+  Fig. 9, and most breakdown data crowd in the middle region).
+  Therefore, in a quick SPICE-circuit-reliability simulation, one
+  only need to focus on gate-to-channel breakdown effects. This
+  is different from most other work whose main concern is
+  on gate-to-diffusion breakdown effects. Since gate-to-channel
+  breakdown has less damage effect on device operation than
+  gate-to-diffusion breakdown, SPICE reliability simulation with
+  our models may predicts relaxed TDDB effects on circuit
+  functionality.
+     Until now, all the TDDB failure-equivalent circuit models                     Fig. 10. TDDB SPICE-circuit model for nMOSFET to characterize the
+  we have reviewed are models only for oxide hard breakdown                        overall oxide wearout to hard-breakdown process. Ig is a voltage and time-
+                                                                                   dependent current source representing growth of oxide-defect current with
+  and are used for circuit-function verifications at arbitrary break-              stress time and voltage.
+  down levels and time. The major problem for these oxide
+  hard-breakdown circuit models is that they cannot be used
+  to simulate time-dependent oxide-degradation process as most                     I0 (i.e., FN tunneling current IFN for thick oxide, but direct-
+  commercial reliability simulators do for HCI and NBTI aging                      tunneling current IDT for ultrathin oxide) to the gate current
+  simulation. For this reason, TDDB is normally not included in                    IF at which circuit functions start to fail. IF can be determined
+  aging simulations in these widely used commercial tools.                         from circuit simulation by increasing gate leakage until circuit
+     However, for simulation and prediction of the complete                        fails proper functionality. An arbitrary value of 100 µA is often
+  circuit reliability in real operating conditions, one has to                     used for IF . I0 can be determined from circuit fresh SPICE
+  take time factor of oxide wearout into consideration. Recent                     simulation at time zero or by the classic FN-tunneling equa-
+  progress in oxide-reliability research shows that more and more                  tion for IFN and the direct-tunneling current model proposed
+  oxide breakdowns of the most advanced ultrathin gate-oxide                       in [61].
+  MOSFETs are progressive or soft breakdown. The more com-                            By definition, GD is related to DR as
+  plete picture of the oxide-breakdown process is composed of
+  the following three distinguishable stages: defect generation,                                                       IF − I0
+                                                                                                             GD =                 .                         (49)
+  soft breakdown, and hard breakdown. The gate leakage current                                                        DR × ln(10)
+  (Ig ) normally bears information of how oxide quality degrades
+  with stress and time under devices normal operations in life,                    Experimental data prove that defect current grows exponen-
+  being a good monitor for oxide degradation.                                      tially with stress time. Put this in a mathematical formula, one
+     Inspired by the exponential Ig growth model recently pro-                     can get
+  posed by Linder et al. [54], we proposed a new TDDB compact
+  model which is poised to model the overall progress of oxide                                                                        
+                                                                                                                                   t
+  breakdown from the initial direct tunneling to soft breakdown,                                           Ig = I0 × exp                   .                (50)
+                                                                                                                                  GD
+  and to final hard breakdown.
+     This new TDDB circuit model starts from the experimental
+                                                                                   Combining (47)–(50), one can obtain the time-dependent
+  observations of the exponential relation between defect current
+                                                                                   oxide-defect current model for TDDB
+  degradation or growth rate (DR) and gate stress voltage (VG ):
+  DR drops exponentially with VG at about 5 decades/volt. This
+  is mathematically equivalent to                                                       Ig = I0 × exp [κ1 × exp(β1 × VG − θ1 × tox) × t]                    (51)
+
+                        log10 (DR) = α + β × VG .                          (47)    where κ1 is determined by IF and I0 , β1 = ln(10) × β, and
+                                                                                   θ1 = ln(10) × θ. A possible value of β1 is 8.64 V−1 [54].
+  DR also scales with many other device parameters including
+                                                                                      With this TDDB Ig model (a function of stress voltage and
+  oxide thickness, channel length, area, substrate doping, etc. Ex-
+                                                                                   stress time), it is easy to build a compact model for oxide-
+  perimental results show DR increases one order of magnitude
+                                                                                   aging simulation. A simple voltage and time-dependent current
+  per 0.3 nm decrease of tox, so θ is about 1/0.3 with oxide
+                                                                                   source can be added between MOSFET gate and drain (or
+  thickness (tox) in nanommeters. Here
+                                                                                   source), as shown in Fig. 10. The value of this current source is
+                        log10 (DR) = γ − θ × tox.                          (48)    determined by the earlier Ig model and changes with stress time
+                                                                                   and voltage. As a result, one can simulate oxide-degradation
+  Depending on different technologies and circuits, one can de-                    process together with other MOSFET aging mechanisms to
+  fine a growth time variable (GD ), which is the time for the gate                characterize the function and performance shift from MOSFET
+  leakage current to grow from the initial oxide tunnel current                    wearout effects.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 111
+
+
+
+    IV. NBTI L IFETIME AND SPICE-C IRCUIT M ODELING
+A. Accelerated-Lifetime Model
+   NBTI is a relatively new MOSFET intrinsic wearout mecha-
+nism and mainly occurs in pMOSFETs when they are stressed
+with negative gate voltage at elevated temperature. The typical
+stress conditions for NBTI effects are temperatures in the range
+of 100 ◦ C−250 ◦ C and oxide electric fields below 6 MV/cm,
+which are smaller than those capable of initiating HCI effects.
+Therefore, NBTI is more severe than HCI for ultrathin oxides
+at low electric fields. Either negative gate voltages or elevated
+temperatures can induce NBTI, but a much severe degradation
+effect will be produced by their combination and interaction.
+The exact physical mechanism for NBTI damage is not clear but
+often hypothesized to be relevant to the dissociation of Si−H
+bonds at the interface and subsequent diffusion of hydrogen in
+oxide [62]. The up-to-date concept and a reaction–diffusion-
+process (R−D model [63])-based physical model [65], [66] are
+discussed in this paper. Following this discussion, a set of new
+NBTI accelerated-lifetime model and failure-equivalent circuit
+model are introduced.
+   From the process point of view, gate oxides of deep-
+submicrometer generations are much thinner than before and
+experience increased oxide electric field, which is one of the                    Fig. 11. Different stress-time windows of HCI and NBTI for an inverter in
+major drivers for NBTI effects. Nitrogen is commonly in-                          (a) VTC plot and (b) input–output waveform plot. HCI stresses devices only
+                                                                                  during the dynamic switching periods when both gate voltage and drain voltage
+troduced in gate oxide to prevent boron diffusion, increase                       are high enough and there is current flowing through the device. NBTI stresses
+dielectric constant, suppress gate leakage current, and improve                   pMOS devices mainly during the period when they are in one of the two static-
+hot-carrier immunity. However, the inclusion of nitrogen in the                   operation states when gate voltage is negative with respect to both drain and
+                                                                                  source voltages.
+processes exacerbates NBTI effects [62], [67].
+   From the device point of view, NBTI becomes a more im-
+portant reliability concern as device feature sizes shrink below                  tions for both NBTI and HCI, in most real circuit situations,
+0.13 µm. Interface traps and oxide traps generated from the                       HCI has a very large ac to dc factor (e.g., 200) which signif-
+dissociation of interface Si−H bonds increase carrier surface-                    icantly extends equivalent HCI lifetime under circuit dynamic
+related scattering and disturb local electric field in oxide,                     operations, whereas ac lifetime improvement for NBTI is much
+leading to channel-mobility degradation and threshold-voltage                     less even though there are recoveries of degradation from
+shift. The electrical effects of NBTI influence on pMOSFETs                       switching of device gate voltages.
+manifest in decreasing drain saturation current (Idsat ) and                         The most obvious NBTI-induced device-degradation phe-
+transconductance (gm ), increasing threshold voltage (Vt ), and                   nomenon is the threshold-voltage shift ∆Vt (t). Therefore, in
+temporarily decreasing OFF-state current [62], [68].                              developing NBTI lifetime models, ∆Vt (t) is unanimously used
+   From the circuit point of view, NBTI is different from HCI                     as NBTI-degradation monitor to characterize device wearout
+in that HCI stresses devices only during the dynamic switching                    process, and accordingly, time to a fixed ∆Vt (t) value (e.g., 50
+periods when current flows through the device, whereas NBTI                       or 100 mV) is often defined as the NBTI lifetime. As a result of
+stresses devices even when they are in static-state operation                     electrochemical reaction–diffusion processes in NBTI, the time
+[69], [70]. The different stress time windows of HCI and NBTI                     dependence of ∆Vt (t) is both mathematically derived and ex-
+in inverter voltage-transfer-curve (VTC) plot and input–output                    perimentally observed to follow a fractional power-law relation
+waveform plot are shown in Fig. 11, which shows that the                          ∆Vt (t) ∝ tn , where the time-exponent n varies within 0.15–0.3
+pMOSFET experiences NBTI stress when the inverter input                           with the typical value of 0.25 [69], [78]. The wide discrepancy
+voltage is low and output voltage is high; in contrast, the                       of these reported n values has triggered many debates in liter-
+pMOSFET only suffers HCI degradation during the inverter-                         ature on the credibility of experimental data and the applica-
+output pulling-up period when Co is charging up, while the                        bility of the popular reaction–diffusion model and led to the
+nMOSFET has HCI stress during the opposite dynamic stage                          reexamination of the basic NBTI degradation physics and mod-
+when the inverter output is discharged to low-voltage level                       els. According to a recent report [64], the reaction–diffusion
+[71]. The fact that NBTI has a much larger stress-time window,                    model has been reformulated in a particular simple form and
+which even extends to parts of steady-state operation periods,                    is able to solve the apparently contradictory observations of
+helps to explain why circuit designers become more and more                       NBTI data. This reformulated reaction–diffusion model ad-
+worried about NBTI effect on circuit performance and func-                        vanced the basic understanding of NBTI degradation: NBTI
+tionality than HCI effect. Although process and single-device                     is an interface-trap-driven mechanism with involvement of the
+dc-stress results often show very similar amount of degrada-                      breaking of Si−H bonds. The H is released as atomic H at
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  112                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  interface, but they convert to and diffuse as molecular H2 .                     0.2 V)/tox ≈ Vgs /tox according to (22) in [62]), then we get
+  The activation energy and time-exponent n are defined by the                     a new NBTI accelerated-lifetime model
+  diffusion of molecular neutral H2 at long times, whereas the                                                  γ          
+  initial degradation behaviors are characterized by dynamics of                                              1            Ea
+                                                                                                  tf = A1           exp                     (57)
+  H − H2 conversion. This mechanism is suggested to be used                                                  Vgs           κT
+  as the basis of any lifetime-extrapolation algorithms for NBTI
+  degradation.                                                                     where Ea is activation energy, A1 is process-related constant,
+     The voltage dependence of ∆Vt (t) is phenomenologi-                           and γ is voltage-acceleration factor. This voltage power-law
+  cally modeled with an exponential law ∆Vt (t) ∝ exp(βVG )                        relation is also reported in [82]. In literature, the typical value
+  [74]–[76]. The temperature dependence of ∆Vt (t) is empir-                       of Ea is reported as 0.9–1.2 eV, and the γ value is about 6–8
+  ically modeled with the well-know Arrhenius law ∆Vt (t) ∝                        [82], [83].
+  exp(−Ea /κT ) [75], [76]. Taking into account all of the earlier                    Quick development of NBTI testing and analyzing tech-
+  relations, ∆Vt (t) is often modeled as [77], [78]                                niques (e.g., [72] and [73]) have helped improve our under-
+                                                                                   standing of many phenomena and behaviors of NBTI effects
+                                                                                   including dynamic recovery effect [74], [75], [78], and ∆Vt (t)
+                ∆Vt (t) ∝ exp(βVG ) exp(−Ea /κT )tn .                      (52)
+                                                                                   saturation effect [75]. These phenomena and behaviors com-
+                                                                                   plicated NBTI lifetime-model developments and circuit-aging
+    NBTI lifetime tf is defined as the time to a fixed ∆Vt (t)                     simulations. Based on the model proposed by Zafar et al. [65],
+  value. Therefore, by rearranging (52), we obtain a frequently                    [66], we developed a new NBTI accelerated-lifetime model
+  used NBTI accelerated-lifetime model                                             which is based on degradation physics and statistics, and a new
+                                                                                   NBTI failure-equivalent circuit model which is the first model
+                  tf = A0 exp (−β  VG ) exp (Ea /κT )                    (53)    in this area for predicting NBTI effects at circuit level. These
+                                                                                   new models provide a way for circuit designers to simulate and
+  where β  = β/n, Ea = Ea /n, and A0 is a process constant.                      assess NBTI ∆Vt (t) saturation effects and dynamic recovery
+     In deriving (53), the assumption of exponential law for                       effects on their circuits.
+  voltage dependence is not justified, and it does not fit recent                     According to [66], by applying statistical mechanics to cal-
+  experimental data very well. Therefore, we have to develop a                     culate the decrease in interfacial Si−H density as a function
+  more suitable acceleration law for NBTI-voltage dependence.                      of stress conditions, we can mathematically derive a new time
+  In our previous work, we developed a power-law voltage-                          dependence of ∆Vt (t) as
+  acceleration model in [79]. A phenomenological dc model                                                                        
+                                                                                                      ∆Vt (t) = ∆Vmax 1 − e−( τ ) .
+                                                                                                                              t β
+  suggests that shifts in threshold voltage result from the increase                                                                                        (58)
+  in positive fixed charge ∆Nf (t) and the generation of donor-
+  type interface traps ∆Nit (t) in the lower half of silicon band-                    The same equation can be easily derived from the reformat-
+  gap [81]                                                                         ted reaction–diffusion model by assuming that the interface-
+                                q                                                  trap saturation is caused by depletion of all Si−H bonds
+                  ∆Vt (t) ∝        (∆Nf (t) + ∆Nit (t))                    (54)    [64]. This assumption is problematic because it presumes
+                               Cox
+                                                                                   that NBTI stress breaks all Si−H bonds and predicts that
+  where Cox is the oxide capacitance. For ultrathin oxide,                         voltage-dependent NBTI saturation occurs at same interface-
+  ∆Nf (t) and ∆Nit (t) are determined by temperature T , oxide                     trap concentration, which is not supported by experiments [64].
+  electric field Eox , oxide thickness tox , and stress time t                     Meanwhile, there are some arguments in literature that part
+                                                                                 of the NBTI saturation effects are due to the recovery ef-
+                                   1         Ea                                    fects gained from slow switching in the testing process when
+                  ∆Nit (t) ∝ Eox
+                              m n1
+                                 t    exp − 1                              (55)
+                                  tox        κT                                    changing from stress condition to measurement condition and
+                                                                                 part of the NBTI saturation effects are due to dynamics of
+                                         Ea2
+                  ∆Nf (t) ∝ Eox t exp −
+                             m n2
+                                                                           (56)    hole trapping and detrapping, which significantly influences
+                                          κT                                       degradation slopes for all times. During the initial phases of
+                                                                                   the NBTI degradation, the initial hole detrapping can result
+  where n1 = 0.25, Ea1 = 0.2 eV for ∆Nit (t), and n2 = 0.14,                       in a higher slope as compared to the behaviors at much later
+  Ea2 = 0.15 eV for ∆Nf (t), respectively, and m = 1.5 for                         time, which manifests as a saturation curve [73]. Although there
+  both cases [62]. Equation (55) shows thickness dependence of                     have been these kinds of questioning on the assumptions of
+  ∆Nit (t) on tox , while (56) means that ∆Nf (t) is thickness-                    Zafar’s model in modeling of saturation behavior, for circuit
+  independent. These dependencies prompt us to make an as-                         simulation, the results should be independent on the way to
+  sumption that, for smaller tox , ∆Nit (t) will dominate over                     model the exact physical mechanism at device level as long
+  ∆Nf (t) in (54) (this assumption is supported in [80]). By                       as the degradation model accurately reflects device-parameter
+  substituting (55) into (54) and neglecting ∆Nf (t), Cox and                      shifts. Nevertheless, the in-depth understanding of NBTI failure
+  tox will cancel each other in (54) (because Cox = εox /tox ).                    physics is becoming more and more important for circuit de-
+  If we replace the oxide electric field Eox with the gate bias                    signers when they apply device-level model and parameters in
+  voltage Vgs (for p+ poly-Si gate pMOSFETs, Eox = (Vgs −                          circuit-reliability simulation. The uncertainty of the saturation
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                    113
+
+
+
+physics and the unavoidability of recovery effects have com-                      small (corresponds to initial NBTI stress), with the mathemati-
+plicated NBTI-degradation data collection and reduced model-                      cal approximation e−x ≈ 1 − x, (63) can be simplified to
+parameter accuracy, which most of time leads to underestimate                                                        β           β
+of Vt shift and drain–current degradation. As a result, circuit                                 −( τt )β                t              t
+                                                                                   F (t) = 1 − e         ≈ 1− 1−                 =         ∝ tβ .
+designers have low confidence in aging-simulation results and                                                           τ             τ
+many times retreat to deal with circuit-reliability simulation as                                                                            (64)
+a dispensable step in the overall circuit-design flow. This is
+becoming an industrywide issue, and much more work need to                           Equation (64) shows that, at the initial state, NBTI-induced
+be done bridge the gap.                                                           ∆Vt (t) follows a power-law time dependence.
+   In (58), ∆Vmax , τ , and β are three model parameters. The                        From Weibull statistics, we know that if the slope parameter
+parameter ∆Vmax is the maximum ∆Vt (t) shift that would                           β is smaller than one, then the probability density function f (t)
+occur when all the interfacial Si−H bonds have been depas-                        will decrease with time t. In (63), β is always smaller than
+sivated. There is no easy way to accurately measure ∆Vmax                         one (i.e., 0 < β < 1), which means that the rate-of-change in
+because the widely used charge-pumping or Vt measurement                          ∆Vt (t) (normalized to ∆Vmax ) will decrease with time. There-
+techniques cannot effectively distinguish between Si−H and                        fore, at the very long time t, ∆Vt (t) will gradually saturate.
+near-interface Si−O bonds. However, the following model                           The earlier Weibull-equivalent explanations justify the validity
+development will show that the final model-parameter extrap-                      of the functional form of (58). From (58), we also derived a
+olations do not need ∆Vmax because it is lumped with other                        new NBTI accelerated-lifetime model, which can explain NBTI
+process parameters and can be extrapolated by fitting measure-                    dynamic-recovery effects.
+ment data. The parameter τ is the time when ∆Vt (t) increases                        Rearranging (58) and solving for time t, we obtain
+to 63% of ∆Vmax and, therefore, is a measure of the NBTI                                                                              1
+degradation rate. The parameter β(0 < β < 1) is a measure of                                                                1
+                                                                                                                                      β
+
+dispersion in hydrogen diffusion, and its value decreases from                                           t = τ ln        ∆Vt (t)
+                                                                                                                                          .                   (65)
+one to zero as dispersion increases. β is independent of stress-                                                     1 − ∆Vmax
+
+oxide field Eox [66].
+   τ and ∆Vmax have been derived in [66] as                                          By substituting (59) into (65), we can rewrite (65) as
+
+                       −1                                                                                                                     1
+            τ = B1 Eoxβ                                                  (59)                                   −1
+                                                                                                                β                1
+                                                                                                                                              β
+
+                                                                                                     t = B1 Eox       ln                          .           (66)
+                                1                          1                                                                   ∆Vt (t)
+                                                                                                                           1 − ∆V
+    ∆Vmax = B2                                 +                                                                                 max
+                        1 + 2 exp − κT
+                                    E1
+                                                   1 + 2 exp − κT
+                                                               E2
+
+                                                                         (60)        The relation between Eox and the applied gate voltage Vgs is
+                                                                                  given as (according to (21) in [62])
+where B1 and B2 are model prefactors. E1 and E2 are material
+and oxide electric-field-dependent parameter. Their values are                                            Vgs − VFB − φs   Vgs − 0.2V
+given as                                                                                        Eox =                    ≈                                    (67)
+                                                                                                                tox            tox
+                        E1 = Eit − Eg + EF                               (61)
+                                                           2                      where VFB is the flatband voltage and φs is the surface
+                        E2 = Efx − EF + γEox               3
+                                                                         (62)     potential.
+                                                                                    Equation (67) can be written in a general form as
+where Eit and Efx are the trap energy level at the oxide/Si
+interface and the trap energy in the oxide, respectively, EF is
+                                                                                                               Eox ∝ Vgs − α                                  (68)
+Fermi energy with respect to valence band edge in bulk Si, Eox
+is the applied electric field across the oxide, γ is a constant,
+        2/3
+and γEox represents the decrease in the electronic energy due                     where α is a technology-related potential constant with typical
+to band bending in the substrate. E1 is a process-determined                      value of 0.2 V for pMOSFETs with p+ polygate.
+parameter, while E2 is a circuit-operation-dependent parameter                      Equation (66) can be transformed to the following if we
+due to the fact that Vox is a function of Vgs .                                   combine it with (68)
+   If we define F (t) = ∆Vt (t)/∆Vmax , then we can rewrite                                                                                           1
+                                                                                                                                                      β
+(58) in the form                                                                                                     −β
+                                                                                                                      1               1
+                                                                                                t = B1 (Vgs − α)            ln       ∆Vt (t)
+                                                                                                                                                          .   (69)
+                                            −( τt )β                                                                             1 − ∆V
+                            F (t) = 1 − e              .                 (63)                                                          max
+
+
+
+   Equation (63) is exactly the same as Weibull function. If                         According to the mathematical approximation that if x is
+we define f (t) = ∂F (t)/∂t, then f (t) represents the rate-of-                   very small, then ln[1/(1 − x)] ≈ x, we can further simplify
+change in ∆Vt (t) (normalized to ∆Vmax ). Based on the earlier                    (69). Because most device service times at normal use con-
+transformations, we can explain NBTI time-dependent degrada-                      ditions are much shorter than device’s end-of-life lifetimes,
+tion behaviors (power law at initial period followed by a gradual                 we can intuitively assume ∆Vt (t)/∆Vmax to be a very small
+saturation effect) with Weibull statistics. When (t/τ )β is very                  quantity (the 1/β exponent of it tends to further shrink the
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  114                                                                  IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  difference between ln[1/(1 − x)] and x). Therefore, (69) is                       shift, thereby enabling circuit frequency-degradation simula-
+  reduced to                                                                        tion due to NBTI-induced device-parameter drift. Compared
+                                                            β1                    with HCI reliability, it is more difficult to identify NBTI critical
+                                         −β
+                                          1       ∆Vt (t)                           subcircuits because of the obvious absence of effective NBTI-
+                    t = B1 (Vgs − α)                               .        (70)
+                                                  ∆Vmax                             equivalent electrical model. Furthermore, NBTI degrades
+                                                                                    device parameters even when they are in static states. Therefore,
+    Substituting (60) into (70) and neglecting the effect of α on                   NBTI critical subcircuits must be identified as early as possible
+  Vgs shift (suppose Vgs is much larger than 0.2 V), we obtain                      in the design cycle [87]. This is supported by the following
+  a new physics- and statistics-based NBTI accelerated-lifetime                     simple example: dc-biased circuits are very important for cir-
+  model                                                                             cuit operation, particularly for analog and mixed-signal circuits,
+                    −1                                                              but they are prone to NBTI degradation. So if the most NBTI-
+  tf = ANBTI Vgs β                                                                  sensitive subcircuits in biasing networks were not identified and
+                                                                       −β
+                                                                        1           properly designed, the overall circuit could not be NBTI-robust.
+                      1                           1                                    It is very important to be able to simulate the impact of NBTI
+            ×                           +                                   (71)
+              1 + 2 exp − κT
+                          E1
+                                          1 + 2 exp − κT
+                                                      E2
+                                                                                    at circuit level using SPICE simulation [87]. In most of the work
+                                                                                    on NBTI SPICE simulation, it is performed in such a way that
+  where the typical value of β is 0.3 [66] and E1 and E2 are given                  degraded circuit behaviors are simulated with SPICE transistor-
+  by (61) and (62), respectively.                                                   model parameter Vt being arbitrarily perturbed and shifted by a
+     Equation (71) is the mathematical transformation of (58),                      fixed value [70]. This kind of simulation method cannot phys-
+  therefore, it inherits all the merits of (58). This means that                    ically relate circuit-performance degradation to device NBTI-
+  this new NBTI accelerated-lifetime model is also capable of                       wearout process in dynamic operation situations, because the
+  characterizing NBTI ∆Vt (t) power-law and saturation behav-                       parameter t (NBTI stress time) is not set in. The most effective
+  iors having been discussed before. Another main feature of this                   way to build up this kind of relation is through NBTI failure-
+  new model is its accountability for NBTI dynamic recovery                         equivalent circuit model. However, to our best knowledge,
+  and ac effects. Traditional NBTI analysis neglects these impor-                   there is no electrical model of this kind in literature. Based on
+  tant new effects obviously observed from latest experimental                      the previously introduced Weibull-law time-dependent ∆Vt (t)
+  work which lead to relaxed NBTI degradation [74], [84]. If                        model (58), we have developed a new NBTI failure-equivalent
+  these effects were not considered, an over-pessimistic NBTI                       circuit model, which is the first electrical model relating the
+  lifetime would be extrapolated, which exacerbates the already                     time-dependent NBTI physical-degradation parameter ∆Vt (t)
+  over-depredated reliability margins. In dynamic digital-circuit                   to lumped electrical model elements, thereby enabling effective
+  operations or analog-circuit ac operations, NBTI effect can be                    and quick NBTI circuit-reliability simulation.
+  roughly treated as a two-step stress process: a high-stress period                   As aforementioned, the most severe NBTI effect is
+  and a low-stress recovery period. According to the new NBTI                       pMOSFET threshold-voltage increase ∆Vt (t), which is equiv-
+  accelerated-lifetime model, E2 is voltage-dependent (62).                         alent to pMOSFET absolute gate-to-source voltage decrease.
+  Therefore, E2 will be larger at high-stress period and smaller                    Therefore, if we split the pMOSFET gate connection and add
+  at low-stress period. According to (71), a higher E2 leads to a                   a gate resistance RG between the original gate biasing point
+  shorter tf , and a lower E2 leads to a longer tf . The final tf for               G (voltage at this point is preserved as before by biasing
+  the whole process is the interposition of these two processes.                    circuit) and the pMOSFET immediate gate terminal G and
+  Therefore, (71) both reveals the origins and provides a predic-                   construct a gate leakage-current flowing mechanism (voltage-
+  tion method for NBTI dynamic recovery and ac effects. The ear-                    controlled current sources between gate-to-drain and gate-to-
+  lier discussion proves that the new NBTI accelerated-lifetime                     source), then the gate leakage current will flow through this
+  model outperforms other peer models [(53), (57), and the model                    gate resistance RG and increase the pMOSFET effective gate
+  in [85]] in that it is capable of explaining nearly all known NBTI                voltage at point G . Because pMOSFET source is held at the
+  effects in a unified framework for reliability analysis.                          fixed highest potential, the inclusion of RG and gate leakage
+                                                                                    current leads to the decrease of pMOSFET absolute gate-to-
+                                                                                    source voltage, thereby imitating the NBTI threshold-voltage
+  B. Failure-Equivalent Circuit Model
+                                                                                    degradation. Based on this concept, the NBTI failure-equivalent
+    To date, the dominating work on NBTI has been concentrated                      circuit model is constructed, as shown in Fig. 12.
+  on discrete transistor-parameter drift rather than on circuit-                       In this model, RG is a voltage-dependent resistance, because
+  performance degradation [70], [86]. Recently, the interest of                     gate leakage currents are voltage-dependent. RG is also a
+  NBTI community has been gradually elevated to characteriz-                        time-dependent resistance because voltage drop across RG at
+  ing impacts of NBTI on digital-circuit reliability [69], [70],                    any specific time t is equal to threshold-voltage shift ∆Vt (t),
+  [86]–[89] and on analog and RF circuit reliability [90]–[92].                     which is time-dependent. According to [41], gate leakage cur-
+  Reddy et al. [70], [86] developed an NBTI circuit-degradation                     rent due to oxide-breakdown conduction can be modeled as
+  model to investigate the first-order impact of NBTI-induced                       gate-to-diffusion leakage with a power-law dependence of the
+  pMOSFET degradation on ring-oscillator and SRAM-circuit                           formula I = KV p (where K and p are fitting parameters).
+  performances. This model establishes a simple relationship be-                    We adopt the same power-law voltage dependence in mod-
+  tween inverter propagation delay and device threshold-voltage                     eling gate leakage currents in Fig. 12. As a result, for the
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 115
+
+
+
+                                                                                  nanometer, and A = 127.04, α = 5.61, β = 10.6, and γ =
+                                                                                  2.5. These typical values for nMOSFETs were obtained by
+                                                                                  fitting industrial data and found to be good for technologies
+                                                                                  across many generations up to 0.13 µm. These new leakage
+                                                                                  models are able to maintain good stability in SPICE simula-
+                                                                                  tion [93].
+                                                                                      When applying the NBTI failure-equivalent circuit model to
+                                                                                  SPICE-circuit-reliability simulation, we first perform SPICE
+                                                                                  simulation without considering NBTI damage. SPICE will
+                                                                                  predict average values of VGD and VGS and the average values
+                                                                                  of IGD and IGS . Then, from (73), we can determine the gate
+                                                                                  resistance RG at any specified time ts . With this RG value and
+                                                                                  the voltage-dependent current sources IGD and IGS , we substi-
+                                                                                  tute the most NBTI-damaged pMOSFETs (identified through
+                                                                                  the same procedure as those of HCI and TDDB) with the
+                                                                                  NBTI failure-equivalent circuit, then we perform another round
+Fig. 12. NBTI failure-equivalent circuit model. NBTI-induced pMOSFET              SPICE simulation. The circuit performance and functionality
+threshold-voltage increase is modeled as absolute gate-to-source voltage de-      at the time ts can be analyzed with this NBTI failure model.
+crease. Gate-tunneling current flowing through the gate resistance RG leads       For PBTI-damaged nMOS devices, we use similar models with
+to the increase of voltage at point G . This corresponds to the decrease of
+pMOSFET absolute gate-to-source voltage and, therefore, mimics the                proper voltage/current polarities and device parameters. More-
+threshold-voltage degradation effect. Gate-tunneling current is modeled with      over, the sign of the first activation energy term in lifetime (71)
+two voltage-controlled current sources which follow the form of a power-law       should be negative to account for charge subtraction relation
+relation as I = KV P .
+                                                                                  between interface-trapped charge and oxide-trapped charge.
+                                                                                  For simplicity, PBTI on nMOSFET is often neglected in circuit-
+gate-to-drain leakage current, IGD = K(VGD )p , and for the
+                                                                                  reliability simulation due to its very weak influence.
+gate-to-source leakage current, IGS = K(VGS )p .
+                                                                                      Another feature of the NBTI failure circuit model is its ex-
+  In Fig. 12, the voltage drop across RG is as follows:
+                                                                                  pandability. When MOSFETs scale into ultrathin oxide regimes
+                                                                                  (i.e., tox < 5 nm), electron direct-tunneling mechanism will
+    VRG (t) = VG − VG = ∆VG (t) = (IGD + IGS )RG .                      (72)     dominate gate-leakage generation. As a result, the earlier volt-
+                                                                                  age power-law dependence of leakage current may be not valid
+  Threshold-voltage degradation ∆Vt (t) due to NBTI is given                      any more. In [94], gate leakage due to direct tunneling through
+by (58). Therefore, from the relation ∆VG (t) = ∆Vt (t), we can                   ultrathin oxide (tox < 2 nm) is characterized with an explicit
+obtain an analytical solution for RG                                              surface-potential model with quantum–mechanical corrections,
+                                                                                  and a compact gate-leakage-current model feasible for SPICE
+                           ∆Vmax                                                simulation is developed. New IGD and IGS leakage models in
+                                              1 − e−( τ ) .
+                                                      t β
+               RG =       p      p                                       (73)     terms of surface potential are also proposed. Based on these
+                        KVGD + KVGS
+                                                                                  new leakage-current models, with minor modifications, the
+   One of the most important points shown in Fig. 12 is that                      NBTI model can be easily expanded to simulate NBTI effects
+this new model is much better than a simple model which                           in future technologies.
+only inserts a voltage source between G and G representing                           For both NBTI circuit model (Fig. 12) and PBTI circuit
+threshold-voltage shift in that it inherently incorporates both                   model, in real circuit-operation situations, the flowing of the
+NBTI and possible oxide-breakdown effects.                                        current source IGD may reverse if gate voltage crosses over
+   For nMOS positive-bias temperature instability (PBTI)                          drain voltage. This current-source reverse effect is not a prob-
+failure-equivalent circuit model, we adopt a similar model as                     lem for the TDDB circuit model, because TDDB creates
+that of pMOS NBTI in Fig. 12, except that all current flowing                     a physical path between gate and drain, and the gate-to-
+directions are reversed, and the model-fitting parameters of the                  drain–current can flow in either direction depending on the
+threshold-voltage model ∆Vt (58) are determined from nMOS                         relative magnitude of gate and drain voltages. Whereas in the
+PBTI stress testing. For the two current sources (IGD and IGS )                   NBTI circuit model, this current path is visualized and does not
+in nMOS PBTI circuit model, we adopt a better gate-leakage                        physically exists, so the current-source reverse problem needs
+model proposed by Lee et al. [93] as follows:                                     to be addressed in SPICE NBTI/PBTI reliability simulation.
+                                                                                  As discussed before, NBTI and PBTI mainly stress devices
+                       1                                                          during steady-state operation periods, so in device dynamic-
+                  IGS = AL exp αVGS − βt−γ
+                                        ox                               (74)
+                       2                                                          switching periods which are normally short but may lead to
+                       1                                                          current-source reverse phenomenon, we can treat the device as
+                  IGD = AL exp αVGD − βt−γ
+                                        ox                               (75)     no NBTI/PBTI effects at the drain end during these transition
+                       2
+                                                                                  periods. In another word, we can disable the current source IGD
+where IGS and IGD are in microamperes, L is the effective                         when gate and drain voltages cross over in dynamic periods.
+channel length in nanometer, tox is the oxide thickness in                        This countermeasure against current-source reverse effect can
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  116                                                                 IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+                                                                                     equivalent circuit-model parameters, and circuit-performance
+                                                                                     degradation and functionality are determined by the magnitude
+                                                                                     of these parameters.
+                                                                                        In this new method, it is unnecessary to perform a large
+                                                                                     number of small-step SPICE simulation iterations. Therefore,
+                                                                                     simulation time is obviously shortened in comparison to other
+                                                                                     tools. In addition, a reduced set of failure-equivalent circuit-
+                                                                                     model parameters, rather than a large number of device SPICE
+                                                                                     model parameters, needs to be accurately characterized at each
+                                                                                     interim wearout process. Thus, device-testing and parameter-
+                                                                                     extraction works are also significantly simplified.
+                                                                                        The detailed simulation algorithms of this new method have
+                                                                                     been published in [19], and the application of these lifetime and
+                                                                                     compact models in SRAM reliability simulation and analysis
+                                                                                     was demonstrated in [20].
+
+  Fig. 13. NBTI-updated SPICE compact circuit model. NBTI-induced                         VI. SRAM R ELIABILITY S IMULATION W ITH THE
+  pMOSFET threshold-voltage increase is modeled as absolute gate-to-source                     U PDATED TDDB AND NBTI M ODELS
+  voltage decrease. Stress time and voltage-dependent gate-tunneling current
+  flowing through the gate resistance RG leads to the increase of voltage at point      As an example, a single-bit SRAM cell and its operation
+  G . This corresponds to the decrease of pMOSFET absolute gate-to-source
+  voltage and, therefore, mimics the threshold-voltage degradation effect. Gate-     control circuits were implemented for simulation and functional
+  tunneling current is modeled with a voltage and time-dependent exponential-        verification based on the new compact models introduced in
+  growth current sources.                                                            the previous sections. The SRAM circuit includes one 6-T
+                                                                                     cell, precharge, READ/WRITE control, and sense amplifier. Ad-
+  be easily implemented in SPICE with SPICE structure control                        dress decoder and timing control subcircuits were intentionally
+  commands (e.g., if–then–else control flow).                                        omitted for simplicity. The circuit was implemented with a
+     In the earlier NBTI circuit model (Fig. 12), the current                        commercial 90-nm technology with gate-oxide thickness of
+  source IGD (or IGS ) was taken from TDDB hard-breakdown                            1.4 nm and power-supply voltage of 1.2 V. The SRAM cell
+  circuit model; therefore, their values will not change over stress                 schematic is shown in Fig. 14. The transfer ratio (width ratio of
+  time. To make the NBTI circuit model even more realistic and                       nFET M1 to pass-gate M5) of the SRAM cell is about 1.5 (more
+  representative to the most current understanding of NBTI and                       details about the peripheral circuits can be found in [20]).
+  TDDB degradation physics, we should model IGD (or IGS ) as a                          The function of the SRAM cell was simulated in SPICE
+  function of stress time and stress voltage. With our latest TDDB                   to perform a set of sequential “WRITE 0, READ 0, WRITE 1,
+  model proposed in this paper which comprehends gate leakage-                       READ 1” operations. The duration of each operation is 2 ns,
+  current growth from defect generation to soft breakdown, and                       and the cell was simulated for 8 ns with an operation speed of
+  then to hard breakdown, we can combine the exponential                             500 MHz. Dynamic voltage and current-stress profile of each
+  growth model of IGD or IGS [i.e., TDDB model of (51)] with                         transistor were extracted from SPICE simulation and passed to
+  NBTI SPICE element RG , which can be adjusted according to                         the HCI, TDDB, and NBTI degradation models, respectively.
+  the NBTI threshold-voltage degradation. As a result, both gate                     The SRAM cell is assumed to keep repeating the same sequence
+  leakage current IGD or IGS and gate resistance RG will change                      of WRITE/READ operations as shown in the above 8-ns period.
+  with stress time and stress voltage, providing more complete                          Among the three failure mechanisms, TDDB has the
+  picture of how MOSFET behaves under both TDDB and NBTI                             most detrimental effects on SRAM-cell stability because of
+  degradations. This updated model is shown in Fig. 13.                              the existing of four breakdown locations: Store-to-Storen,
+                                                                                     Storen-to-VDD , Store-to-gnd, and gate-to-diffusion of pass
+                                                                                     transistors. Store-to-Storen breakdown and gate-to-diffusion
+        V. N EW SPICE R ELIABILITY -S IMULATION M ETHOD
+                                                                                     breakdown of pass transistors reduce the BIT/BITn differ-
+     Based on these accelerated-lifetime models and failure-                         ential voltage and output swing, whereas Store-to-VDD and
+  equivalent circuit models, we developed a new SPICE                                Store-to-gnd breakdown increase the leakage current of the
+  reliability-simulation method that shifts the focus of reliabil-                   opposite transistors and degrade the static-noise-margin (SNM)
+  ity analysis from device wearout to circuit functionality. The                     [39]. Rodriguez et al. [40] found that the leakage currents of
+  accelerated-lifetime models help to identify the most degraded                     20–50 µA at the nMOSFET source can result in a 50% reduc-
+  transistors in a circuit in terms of the device’s terminal voltage                 tion in SNM.
+  and current waveforms. Then, corresponding failure-equivalent                         NBTI leads to device mismatch in the SRAM cell and
+  circuit models are incorporated into the circuit to substitute                     also the degradation of SNM. However, experimental work
+  these identified transistors. Finally, SPICE simulation is per-                    of an operational amplifier end-of-life degradation indicates
+  formed again to check circuit functionality and analyze the                        that pMOSFET NBTI-induced mismatch might not be the
+  impact of device wearout on circuit operation. Device-wearout                      fundamental cause of circuit failure [90]. For HCI, the pass-
+  effects are lumped into a very limited number of failure-                          gate transistors in the cell receive more severe damages because
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                 117
+
+
+
+
+Fig. 14. Schematic of 1-b 6-T SRAM cell. Store/Storen represents cell state. WORD line enables the two-pass transistors M5 and M6 during READ/WRITE
+operations.
+
+
+of bidirectional stresses during cell READ and WRITE. The
+threshold-voltage shift and transconductance degradation grad-
+ually reduce the pass-gate transistor’s driving capability and
+increase the access time toward the end of the operational life.
+   From the SRAM cell-reliability simulation, we have char-
+acterized various degradations in SNM caused by the worst-
+case nMOS (M1/M2) gate-to-source oxide breakdown, pMOS
+(M3/M4) gate-to-source oxide breakdown, pMOS NBTI, and
+the combined effect of these three failure modes, respectively.
+The gate leakage current caused by TDDB was modeled by
+(50) in which the growth time GD was extracted from [54]
+and [55], and the initial current I0 was the gate leakage current
+obtained from SPICE simulation. NBTI and HCI circuit-model
+parameters were estimated from SPICE output and the life-
+time models from a commercial 90-nm process. The simulated
+SNM-degradation results are shown as follows Figs. 15–18.
+   From the earlier simulation results, we conclude as follows:
+1) breakdown at the source of pMOS has less effect on SNM
+degradation than that at the source of nMOS at the same gate
+leakage current, conforming the findings in [40]; 2) pMOS                         Fig. 15. SNM degradation caused by M2 gate-to-source breakdown.
+NBTI itself has an almost negligible effect on SNM degradation
+for ∆Vth ≤ 50 mV; 3) M2 and M3 degradation together cause
+                                                                                                            VII. C ONCLUSION
+more SNM degradation.
+   To show the combined effect of HCI, TDDB, and NBTI, we                            A set of new accelerated-lifetime models and failure-
+had chosen the operation “WRITE 1” and simulated the VTCs of                      equivalent circuit models are developed for the most impor-
+Store-and-Storen. The ∆Rd on both sides of the pass transistors                   tant MOSFET wearout mechanisms. From these models, a
+M5 and M6 (due to bidirectional HCI stress) were determined                       new SPICE-circuit-reliability simulation method is proposed to
+to be 3.945 K, 6.00 K, and 7.55 K at one, four, and eight                         help product and design engineers perform quick but effective
+years’ stress time, respectively. The result is shown in Fig. 19.                 reliability analysis. The main contributions of this paper in
+The functional failure of the SRAM cell during “WRITE 1”                          reliability modeling include but are not limited to the following:
+from the combined HCI/TDDB/NBTI degradations was ob-                              1) HCI, TDDB, and NBTI are treated in a unified SPICE
+servable in the instantaneous simulation waveforms at eight                       framework. 2) An existing HCI ∆Rd model is improved
+years, although any one of the three mechanism only causes                        to include the contributions of both interface-trapped charge
+certain amount of performance degradation without functional                      and oxide-trapped charge, the latter one being neglected in
+failure.                                                                          the original ∆Rd model. 3) The TDDB lifetime model is
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  118                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+
+  Fig. 16. SNM degradation caused by M3 gate-to-source breakdown.                  Fig. 18.   SNM degradation caused by M2 and M3 degradation.
+
+
+
+
+                                                                                   Fig. 19. HCI, TDDB, and NBTI effects on SRAM cell transition during
+                                                                                   “WRITE 1” operation. The switching speed of Store/Storen signals is degrading
+                                                                                   over time, and finally, the SRAM cell functionality cannot be maintained at
+  Fig. 17. SNM degradation caused by M3 NBTI.                                      eight years.
+
+  improved to cover many important experimental observations                       easy to expand. These advantages will allow circuit designers
+  of oxide-breakdown behaviors, including power-law voltage                        to perform quick and efficient circuit-reliability analysis and to
+  acceleration, non-Arrhenius temperature acceleration, Poisson                    develop practical guidelines for quality and reliable electronic
+  area-scaling statistics, and cumulative-failure percentile-scaling               designs.
+  effect. 4) A thorough review of available TDDB circuit models
+  is presented, which compensates for the obvious absence of
+                                                                                                            VIII. F UTURE W ORK
+  review papers in this area. 5) A new exponential-growth-rate
+  TDDB circuit model is proposed, which correlates oxide-defect                       The rapid development of CMOS VLSI technologies raises
+  current increase to the stress time and stress voltage, thus                     many new issues in reliability modeling and simulation. In this
+  enabling TDDB-aging simulation together with HCI and NBTI.                       paper, quasi-static assumption is used to simplify calculation of
+  6) A physics- and statistics-based NBTI lifetime model is devel-                 device-operating parameters. This is not accurate and does not
+  oped, which makes it possible for circuit designers to simulate                  fully reflect device-stress profiles in real applications. In future
+  NBTI impacts at circuit level even though there is still no                      work, we will explore dynamic-stress-modeling techniques for
+  consensus on exact physical models of device-level NBTI                          each wearout mechanism.
+  mechanisms. 7) A new NBTI failure-equivalent circuit model                          Currently, a 6-b floating-gate high-speed Flash analog-to-
+  is developed, which is simple, physics-of-failure based, and                     digital converter (ADC) is under development. This ADC
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                       119
+
+
+
+circuit consists of sample and hold, comparator, and ROM-                            [14] K. N. Quader, C. Li, R. Tu, E. Rosenbaum, P. Ko, and C. Hu, “A new
+based digital-encoder subcircuits. Floating-gate MOSFETs                                  approach for simulation of circuit degradation due to hot-electron damage
+                                                                                          in NMOSFETs,” in IEDM Tech. Dig., Dec. 1991, pp. 337–340.
+explore the potentials of channel-carrier injection and oxide-                       [15] Y. Leblebici and S. M. Kang, “Modeling of nMOS transistors for simula-
+tunneling mechanisms to realize charge storage and offset-                                tion of hot-carrier-induced device and circuit degradation,” IEEE Trans.
+programming functions. Their special structures and operation                             Comput.-Aided Design Integr. Circuits Syst., vol. 11, no. 2, pp. 235–246,
+                                                                                          Feb. 1992.
+configurations are very useful for investigating many reliabil-                      [16] Y. Leblebici and S. M. Kang, “Modeling and simulation of hot-carrier-
+ity mechanisms. The reliability behaviors of this floating-gate                           induced device degradation in MOS circuits,” IEEE J. Solid-State
+ADC will be simulated with the new SPICE method. This will                                Circuits, vol. 28, no. 5, pp. 585–595, May 1993.
+                                                                                     [17] N. Hwang and L. Forbes, “Hot-carrier induced series resistance enhance-
+expand applications of the models and algorithms to analog and                            ment model (HISREM) of nMOSTFET’s for circuit simulation and reli-
+mixed-signal circuits.                                                                    ability projections,” Microelectron. Reliab., vol. 35, no. 2, pp. 225–239,
+   Scientific discovery is the underlying driving force for                               1995.
+                                                                                     [18] C. C. Li, K. N. Quader, E. R. Minami, C. Hu, and P. K. Ko, “A new bi-
+technology evolution. To make any scientific breakthroughs,                               directional PMOSFET hot-carrier degradation model for circuit reliability
+research investment must keep pace with technology advance-                               simulation,” in IEDM Tech. Dig., 1992, pp. 547–550.
+ment. As more intellectual and physical resources are devoted                        [19] X. Li, J. Bernstein et al., “A new SPICE reliability simulation method for
+                                                                                          deep submicron CMOS VLSI circuits,” IEEE Trans. Device Mater. Rel.,
+to IC reliability simulation, it is foreseeable that design for                           vol. 6, no. 2, pp. 247–257, Jun. 2006.
+reliability will become an indispensable tool sustaining the                         [20] X. Li, J. Bernstein et al., “SRAM circuit failure modeling and reliability
+further development of CMOS VLSI technologies.                                            simulation with SPICE,” IEEE Trans. Device Mater. Rel., vol. 6, no. 2,
+                                                                                          pp. 235–246, Jun. 2006.
+                                                                                     [21] “Process integration, devices and structures,” The International
+                                                                                          Technology Roadmap for Semiconductors, p. 8, 2006 Update.
+                          ACKNOWLEDGMENT                                                  [Online]. Available: http://www.itrs.net/Links/2006Update/FinalToPost/
+                                                                                          04_PIDS2006Update.pdf
+   The authors would like to thank Dr. G. La Rosa for his edi-                       [22] R. Degraeve, B. Kaczer, and G. Groeseneken, “Reliability: A possi-
+                                                                                          ble showstopper for oxide thickness scaling,” Semicond. Sci. Technol.,
+torial and technical support in helping the authors understand                            vol. 15, no. 5, pp. 436–444, 2000.
+some key issues to address the reviewers’ comments. They                             [23] J. S. Suehle, “Ultrathin gate oxide reliability: Physical models, statis-
+would also like to thank the reviewers for reviewing this paper                           tics, and characterization,” IEEE Trans. Electron Devices, vol. 49, no. 6,
+                                                                                          pp. 958–971, Jun. 2002.
+and providing instructions on how to improve this paper.                             [24] Y. Chen, J. S. Suehle, C. C. Shen, J. Bernstein, C. Messick, and
+                                                                                          P. Chaparala, “The correlation of highly accelerated Qbd tests to TDDB
+                                                                                          life tests for ultra-thin gate oxides,” in Proc. IEEE Annu. IRPS, 1998,
+                               R EFERENCES                                                pp. 87–91.
+ [1] JEP122B, Failure Mechanisms and Models for Semiconductor De-                    [25] Y. C. Yeo, Q. Lu, and C. Hu, “MOSFET gate oxide reliability: Anode hole
+     vices, Aug. 2003, JEDEC Publication, JEDEC Solid State Technology                    injection model and its applications,” Int. J. High Speed Electron. Syst.,
+     Association.                                                                         vol. 11, no. 3, pp. 849–886, 2001.
+ [2] P. C. Hsu and S. Tam, “Relationship between MOSFET degradation and              [26] N. Shiono and M. Itsumi, “A lifetime projection method using series
+     hot-electron-induced interface-state generation,” IEEE Electron Device               model and acceleration factors for TDDB failures of thin gate oxides,”
+     Lett., vol. EDL-5, no. 2, pp. 50–52, Feb. 1984.                                      in Proc. IEEE Annu. IRPS, 1993, pp. 1–6.
+ [3] D. K. Slisher, R. G. Filippi, D. W. Storaska et al., Scaling of Si              [27] C. Hu and Q. Lu, “A unified gate oxide reliability model,” in Proc. IEEE
+     MOSFETs for Digital Applications. Troy, NY: Rensselaer Polytechnic                   Annu. IRPS, 1999, pp. 47–51.
+     Inst., Dec. 1999.                                                               [28] F. Monsieur, E. Vincent, D. Roy, S. Bruyere, G. Pananakakis, and
+ [4] G. Groeseneken, R. Bellens, G. Van den Bosch et al., “Hot-carrier degra-             G. Ghibaudo, “Time to breakdown and voltage to breakdown model-
+     dation in submicrometre MOSFETs: From uniform injection towards                      ing for ultra thin oxides (Tox < 32Ȧ),” in Proc. IRW Final Rep., 2001,
+     the real operating conditions,” Semicond. Sci. Technol., vol. 10, no. 9,             pp. 20–25.
+     pp. 1208–1220, 1995.                                                            [29] G. Ribes, S. Bruyere, F. Monsieur, D. Roy, and V. Huard, “New insights
+ [5] G. Groeseneken, R. Degraeve, T. Nigam et al., “Hot carrier degradation               into the change of voltage acceleration and temperature activation of
+     and time-dependent dielectric breakdown in oxides,” Microelectron. Eng.,             oxide breakdown,” Microelectron. Reliab., vol. 43, no. 8, pp. 1211–1214,
+     vol. 49, no. 1, pp. 27–40, Nov. 1999.                                                Aug. 2003.
+ [6] C. Hu, S. C. Tam, F. C. Hsu, P. K. Ko, T. Y. Chan, and K. W. Terrill,           [30] F. Monsieur, E. Vincent, D. Roy, S. Bruyere, J. C. Vildeuil,
+     “Hot-electron-induced MOSFET degradation-model, monitor, and im-                     G. Pananakakis, and G. Ghibaudo, “A thorough investigation of progres-
+     provement,” IEEE J. Solid-State Circuits, vol. SSC-20, no. 1, pp. 295–               sive breakdown in ultra-thin oxides. Physical understanding and appli-
+     305, Feb. 1985.                                                                      cation for industrial reliability assessment,” in Proc. IEEE Annu. IRPS,
+ [7] Y. Leblebici and S. M. Kang, Hot-Carrier Reliability of MOS VLSI Cir-                2002, pp. 45–54.
+     cuits. Norwell, MA: Kluwer, 1993, p. 61.                                        [31] E. Y. Wu, E. J. Nowak, A. Vayshenker, W. L. Lai, and D. L. Harmon,
+ [8] Y. Taur and T. H. Ning, Fundamentals of Modern VLSI Devices.                         “CMOS scaling beyond the 100-nm node with silicon-dioxide-based
+     Cambridge, U.K.: Cambridge Univ. Press, 1998, p. 157.                                gate dielectrics,” IBM J. Res. Develop., vol. 46, no. 2/3, pp. 287–298,
+ [9] R. H. Tu, E. Rosenbaum, W. Y. Chan, C. C. Li, E. Minami, K. Quader,                  Mar.–May 2002.
+     P. K. Ko, and C. Hu, “Berkeley reliability tools—BERT,” IEEE Trans.             [32] E. Wu, J. Sune, W. Lai et al., “Interplay of voltage and temperature
+     Comput.-Aided Design Integr. Circuits Syst., vol. 12, no. 10, pp. 1524–              acceleration of oxide breakdown for ultra-thin oxides,” Microelectron.
+     1534, Oct. 1993.                                                                     Eng., vol. 59, no. 1–4, pp. 25–31, Nov. 2001.
+[10] W. J. Hsu, B. J. Sheu, S. M. Gowda, and C. G. Hwang, “Advanced                  [33] E. Wu, J. Sune, W. Lai, E. Nowark, L. McKenna, A. Vayshenker, and
+     integrated-circuit reliability simulation including dynamic stress effects,”         D. Harmon, “Interplay of voltage and temperature acceleration of oxide
+     IEEE J. Solid-State Circuits, vol. 27, no. 3, pp. 247–257, Mar. 1992.                breakdown for ultra-thin gate oxides,” Solid State Electron., vol. 46,
+[11] W. Liu, X. Jin, J. Chen, M. Jeng, Z. Liu, Y. Cheng, K. Chen, M. Chan,                no. 11, pp. 1787–1798, Nov. 2002.
+     K. Hui, J. Huang, R. Tu, P. K. Ko, and C. Hu, BSIM3v3.2.2 MOSFET                [34] E. Wu and J. Sune, “Power-law voltage acceleration: A key element for
+     Model Users’ Manual. Berkeley: Univ. California, 1999.                               ultra-thin gate oxide reliability,” Microelectron. Reliab., vol. 45, no. 12,
+[12] P. C. Li, G. I. Stamoulis, and I. N. Hajj, “iProbe-d: A hot-carrier and oxide        pp. 1809–1834, Dec. 2005. Invited paper in special issue of Microelec-
+     reliability simulator,” in Proc. IEEE IRPS, 1994, pp. 274–279.                       tronics Reliability.
+[13] K. N. Quader, C. C. Li, R. Tu, E. Rosenbaum, P. K. Ko, and C. Hu,               [35] J. Srinivasan, S. V. Adve, P. Bose, J. A. Rivers, and
+     “A bidirectional NMOSFET current reduction model for simulation of                   C.-K. Hu, “RAMP: A model for reliability aware microprocessor
+     hot-carrier-induced circuit degradation,” IEEE Trans. Electron Devices,              design,” IBM, White Plains, NY, IBM Research Rep. RC23048,
+     vol. 40, no. 12, pp. 2245–2254, Dec. 1993.                                           Dec. 2003.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+  120                                                                  IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 8, NO. 1, MARCH 2008
+
+
+
+  [36] J. Srinivasan, S. V. Adve, P. Bose, and J. A. Rivers, “The case for life-       [58] T.-S. Yeoh and S.-J. Hu, “Influence of MOS transistor gate oxide break-
+       time reliability-aware microprocessor,” in Proc. IEEE 31st Annu. ISCA,               down on circuit performance,” in Proc. IEEE Int. Conf. Semicond. Elec-
+       Jun. 2004, pp. 276–287.                                                              tron., 1998, pp. 59–63.
+  [37] J. H. Stathis, “Physical and predictive models of ultrathin oxide reliability   [59] M. Renovell, J. M. Galliere, F. Azais, and Y. Bertrand, “Delay test-
+       in CMOS devices and circuits,” IEEE Trans. Device Mater. Rel., vol. 1,               ing of MOS transistor with gate oxide short,” in Proc. 12th ATS, 2003,
+       no. 1, pp. 43–59, Mar. 2001.                                                         pp. 168–173.
+  [38] J. H. Stathis, “Physical models of ultra thin oxide reliability in CMOS         [60] M. Renovell, J. M. Galliere, F. Azais, and Y. Bertrand, “Modeling gate
+       devices and implications for circuit reliability,” in Proc. IWGI, Tokyo,             oxide short defects in CMOS minimum transistors,” in Proc. 7th IEEE
+       Japan, 2001, pp. 26–29.                                                              Eur. Test Workshop, 2002, pp. 15–20.
+  [39] J. H. Stathis, R. Rodriguez, and B. P. Linder, “Circuit implications of gate    [61] W. C. Lee and C. Hu, “Modeling gate and substrate currents due to
+       oxide breakdown,” Microelectron. Reliab., vol. 43, no. 8, pp. 1193–1197,             conduction- and valence-band electron and hole tunneling,” in VLSI Symp.
+       Aug. 2003.                                                                           Tech. Dig., 2000, pp. 198–199. 20.3.
+  [40] R. Rodriguez, J. H., Stathis, B. P. Linder et al., “The impact of gate-oxide    [62] D. Schroder and J. A. Babcock, “Negative bias temperature instability:
+       breakdown on SRAM stability,” IEEE Electron Device Lett., vol. 23, no. 9,            Road to cross in deep submicron silicon semiconductor manufacturing,”
+       pp. 559–561, Sep. 2002.                                                              J. Appl. Phys., vol. 94, no. 1, pp. 1–18, Jul. 2003.
+  [41] R. Rodriguez, J. H. Stathis, and B. P. Linder, “A model for gate-oxide          [63] M. A. Alam and S. Mahapatra, “A comprehensive model of PMOS
+       breakdown in CMOS inverters,” IEEE Electron Device Lett., vol. 24,                   NBTI degradation,” Microelectron. Reliab., vol. 45, no. 1, pp. 71–81,
+       no. 2, pp. 114–116, Feb. 2003.                                                       Jan. 2005.
+  [42] J. Segura, C. D. Benito, A. Rubio, and C. F. Hawkins, “A detailed analysis      [64] M. A. Alam, H. Kufluoglu, D. Varghese, and S. Mahapatra, “A compre-
+       of GOS defects in MOS transistors: Testing implications at circuit level,”           hensive model of PMOS NBTI degradation: Recent progress,” Microelec-
+       in Proc. IEEE Int. Test Conf., 1995, pp. 544–551.                                    tron. Reliab., vol. 47, no. 6, pp. 853–862, Jun. 2007.
+  [43] J. Segura, C. D. Benito, A. Rubio, and C. F. Hawkins, “A detailed               [65] S. Zafar, B. Lee, J. Stathis, A. Callegari, and T. Ning, “A model for
+       analysis and electrical modeling of gate oxide shorts in MOS tran-                   negative bias temperature instability (NBTI) in oxide and high κ pFETs,”
+       sistors,” J. Electron. Test.: Theory Appl., vol. 8, no. 3, pp. 229–239,              in VLSI Symp. Tech. Dig., 2004, pp. 208–209.
+       Jun. 1996.                                                                      [66] S. Zafar, “Statistical mechanics based model for negative bias temperature
+  [44] A. Avellan and W. H. Krautschneider, “Impact of soft and hard breakdown              instability induced degradation,” J. Appl. Phys., vol. 97, no. 1, pp. 1–9,
+       on analog and digital circuits,” IEEE Trans. Device Mater. Rel., vol. 4,             2005.
+       no. 4, pp. 676–680, Dec. 2004.                                                  [67] V. Huard, M. Denais, F. Perrier, N. Revil, C. Parthasarathy,
+  [45] H. Yang, J. S. Yuan, Y. Liu, and E. Xiao, “Effect of gate oxide break-               A. Bravaix, and E. Vincent, “A thorough investigation of MOSFETs
+       down on RF performance,” IEEE Trans. Device Mater. Rel., vol. 3, no. 3,              NBTI degredation,” Microelectron. Reliab., vol. 45, no. 1, pp. 83–98,
+       pp. 93–97, Sep. 2003.                                                                Jan. 2005.
+  [46] H. Yang, J. S. Yuan, and E. Xiao, “Effect of gate oxide breakdown               [68] V. Huard, M. Denais, and C. Parthasarathy, “NBTI degradation: From
+       on RF device and circuit performance,” in Proc. IEEE Annu. IRPS, 2003,               physical mechanisms to modelling,” Microelectron. Reliab., vol. 46, no. 1,
+       pp. 1–4.                                                                             pp. 1–23, Jan. 2006. Introductory Invited Paper.
+  [47] B. Kaczer, R. Degraeve, M. Rasras, A. De Keersgieter, K. Van De                 [69] V. Reddy, J. Carulli, A. Krishnan, W. Bosch, and B. Burgess, “Impact
+       Mieroop, and G. Groeseneken, “Analysis and modeling of a digital                     of negative bias temperature instability on production parameter drift,” in
+       CMOS circuit operation and reliability after gate oxide breakdown:                   Proc. IEEE ITC, 2004, pp. 148–155.
+       A case study,” Microelectron. Reliab., vol. 42, no. 4, pp. 555–564,             [70] V. Reddy, A. T. Krishnan, A. Marshall, J. Rodriguez, S. Natarajan,
+       Apr. 2002.                                                                           T. Rost, and S. Krishnan, “Impact of negative bias temperature instability
+  [48] B. Kaczer, R. Degraeve, M. Rasras, K. Van De Mieroop, P. J. Roussel, and             on digital circuit reliability,” Microelectron. Reliab., vol. 45, no. 1, pp. 31–
+       G. Groeseneken, “Impact of MOSFET gate oxide breakdown on digital                    38, Jan. 2005.
+       circuit operation and reliability,” IEEE Trans. Electron Devices, vol. 49,      [71] A. S. Goda and G. Kapila, “Design for degradation CAD tools for man-
+       no. 3, pp. 500–506, Mar. 2002.                                                       aging transistor degradation mechanisms,” in Proc. IEEE 6th ISQED, 4B,
+  [49] B. Kaczer, R. Degraeve, A. De Keersgieter, K. Van De Mieroop,                        Mar. 2005, pp. 416–420.
+       V. Simons, and G. Groeseneken, “Consistent model for short-channel              [72] M. Denais, A. Bravaix, V. Huard, C. Parthasarathy, G. Ribes, F. Perrier,
+       nMOSFET after hard gate oxide breakdown,” IEEE Trans. Electron                       Y. Rey-Tauriac, and N. Revil, “On-the-fly characterization of
+       Devices, vol. 49, no. 3, pp. 507–513, Mar. 2002.                                     NBTI in ultra-thin gate oxide PMOSFETs,” in IEDM Tech. Dig.,
+  [50] R. Degraeve, B. Kaczer, A. De Keersgieter, and G. Groeseneken,                       2004, pp. 5.2.1–5.2.4.
+       “Relation between breakdown mode and location in short-                         [73] H. Reisinger, O. Blank, W. Heinrigs, A. Muhlhoff, W. Gustin, and
+       channel nMOSFETs and its impact on reliability specifications,”                      C. Schlunder, “Analysis of NBTI degradation and recovery behavior based
+       IEEE Trans. Device Mater. Rel., vol. 1, no. 3, pp. 163–169,                          on ultra fast Vt -measurement,” in Proc. IEEE Int. Rel. Phys. Symp., 2006,
+       Sep. 2001.                                                                           pp. 448–453.
+  [51] B. Kaczer, F. Crupi, R. Degraeve, M. Rasras, P. Roussel, C. Ciofi, and          [74] M. Ershov, S. Saxena, S. Minehane, P. Clifton, M. Redford, R. Lindley,
+       G. Groeseneken, “Observation of hot-carrier-induced nFET gate-oxide                  H. Karbasi, S. Graves, and S. Winters, “Degradation dynamics, recovery,
+       breakdown in dynamically stressed CMOS circuits,” in IEDM Tech. Dig.,                and characterization of negative bias temperature instability,” Microelec-
+       2002, pp. 171–174.                                                                   tron. Reliab., vol. 45, no. 1, pp. 99–105, Jan. 2005.
+  [52] B. Kaczer, R. Degraeve, A. De Keersgieter, K. Van De Mieroop,                   [75] H. Aono, E. Murakami, K. Okuyama, A. Nishida, M. Minami, Y. Ooji,
+       T. Bearda, and G. Groeseneken, “Consistent model for short-channel                   and K. Kubota, “Modeling of NBTI saturation effect and its impact on
+       nMOSFET post-hard-breakdown characteristics,” in VLSI Symp. Tech.                    electric field dependence of the lifetime,” Microelectron. Reliab., vol. 45,
+       Dig., 2001, pp. 121–122.                                                             no. 7/8, pp. 1109–1114, Jul./Aug. 2005.
+  [53] M. Shaheen and S. Mourad, “Gate to channel shorts in pMOS                       [76] A. Narr and A. Lill, “Lifetime prediction for PMOS and NMOS de-
+       devices: Effects on logic gate failures,” in Proc. IEEE ISCAS, 1998, vol. 6,         vices biased on a degradation model for gate-bias-stress,” Microelectron.
+       pp. 211–214.                                                                         Reliab., vol. 37, no. 10/11, pp. 1433–1436, Oct./Nov. 1997.
+  [54] B. Linder, J. Stathis, D. Frank, and A. Vayshenker, “Growth and scaling of      [77] Y. H. Lee, S. Jacobs, S. Stadler, N. Mielke, and R. Nachman, “The
+       oxide conduction after breakdown,” in Proc. IEEE Int. Rel. Phys. Symp.,              impact of PMOST bias-temperature degradation on logic circuit reliability
+       2003, pp. 402–405.                                                                   for performance,” Microelectron. Reliab., vol. 45, no. 1, pp. 107–114,
+  [55] R. O’Connor, G. Hughes, R. Degraeve, and B. Kaczer, “Progressive                     Jan. 2005.
+       breakdown in ultrathin SiON dielectrics and its effect on transistor per-       [78] S. Chakravarthi, A. T. Krishnan, V. Reddy, C. F. Machala, and
+       formance,” Microelectron. Reliab., vol. 45, no. 5/6, pp. 869–874, May/               S. Krishnan, “A comprehensive framework for predictive modeling of
+       Jun. 2005.                                                                           negative bias temperature instability,” in Proc. Annu. IEEE Int. Rel. Phys.
+  [56] X. Lu, Z. Li, W. Qiu, H. Walker, and W. Shi, “A                                      Symp., 2004, pp. 273–282.
+       circuit level fault model for resistive shorts of MOS gate oxide,” in           [79] X. J. Li, B. Huang, J. Qin, X. Zhang, M. Talmor, Z. Gur, and
+       Proc. 5th Int. Workshop Microprocessor Test Veriﬁcation, Sep. 2004,                  J. B. Bernstein, “Deep submicron CMOS integrated circuit reli-
+       pp. 97–102.                                                                          ability simulation with SPICE,” in Proc. IEEE 6th ISQED, 4A, 2005,
+  [57] T.-S. Yeoh, N. R. Kamat, R. S. Nair, and S.-J. Hu, “Gate oxide breakdown             pp. 382–389.
+       model in MOS transistors,” in Proc. IEEE Int. Rel. Phys. Symp., 1995,           [80] R. Thewes, R. Brederlow, C. Schlunder, P. Wieczorek, B. Ankele,
+       pp. 149–155.                                                                         A. Hesener, L. Holz, S. Kessek, and W. Weber, “MOS transistor reliability
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+LI et al.: COMPACT MODELING OF MOSFET WEAROUT MECHANISMS FOR CIRCUIT-RELIABILITY SIMULATION                                                                       121
+
+
+
+     under analog operation,” Microelectron. Reliab., vol. 40, no. 8, pp. 1545–                                Jin Qin received the M.S. degree in reliability en-
+     1554, Aug. 2000.                                                                                          gineering from the University of Maryland, College
+[81] G. La Rosa, “NBTI challenges in PMOSFETs of advanced CMOS tech-                                           Park, where he is currently working toward the Ph.D.
+     nologies,” in Proc. IEEE IRPS, Mar. 2003, p. 14. Tutorial Notes.                                          degree in reliability engineering in the Department of
+[82] Y. F. Chen, M. H. Lin, C. H. Chou et al., “Negative bias temperature                                      Mechanical Engineering.
+     instability (NBTI) in deep sub-micron p+ -gate pMOSFETs,” in Proc.                                           His research topics include reliability testing, re-
+     IEEE Integr. Rel. Workshop Final Rep., 2000, pp. 98–101.                                                  liability data analysis, and microelectronic-system
+[83] N. T. Do, T. Q. Vu, G. Warren et al., “Negative bias instability in silicon-                              reliability estimation.
+     on-sapphire n-channel MOSFETs,” in Proc. IEEE Int. SOI Conf., 1998,
+     pp. 85–86.
+[84] G. Chen, M. F. Li, C. H. Ang, J. Z. Zheng, and D. L. Kwong, “Dynamic
+     NBTI of p-MOS transistors and its impact on MOSFET scaling,” IEEE
+     Electron Device Lett., vol. 23, no. 12, pp. 734–736, Dec. 2002.
+[85] J. Srinivasan, S. V. Adve, P. Bose, and J. Rivers, “Exploiting structural                                 Joseph B. Bernstein (S’81–M’89–SM’01) he re-
+     duplication for lifetime reliability enhancement,” in Proc. 32nd ISCA,                                    ceived the Ph.D. degree in electrical engineer-
+     Jun. 2005, pp. 520–531.                                                                                   ing from Massachusetts Institute of Technology,
+[86] V. Reddy, A. T. Krishnan, A. Marshall, J. Rodriguez, S. Natarajan,                                        Cambridge, in 1990.
+     T. Rost, and S. Krishnan, “Impact of negative bias temperature instability                                   He is currently an Associate Professor of relia-
+     on digital circuit reliability,” in Proc. IEEE Annu. Int. Rel. Phys. Symp.,                               bility engineering with the Department of Mechan-
+     2002, pp. 248–254.                                                                                        ical Engineering, University of Maryland, College
+[87] H. Puchner and L. Hinh, “NBTI reliability analysis for a 90 nm CMOS                                       Park, with appointments in electrical engineering
+     technology,” in Proc. 34th ESSDERC, 2004, pp. 257–260.                                                    and the Institute for Research in Electronics and
+[88] W. Abadeer and W. Ellis, “Behavior of NBTI under AC dy-                                                   Applied Physics. He supervises the laboratory for
+     namic circuit conditions,” in Proc. IEEE Annu. Int. Rel. Phys. Symp.,                                     laser processing of microelectronic devices and is
+     2003, pp. 17–22.                                                               the head of the microelectronics device reliability program. His research areas
+[89] A. T. Krishnan, V. Reddy, S. Chakravarthi, J. Rodriguez, S. John, and          are in thermal, mechanical, and electrical interactions of failure mechanisms
+     S. Krishnan, “NBTI impact on transistor and circuit: Models, mecha-            of ultralarge-scale integration devices. He also works extensively with the
+     nisms and scaling effects [MOSFETs],” in IEDM Tech. Dig., 2003,                semiconductor industry on projects relating to laser processing for defect
+     pp. 14.5.1–14.5.4.                                                             avoidance, programmable interconnects, and repair in microelectronic circuits
+[90] M. Agostinelli, S. Lau, S. Pae, and P. Marzolf, “PMOS NBTI-induced cir-        and packaging. He is actively involved in several areas of microelectronics
+     cuit mismatch in advanced technologies,” in IEEE Int. Rel. Phys. Symp.,        reliability and physics of failure research including power device reliability,
+     2004, pp. 171–175.                                                             gate oxide integrity, radiation effects, microelectromechanical system, and
+[91] C. Schlunder, R. Brederlow, B. Ankele, W. Gustin, K. Goser, and                laser programmable metal interconnect. He was selected as a Fulbright Senior
+     R. Thewes, “Effects of inhomogeneous negative bias temperature stress on       Researcher/Lecturer and set up a joint center for reliable electronics at Tel Aviv
+     p-channel MOSFETs of analog and RF circuits,” Microelectron. Reliab.,          University, Tel Aviv, Israel.
+     vol. 45, no. 1, pp. 39–46, Jan. 2005.
+[92] C. Schlunder, R. Brederlow, B. Ankele, A. Lill, K. Goser, and R. Thewes,
+     “On the degradation of p-MOSFETs in analog and RF circuits under
+     inhomogeneous negative bias temperature stress,” in Proc. IEEE Int. Rel.
+     Phys. Symp., 2003, vol. 45, pp. 5–10.
+[93] D. Lee, D. Blaauw, and D. Sylvester, “Gate leakage current analysis and
+     reduction for VLSI circuits,” IEEE Trans. Very Large Scale Integr. (VLSI)
+     Syst., vol. 12, no. 2, pp. 155–166, Feb. 2004.
+[94] C.-H. Choi, K.-H. Oh, J.-S. Goo, and Z. Yu, “Direct tunneling current
+     model for circuit simulation,” in IEDM Tech. Dig., 1999, pp. 735–738.
+
+
+                            Xiaojun Li (S’05–M’06) received the B.S. degree
+                            in physics and the M.S. degree in semiconductor
+                            device and physics from Wuhan University, Wuhan,
+                            China, in 1995 and 1998, respectively, and the M.S.
+                            and Ph.D. degrees in microelectronics reliability en-
+                            gineering from the University of Maryland, College
+                            Park, in 2004 and 2005, respectively.
+                               Since 2005, he has been a Quality Reliability
+                            Engineer with the Quality and Reliability Engi-
+                            neering, Technology Manufacturing Group, Intel
+                            Corporation, Folsom, CA. His work includes CMOS
+device-failure modeling and circuit-reliability simulation and design-tools
+development. His research work focused on deep-submicrometer CMOS very
+large scale integration circuit-reliability modeling, simulation, and design.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:19:40 UTC from IEEE Xplore. Restrictions apply.
+

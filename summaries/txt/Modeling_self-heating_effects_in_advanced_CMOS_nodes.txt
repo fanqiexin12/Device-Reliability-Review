@@ -1,0 +1,296 @@
+      Modeling Self-Heating Effects in Advanced CMOS
+                          Nodes
+                                      M.Arabi, A. Cros, X. Federspiel, C.Ndiaye, V. Huard, M.Rafik
+
+                                                        Silicon Qualification/Silicon Reliability
+                                                          STMicroelectronics, Crolles, France
+
+                                                    Phone: (+33)-43-892-3899, melissa.arabi@st.com
+
+
+
+  Abstract— In this paper, we analyze the impact of the self-                      gradient temperature propagation in different directions. These
+  heating observed on Back End of Line (BEoL) structures and                       structures have been put also both on top of Shallow Trench
+  NMOS transistors in 28nm FDSOI technology. Metal                                 Isolation (STI) and directly on Silicon Bulk (i.e. in an area
+  characterization is required to calculate the thermal resistance                 without buried oxide) to evaluate the impact of substrate.
+  (Rth). A given model relates the calculated thermal resistance to
+  thermal conductivity (k). Rth and k are the input data used for                                                                  Sensor
+  the BEoL self-heating simulation.                                                       M4
+                                                                                                                                   Line of Metal
+
+  Index Terms-- Back-end of line, CMOS, Front-end of line, Metal,                       80 nm           70 nm
+  Self-heating, Temperature, Thermal Conductivity, Thermal
+  Resistance.                                                                             M3
+
+                                                                                       80 nm
+                                                                                                            150 nm
+                               INTRODUCTION
+                                                                                          M2
+         The microelectronics industry is in a constant race                                                    300 nm
+  toward miniaturization by following Moore’s law, which is                            80 nm
+  still the fundamental driver of the industry. The introduction
+  of Fully Depleted devices (either FinFET or FDSOI                                      M1
+  architectures) is one of its consequences. In such devices, new                                                             M3 : w/L : 0.07/250 μm
+  physical phenomena have been enhanced such as self-heating.                                                             M1,M2,M4 : w/L : 0.07/1 μm
+  The self-heating effects have been the subject of several
+  studies [1], [2], [3] and might trigger reliability issues in                    Figure 1.Illustration of BEoL layout view on different metal levels. These
+                                                                                                 devices are located over STI and Silicon Bulk.
+  conjunction with mechanisms which are positively activated
+  in temperature. In this respect, self-heating effects require
+  accurate electro-thermal simulations [4], [5]. Nevertheless,                           The purpose of this study is to determine the thermal
+  such simulations use standard, simplified thermal conductivity                   conductivities of materials. Knowledge of thermal resistance
+  values by assuming simplified material stacks, far from                          is required, which is determined with the temperature increase
+  reality. In this paper, we propose a systematic methodology to                   induced by Joule effect. The resistance therefore depends on
+  measure thermal conductivities of complex advanced stacks.                       the temperature according to the equation:
+  The study will be focusing first on the BEoL metal levels
+  which are constitutive element of the power grid. In a second                                                                                          (1)
+  part, the Font-End of Line (FEoL) part will be studied, up to                             Where      is the measured resistance at , TCR for
+  metal 2 level, to evaluate the impact on devices and the                         Thermal Coefficient of Resistance, and          = T-     is the
+  interaction with the power grid.                                                 temperature difference between the measured temperature T
+                                                                                   and the reference temperature .
+                    SELF-HEATING AND POWER GRID
+                                                                                        At the first step, we characterize the metal lines to
+       The tests have been carried out on 28nm FDSOI                               extract the Thermal Coefficient of Resistance [6]. For this, we
+  technology developed by STMicroelectronics. Measurements                         take all the metal lines at different levels, and apply a small
+  are performed on dedicated test structures to cover each back                    current on the metal. This current has to be high enough to
+  end of the line metal levels.                                                    minimize the noise on resistance measurement but should not
+        The dedicated test structures, developed specifically for                  induce self-heating in the line. Typically, it is of 0.1mA
+  this study, are shown in Fig. 1, which is a line of metal 3                      order. Then, increasing the temperature from 25°C to 125°C,
+  surrounded with various sensors (i.e. other metal lines). The                    we obtain the TCR, which has been estimated to be
+  sensors are arranged horizontally and vertically to measure the                  approximatively 0.2 (%.C¯¹) as shown in Fig. 2.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:21 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                 P-MR.3-1
+                                           TCR (%.°C¯¹)
+                                           M1 (STI/Bulk Si) : 0,22
+                                           M3 (STI/Bulk Si) : 0,20
+                                                                                    Figure 4. Horizontal temperature            Figure 5. Horizontal temperature
+                                                                                     increase for sensors at Metal 1.            increase for sensors at Metal 3.
+                                                                                     T=25°C, structure is over STI.              T=25°C, structure is over STI.
+
+                                                                                                    Table 1. Measured temperatures summary
+                                                                                    Position(nm)        0(metal)          70 (S1)             150(S2)    300(S3)
+        Figure 2. Metal lines calibration at different level made over a             ǻT(°C) M1            71.6             21.8                15.8       10.8
+           temperature range [25, 125] °C for TCR determination.
+                                                                                     ǻT(°C) M3           153.0             52.0                39.0       28.0
+        The thermal coefficient of resistance will be used to
+                                                                                         Although metal 3 line heats more, it is worth noticing
+  calculate the line temperature under thermal dissipation with
+                                                                                   that the lateral temperature gradient (around 100nm) is rather
+  respect to ambient temperature.
+                                                                                   similar as shown in Fig.6. Beyond 100nm, the dissipation of
+        After that, the line is heated up under AC current load
+                                                                                   the remaining temperature increase is less efficient.
+  (from 0.1mA to 5mA) and thus triggers joule effect. The
+  temperature increase is rather independent of the substrate for
+  Metal 3 and above, meaning that the preferential thermal
+  dissipation paths are through the BEoL (triangles on Fig.3).
+
+                                                                                                               Metal       Sensor#1       S#2      S#3
+                                                                                                                        70 nm
+
+                                                                                                                            150 nm
+
+                                                                                                                                     300 nm
+                      M1/M3      M1/M3
+                       Bulk
+                                   STI
+                      Silicon
+
+
+                      T @ 25°C
+
+
+
+
+                                                                                     Figure 6. Comparison of temperature gradient for metal 1 and metal 3 at
+                                                                                                               25°C and over STI
+
+
+                                                                                   B. Vertical heat conduction
+    Figure 3. The self-heating of the metal line located under Si Bulk and
+                  STI, at an ambient temperature of 25 °C.                              Now, the temperature gradient is viewed vertically.
+                                                                                   When metal 3 heats, we note that the sensor resistance is
+        On another hand, the temperature increase for Metal 1 is                   higher in metal 4 than metal 2 as shown in Figure 7 and
+  dependent on the substrate, confirming that it has to be taken                   8,which indicates that the temperature is evacuated to the top
+  into account in FEoL analysis (squares in Fig. 3.). The lateral                  of heater. Our study confirms that the favored is upwards
+  temperature gradient is then measured with sensors located at                    rather than downwards.
+  different places (Fig.1).
+
+  A.   Lateral heat conduction
+       First, we are interested in horizontal propagation of heat
+  over STI. We tested the same configuration on Metal 1 and
+  Metal 3. Figures 4 and 5 shown that on Metal 1, the
+  temperature increases less than Metal 3. Table 1, summarizes
+  the measured temperatures, which decreases with the distance
+  from the heat source (Metal).                                                         Figure 7. Vertically temperature               Figure8. Comparison of
+                                                                                           spread of metal 3 over STI               temperature gradient for metal 1
+                                                                                                                                   and metal 3 at 25°C and over bulk
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:21 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            P-MR.3-2
+  Similarly, it is also confirmed that for Metal 3 and above,                          Each layer under the metal line has its own Rth as
+  there is a weak influence of the substrate (here silicon bulk                    schematized on Figure 11 [7].
+  and STI) (Fig. 9). We conclude that the power grid (all metal
+  levels above metal 3) and the FEoL part can be studied                                                                         Line M3
+  independently with respect to self-heating                                                  tOx2=180nm
+
+
+                                                                                              tOx1=185nm                          PMD
+                                                  M4         M4
+                                                                                             tPMD=153nm           PMD
+                                               80 nm      80 nm
+
+                                                  M3         M3
+                                                                                               tSTI=250nm         STI
+                                               80 nm      80 nm
+
+                                                  M2         M2
+                                               80 nm      80 nm
+
+                                                  M1         M1                                                             PMDmetal
+                                                                                                                         Line of
+                                                 STI      Bulk Si
+
+
+
+                                                                                                                2*(0,44.tOX.L)
+
+                                                                                      Figure 11. Billoti's model used to measure thermal conductivity by
+                                                                                           considering the edge effects of temperature propagation.
+   Figure 9. Measurement of vertical temperature gradient, and comparison
+           between the devices located under Silicon Bulk and STI.                       The determination of Rth will allow the calculation of
+                                                                                   the thermal conductivity according to the 2D model of Billoti
+                                                                                   [8] which considers the edge effects of the metal line,
+  C. Thermal Resistance and Thermal Conductivity                                   according to Eq. 3:
+        The quantitative assessment of the temperature                                                             toxi
+  dissipation across the layers require the knowledge of the                            koxi =                                              (3)
+                                                                                                                                 tox
+  thermal conductivity as well as TCAD simulation. To                                           [           (                      )]
+                                                                                               Rthmetal ⋅ L w + 0.88 ⋅ ¦ toxi − ¦ ( i−1)
+                                                                                                                                 kox( i −1)
+  determine it, we first study the thermal resistance Rth, which
+  is deduced from the slope of the temperature gradient versus
+  the dissipated power ĭ (Fig. 10).                                                Where Oxi represents oxide layers [PMD, STI, M1, Ox1, and
+                                     ΔT                                            Ox2], L the oxide length, w the oxide width, and tox the oxide
+                            Rth =                                       (2)        thickness (Fig.12).
+                                     Φ
+
+
+
+
+                                                                                                    Ox2 112nm
+                                                                                                                                           31nm
+                                                                                                                                            31nm
+                                                                                                    Ox1   130nm
+                                                                                                                                            31nm
+                                                                                                    M1    118nm
+                                                                                                                                           31nm
+                                                                                                    PMD 126nm
+                                                                                                                                            31nm
+
+                                                                                                    STI   270nm
+
+
+
+
+    Figure 10.Thermal resistance Rth (K/W) calculated from the slope of             Figure 12.Device architecture for Back End of Line to measure thermal
+               power dissipated versus temperature gradient                                    conductivity k (             with real thickness.
+
+
+        Figure 10 confirms the deductions made previously. We                          kOxi depends on underling oxide layer i-1. In practice,
+  note that on Metal 1, a temperature difference is                                we extracted, first kPMD from the Rth of M1 over active, using
+  approximatively 27% between the structure on STI and Bulk                        the equation (3) and then we complete with the STI
+  Si, we deduce that the temperature gradient is lower over the                    conductivity using the kPMD and M1 Rth.
+  Bulk Silicon, contrary to metal 3 which sees 6% of difference
+  on its temperature gradient. Figure 10 also supports that the
+  substrate has a weak influence on the metal 3 and above.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:21 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                       P-MR.3-3
+      Table 2.Thermal conductivity values for each oxide level (wm-1K-1).              above, the thermal interaction between FEoL and BEoL is
+         kPMD                       kSTI                 kOx1                   kOx2   limited, thus simplifying the study.
+                                                                                             Despite this limitation, heat dissipation from metal 3 to
+            1.57                   1.45                  0.54                   0.70   FEoL is significant. Indeed, the synthesis of the two studies,
+                                                                                       BEoL on (Fig.9) and FEoL (Fig.15) shows that the vertical
+                                                                                       heat dissipation of metal3 tends to drop to metal 1, for a metal
+                    SELF-HEATING ON NMOS TRANSISTOR                                    over STI (fig9), where the temperature increase is about
+        Similar measurements have been performed on                                    18°C. As for NMOS, temperature increase of 4.5°C is
+  transistors while considering horizontal sensors (poly lines)                        deducted by Metal 3 heat source.
+  and vertical sensors (metal lines up to metal 3). Test
+  structures have been calibrated using TC calibration (Fig. 13).
+
+                                                                                                                                           1,5% = 4.5°C
+                        TCMOS (%.Ŀ CĀ¹)
+                        NMOS : 0,34                   TCR (%.ĿCĀ¹)
+       M3                                             POLY: 0,12                                           T@25°C
+             80nm                                     M2/M3: 0,25
+       M2
+            304nm
+
+
+         Metal Line Metal: w/L : 0,5/40 μm
+         NMOS       NMOS : w/L : 1/0,03 μm
+                                                                                                                                        21% = 61.8°C
+
+   Figure 13. (Left) Characterization of the NMOS by focusing on its slope
+       below the threshold, and deduce the thermal coefficient (%.C¯¹).
+               (Right) Calibration of POLY and METAL lines.
+                                                                                       Figure 15. The line Metal 2 being closest to the active, heats the transistor
+       The transistor performance impact have been monitored                                               NMOS more than the line Metal3.
+  through the threshold voltage change (about 0.34%/C equal to
+  1mV/C). The metal line and poly are heated with injecting a                                                         CONCLUSION
+  maximum voltage (V=6V), the following temperatures are
+  noted:                                                                                    Our study shows the dedicated test structure and related
+                                                                                       measurements to enable an accurate thermal modeling of the
+                                                                                       complex materials stacks in advanced CMOS nodes. Our
+    Oxide                     Poly                   Metal 2              Metal 3
+                                                                                       main conclusion is that both power grid (BEOL at metal3 and
+  Temperature                392(°C)                 145(°C)              300(°C)
+                                                                                       above) and FEOL part have limited thermal interactions.
+       Our study shows that, the thermal dissipation is effective                                                     REFERENCES
+  horizontally and that most of the temperature increase is                            [1]   F.Stellari; K.A. Jenkins; A1 J. Weger; B.Linder; P.Song, “Self-
+  transferred to 700nm (Fig.14).                                                             Heating characterization on FinFET SOI devices using 2D time
+                                                                                             resolved emission measurements “, International Reliability Physics
+                                                                                             Symposium, 2015.
+                                                                                       [2]   C. W. Chang; S. E. Liu; B. L. Lin; C. C. Chiu; Y. -H. Lee; K.
+                                                                                             Wu “Thermal Behavior of Self-heating Effect in FinFET Devices
+                                                                                             Acting on Back-end Interconnects”, International Reliability Physics
+                      @25°C                                                                  Symposium, 2015.
+                                                                7,8% = 23.0°C
+                                                                                       [3]   G.Garegnani; V.Fiori; G.Gouget; F.Monsieur; C.Tavernier
+                                             110nm                                           “Wafer level measurements and numerical analysis of self-heating
+                                                                     9,6% = 28.2°C           phenomena in nano-scale SOI MOSFETs”, Microelectronics
+                                             300nm
+                                                                                             Reliability 63 p90-96, 2016.
+                                             700nm
+                                                                                       [4]   H.Jiang; SH.Shin; X.Liu; X.Zhang; M.A.Alam.,“The impact of Sel-
+                                                           11% = 32.5°C                      Heating on HCI reliability in high-performance digital circuits”,
+                                                                                             IEEE Elecron Device Letters, volume 38, 2017.
+                       Line of Poly             Poly: w/L : 0,5/40 μm                  [5]   MA.Alam, “Emerging Challenges of Self-Heating in Surround-Gate
+                       N MOS                    Mos : w/L : 1/0,03 μm                        Transistors”, International Reliability Physics Symposium (IRPS),
+                                                                                             2017.
+                                                                                       [6]   B.Li; A.Kim; C.Christiansen; R.Dufresne; C.Burke; D.Brochu,
+                                                                                             “Thermal characterization and challenges of advanced
+       Figure 14. Voltage threshold Vth parameter decreases with poly                        interconnects”, IRPS, 2016.
+                            temperature increase.
+                                                                                       [7]   D. Ney; V. Girault; X. Federspiel, “Analytical extraction of thermal
+                                                                                             conductivities of low k dielectrics for advanced technologies”, 2004.
+      The vertical thermal dissipation is also efficient up to                         [8]   AA.Bilotti, “Static temperature distribution in IC chips isothermal
+  Metal 2 but our study confirms also that from Metal 3 and                                  heat source “, 1974, Vol.21, pp.217-226.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:21 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                              P-MR.3-4
+

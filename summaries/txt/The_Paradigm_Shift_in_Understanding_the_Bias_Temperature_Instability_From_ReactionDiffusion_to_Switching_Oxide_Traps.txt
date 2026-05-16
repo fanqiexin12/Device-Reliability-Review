@@ -1,0 +1,905 @@
+  3652                                                                           IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+
+           The Paradigm Shift in Understanding the Bias
+         Temperature Instability: From Reaction–Diffusion
+                    to Switching Oxide Traps
+           Tibor Grasser, Senior Member, IEEE, Ben Kaczer, Wolfgang Goes, Hans Reisinger, Thomas Aichinger,
+                       Philipp Hehenberger, Paul-Jürgen Wagner, Franz Schanovsky, Jacopo Franco,
+                                     María Toledano Luque, and Michael Nelhiebel
+
+
+                                                                            (Invited Paper)
+
+
+
+     Abstract—One of the most important degradation modes in                           degradation and the identification of the microscopic origin
+  CMOS technologies, the bias temperature instability (BTI) has                        behind the degradation. Starting from the first paper suggesting
+  been known since the 1960s. Already in early interpretations,                        a hydrogen-diffusion controlled interface state creation mech-
+  charge trapping in the oxide was considered an important aspect
+  of the degradation. In their 1977 paper, Jeppson and Svensson sug-                   anism back in 1977 [1], the bulk of literature appeared to be
+  gested a hydrogen-diffusion controlled mechanism for the creation                    unanimously supportive of this reaction–diffusion (RD) theory
+  of interface states. Their reaction–diffusion model subsequently                     until about 2006 [2]–[5]. Then, for a while, RD theory was
+  became the dominant explanation of the phenomenon. While                             assumed to be essentially correct, but hydrogen diffusion was
+  Jeppson and Svensson gave a preliminary study of the recovery                        suggested to be dispersive [6]–[12].
+  of the degradation, this issue received only limited attention for
+  many years. In the last decade, however, a large number of detailed                     A break with the RD tradition was brought about by the work
+  recovery studies have been published, showing clearly that the                       of Huard et al. [13], who suggested that negative BTI (NBTI)
+  reaction–diffusion mechanism is inconsistent with the data. As                       is due to a more or less permanent reaction-controlled interface
+  a consequence, the research focus shifted back toward charge                         state creation mechanism based on the ideas of Haggag et al.
+  trapping. Currently available advanced charge-trapping theories                      [14]. In addition, recoverable elastic hole trapping [15] was
+  based on switching oxide traps are now able to explain the bulk
+  of the experimental data. We give a review of our perspective on                     used to explain NBTI recovery. As a consequence, hole trap-
+  some selected developments in this area.                                             ping has become a subject of debate, and its existence is by now
+                                                                                       universally acknowledged. Still, proponents of the RD theory
+    Index Terms—Bias temperature instability, charge trapping,
+  NBTI, oxide defects, PBTI, reaction–diffusion, stochastic vari-                      consider hole trapping a mere experimental nuisance, which
+  ability, switching oxide traps, reliability.                                         pollutes the initial experimental data up to 1 s and has to be
+                                                                                       removed to unveil the real (RD) degradation mechanism [16].
+                              I. I NTRODUCTION                                            Quite to the contrary, based on a long list of experimental
+                                                                                       observations inconsistent with the RD theory, recent studies
+
+  J   UDGING from the number of publications in recent jour-
+      nals and conference proceedings, the bias temperature
+  instability (BTI) is among the most discussed and most contro-
+                                                                                       strongly suggest that hole trapping is the dominant contribu-
+                                                                                       tor to the degradation [17]–[27]. Interestingly, this possibility
+                                                                                       was already suggested in the very first papers on BTI [28],
+  versial topics in modern reliability research. Two issues have                       including the pioneering paper on RD theory by Jeppson and
+  dominated the discussion, i.e., how to properly measure the                          Svensson [1].
+                                                                                          Starting from a detailed list of the deficiencies of the RD
+     Manuscript received March 22, 2011; revised May 18, 2011 and June 26,             theory, we will summarize recent efforts toward a charge-
+  2011; accepted July 30, 2011. Date of publication September 29, 2011; date
+  of current version October 21, 2011. This work was supported by the ENIAC            trapping-dominated theory. Although the experimental evi-
+  Project n 820379 (MODERN). The review of this paper was arranged by Editor           dence discussed in this paper is focused on NBTI in pMOS
+  J. S. Suehle.                                                                        transistors, recent studies indicate that the microscopic physics
+     T. Grasser, W. Goes, P. Hehenberger, P.-J. Wagner, and F. Schanovsky are
+  with the Institute for Microelectronics, Technische Universität Wien, A-1040         behind BTI is the same for nMOS and pMOS transistors with
+  Vienna, Austria.                                                                     SiO2 , SiON, and high-κ dielectrics [29], [30].
+     B. Kaczer, J. Franco, and M. Toledano Luque are with IMEC, 3001 Leuven,
+  Belgium.
+     H. Reisinger is with Infineon, 85579 Munich, Germany.
+     T. Aichinger was with Kompetenzzentrum für Automobil- und Industrieelek-          II. I NADEQUACY OF THE R EACTION –D IFFUSION T HEORY
+  tronik (KAI), Villach 9500, Austria. He is now with Pennsylvania State
+  University, University Park, PA 16802 USA.                                             From a historical point of view, it appears that the role of
+     M. Nelhiebel is with Infineon, 9500 Villach, Austria.                             charge trapping was completely swept under the carpet by the
+     Color versions of one or more of the figures in this paper are available online
+  at http://ieeexplore.ieee.org.                                                       apparent success of the RD theory. Indeed, when devices with
+     Digital Object Identifier 10.1109/TED.2011.2164543                                SiO2 and SiON oxides are subjected to constant bias stress,
+
+                                                                    0018-9383/$26.00 © 2011 IEEE
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                        3653
+
+
+
+
+Fig. 1. Recovery at VG = Vth for four different technologies always follows
+a log(tr )-like behavior. The symbols are data, and the lines are the RD
+prediction. RD recovery occurs dominantly over four decades in time, in stark
+contradiction to experimental data (Fig. 2).
+
+the degradation as a function of time can be well captured [1],
+[3]–[5]. Only when researchers started to look at the detailed
+features of recovery, striking contradictions began to emerge
+[13], [18], [31], [32], which will be summarized here.
+
+A. Nondispersive Reaction–Diffusion Models
+   The conventional RD theory predicts universal recovery,
+meaning that, when ∆Vth is normalized to its value at the end of
+stress, it depends only on the ratio of the stress and relaxation
+times ts and tr [31]. In particular, in the dominant diffusion-
+limited phase, neither the forward nor backward reaction rates
+at the interface nor the (bias-independent) diffusion coefficient
+have any influence on the recovery. Approximately, normalized
+RD recovery can be written as [31]                                                Fig. 2. Extended RD models with superpositioned hole-trapping result in
+                                                                                  discontinuous recovery traces (top), i.e., a “bump” is observed when RD
+                    ∆Vth (ts , tr )          1                                    recovery takes over from hole detrapping. This “bump” depends on the stress
+                                    =                  .                   (1)    time and has never been observed experimentally (bottom). The bottom figure
+                    ∆Vth (ts , 0)     1 + (tr /ts )1/2                            shows the evolution of typical “bump-free” experimental recovery traces with
+                                                                                  increasing stress times.
+This result is remarkable as it stands in stark contrast with
+experimental facts. One experimental fact is that recovery is
+already in full flight in measurements taken on the micro-                               the stress time t50%r    = ts . In addition, following a
+seconds timescale [18], [33], independently of the stress time.                          10-ks stress, the RD theory predicts that only 1% of the
+This is inconsistent with (1), which predicts negligible recovery                        degradation will have recovered in the first second. In
+for tr  ts .                                                                            reality, however, recovery is rather uniform and roughly
+   In an attempt to overcome this contradiction, the most recent                         follows log(tr ) over the whole experimental window
+versions of the RD theory postulate NBTI as being due to a                               (see Fig. 1). Recovery is already visible in the fastest
+superposition of elastic hole trapping, which saturates within                           measurements available (microsecond regime) and, after
+about a second, followed by the “classic” H2 diffusion-limited                           longer stress times, continues unabated [18]. In particular,
+creation of interface states, which dominates degradation and                            saturation of the recovery is rarely observed [35].
+recovery at longer times [16], [34].                                                        In an attempt to match RD recovery to experimental
+   However, during the last couple of years, evidence has piled                          data, a virtual hole-trapping component was subtracted
+up, which clearly demonstrates that NBTI recovery cannot be                              from the data in [34], leading to reasonable agreement
+the diffusion-limited process suggested by the RD model.                                 for three decades, since only very short recovery times of
+   1) The RD theory predicts a relatively short recovery phase                           up to 1 ks were considered. As shown in Fig. 2, however,
+       lasting about four decades. In particular, a 50% recovery                         experimental recovery stretches over many more decades
+       level is expected as soon as the relaxation time equals                           before and after that time frame in a more-or-less uniform
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3654                                                                        IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+
+  Fig. 3. Short switches to positive biases after 10 s of normal recovery at       Fig. 4. DF dependence of the degradation for three different technologies.
+  VG = Vth considerably accelerate recovery. The RD model is based on neutral      The RD model cannot reproduce the ubiquitous step shape, which sensitively
+  H2 diffusion and, thus, oblivious to such bias changes.                          depends on the measurement delay. Data are normalized to the (top) dc
+                                                                                   (DF = 100%) case and (bottom) ac (DF = 50%) case.
+
+        manner. Furthermore, the construction of the uniform
+        experimental recovery trace using two disjunct processes
+        leads to unnatural “bumps” in the recovery characteris-
+        tics when more than a single stress time is considered
+        (see Fig. 2). No such bumps have ever been observed
+        experimentally.
+     2) RD-predicted recovery is due to the back diffusion of
+        neutral H2 and, as such, bias independent. In fact, how-
+        ever, experimental recovery is strongly bias dependent
+        when VG is switched toward accumulation. This bias
+        dependence occurs well beyond the alleged saturation
+        of the hole-trapping component of about 1 s and thus
+        must be an intrinsic feature of the dominant recoverable
+        component (see Fig. 3).
+     3) The duty-factor (DF)-dependent degradation predicted by
+        the RD theory follows DF1/3 , whereas, experimentally,
+        a step-shaped curve is observed, with a very sharp drop
+        of the degradation, even for small deviations from the ac
+        case [25], [36], [37]. In particular, for DF = 50% (AC),                   Fig. 5. DF dependence of the degradation normalized to the DF (100%) case
+        RD predicts 80% of the dc degradation level, whereas                       with a delay of 1 ms. With increasing measurement delay, the degradation
+        experiments give a value typically smaller than 50% [see                   recovers. While the peak at DF = 100% (dc) shows as stronger recovery than
+                                                                                   the plateau at DF = 50% (ac), the basic features are not changed. This rules
+        Fig. 4 (top)]. It has been recently suggested that the                     out that the peak at DF = 100% is due to elastic hole trapping, which would
+        sharp increase for DF → 100% is due to the elastic hole-                   have to disappear after about 1 s in this thin oxide.
+        trapping component, whereas the main curve up to, e.g.,
+        DF ≈ 70%, is well covered by the RD theory [38]. The
+        argument was supported by normalizing the degradation                             degradation rather than some experimental nuisance that
+        level to the ac rather than the dc value [see Fig. 4                              can be arbitrarily removed.
+        (bottom)]. However, a closer look at the recovery time                         4) Experimental recovery is independent of the hydrogen
+        dependence of the step curve clearly reveals the problem                          passivation degree of the interface (hydrogen budget)
+        of this argument (see Fig. 5): Although, with increasing                          [22], [39], [40]. This is inconsistent with the idea that
+        recovery time, the peak at DF = 100% becomes smaller                              hydrogen back-diffusion controls recovery, as then the
+        relative to the value at DF = 50%, the step shape does                            overall amount of hydrogen available next to the interface
+        not go away, even after 30 ks of recovery. Any elastic                            would surely have an impact [12]. For example, the RD
+        hole-trapping component would long have vanished by                               theory predicts a considerable impact of the initial pas-
+        this time in such a thin oxide. This again demonstrates                           sivation degree of the interface states on the degradation
+        that the peak at DF = 100% is an intrinsic part of the                            behavior [12], contrary to experimental observations.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                          3655
+
+
+
+B. Reaction-Dispersive-Diffusion Models
+   From about 2005 to 2007 variants of the RD theory em-
+ploying dispersive hydrogen transport were considered [6]–
+[8], [12]. In essence, these reaction-dispersive-diffusion (RDD)
+models use a time-dependent diffusivity D = D00 (νt)α−1 ,
+with ν being an attempt frequency, α = kB TL /E0 , and the
+characteristic energy E0 . While the details of the transport
+model appear to be of minor importance, the coupling to
+the interfacial reaction is essential [12] and divides the RDD
+models into two types: First, most models implicitly assume
+that all interfacial hydrogen, no matter how deeply trapped, is
+available for the passivation of dangling bonds [6]–[8]. This
+decreases the power-law slope during stress as the backward
+rate becomes more efficient. Furthermore, recovery is always
+faster than in the conventional RD model, thereby missing the
+long experimental recovery tails. Second, in more realistic mod-
+els, only unbound hydrogen is allowed to passivate a dangling
+bond [12]. This increases the power-law slope during stress
+as it slows down the backward reaction. On the other hand,                        Fig. 6. Comparison of the recovery traces for a single narrow device (traces
+recovery will always be slower than in the RD model, that is, no                  with steps) and the average over 25 different FETs (smooth traces) [25]. Each
+                                                                                  step is due to the discharge of a single hole. Emission events are equally
+significant recovery is predicted for tr  ts [41]. In addition, all              distributed from the microsecond to the kilosecond regime. The averaged
+RDD models predict a temperature-dependent power-law slope                        traces are very similar to recovery traces recorded on a large-area device,
+during stress, inconsistent with recovery-free experimental                       demonstrating that the discrete recovery steps are at the heart of the NBTI
+                                                                                  recovery phenomenon [25].
+data [16].
+   In one of our early attempts to explain both universal re-
+covery and a wide distribution on the recovery time axis,
+we introduced a dispersive hole transport model coupled to
+a dispersive hydrogen transport model [31]. In the spirit of
+the day, the model consisted of a uniform charge injection
+step, followed by a dispersive redistribution of the trapped
+holes, where the hole trapping sites where assumed to be the
+dispersively diffusing hydrogen. While it has been realized
+that modern oxides are simply too thin to support a hydrogen
+diffusion front, necessitating the postulate that hydrogen mainly
+diffuses in the polysilicon gate contact [42], such an extension
+is clearly pointless for dispersive hole transport. Another ar-
+gument against hydrogen diffusion in the polysilicon gate is
+the similarity of NBTI degradation in thin and thick oxides,
+including high-k gate stacks with metal gates.
+   As a consequence, no succesful RDD description of NBTI
+recovery has been published in literature. Still, the main lessons
+learned from RDD models is that the dispersion of the time
+constants is not a consequence of the diffusion process but                       Fig. 7. Exponential distribution of step heights for two different stress times.
+must be inherently included in the initial charge trapping step.                  Note that η is about four times larger than the charge-sheet value [27]. Even
+In summary, as the RD theory and its variants are clearly                         for short stress times, defects from the tail of the exponential distribution
+                                                                                  can produce threshold voltage shifts larger than 30 mV, which is a typical
+inconsistent with experimental facts, it must be abandoned                        lifetime value.
+and replaced by a better theory. Attempts in that direction are
+summarized here.
+                                                                                  diffusion-limited process [43]. Rather, they are consistent with
+                                                                                  the emission of individual holes based on a first-order reaction-
+                                                                                  rate process [24], [43]–[48]. In fact, our understanding of NBTI
+           III. L INK TO R ANDOM T ELEGRAPH N OISE
+                                                                                  received a considerable boost when it was realized that all
+   A detailed look under the hood of BTI degradation can be                       the properties of these discrete steps are fully consistent with
+provided by studying small-area devices. By the term small-                       charge trapping observed in the context of random telegraph
+area devices, we refer to devices smaller than those usually                      noise (RTN) and 1/f noise [21], [24]–[27], [43], [45]–[48]. As
+used for NBTI testing but still routinely available, e.g., W ×                    such, a standard 1/f noise model [49] already captures more
+L = 100 nm × 100 nm. Recovery in these devices proceeds                           features of NBTI recovery than the RD theory, including the
+in discrete steps (see Fig. 6), which are not consistent with a                   log(tr ) recovery [21] and the DF dependence [25].
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3656                                                                           IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+
+  Fig. 8. Normalized step heights (0.6 mV) versus emission time after a stress time of 27 ms and 2 s. Even after a 27-ms stress, emission events with 1 ks are
+  generated. With increasing stress time, the number of emission events is homogeneously increased over the whole emission time axis.
+
+                                                                                             found in the experimental window covering the microsec-
+                                                                                             ond up to the kilosecond regime. This has been recently
+                                                                                             confirmed to be the same for positive BTI (PBTI) in
+                                                                                             nFETs [53] and PBTI/NBTI in high-κ FETs [29], [30].
+                                                                                          2) The capture time constants show a very strong bias
+                                                                                             dependence. On the other hand, the bias dependence of
+                                                                                             the emission time constants around Vth may be either
+                                                                                             weak or strong, depending on the configuration of the
+                                                                                             defect. In order to explain this strong bias dependence,
+                                                                                             a metastable defect state must be considered in the model
+                                                                                             (see Section IV).
+                                                                                          3) Charge capture is dominated by preexisting defect pre-
+                                                                                             cursors, which could be, for example, oxygen vacancies
+                                                                                             [21]. For short stress times, the charging process is fully
+                                                                                             reversible, whereas, at larger stress times, defect transfor-
+                                                                                             mation may occur [21], [24], [35], [54].
+                                                                                          4) Metastable states are apparent in disappearing defects,
+                                                                                             anomalous RTN, and temporary RTN (cf. Fig. 11). Fur-
+  Fig. 9. (Top) The measured data are given by the noisy black lines. The thick              thermore, the metastable states are required to explain the
+  blue and red lines, together with the symbols, mark the emission times and step
+  heights, which are unambiguous fingerprints of each defect. (Bottom) Each                  unexpected bias dependencies of the time constants [24].
+  step height/emission time pair is collect in the spectral map. With repeated            In conclusion, the defects responsible for the recoverable
+  experiments, clearly visible clusters form, which allow for a clear identification
+  of the various defects.
+                                                                                       component of BTI are identical to those causing RTN. Con-
+                                                                                       ceptually, the difference is given as follows: in an RTN exper-
+     Just like in RTN, the step heights can be considerably larger                     iment, only a limited number of defects having capture and
+  than expected from the simple charge-sheet approximation.                            emission time constants within the experimental window are
+  This is a consequence of the random locations of the discrete                        visible. Due to the strong bias dependence of the capture time
+  dopants in the channel [50]. The step heights are exponentially                      constant, many more defects contribute to BTI. Consequently,
+  distributed [27], [51] (see Fig. 7). This results in a nonneg-                       NBTI can be considered the nonequilibrium response of these
+  ligible probability that defects have step heights well beyond                       defects, whereas RTN is a consequence of their quasi-stationary
+  30 mV in deeply scaled devices, which is a typical lifetime                          behavior [27].
+  criterion. Even for short stress times, emission events with
+  emission times 105 × larger than the stress time are observed
+  and homogeneously distributed over the logarithmic time axis                                     IV. C HARGE -T RAPPING M ECHANISM
+  (see Fig. 8).                                                                           All these results clearly demonstrate the central role of
+     The recently developed time-dependent defect spectroscopy                         charge trapping in NBTI [17], [20], [21], [24], [25], [43], [44],
+  (TDDS, see Figs. 9 and 10) allows for the analysis of these steps                    [46], [47], which is in line with the standard interpretation of
+  as a function of stress/recovery bias conditions and temperature                     PBTI in high-κ devices [55]–[57]. However, the usual theory
+  [24], [25], [52] and has revealed a number of interesting facts                      invoked to explain such phenomena is due to McWhorter [58],
+  about the hole-trapping component.                                                   who attributed the wide dispersion in the capture and emission
+     1) Both capture and emission time constants are strongly                          time constants required to explain RTN and 1/f noise to defects
+         temperature dependent, with activation energies around                        located at various depths into the oxide. While it has been real-
+         0.5–1 eV. No defects with temperature-independent cap-                        ized early on that elastic tunneling is unable to explain the uni-
+         ture time constants—hinting at the elastic tunneling                          versally observed strong temperature and bias dependence of
+         process invoked by the extended RD model—could be                             the capture time constant [49], [59], [60], Campbell et al. [61]
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                             3657
+
+
+
+
+Fig. 10. Two TDDS spectral maps at two stress times (left) ts = 100 µs and (right) ts = 10 ms. With increasing stress time, the number of defects in the map
+increases. The width of each cluster is given by the exponential distribution of τe (considered on a logscale), and the extracted defects/clusters are marked by “+.”
+
+
+
+
+                                                                                    Fig. 12. Four states of the defect as extracted from the experimental data [24].
+                                                                                    The defect is modeled around reported properties of the E  center.
+
+
+                                                                                       Based on the standard model for E  centers developed in the
+                                                                                    context of irradiation damage [67], [68], we have suggested
+Fig. 11. In addition to the discrete recovery steps, the traces can contain         a defect model that is consistent with the experimental NBTI
+temporary RTN (tRTN), which disappears after a certain amount of time (see
+the three selected traces). (Brown) The extracted step heights are subtracted       data [21] (see Fig. 12). The essence of this defect model is
+from (red) raw data to yield (blue) the noise trace.                                that, once the defect is created, its charge state can repeat-
+                                                                                    edly change, depending on its energetic level in the band
+                                                                                    gap. As this is in contrast to trapped holes, which are not
+explicitly demonstrated that modern oxides are simply too thin                      sensitive to bias changes, such defects are known as switching
+to support any significant distribution of time constants based                     traps.
+on distance alone. Another confirmation of this fact has recently                      The extended model also allows for the description of various
+been given by Nagumo et al. [62], who demonstrated that the                         anomalies observed in the spectral map obtained by the TDDS.
+depth of the defect is uncorrelated with the characteristic time                    Depending on the defect potential energy surfaces, which are
+constants.                                                                          different for each defect in the amorphous oxide (see Fig. 13),
+   Thus, rather than an elastic tunneling process, inelastic                        the defect will show a different behavior when monitored under
+processes have been applied to explain BTI data. The most con-                      constant bias (RTN) or dynamic bias conditions (BTI).
+sistent explanation is provided by the nonradiative multiphonon                        1) In order to explain the large difference between capture
+(NMP) theory [49], [63]–[65], which has recently been applied                              and emission times, as well as the extremely strong
+to BTI data [24]. In NMP theory, charge capture and emission                               bias dependence, which does not perfectly follow an
+is only possible when the sum of the electronic and vibrational                            exponential dependence, a positive metastable state 2
+energies of the defect is conserved. Conservation of this total                            was introduced [24]. An example of the model fit to two
+energy introduces thermal barriers into the charge exchange                                typical defects is shown in Figs. 14 and 15.
+process, thereby explaining the temperature dependence with                            2) Defects can disappear from the spectral map for random
+the relatively large activation energies around 1 eV. In addition,                         amounts of time, with the inactive defect being elec-
+since the electronic contribution to the total energy is either due                        trically neutral. This implies that such a defect has an
+to an electron at the defect site or in the substrate, application                         electrically neutral metastable state.
+of an electric field leads to a strong bias dependence of these                        3) A small number of defects produce temporary RTN
+thermal barriers [24], [66].                                                               (tRTN) after having been positively charged (cf. Fig. 11).
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3658                                                                           IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+
+  Fig. 13. Schematic configuration coordinate (CC) diagram model for a
+  general defect [24]. In an amorphous oxide, each defect will have different
+  configurational potentials that determine the NMP process. Depending on the
+  bias conditions, the relative position of the potentials changes, causing a strong
+  field dependence of the transition rates [66]. Thicker arrows indicate larger        Fig. 15. In contrast to defect 1 in Fig. 14, the neutral metastable minimum of
+  transition probabilities.                                                            defect 4 is too high to be significantly populated, and no switching trap behavior
+                                                                                       can be observed. This can be clearly seen in the CC diagram shown in the inset.
+                                                                                       As a consequence, the emission time constant is insensitive to the gate bias,
+                                                                                       even for small VG .
+
+
+                                                                                                   V. “P ERMANENT ” C OMPONENT OF NBTI
+                                                                                          In order to explain their experimental data, Hurad et al. [13]
+                                                                                       separated the NBTI degradation into a recoverable and a perma-
+                                                                                       nent component R and P . Such a strategy was also successful
+                                                                                       in an empirical attempt, where we exploited the universal nature
+                                                                                       of R [37], [70], [71]. As shown in Fig. 2, however, R obviously
+                                                                                       dominates NBTI over the whole feasible experimental window,
+                                                                                       starting from the microseconds regime lasting many days or
+                                                                                       even months. As such, the characterization of P appears dif-
+                                                                                       ficult [35] as there are no clear indications of P in the ∆Vth
+                                                                                       recovery trace. In terms of the empirical universal extraction
+                                                                                       scheme, this resulted in unstable values for P , which tended
+                                                                                       to be close to the last measured ∆Vth value. Hence, longer
+                                                                                       measurements resulted in smaller values of P , which is a clearly
+                                                                                       unsatisfying situation.
+                                                                                          Since P cannot be feasibly extracted from ∆Vth measure-
+  Fig. 14. Simulated capture and emission time constants for defect 1 of Fig. 10,
+  compared to the experimental values. The CC diagram shown in the inset               ments, Huard et al. proposed that the permanent component
+  determines the switching trap behavior, where, for small VG , defect annealing       is dominantly visible in the charge-pumping current ICP .
+  via the neutral metastable state is favored, resulting in a dramatic drop of the     However, this view is inconsistent with the data presented by
+  emission time constant.
+                                                                                       Rangan et al. [72], who showed a strong recovery of ∆ICP .
+                                                                                       Furthermore, it was demonstrated that the complete NBTI
+                                                                                       degradation can be annealed by increasing the temperature to
+        This implies that the defect switches back and forth                           300 ◦ C [22], [73], [74], which is not much larger than the usual
+        between its positive and metastable neutral state prior to                     NBTI characterization temperature of 200 ◦ C. This confirms
+        annealing. These switches cannot be explained by transi-                       that the “recovery of the permanent component” is, just like the
+        tions between the positive and the neutral precursor state,                    recovery of R, a thermally activated process. As a consequence,
+        as the associated capture time constant is relatively large,                   the separation into R and P is largely arbitrary based on electri-
+        particularly at low bias. This tRTN corresponds to the                         cal data alone. Hope exists though that electron spin resonance
+        anomalous RTN under constant bias observed previously                          (ESR) measurements will eventually bring light into the matter
+        in standard RTN experiments [69].                                              whether R and P are due to different microscopic defects or
+     4) The emission times of some defects show a very strong                          merely a consequence of the wide distribution of time constants
+        bias dependence for |VG | < |Vth | (see Fig. 14). This is                      of a single or two coupled components (see Section VIII).
+        explained by a transition of the dominant recovery path                           In favor of the latter option, which explains R and P by
+        over an alternative neutral metastable state [24].                             a single or two coupled components, we have observed that
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                             3659
+
+
+
+oxide defects do not only dominate R and, thus, ∆Vth but also
+contribute to ∆ICP and, therefore, P [35]. This contribution is
+significant and depends on temperature and frequency. In order
+to explain the larger time constants associated with P in com-
+parison to R, the defect would have to undergo a transformation
+over metastable states. This defect transformation appears to be
+fully reversible.
+   Overall, the true nature of the link between R and P remains
+mysterious for the time being, and further studies are required
+[22], [35], [75], [76]. Still, even though not fully permanent, it
+appears useful to retain the expression “permanent component”
+to signify that fraction of the degradation with time constants
+outside the conventional measurement window.
+
+
+                VI. T WO -S TAGE M ODEL FOR NBTI
+   A first model able to capture a large number of the features
+discussed previously was suggested recently [21]. The degra-                      Fig. 16. A recently developed two-stage model [21] can already explain a
+dation is assumed to proceed in two coupled stages. For the                       number of crucial features of NBTI: Stress and recovery are asymmetric,
+first stage, a simplified version of the defect model shown in                    with recovery taking much longer than degradation, and shown at 150 ◦ C for
+                                                                                  eight different stress voltages for the 1.4-nm SiON devices. The asymmetry is
+Fig. 12 without the metastable positive state 2 was employed.                    properly reproduced by the model, resulting in a good fit during both stress and
+The two-stage model thus assumes that charge is trapped in an                     recovery.
+E  center, thereby creating a switching trap.1 Once charge is
+trapped in the defect, it is assumed that, via hydrogen exchange
+with a Pb center at the interface, the defect can transform
+into a more permanent state P . Although this coupling be-
+tween E  and Pb centers is consistent with previous reports in
+the literature (see references in [21]), this assignment is still
+circumstantial.
+   The two-stage model is evaluated against some crucial NBTI
+benchmarks in Figs. 16–18. The experimentally observed be-
+havior is fully reproduced, be it the asymmetry between stress
+and relaxation, the acceleration of recovery after positive bias
+pulses, or rapid switches in the temperature. For a discussion of
+the DF dependence, see [25].
+   Of particular importance is the dependence of the recovery
+on positive bias pulses, as shown in Fig. 17: in a standard
+two-state defect model, when the defect level is lowered below
+the Fermi level, hole emission from the defect will be bias
+independent, as the holes simply “bubble up.” In our multistate
+defect model, defect annealing can proceed via the neutral
+metastable charge state. As a consequence, when the defect is                     Fig. 17. Five devices were brought to the same level of degradation (ts =
+positively charged, e.g., around the threshold voltage, recovery                  6000 s, T = 125 ◦ C, Vs = −2 V). First, recovery was monitored for 10 s
+is inhibited. Quite to the contrary, when the defect is electrically              at VG = Vth = −0.3 V (panel 1). Then, the gate voltage was switched for
+                                                                                  2 s to five different values, including more negative and more positive values
+neutralized by switching to positive biases, it has a much higher                 (panel 2). When possible (VG < 0 V), the change in the drain current was
+probability of being annealed (see Fig. 14 for the single-defect                  converted to ∆Vth (VG ), which was found to be clearly different from ∆Vth
+response and Fig. 17 for the multidefect response). As such, this                 recorded at Vth . Finally, VG was switched back to Vth (panel 3), where a
+                                                                                  clear impact of the intermediate bias switch is observed. Simulation results
+multistate model can explain the density of states introduced in                  are given by the lines (solid: positive defects (state 2), dotted: positive+neutral
+the band gap.                                                                     defects (states 2 and 1 ), dashed: permanent component), which show very good
+   In other words, the main conclusion from the preceeding                        agreement with the data, capturing both the occupancy effect (panel 2) and the
+                                                                                  acceleration/retardation of recovery as a response to the gate bias (panel 3).
+discussion is that positive charge is not just simply stored in the
+oxide, but injection of positive charge leads to the activation of a
+defect. This defect can be charged and discharged, and anneals                       While the rates and states of the defect associated with R
+preferably from its neutral metastable state.                                     have been studied in great detail [24], the suggested transi-
+                                                                                  tion rates regarding P [21] must be considered a first guess.
+                                                                                  Furthermore, since the model is based on ∆Vth data, where
+ 1 The transition rates used in [21] were phenomenological extensions of the      P is only indirectly visible, it suffers from similar issues as
+NMP theory and should be replaced by the more rigorous NMP rates of [24].         those observed in the universal relaxation scheme. For example,
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3660                                                                           IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+
+  Fig. 18. Application of a recently developed polyheater technique [77], where
+  a resistive structure locally heats the device and allows for high-precision
+  switching of the device temperature within 1 s. Identically processed devices        Fig. 19. In small-area devices with only a few active defects (left), the
+  were stressed for the same time at 125 ◦ C, whereas, prior to recovery, the          temperature dependence in the recovery remains visible after scaling the traces
+  temperature was quickly switched to −40 ◦ C or +40 ◦ C (open symbols).               at some tr time, e.g., the first measurement taken at 1 µs. Each symbol
+  Finally, in a fourth device, the temperature was first switched to −40 ◦ C;          corresponds to a single defect and is located at the expectation value of the
+  then, after 1-s recovery, to +40 ◦ C; and finally, after 100 s, to 125 ◦ C (filled   emission time, whereas the lines are a superposition of the individual transition
+  symbols). Excellent agreement of the model with data is again obtained.              probabilities. In large-area devices (right), the individual transitions overlap
+                                                                                       too much to be visible. Therefore, a defect with a higher activation energy
+                                                                                       seamlessly takes the place of a defect with a lower activation energy, resulting
+  the calibrated value of P shown in Fig. 18 is close to the last                      in an apparent temperature-independent behavior [25], [77].
+  recorded ∆Vth value and would certainly be lower if ∆Vth had
+  been measured for a longer time.
+                                                                                       activation energies from such macroscopic measurements
+                                                                                       [25], [26].
+            VII. M ICROSCOPIC V ERSUS M ACROSCOPIC
+                    T EMPERATURE ACTIVATION                                                    VIII. M ICROSCOPIC NATURE OF THE D EFECTS
+     At first glance, the present model with its thermally ac-                            Most studies on BTI are based on electrical data, which
+  tivated NMP processes appears to be at odds with the oc-                             provide no information on the microscopic nature of the de-
+  casionally observed temperature independence of degradation                          fects. The most promising techniques with the power to identify
+  and recovery [16], [18], [34]. Such a temperature indepen-                           the microscopic nature of defects employ some kind of ESR
+  dence is obtained when the ∆Vth and ∆ICP recovery data                               technique. What is known from these ESR studies is that E 
+  are normalized to the first measured value [54]. However, this                       and Pb centers are created during NBTI stress. Furthermore, in
+  temperature independence is an artifact related to the relatively                    devices with SiON gates, KN centers have been identified [78].
+  homogeneous density of states, which is an illusion thus vis-                        Unfortunately, ESR measurements are notoriously slow and
+  ible only in the macroscopic response of large-area devices                          cannot be directly applied to fully processed MOSFETs, which
+  (see Fig. 19).                                                                       are too small and have conductive layers in their gate stacks,
+     Similar conclusions hold for on-the-fly measurements [33].                        obscuring the desired signals. To circumvent this problem,
+  There, the degradation of the drain current is measured relative                     Campbell et al. [78] employed a spin-dependent recombination
+  to the first measurement point, which was taken for instance at                      (SDR) technique, which showed a dominant Pb center signal.
+  1 µs. In a hypothetical scenario where all defects have the same                     While this appears at odds with our model, one must keep in
+  activation energy, the window of observable defects is simply                        mind that the SDR experiments conducted in [78] favor efficient
+  shifted to shorter times at higher temperatures, whereas the                         recombination centers around the middle of the band gap. The
+  number of defects stays the same. Thus, even with large individ-                     E  centers used in our model, however, have a very wide
+  ual activation energies, a temperature-independent degradation                       spectrum of time constants, and therefore, only a small fraction
+  would be observed in large-area devices. In reality, the activa-                     will be efficient recombination centers. In addition, if E  centers
+  tion energies of the defects are only approximately uniformly                        are responsible for R, a considerable amount would have re-
+  distributed, resulting in a small overall macroscopic activation                     covered, even before the start of the measurement according to
+  energy (0.1 eV), which is thus considerably smaller than the                         Fig. 2 (bottom). Altogether, one would thus reasonably expect
+  “physical” microscopic activation energies of the individual                         a small concentration of E  centers, even when “the hell was
+  defects (0.5–1.2 eV) [24], [25]. As a consequence, great care                        beaten out of the devices” [79]. In a recent attempt to look
+  has to be taken during the extraction of meaningful microscopic                      especially for E  centers, an ESR measurement was conducted
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                           3661
+
+
+
+
+Fig. 20. Oxygen vacancy (top) and the hydrogen bridge in their optimized
+neutral and the positive charge states. The electron density obtained from DFT
+calculations is shown as a purple wireframe [80].
+
+
+on especially fabricated large-area devices under bias in an on-
+                                                                                  Fig. 21. Simulated repetitive degradation measurements on the same small-
+the-fly manner [75]. This ensures that the E  centers remain                     area device containing 12 defects give different results for each run due to the
+positively charged, thereby paramagnetic and visible in ESR. It                   stochastic nature of charge trapping (thin lines). As a consequence, the lifetime
+also avoids recovery and does not favor effective recombination                   becomes a stochastic variable. When the ±3σ band (dashed lines) around the
+                                                                                  expectation value is considered (thick lines), the lifetime is reduced by about
+centers. The latter is insofar of importance as only a small                      one order of magnitude.
+fraction of the total number of defects contributing to the
+overall ∆Vth shift may be effective recombination centers.
+Despite the considerable experimental difficulties, this study                    of the Si and O atoms) of an amorphous Si/SiO2 interfacial
+demonstrated the creation of a considerable amount of E                          layer is essentially unknown but a fundamental requirement
+centers during stress. Consistent with the previous studies,                      for the correctness of the simulation. Second, the impact of
+the E  center signal rapidly disappeared after removal of the                    the electric field is difficult to incorporate correctly. Finally,
+stress condition. One could expect that a large fraction of these                 the DFT defect levels are notoriously difficult to align with
+disappeared E  centers are rechargeable by a small switch to                     reservoir levels, e.g., the conduction or valence level [82]. The
+more negative biases, which would be similar to what has been                     situation becomes even more complex when the defect levels
+observed in ESR studies on switching oxide traps created by                       of an SiO2 -bulk structure have to be referenced to the silicon
+irradiation [68].                                                                 valence level of a metal–oxide–semiconductor structure. As
+                                                                                  such, a comparison of relaxation energies obtained from bulk
+                                                                                  structures [83] can only be a first step, and a considerable
+             IX. T HEORETICAL D EFECT P ROPERTIES                                 amount of work remains to be done in order to unambiguously
+                                                                                  identify the responsible defects [80].
+   Whereas our defect model is based on various reported
+properties of E  and Pb centers, a precise assignment is cir-
+cumstantial. However, despite the fact that these defects are the
+                                                                                                       X. S TOCHASTIC L IFETIMES
+most prevalent and thus most commonly studied defects in SiO2
+and related oxides, particularly, the E  center shows a number                      During conventional reliability benchmarking, the degrada-
+of features consistent with the TDDS data. Most prominent is                      tion of devices is monitored under the assumption that their
+the existence of metastable states, which could correspond to                     behavior is representative for all other devices. However, as
+the puckered state of the positively charged E  center (the Eγ                  is well known from RTN studies, this is no longer the case
+center, state 2 in Fig. 12). A close relative of the E  center,                  for small-area devices, where only a handful of defects will
+which has already been suggested to be responsible for trap-                      contribute to the ∆Vth shift. All these small-area devices will
+assisted tunneling, is the hydrogen bridge [81]. Both defect                      be essentially different. Thus, the distribution of the defect
+structures are shown in Fig. 20 in their neutral and positive                     properties must be considered when device or circuit lifetimes
+charge states.                                                                    are estimated. While it has been established a while ago that the
+   In order to better understand the role of possible defect                      number of defects in these devices follows a Poisson distribu-
+configurations, density functional theory (DFT) calculations                      tion [84], the fact that the capture and emission times of these
+could provide essential clues. While there exists a large body                    defects are widely distributed was not appreciated until recently
+of literature dealing with the theoretical properties of the E                   [27], [48], [85], [86]. Furthermore, the stochastic nature of
+and Pb centers, the actual charge exchange mechanism with the                     charge trapping and emission will add to the variance [87].
+substrate is rarely considered in sufficient detail. Furthermore,                 Finally, due to the exponential distribution of the step heights in
+a number of issues make DFT studies of such defects chal-                         combination with the increased sensitivity of ∆Vth to a single
+lenging: First, the microscopic structure (the exact arrangement                  trapped charge (cf. Fig. 7), a single defect from the tail of the
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3662                                                                         IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+                                                                                        4) Charge trapping creates switching oxide traps. The charge
+                                                                                           state of these defects can follow the Fermi level in the
+                                                                                           substrate, thereby introducing a density of states into
+                                                                                           the silicon band gap. These switching traps explain the
+                                                                                           sensitivity of the recovery to positive biases.
+                                                                                        5) Switching traps can contribute to both the threshold volt-
+                                                                                           age shift and the charge-pumping current.
+                                                                                        6) The precise microscopic nature of the defects causing
+                                                                                           BTI is still vague.
+                                                                                        7) In small-area devices, the stochastic nature of charge
+                                                                                           exchange makes the lifetime a stochastic variable. Since
+                                                                                           every device will have a different distribution of defects,
+                                                                                           exact knowledge of the distribution of the time constants
+                                                                                           has to be acquired.
+
+
+                                                                                                               ACKNOWLEDGMENT
+                                                                                        T. Grasser would like to thank R. Minixhofer for bring-
+  Fig. 22. In order to qualify a technology, degradation measurements have to        ing NBTI to his attention back in 2005. The authors would
+  be repeated on different devices (thin lines). Since each small-area device will   like to thank G. Pobegen, M. Bina, P. Lenahan, J. Campbell,
+  have a different number of defects with different time constants, an estimate
+  for the lifetime can no longer be given without detailed knowledge of the          J. Ryan, Ph. Roussel, C. Schlünder, V. Huard, N. Mielke,
+  distribution of the time constants. This will require a radical change in the      G. Bersuker, B. Knowlton, R. Southwick, A. Krishnan,
+  qualification procedures.                                                          S. Zafar, S. Mahapatra, A. E. Islam, and A. Alam for the
+                                                                                     inspiring discussions.
+  distribution may be sufficient to cause the failure of a device
+  or circuit.
+                                                                                                                    R EFERENCES
+     The significance of this effect is visualized in Fig. 21, where
+  the simulated degradation of a device with 12 defects is shown.                     [1] K. O. Jeppson and C. M. Svensson, “Negative bias stress of MOS devices
+                                                                                          at high electric fields and degradation of MNOS devices,” J. Appl. Phys.,
+  Even with fixed capture and emission times, as can be expected                          vol. 48, no. 5, pp. 2004–2014, May 1977.
+  for a single selected device, repeated stress experiments will                      [2] D. K. Schroder and J. A. Babcock, “Negative bias temperature instability:
+  result in considerably different degradation curves. Thus, the                          Road to cross in deep submicron silicon semiconductor manufacturing,”
+                                                                                          J. Appl. Phys., vol. 94, no. 1, pp. 1–18, Jul. 2003.
+  lifetime can no longer be determined by monitoring the inter-                       [3] M. A. Alam, “A critical examination of the mechanics of dynamic NBTI
+  section of the degradation curve with a threshold value since                           for pMOSFETs,” in IEDM Tech. Dig., 2003, pp. 345–348.
+  each degradation curve will be different. As a consequence,                         [4] S. Chakravarthi, A. T. Krishnan, V. Reddy, C. F. Machala, and S. Krishnan,
+                                                                                          “A comprehensive framework for predictive modeling of negative bias
+  the lifetime will show a considerable distribution. In practice,                        temperature instability,” in Proc. IRPS, 2004, pp. 273–282.
+  one is not that much interested in the degradation behavior                         [5] S. Mahapatra, M. A. Alam, P. B. Kumar, T. R. Dalei, D. Varghese, and
+  of a single selected device but in the overall behavior of a                            D. Saha, “Negative bias temperature instability in CMOS devices,”
+                                                                                          Microelectron. Eng., vol. 80, no. Suppl., pp. 114–121, Jun. 2005.
+  technology. As such, since all devices will be different, the full                  [6] B. Kaczer, V. Arkhipov, R. Degraeve, N. Collaert, G. Groeseneken, and
+  distribution of the defect properties needs to be known [88].                           M. Goodwin, “Disorder-controlled-kinetics model for negative bias tem-
+  Unfortunately, due to the wide distribution of the defect proper-                       perature instability and its experimental verification,” in Proc. IRPS, 2005,
+                                                                                          pp. 381–387.
+  ties, the overall variance in the lifetime may become very large                    [7] M. Houssa, M. Aoulaiche, S. De Gendt, G. Groeseneken, M. M. Heyns,
+  (see Fig. 22).                                                                          and A. Stesmans, “Reaction-dispersive proton transport model for neg-
+                                                                                          ative bias temperature instabilities,” Appl. Phys. Lett., vol. 86, no. 9,
+                                                                                          pp. 093506-1–093506-3, Feb. 2005.
+                                                                                      [8] S. Zafar, “Statistical mechanics based model for negative bias temper-
+                             XI. C ONCLUSION                                              ature instability induced degradation,” J. Appl. Phys., vol. 97, no. 10,
+                                                                                          pp. 103709-1–103709-9, May 2005.
+     We have summarized recent research activities leading to a                       [9] D. Varghese, D. Saha, S. Mahapatra, K. Ahmed, F. Nouri, and
+  paradigm shift in the understanding of NBTI away from the                               M. A. Alam, “On the dispersive versus arrhenius temperature acti-
+                                                                                          vation of NBTI time evolution in plasma nitrided gate oxides: Mea-
+  traditional RD theory toward a model based on switching oxide                           surements, theory, and implications,” in IEDM Tech. Dig., Dec. 2005,
+  traps. The following features discussed in this paper may be                            pp. 684–687.
+  worth highlighting:                                                                [10] B. Kaczer, V. Arkhipov, R. Degraeve, N. Collaert, G. Groeseneken, and
+                                                                                          M. Goodwin, “Temperature dependence of the negative bias temperature
+     1) NBTI recovery cannot be explained by the RD theory,                               instability in the framework of dispersive transport,” Appl. Phys. Lett.,
+        irrespective of various claims in literature.                                     vol. 86, no. 14, pp. 143506–1–143506–3, Apr. 2005.
+                                                                                     [11] A. E. Islam, H. Kufluoglu, D. Varghese, S. Mahapatra, and M. A. Alam,
+     2) BTI up to at least 1 ks is dominated by inelastic charge                          “Recent issues in negative-bias temperature instability: Initial degrada-
+        exchanges between preexisting defects and the substrate.                          tion, field dependence of interface trap generation, hole trapping effects,
+     3) RTN and the recoverable component of BTI are caused by                            and relaxation,” IEEE Trans. Electron Devices, vol. 54, no. 9, pp. 2143–
+                                                                                          2154, Sep. 2007.
+        the same defects, with RTN being their quasi-equilibrium                     [12] T. Grasser, W. Goes, and B. Kaczer, “Dispersive transport and negative
+        and BTI their nonequilibrium response.                                            bias temperature instability: Boundary conditions, initial conditions, and
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                           3663
+
+
+
+     transport models,” IEEE Trans. Device Mater. Rel., vol. 8, no. 1, pp. 79–     [35] T. Grasser, T. Aichinger, G. Pobegen, H. Reisinger, P.-J. Wagner,
+     97, Mar. 2008.                                                                     J. Franco, M. Nelhiebel, and B. Kaczer, “The ‘permanent’ com-
+[13] V. Huard, M. Denais, and C. Parthasarathy, “NBTI degradation: From                 ponent of NBTI: Composition and annealing,” in Proc. IRPS, Apr. 2011,
+     physical mechanisms to modelling,” Microelectron. Reliab., vol. 46, no. 1,         pp. 605–613.
+     pp. 1–23, Jan. 2006.                                                          [36] R. Fernandez, B. Kaczer, A. Nackaerts, S. Demuynck, R. Rodriguez,
+[14] A. Haggag, W. McMahon, K. Hess, K. Cheng, J. Lee, and J. Lyding,                   M. Nafria, and G. Groeseneken, “AC NBTI studied in the 1 Hz–2 GHz
+     “High-performance chip reliability from short-time-tests,” in Proc. IRPS,          range on dedicated on-chip CMOS circuits,” in IEDM Tech. Dig., 2006,
+     2001, pp. 271–279.                                                                 pp. 1–4.
+[15] T. L. Tewksbury, “Relaxation effects in MOS devices due to tun-               [37] T. Grasser, B. Kaczer, P. Hehenberger, W. Goes, R. O’Connor,
+     nel exchange with near-interface oxide traps,” Ph.D. dissertation, MIT,            H. Reisinger, W. Gustin, and C. Schlünder, “Simultaneous extraction of
+     Cambridge, MA, 1992.                                                               recoverable and permanent components contributing to bias-temperature
+[16] S. Mahapatra, V. D. Maheta, A. E. Islam, and M. A. Alam, “Isolation                instability,” in IEDM Tech. Dig., 2007, pp. 801–804.
+     of NBTI stress generated interface trap and hole-trapping components          [38] M. A. Alam, S. Mahapatra, A. E. Islam, and A. Jain, “On the universality
+     in PNO p-MOSFETs,” IEEE Trans. Electron Devices, vol. 56, no. 2,                   of NBTI degradation,” in Proc. Int. Integr. Reliab. Workshop, Oct. 2010,
+     pp. 236–242, Feb. 2009.                                                            p. 1.
+[17] C. Shen, M.-F. Li, C. E. Foo, T. Yang, D. M. Huang, A. Yap,                   [39] T. Aichinger, M. Nelhiebel, and T. Grasser, “Energetic distribution of ox-
+     G. S. Samudra, and Y.-C. Yeo, “Characterization and physical origin of             ide traps created under negative bias temperature stress and their relation
+     fast Vth transient in NBTI of pMOSFETs with SiON dielectric,” in IEDM              to hydrogen,” Appl. Phys. Lett., vol. 96, no. 13, pp. 133511–1–133511–3,
+     Tech. Dig., 2006, pp. 333–336.                                                     Mar. 2010.
+[18] H. Reisinger, O. Blank, W. Heinrigs, A. Mühlhoff, W. Gustin, and              [40] T. Aichinger, S. Puchner, M. Nelhiebel, T. Grasser, and H. Hutter, “Impact
+     C. Schlünder, “Analysis of NBTI degradation- and recovery-                         of hydrogen on recoverable and permanent damage following negative
+     behavior based on ultra fast Vth -measurements,” in Proc. IRPS,                    bias temperature stress,” in Proc. IRPS, 2010, pp. 1063–1068.
+     2006, pp. 448–453.                                                            [41] T. Grasser, W. Goes, and B. Kaczer, “Towards engineering modeling of
+[19] D. S. Ang, “Observation of suppressed interface state relaxation under             negative bias temperature instability,” in Defects in Microelectronic Ma-
+     positive gate biasing of the ultrathin oxynitride gate p-MOSFET sub-               terials and Devices, D. Fleetwood, R. Schrimpf, and S. Pantelides, Eds.
+     jected to negative-bias temperature stressing,” IEEE Electron Device Lett.,        New York: Taylor & Francis, 2008, pp. 399–436.
+     vol. 27, no. 5, pp. 412–415, May 2006.                                        [42] A. T. Krishnan, C. Chancellor, S. Chakravarthi, P. E. Nicollian, V. Reddy,
+[20] V. Huard, C. Parthasarathy, N. Rallet, C. Guerin, M. Mammase, D. Barge,            A. Varghese, R. B. Khamankar, and S. Krishnan, “Material dependence of
+     and C. Ouvrard, “New characterization and modeling approach for NBTI               hydrogen diffusion: Implications for NBTI degradation,” in IEDM Tech.
+     degradation from transistor to product level,” in IEDM Tech. Dig., 2007,           Dig., 2005, pp. 688–691.
+     pp. 797–800.                                                                  [43] T. Grasser, H. Reisinger, W. Goes, T. Aichinger, P. Hehenberger,
+[21] T. Grasser, B. Kaczer, W. Goes, Th. Aichinger, Ph. Hehenberger, and                P. J. Wagner, M. Nelhiebel, J. Franco, and B. Kaczer, “Switching oxide
+     M. Nelhiebel, “A two-stage model for negative bias temperature insta-              traps as the missing link between negative bias temperature instability and
+     bility,” in Proc. IRPS, 2009, pp. 33–44.                                           random telegraph noise,” in IEDM Tech. Dig., 2009, pp. 729–732.
+[22] V. Huard, “Two independent components modeling for negative bias tem-         [44] V. Huard, C. Parthasarathy, and M. Denais, “Single-hole detrapping events
+     perature instability,” in Proc. IRPS, May 2010, pp. 33–42.                         in pMOSFETs NBTI degradation,” in Proc. Int. Integr. Reliab. Workshop,
+[23] Z. Q. Teo, D. S. Ang, and K. S. See, “Can the reaction-diffusion model             2005, pp. 5–9.
+     explain generation and recovery of interface states contributing to NBTI?”    [45] T. Grasser, B. Kaczer, and W. Goes, “An energy-level perspective of bias
+     in IEDM Tech. Dig., 2009, pp. 737–740.                                             temperature instability,” in Proc. IRPS, 2008, pp. 28–38.
+[24] T. Grasser, H. Reisinger, P.-J. Wagner, W. Goes, F. Schanovsky, and           [46] B. Kaczer, T. Grasser, J. Martin-Martinez, E. Simoen, M. Aoulaiche,
+     B. Kaczer, “The time dependent defect spectroscopy (TDDS)                          P. J. Roussel, and G. Groeseneken, “NBTI from the perspective of
+     technique for the bias temperature instability,” in Proc. IRPS, May                defect states with widely distributed time scales,” in Proc. IRPS, 2009,
+     2010, pp. 16–25.                                                                   pp. 55–60.
+[25] H. Reisinger, T. Grasser, W. Gustin, and C. Schlünder, “The statistical       [47] H. Reisinger, T. Grasser, and C. Schlünder, “A study of NBTI by the
+     analysis of individual defects constituting NBTI and its implications for          statistical analysis of the properties of individual defects in pMOSFETs,”
+     modeling DC- and AC-stress,” in Proc. IRPS, May 2010, pp. 7–15.                    in Proc. Int. Integr. Reliab. Workshop, 2009, pp. 30–35.
+[26] T. Grasser, P. J. Wagner, H. Reisinger, Th. Aichinger, G. Pobegen,            [48] T. Grasser, B. Kaczer, W. Goes, H. Reisinger, T. Aichinger,
+     M. Nelhiebel, B. Kaczer, Proc. IEDM, 2011 (to appear).                             P. Hehenberger, P.-J. Wagner, F. Schanovsky, J. Franco, P. J. Roussel, and
+[27] B. Kaczer, T. Grasser, P. J. Roussel, J. Franco, R. Degraeve,                      M. Nelhiebel, “Recent advances in understanding the bias temperature
+     L. A. Ragnarsson, E. Simoen, G. Groeseneken, and H. Reisinger,                     instability,” in IEDM Tech. Dig., Dec. 2010, pp. 82–85.
+     “Origin of NBTI variability in deeply scaled PFETs,” in Proc. IRPS, 2010,     [49] M. J. Kirton and M. J. Uren, “Noise in solid-state microstructures: A new
+     pp. 26–32.                                                                         perspective on individual defects, interface states and low-frequency (1/f)
+[28] D. J. Breed, “A new model for the negative bias temperature instability,”          noise,” Adv. Phys., vol. 38, no. 4, pp. 367–486, Nov. 1989.
+     Appl. Phys. Lett., vol. 26, no. 3, pp. 116–118, Feb. 1975.                    [50] A. Asenov, R. Balasubramaniam, A. R. Brown, and J. H. Davies,
+[29] M. Toledano-Luque, B. Kaczer, E. Simoen, P. J. Roussel, A. Veloso,                 “RTS amplitudes in decananometer MOSFETs: 3-D simulation study,”
+     T. Grasser, and G. Groeseneken, “Temperature and voltage depen-                    IEEE Trans. Electron Devices, vol. 50, no. 3, pp. 839–845,
+     dences of the capture and emission times of individual traps in high-κ             Mar. 2003.
+     dielectrics,” Microelectron. Eng., vol. 88, no. 7, pp. 1243–1246,             [51] K. Takeuchi, T. Nagumo, S. Yokogawa, K. Imai, and Y. Hayashi, “Single-
+     Jul. 2011.                                                                         charge-based modeling of transistor characteristics fluctuations based on
+[30] M. Toledano-Luque, B. Kaczer, J. Franco, P. J. Roussel, T. Grasser,                statistical measurement of RTN amplitude,” in VLSI Symp. Tech. Dig.,
+     T. Y. Hoffmann, and G. Groeseneken, “From mean values to                           2009, pp. 54–55.
+     distributions of BTI lifetime of deeply scaled FETs through atomistic         [52] T. Grasser, H. Reisinger, P.-J. Wagner, and B. Kaczer, “The time depen-
+     understanding of the degradation,” in VLSI Symp. Tech. Dig., 2011,                 dent defect spectroscopy for the characterization of border traps in metal-
+     pp. 152–153.                                                                       oxide-semiconductor transistors,” Phys. Rev. B, vol. 82, no. 24, p. 245318,
+[31] T. Grasser, W. Goes, V. Sverdlov, and B. Kaczer, “The universality of              Dec. 2010.
+     NBTI relaxation and its implications for modeling and characterization,”      [53] M. Toledano-Luque, B. Kaczer, P. J. Roussel, M. J. Cho, T. Grasser, and
+     in Proc. IRPS, 2007, pp. 268–280.                                                  G. Groeseneken, “Temperature dependence of the emission and capture
+[32] B. Kaczer, T. Grasser, P. J. Roussel, J. Martin-Martinez, R. O’Connor,             times of SiON individual traps after positive bias temperature stress,” in
+     B. J. O’Sullivan, and G. Groeseneken, “Ubiquitous relaxation in BTI                Proc. Workshop Dielect. Microelectron., 2010, pp. 1–2.
+     stressing-new evaluation and insights,” in Proc. IRPS, 2008, pp. 20–27.       [54] T. Grasser and B. Kaczer, “Evidence that two tightly coupled mechanism
+[33] T. Grasser, P.-J. Wagner, P. Hehenberger, W. Goes, and B. Kaczer, “A               are responsible for negative bias temperature instability in oxynitride
+     rigorous study of measurement techniques for negative bias temperature             MOSFETs,” IEEE Trans. Electron Devices, vol. 56, no. 5, pp. 1056–1062,
+     instability,” IEEE Trans. Device Mater. Rel., vol. 8, no. 3, pp. 526–535,          May 2009.
+     Sep. 2008.                                                                    [55] C. D. Young, Y. Zhao, D. Heh, R. Choi, B. H. Lee, and G. Bersuker,
+[34] A. E. Islam, S. Mahapatra, S. Deora, V. D. Maheta, and M. A. Alam,                 “Pulsed Id –Vg methodology and its application to electron-trapping char-
+     “On the differences between ultra-fast NBTI measurements and reaction-             acterization and defect density profiling,” IEEE Trans. Electron Devices,
+     diffusion theory,” in IEDM Tech. Dig., 2009, pp. 733–736.                          vol. 56, no. 6, pp. 1322–1329, Jun. 2009.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3664                                                                           IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+  [56] B. Kaczer, A. Veloso, P. J. Roussel, T. Grasser, and G. Groeseneken,                 field-effect transistors,” J. Appl. Phys., vol. 103, no. 4, pp. 044505-1–
+       “Investigation of bias-temperature instability in work-function-tuned                044505-11, Feb. 2008.
+       high-k/metal-gate stacks,” J. Vac. Sci. Technol. B, Microelectron.              [79] J. P. Campbell, private communications.
+       Nanometer Struct., vol. 27, no. 1, pp. 459–462, Jan. 2009.                      [80] F. Schanovsky, W. Goes, and T. Grasser, “Multiphonon hole trapping from
+  [57] J. Franco, B. Kaczer, G. Eneman, J. Mitard, A. Stesmans, V. V. Afanas’ev,            first principles,” J. Vac. Sci. Technol. B, Microelectron. Nanometer Struct.,
+       T. Kauerauf, P. Roussel, M. Toledano-Luque, M. Cho, R. Degraeve,                     vol. 29, no. 1, pp. 01A201-1–01A201-5, Jan. 2011.
+       T. Grasser, L. A. Ragnarsson, L. Witters, J. Tseng, S. Takeoka,                 [81] P. Blöchl, “First-principles calculations of defects in oxygen-deficient
+       W.-E. Wang, T. Y. Hoffmann, and G. Groeseneken, “6 Å EOT                             silica exposed to hydrogen,” Phys. Rev. B, vol. 62, no. 10, pp. 6158–6179,
+       Si0.45 Ge0.55 pMOSFET with optimized reliability (VDD = 1 V): Meet-                  Sep. 2000.
+       ing the NBTI lifetime target at ultra-thin EOT,” in IEDM Tech. Dig., 2010,      [82] D. A. Drabold and S. K. Estreicher, Eds., Theory of Defects in Semicon-
+       pp. 70–73.                                                                           ductors. New York: Springer-Verlag, 2006.
+  [58] A. L. McWhorter, “1/f noise and germanium surface properties,” in Semi-         [83] D. Veksler, G. Bersuker, S. Rumyantsev, M. Shur, H. Park, C. Young,
+       conductor Surface Physics. Philadelphia, PA: Univ. Pennsylvania Press,               K. Y. Lim, W. Taylor, and R. Jammy, “Understanding noise measurements
+       1957, pp. 207–228.                                                                   in MOSFETs: The role of traps structural relaxation,” in Proc. IRPS,
+  [59] P. Dutta, P. Dimon, and P. M. Horn, “Energy scales for noise processes in            May 2010, pp. 73–79.
+       metalls,” Phys. Rev. Lett., vol. 43, no. 9, pp. 646–649, Aug. 1979.             [84] S. E. Rauch, “Review and reexamination of reliability effects related to
+  [60] M. B. Weissman, “1/f noise and other slow, nonexponential kinetics                   NBTI-induced statistical variations,” IEEE Trans. Device Mater. Rel.,
+       in condensed matter,” Rev. Mod. Phys., vol. 60, no. 2, pp. 537–571,                  vol. 7, no. 4, pp. 524–530, Dec. 2007.
+       Apr.–Jun. 1988.                                                                 [85] B. Kaczer, P. Roussel, T. Grasser, and G. Groeseneken, “Statistics of
+  [61] J. P. Campbell, J. Qin, K. P. Cheung, L. C. Yu, J. S. Suehle, A. Oates,              multiple trapped charges in the gate oxide of deeply scaled MOSFET
+       and K. Sheng, “Random telegraph noise in highly scales nMOSFETs,” in                 devices—Application to NBTI,” IEEE Electron Device Lett., vol. 31,
+       Proc. IRPS, 2009, pp. 382–388.                                                       no. 5, pp. 411–413, May 2010.
+  [62] T. Nagumo, K. Takeuchi, T. Hase, and Y. Hayashi, “Statistical charac-           [86] B. Kaczer, S. Mahato, V. Camargo, M. Toledano-Luque, P. J. Roussel,
+       terization of trap position, energy, amplitude and time constants by RTN             F. Catthoor, T. Grasser, P. Dobrovolny, P. Zuber, G. Wirth, and
+       measurement of multiple individual traps,” in IEDM Tech. Dig., 2010,                 G. Groeseneken, “Atomistic approach to variability of bias-temperature
+       pp. 628–631.                                                                         instability in circuit simulations,” in Proc. IRPS, 2011, pp. 915–919.
+  [63] K. Huang and A. Rhys, “Theory of light absorption and non-radiative             [87] T. Grasser, “Stochastic charge trapping in oxides: From random telegraph
+       transitions in F-centres,” Proc. R. Soc. Lond. A, Math. Phys. Sci., vol. 204,        noise to bias temperature instabilities,” Microelectron. Reliab., 2011, to
+       no. 1078, pp. 406–423, Dec. 1950.                                                    be published.
+  [64] D. V. Lang and C. H. Henry, “Nonradiative recombination at deep levels          [88] H. Reisinger, T. Grasser, K. Ermisch, H. Nielen, W. Gustin, and
+       in GaAs and GaP by lattice-relaxation multiphonon emission,” Phys. Rev.              C. Schlünder, “Understanding and modeling AC BTI,” in Proc. IRPS,
+       Lett., vol. 35, no. 22, pp. 1525–1528, Dec. 1975.                                    Apr. 2011, pp. 597–604.
+  [65] C. H. Henry and D. V. Lang, “Nonradiative capture and recombination
+       by multiphonon emission in GaAs and GaP,” Phys. Rev. B, vol. 15, no. 2,
+       pp. 989–1016, Jan. 1977.
+  [66] W. B. Fowler, J. K. Rudra, M. E. Zvanut, and F. J. Feigl, “Hysteresis and
+       Franck-condon relaxation in insulator-semiconductor tunneling,” Phys.
+       Rev. B, vol. 41, no. 12, pp. 8313–8317, Apr. 1990.
+  [67] A. J. Lelis and T. R. Oldham, “Time dependence of switching oxide traps,”
+       IEEE Trans. Nucl. Sci., vol. 41, no. 6, pp. 1835–1843, Dec. 1994.
+  [68] J. F. Conley, Jr., P. M. Lenahan, A. J. Lelis, and T. R. Oldham, “Elec-
+       tron spin resonance evidence that Eγ centers can behave as switching
+       oxide traps,” IEEE Trans. Nucl. Sci., vol. 42, no. 6, pp. 1744–1749,
+       Dec. 1995.
+  [69] M. Uren, M. J. Kirton, and S. Collins, “Anomalous telegraph noise
+       in small-area silicon metal-oxide-semiconductor field-effect transistors,”
+       Phys. Rev. B, vol. 37, no. 14, pp. 8346–8350, May 1988.                                                     Tibor Grasser (SM’05) received the Diplominge-
+  [70] M. Denais, A. Bravaix, V. Huard, C. Parthasarathy, C. Guerin,                                               nieur degree in communications engineering, the
+       G. Ribes, F. Perrier, M. Mairy, and D. Roy, “Paradigm shift for NBTI char-                                  Ph.D. degree in technical sciences, and the venia
+       acterization in ultra-scaled CMOS technologies,” in Proc. IRPS, 2006,                                       docendi in microelectronics from the Technische
+       pp. 735–736.                                                                                                Universität Wien, Wien, Austria, in 1995, 1999, and
+  [71] T. Grasser and B. Kaczer, “Negative bias temperature instability:                                           2002, respectively.
+       Recoverable versus permanent degradation,” in Proc. ESSDERC, 2007,                                             He is currently an Associate Professor with the In-
+       pp. 127–130.                                                                                                stitute for Microelectronics, Technische Universität
+  [72] S. Rangan, N. Mielke, and E. C. C. Yeh, “Universal recovery behavior                                        Wien. Since 1997, he has headed the Minimos-NT
+       of negative bias temperature instability,” in IEDM Tech. Dig., 2003,                                        development group, working on the successor of the
+       pp. 341–344.                                                                                                highly successful MiniMOS program. He was a vis-
+  [73] A. A. Katsetos, “Negative bias temperature instability (NBTI) recov-            iting Research Engineer with Hitachi Ltd., Tokyo, Japan, and the Alpha Devel-
+       ery with bake,” Microelectron. Reliab., vol. 48, no. 10, pp. 1655–1659,         opment Group, Compaq Computer Corporation, Shrewsbury, MA. From 2003
+       Oct. 2008.                                                                      to 2010, he was the Director of the Christian Doppler Laboratory for TCAD
+  [74] C. Benard, G. Math, P. Fornara, J. Ogier, and D. Goguenheim, “Influence         in Microelectronics. He is the editor of a book on advanced device simulation
+       of various process steps on the reliability of PMOSFETs submitted to            and organic electronics. He is the coauthor or author of more than 300 papers
+       negative bias temperature instabilities,” Microelectron. Reliab., vol. 49,      in scientific books, journals, and conferences proceedings. He has presented
+       no. 9–11, pp. 1008–1012, Sep.–Nov. 2009.                                        invited talks, tutorials, and short courses at various conferences such as the
+  [75] J. T. Ryan, P. Lenahan, T. Grasser, and H. Enichlmair, “Recovery-free           IEEE International Electron Devices Meeting (IEDM), International Reliability
+       electron spin resonance observations of NBTI degradation,” in Proc.             Physics Symposium (IRPS), The International Conference on Simulation of
+       IRPS, 2010, pp. 43–49.                                                          Semiconductor Processes and Devices (SISPAD), European Solid-State Device
+  [76] T. Aichinger, M. Nelhiebel, S. Einspieler, and T. Grasser, “Observing two       Research Conference (ESSDERC), IEEE International Integrated Reliability
+       stage recovery of gate oxide damage created under negative bias temper-         Workshop (IIRW), European Symposium on Reliability of Electron Devices,
+       ature stress,” J. Appl. Phys., vol. 107, no. 2, pp. 024508–1–024508–8,          Failure Physics and Analysis (ESREF), Insulating Films on Semiconductors
+       Jan. 2010.                                                                      (INFOS), International Sustainable Development Research Society (ISDRS),
+  [77] T. Aichinger, M. Nelhiebel, and T. Grasser, “Unambiguous identification         and the Electrochemical Society (ECS) meetings. His current scientific interests
+       of the NBTI recovery mechanism using ultra-fast temperature changes,”           include circuit and device simulation, device modeling, and reliability issues.
+       in Proc. IRPS, 2009, pp. 2–7.                                                      Dr. Grasser has been involved in the program committees of conferences such
+  [78] J. P. Campbell, P. M. Lenahan, A. T. Krishnan, and S. Krishnan,                 as IEDM, IRPS, SISPAD, IWCE, ESSDERC, IIRW, and ISDRS. He was also
+       “Identification of the atomic-scale defects involved in the negative bias       a chairman of SISPAD 2007. He was the recipient of the Best Paper Awards at
+       temperature instability in plasma-nitrided p-channel metal-oxide-silicon        IRPS (2008 and 2010) and ESREF 2008.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+GRASSER et al.: PARADIGM SHIFT IN UNDERSTANDING BTI                                                                                                                   3665
+
+
+
+                             Ben Kaczer received the M.S. degree in physical                                       Philipp Hehenberger was born in Vienna, Austria,
+                             electronics from Charles University, Prague, Czech                                    in 1980. He received the Dipl.-Ing. degree in
+                             Republic, in 1992 and the M.S. and Ph.D. degrees in                                   technical physics from the Vienna University of
+                             physics from The Ohio State University, Columbus,                                     Technology, Vienna, Austria, in 2006. He is cur-
+                             in 1996 and 1998, respectively.                                                       rently working toward the Ph.D. degree with the
+                                During his doctoral years, he researched on the                                    Institute for Microelectronics, Vienna University of
+                             ballistic electron emission microscopy of SiO2 and                                    Technology.
+                             SiC films. In 1998, he joined the reliability group                                      In 2008, he was a Visitor with the School of Mi-
+                             of IMEC, Leuven, Belgium, where his activities                                        croelectronics, Fudan University, Shanghai, China.
+                             included the research of the degradation phenomena                                    His current research interests include the device
+                             and the reliability assessment of SiO2 , SiON, high-k,                                modeling of NBTI.
+and ferroelectric films; planar and multiple-gate field-effect transistors; circuits;
+and the characterization of Ge/III–V and metal–insulator–metal devices. He is
+currently a Senior Reliability Scientist with IMEC. He is the author or coauthor
+of more than 250 journal and conference papers, presented invited papers, and
+tutorials at several international conferences.
+   Dr. Kaczer has served or is serving at various functions at the IEDM, IRPS,
+SISC, INFOS, and WoDiM conferences. He was the recipient of the OSU
+Presidential Fellowship and support from Texas Instruments, Inc., three Best
+and Outstanding Paper Awards from IRPS, and the Best Paper Award from
+IPFA. He is currently serving on the IEEE T RANSACTIONS ON E LECTRON
+D EVICES editorial board.                                                                                          Paul-Jürgen Wagner was born in Vienna, Austria,
+                                                                                                                   in 1979. He received the Dipl.-Ing. degree in
+                                                                                                                   electrical engineering from Vienna University of
+                                                                                                                   Technology, Vienna, Austria, in 2007. He is cur-
+                            Wolfgang Goes was born in Vienna, Austria, in                                          rently working toward the Ph.D. degree with the
+                            1979. He received the Dipl.-Ing. degree in techni-                                     Institute for Microelectronics, Vienna University of
+                            cal physics with Vienna University of Technology,                                      Technology.
+                            Vienna, Austria, in 2005. His diploma thesis ad-
+                            dressed grain boundaries in back-contact solar cells.
+                            He is currently working toward the Ph.D. degree with
+                            the Institute for Microelectronics, Vienna University
+                            of Technology.
+                               In 2007, he was a Visitor with the Department
+                            of Physics and Astronomy, Vanderbilt University,
+                            Nashville, TN. His current research interests include
+the first-principles simulations of the chemical processes involved in NBTI
+and HCI, the modeling of tunneling and charge trapping in dielectrics, and
+reliability issues in general.
+
+
+
+                           Hans Reisinger received the Diploma degree in                                           Franz Schanovsky was born in Linz, Austria, in
+                           physics and the Ph.D. degree from the Technical                                         1981. He received the B.Sc. degree in electrical
+                           University of Munich, Munich, Germany, in 1979                                          engineering and the M.Sc. degree in microelectron-
+                           and 1982, respectively.                                                                 ics from Vienna University of Technology, Vienna,
+                              In 1983, he was with the IBM T. J. Watson                                            Austria, in 2006 and 2008, respectively. He is cur-
+                           Research Center, Yorktown Heights, NY. His top-                                         rently working toward the Ph.D. degree with the
+                           ics of research were electronic properties of 2-D                                       Institute for Microelectronics, Vienna University of
+                           space-charge layers on Si and III–V semiconductors.                                     Technology.
+                           In 1986, he joined the Semiconductor Department,                                           His current research interests include atomistic
+                           Siemens (now Infineon Technologies). His work was                                       modeling in the context of semiconductor device
+                           focused on the study of thin dielectrics and interfaces                                 reliability and electronic structure methods.
+in DRAMs and NVMs, including film fabrication and optical and electrical
+characterization. He is currently with the Infineon Central Reliability De-
+partment, Infineon Technologies, Villach, Austria and works on the threshold
+instabilities of metal–oxide–semiconductor field-effect transistors with SiO2
+and HiK dielectrics.
+
+
+
+                          Thomas Aichinger was born in Villach, Austria,
+                          in 1983. He received the Mag.rer.nat. degree in
+                          physics from the University of Graz, Graz, Aus-                                         Jacopo Franco received the B.Sc. and M.Sc. degrees
+                          tria, in 2007 and the Ph.D. degree from Kompe-                                          in electronic engineering from the University of
+                          tenzzentrum für Automobil- und Industrieelektronik,                                     Calabria, Cosenza, Italy, in 2005 and 2008, respec-
+                          Villach, in 2010, through collaboration with Infi-                                      tively. His M.Sc. thesis was developed with IMEC,
+                          neon Technologies, Villach, and Vienna University                                       Leuven, Belgium, and it is related to the reliability is-
+                          of Technology, Vienna, Austria.                                                         sues in advanced silicon and germanium MOSFETs.
+                             During his diploma thesis, he was integrated with                                    He is currently working toward the Ph.D. degree
+                          the Quality and Reliability Group, Infineon Tech-                                       with the Reliability Group of IMEC, Katholieke Uni-
+                          nologies, Villach. Since January 2011, he has been                                      versiteit Leuven, Leuven, on the topic of “Interface
+a Postdoctoral Researcher with the Semiconductor Spectroscopy Laboratory,                                         stability and reliability of Ge and III–V transistors
+Pennsylvania State University, University Park. His research interests include                                    for future CMOS applications.”
+electrically detected magnetic resonance in silicon- and silicon-carbide-based            He is the author or coauthor of more than 30 publications.
+semiconductors.                                                                           Mr. Franco was the recipient of the IEEE SISC Ed Nicollian Award for the
+   Dr. Aichinger was a recipient of the 2008 ESREF Best Paper Award.                    best student paper in 2009.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+  3666                                                                        IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 58, NO. 11, NOVEMBER 2011
+
+
+
+                         María Toledano Luque was born in Madrid, Spain,                                       Michael Nelhiebel received the M.Sc. degree in
+                         in 1980. She received the M.Sc. degree in electrical                                  physics from the Vienna University of Technology,
+                         engineering, the M.Sc. degree in physics, and the                                     Vienna, Austria, and the Ph.D. degree in solid-state
+                         Ph.D. degree from the Universidad Complutense de                                      physics from Ecole Centrale Paris, Paris, France,
+                         Madrid (UCM), Madrid, Spain, in 2003, 2009, and                                       working on interferometry in electron energy loss
+                         2008, respectively.                                                                   spectrometry.
+                            In 2003, she became a member of the Thin Films                                        In 1999, he joined Infineon Technologies, Villach,
+                         and Microelectronics Research Group, UCM. In                                          Austria as a Reliability Engineer of the silicon wafer
+                         2007, she joined the Department of Applied Physics                                    production. He is currently a Principal Engineer for
+                         (Electronics), UCM, as an Assistant Professor. She                                    reliability within the Quality Department, Automo-
+                         is currently a Postdoctoral Researcher at IMEC,                                       tive Business Division, Infineon Technologies, and
+  Leuven, Belgium, working in the field of advance electrical characterization.    is responsible with the development phase for technology-related product
+                                                                                   reliability. He has coordinated the qualification of major automotive technology
+                                                                                   platforms and participates in research activities of Infineon Technologies on
+                                                                                   technology reliability.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:33:53 UTC from IEEE Xplore. Restrictions apply.
+

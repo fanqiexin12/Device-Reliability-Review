@@ -1,0 +1,834 @@
+                                RELIABILITY ISSUES IN MUGFET NANODEVICES
+                        G. Groeseneken(1), F. Crupi, A. Shickova(1), S. Thijs(1), D. Linten, B. Kaczer, N. Collaert, M. Jurczak
+                                                                        IMEC
+                                                       Kapeldreef 75, B-3001 Leuven, Belgium
+                                            (1)
+                                               also at KU Leuven, ESAT Department, Leuven, Belgium
+                                   +32-16-281269; fax: +32-16-281706; e-mail: guido.groeseneken@imec.be
+
+
+
+                                ABSTRACT                                          stacks. In Section 2 we will discuss some process related issues for
+                                                                                  the MuGFET’s used in this study. In section 3 we will show how we
+     In this paper we review some recent results on reliability of                can obtain information on the interface quality of the sidewall and
+ MuGFET nanodevices with different gate stacks, including                         top interface of the devices by using an adapted charge pumping
+ polycrystalline-Si/SiON as well as deposited metal gate/high-k                   technique on gated diode structures. Section 4 will discuss some
+ stacks. In the first part we show how we can get information on the              results on Time-Dependent Dielectric Breakdown (TDDB) in
+ interface quality of the sidewall and top interface of the devices, by           MuGFET devices, whereas Section 5 will do the same for Bias-
+ using an adapted charge pumping technique on gated diode                         Temperature Instability (BTI). In section 6 we will show some ESD-
+ structures. Then we compare the TDDB behavior of MuGFET and                      related results for MuGFET devices.
+ planar devices and we will show that if adequate processing is used,
+ the triple-gate architecture does not alter the behavior of the time-                                     MUGFET DEVICES
+ dependent dielectric breakdown for different gate voltages and
+ temperatures. Next we discuss the Bias Temperature Instability                      The devices used in this study are triple-gate nMOSFETs
+ (BTI) behavior of MuGFET CMOS devices. Novel interface                           processed on SOI substrate with either poly-Si or a poly-Si capped
+ passivation techniques as well as the impact of different dielectric             metal gate (TiN or TaN). The gate dielectric is either SiON or Hf-
+ nitridation techniques on BTI are discussed, showing similar BTI                 based high-k dielectric deposited on an interfacial SiO2 layer. EOT is
+ dependence on Nitrogen incorporated in MuGFET dielectrics as in                  ranging between 1.4 nm and ???nm. In most cases a sacrificial
+ planar devices. Finally we also discuss the ESD performance of                   oxidation followed by hydrogen anneal was used to smoothen the fin
+ MuGFET devices and we demonstrate that reasonable intrinsic ESD                  surface. The devices have fin heights between 30 and 85nm.
+ performance can be obtained, but achieving this desired ESD-
+ robustness is found to be critically dependent on various design and                 FinFET devices have more geometrical dimensions than
+ process parameters. As a result the design of ESD protection for                 conventional planar devices. In addition to the gate length (LG), we
+ FinFET technology appears to be a challenging task for the future.               can also define the fin width (Wfin), fin height (Hfin), defined by the
+                                                                                  silicon film thickness, and the distance between two adjacent fins (S)
+ [Keywords: Multiple gate devices, MuGFET, TDDB. Bias-                            (Figure 1). A typical SEM image of the fabricated devices with
+ Temperature Instability, Electrostatic Discharge, Interface                      poly-Si gate is shown in Fig. 2.a, whereas a cross-section TEM
+ characterization                                                                 image is shown in Fig. 2.b. The TEM picture shows a good corner
+                                                                                  rounding, a conformal gate stack, smooth fin surface, and controlled
+                            INTRODUCTION                                          buried oxide undercut and recess.
+
+     Multi-gate field effect transistors (MuGFET’s, FinFET’s, etc.)
+ represent a promising alternative architecture for future nano-CMOS
+ technology generations, due to their superior immunity to short
+ channel effects, lower leakage current and higher drive current [1-2].
+ A typical MuGFET consists of a floating silicon fin connecting the
+ source and the drain silicon regions and surrounded partially by the
+ thin gate oxide and partially by the thick isolation oxide. Based on
+ the number of sides covered by the thin gate oxide, MuGFET’s are
+ usually classified in double, triple or quadruple-gate FETs. Since the
+ typical dimensions of this silicon fin are in the order of tens of
+ nanometers, a MuGFET device can be considered as one of the best
+ examples of a nanostructure implemented in the CMOS technology.
+
+    A lot of work has been published on the performance, operation,                  FIGURE 1 - LAYOUT VIEW OF A FINFET DEVICE: TOP VIEW (A), SIDE
+ modeling and processing issues of such MuGFET devices [1-12].                         VIEWS (B) AND 3D VIEW OF A SINGLE FIN (C). DASHED ARROWS
+ Much less work was published until recently on the reliability of                        REPRESENT STANDARD EXTENSION IMPLANT DIRECTIONS.
+ these alternative nanodevices [13-15], and consequently there is a
+ lack of understanding of the reliability issues of MuGFET devices.                   Although all the investigated devices represent the triple-gate
+ In order to become suited for manufacturing, however, this is a gap              architecture, the ones with a fin width Wfin significantly higher than
+ that needs to be filled as quickly as possible.                                  the fin height can be treated as planar devices. Note that in the case
+                                                                                  of the triple-gate devices, 2/3 of the total active area is on the lateral
+    With this paper we want to contribute to filling this gap. We will            {110} sides, whereas in the case of planar devices almost all the
+ review some of the reliability results that were recently obtained on            active area is on the top {100} side. For some devices we use a
+ MuGFET devices with different gate stacks including                              rotated notch wafer in order to change the crystal orientation of the
+ polycrystalline-Si/SiON as well as deposited metal gate/high-k                   sidewall interface to (100).
+
+ 978-1-4244-2050-6/08/$25.00 ©2008 IEEE                                                                         IEEE CFP08RPS-CDR 46th Annual International Reliability
+Authorized licensed use limited to: Southern University of Science and Technology.52
+                                                                                  Downloaded on May 16,2026 at 12:30:48 UTC Physics Symposium,
+                                                                                                                            from IEEE          Phoenix, 2008
+                                                                                                                                      Xplore. Restrictions apply.
+                                                                                   with slope m and offset (i.e., y-intercept) c and consequently one can
+                                                                                   obtain the sidewall and top interface trap density as follows [16]:
+
+                                                                   60 nm                                c                                                    (3)
+                                                                                       N it|SW =
+                                                                                                   2L eff H fin
+
+                                                                                                     m
+                                                                                       N it|TW =                                                             (4)
+                                                                                                    L eff
+                  (a)                          (b)
+ FIGURE 2 - TOP-DOWN SEM (A) AND CROSS SECTIONAL TEM (B) IMAGE                         Fig. 4 shows the extracted number interface traps per fin as a
+       OF A TYPICAL MUGFET DEVICE WITH POLY-SI GATE [11]                           function of Wfin for MuGFET’s with varying fin widths and for two
+                                                                                   values of Leff, 140 and 240nm. As can be seen, apart from the
+                                                                                   narrowest devices, a straight line is obtained for each Leff, out of
+    MULTIPLE GATE INTERFACE CHARACTERIZATION                                       which the interface trap density for both interfaces can be extracted
+                                                                                   using (2) and (3). The results are shown on Table 1 for a standard
+     The key structure in FinFET design and fabrication is the
+                                                                                   wafer and a wafer with a 45o rotated notch. For the rotated notch
+ transistor fin. The fin width needs to be smaller than the gate length
+                                                                                   wafer, the crystal orientation for both interfaces is the same. The
+ to control the short channel effects in FinFET’s [3]. It is evident that
+                                                                                   sidewall interface trap density is observed to be about 2.5× higher
+ in a scenario of continued device scaling, the fin sidewall surface
+                                                                                   than the top interface trap density, which is attributed to the dry etch
+ quality shall determine the overall performance and reliability of the
+                                                                                   fin patterning step in the standard MuGFET process flow. Nit|SW is
+ FinFET’s. In order to separate the top and sidewall interface quality,
+                                                                                   observed to be higher by about 20% for the (110) sidewall surface as
+ charge pumping is an ideal technique to determine the gate oxide
+                                                                                   compared to (100) sidewall surface. This is slightly less than the
+ interface trap density of both interfaces separately. For SOI-based
+                                                                                   factor of 2 quoted elsewhere for (100) and (110) wafers [8], but still
+ MuGFET devices, where there is no bulk contact available, gate
+                                                                                   in line with expectations—the quality of an etched (100) surface
+ diodes as shown on Fig. 3, have to be used [16]. The advantage of
+                                                                                   should worsen more than the quality of an etched (110) surface. In
+ using the CP technique is the cumulative nature of the CP
+                                                                                   conclusion, although the sidewall interface trap density is higher then
+ mechanism. The total number of defects per fin can be extracted
+                                                                                   the top surface, its quality is still acceptable for good transistor
+ from the measured charge pumping current ICP as [16]:
+                                                                                   performance.
+                I CP                                                       (1)
+     N it|T =
+                Mqf
+
+ where M is the number of fins per device, q is the unit electric
+ charge, and f is the frequency of the applied pulse. With interface
+ trap contributions from different surfaces of the fin, the total number
+ of extracted defects will be:
+
+     Nit|T = 2Nit|SW Leff Hfin + Nit|TW Leff Wfin                          (2)
+
+
+
+                                                                                     FIGURE 4 - TOTAL NIT|T PER FIN IS PLOTTED AGAINST THE FIN WIDTH
+                                                                                        FOR DEVICES FABRICATED ON A ROTATED-NOTCH WAFER [16].
+
+
+                                                                                                                        Nit|TW (cm-2)   Nit|SW (cm-2)
+
+                                                                                              Rotated notch wafer         8.6 1010         2.1 1011
+                                                                                                                           (100)            (100)
+
+                                                                                                Standard wafer            9.0 1010         2.5 1011
+                                                                                                                           (100)            (110)
+
+                                                                                     TABLE 1 – SUMMARY OF EXTRACTED INTERFACE TRAP DENSITY FOR
+                                                                                     THE SIDEWALL AND TOP INTERFACES AND FOR ROTATED NOTCH AND
+ FIGURE 3 - SCHEMATIC REPRESENTATION OF THE FINFET GATED DIODE
+                                                                                      STANDARD WAFERS. THE CRYSTAL ORIENTATIONS ARE INDICATED
+  USED FOR CP. (A) THE TOP–DOWN VIEW OF THE DEVICE STRUCTURE.
+                                                                                                       BELOW EACH VALUE [16].
+  THREE HORIZONTAL FINS ARE SHOWN. (B) FIN CROSS SECTION ALONG
+ THE Y−Y’-PLANE SHOWING THE DOPING REGIONS. (C) CROSS SECTION
+    THROUGH A SINGLE FIN ALONG THE X−X_ PLANE SHOWING TWO                                 TIME DEPENDENT DIELECTRIC BREAKDOWN
+    VERTICAL FIN SIDEWALLS AND A HORIZONTAL FIN TOPWALL. [16]
+                                                                                      In this section we will compare the TDDB behavior of MuGFET
+ where Nit|SW is the trap concentration density from the fin sidewall,             and planar devices and we will show that if adequate processing is
+ Nit|TW is the trap concentration density from the top. When measuring             used, the triple-gate architecture does not alter the behavior of the
+ Icp as a function of fin width Wfin, Nit|T should follow a straight line          time-dependent dielectric breakdown for different gate voltages and
+                                                                                   temperatures.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. 53
+                                                                                   Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+     First of all it is important to perform the corner rounding
+ hydrogen anneal in order to avoid preferential breakdown at the                                                       4
+ MuGFET fin corners [17]. Fig. 5.a compares the Weibull
+ distributions for planar and MuGFET architectures with no corner                                                      2
+
+
+
+                                                                                                        ln(-ln(1-F))
+ rounding carried out. In this case we used MuGFET devices with
+                                                                                                                       0
+ poly-Si gate and SiON dielectric. While β values higher than 1 are
+ found for planar-like devices, significantly lower β values are found                                                 -2                                           -8           2
+                                                                                                                                                     A=2.86x10 cm Planar
+ for the multi-fin devices, likely indicating extrinsic breakdown. The                                                                                             -9
+                                                                                                                                                     A=9.7x10 cm Planar
+                                                                                                                                                                             2
+
+                                                                                                                                                                   -9        2
+ electric field at the corners of MuGFET devices are very sensitive to                                                 -4                            A=1.7x10 cm Triple-gate
+                                                                                                                                                                   -10
+                                                                                                                                                     A=3.5x10 cm Triple-gate
+                                                                                                                                                                             2
+
+ the shape of the corner, and may vary significantly from device to
+ device, which in turn leads to a wider time-to-breakdown distribution                                                 -6
+ and, consequently, lower β values.                                                                                      0.1              1        10               100                    1000
+                                                                                                                                                   tBD (s)
+
+
+                                                                                      FIGURE 7 - TDDB DISTRIBUTION FOR TRIPLE-GATE AND PLANAR
+                                                                                    DEVICES WITH POLY-SI GATE AND SION AND WITH DIFFERENT ACTIVE
+                                                                                                                                    2
+                                                                                           AREAS, NORMALIZED TO AN AREA OF 9.7E-9CM [18].
+
+                                                                                      Fig. 7 compares the TDDB distribution for MuGFET and planar
+                                                                                  devices normalized with respect to the area on a Weibull scale [22,
+                                                                                  23]. In this case the corner rounding step was carried out again for
+                                                                                  the MuGFET devices. The good area scaling of the distributions
+                (a)                             (b)                               confirms the oxide uniformity and demonstrates that the oxide
+    FIGURE 5 - WEIBULL PLOTS OF THE BREAKDOWN DISTRIBUTIONS,                      degradation process in MuGFET’s follows the same mechanism
+    COMPARING PLANAR WITH MULTI-FIN DEVICES WITHOUT CORNER                        observed in planar FET’s. The observed tBD area scaling confirms
+   ROUNDING (A) AND MULTI-FIN DEVICES WITH AND WITHOUT CORNER                     again the good corner rounding of the investigated structures. The
+                        ROUNDING (B) [17].                                        distributions do not follow a straight line on a Weibull scale, which
+                                                                                  means that that they are not Weibull distributed. This can be
+     Fig. 5.b compares Weibull distributions for MuGFET devices                   explained by the convolution of the distribution of the time to first
+ with and without corner rounding. It shows that the corner rounding              soft breakdown, which is purely Weibull distributed, and the
+ anneal treatment restores the Weibull slope to a value comparable to             distribution of the progressive wear-out time to reach the failure
+ the planar case.                                                                 criterion. It was shown recently that this indeed leads to a non-linear
+                                                                                  Weibull distribution [24].
+    Typical gate current traces during constant-voltage stress at
+ VG=3V for both triple-gate and planar devices are shown in Fig. 6
+                                                                                                   3
+ [18]. In both cases, pre-breakdown (pre-BD) on-off fluctuations [19]                         10
+                                                                                                                                                                   10
+                                                                                                                                                                         3
+
+                                                                                                                                     Triple-gate                                          Triple-gate
+ and a successive progressive BD [20, 21], were observed. The time-                                                                  Planar                                               Planar
+ to-breakdown (tBD) has been defined as the time at which the gate                            10
+                                                                                                   2
+                                                                                                                                                                   10
+                                                                                                                                                                         2
+
+
+
+ current reaches a fixed threshold value:                                           tBD (s)                                                              tBD (s)
+                                                                                                   1
+                                                                                              10                                                                   10
+                                                                                                                                                                         1
+
+
+
+     IGTH = IG0 + ΔIG                                                     (5)
+                                                                                                   0                                                                     0
+                                                                                              10                                                                   10
+                                                                                                       2.8                   2.9           3.0                                       2.4x10
+                                                                                                                                                                                              -3
+                                                                                                                                                                                                   2.8x10
+                                                                                                                                                                                                            -3
+                                                                                                                                                                                                                 3.2x10
+                                                                                                                                                                                                                          -3
+
+ where IG0 is the initial gate current averaged between all the                                                             VG (V)                                                                 1/T (1/K)
+ investigated samples and we choose ΔIG=20 μA sufficiently high in
+ order to avoid that the pre-BD fluctuations trigger the BD event.                                 (a)                             (b)
+                                                                                         FIGURE 8 - THE 63% VALUE OF THE TIME-TO-BREAKDOWN
+                                                                                                                               2
+                            -3
+                                                                                    NORMALIZED FOR THE SAME AREA (A=9.7E-9CM ) AS A FUNCTION OF
+                       10
+                                                                                    THE APPLIED GATE VOLTAGE (A) AND RECIPROCAL TEMPERATURE (B)
+                                                                                    FOR MUGFET (WFIN=60NM) AND PLANAR DEVICES (W=1μM) WITH
+                                                                                   THE SAME CHANNEL LENGTH L=1μM. EACH POINT CORRESPONDS TO AT
+                                                                                                    LEAST 12 MEASURED DEVICES [18].
+                            -4
+                       10
+
+             I G (A)                 Planar
+                                                                                      Fig. 8 shows the 63 % value of the tBD- distribution normalized
+                            -5
+                                                                                  for the same area (A=9.7x10-9cm2) as a function of the applied gate
+                       10
+                                              MuGFET                              voltage (a) and the temperature (b) for MuGFET and planar devices.
+                                                                                  By using the power law model
+
+                       10
+                            -6
+                                 0                  1                 2
+                                                                                         tBD = A VG-n                                                                                                                          (6)
+                            10                   10              10
+                                               Time (s)
+                                                                                  we obtain a power-law exponent n=49.5 for MuGFET’s and n=44.1
+                                                                                  for planar FET’s. The extracted activation energy is Ea=0.43eV for
+    FIGURE 6 - EVOLUTION OF THE GATE CURRENT AT VG=3V FOR                         triple-gate and Ea=0.38eV for planar devices. Thus, it can be
+   MUGFET (WFIN=60NM) AND PLANAR DEVICES (W=1μM) WITH THE                         concluded that both the voltage and temperature acceleration of the
+               SAME CHANNEL LENGTH L=1μM [18].                                    oxide degradation process is similar for MuGFET and planar
+                                                                                  devices. This demonstrates that, at least for the investigated
+                                                                                  geometries, there are no serious TDDB-problems in Multiple gate
+
+
+Authorized licensed use limited to: Southern University of Science and Technology.54
+                                                                                  Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+ nFET’s with respect to planar nFET’s, provided adequate processing,               implantations during the gate stack deposition are needed in order to
+ such as the corner rounding treatment, has been carried out.                      passivate the entire dielectric [26].
+
+               BIAS TEMPERATURE INSTABILITY                                            In [28], we proposed and demonstrated a novel method of
+                                                                                   introducing F in the high-k dielectric, by using the reactive F ions
+     Next we will discuss the Bias Temperature Instability (BTI)                   and radicals during the metal gate etch. The devices used in this
+ behavior of MuGFET CMOS devices. One of the first papers on                       study have poly-Si/TiN gate electrode and HfO2/SiO2 gate dielectric.
+ reliability of MuGFET devices discussed NBTI already [14]. They                   Si SEG (Selective Epitaxial Growth) films were grown at 810°C on
+ found that the threshold voltage shift caused by negative bias                    nMOS S/D regions, and SiGe SEG were grown on pMOS at 750°C.
+ temperature stress for triple gate transistor was worse than that in              SEG in MuGFET is a key processing step to reduce the intrinsically
+ planar devices. This was attributed to the larger trap density of the             high S/D series resistance [29]. During the TiN etch, F diffuses and
+ sidewall channel of {110} surface, which was verified by comparing                accumulates in the hardmask [25,30]. The thermal budget of the
+ it with a rotated notch device with {100} sidewall surface                        subsequent SEG step (750-810oC) assists further diffusion of the
+ orientation. Fig. 9 indeed shows that the degradation of the <100>-               accumulated F towards the dielectric interfaces and is thus crucial for
+ direction channel triple gate transistor is smaller than that of the              the effectiveness of the SF6 chemistry for F-passivation. The
+ <110>-direction triple gate transistor, and becomes close to that of              following high temperature anneal of the implantation step provides
+ the planar transistor after the long time stress exposure.                        the necessary activation energy for passivating the interface states
+                                                                                   and/or for substituting H atoms in existing Si-H/Hf-H weaker bonds.
+     In this section we will discuss results on novel interface
+ passivation techniques as well as the impact of different dielectric                  The BTI results are shown on Fig. 10. The BTI time dependence
+ nitridation techniques on BTI. In order to decouple the effects of the            slopes vary from 0.2 to 0.25, consistent with data published on SiO2
+ Si crystal orientation from the effects of nitridation, 45o rotated               dielectrics, associated to H-diffusion from the interface [31].
+ structures resulting in (100) Si both at top and sidewalls were used.             Especially for the nMOS case a strong improvement is observed for
+                                                                                   the F-passivated devices. This is an indication that during stress only
+                                                                                   the weaker Si-H/Hf-H bonds dissociate, and the BTI improvement in
+                                                                                   the case of F passivated devices is due to the presence of more stable
+                                                                                   Si-F/Hf-F bonds at the interface.
+
+                                                                                                                 10-1     Planar Ref.     pMOS
+                                                                                                                          Planar SF6/O2 SEG: 750oC
+                                                                                                                          MuGFET Ref.
+                                                                                                                          MuGFET SF6/O2
+                                                                                                                 10-2
+
+
+
+                                                                                                      ΔVth [V]
+                                                                                                                 10-1 slope~0.2 Eox=4.5MV/cm
+                                                                                                                 10-3 E =8MV/cm
+                                                                                                                          ox                   nMOS
+                                                                                                                        SEG: 810oC
+
+  FIGURE 9 - THRESHOLD VOLTAGE SHIFTS CAUSED BY NBTI STRESS IN                                               10-2
+ (A) PLANAR TRANSISTOR, (B) <110>-DIRECTION CHANNEL TRANSISTOR,
+      AND (C) <100>-DIRECTION CHANNEL TRANSISTOR. THE STRESS
+                                                                                                                          slope~0.2-0.25
+ VOLTAGE WAS -2.0V AND THE STRESS TEMPERATURE WAS 125 DEGREE                                                     10-3 1        10    102       103   104
+                               C [14]                                                                                               time [s]
+                                                                                      FIGURE 10 – BTI TIME DEPENDENCE SLOPES FOR PLANAR AND
+ 5.1. Novel interface passivation technique                                         MUGFET DEVICES. IMPROVEMENT IN BTI IN THE CASES OF FLUORINE
+                                                                                                         PASSIVATION [28].
+     It is well known that the introduction of high-k and metal gate
+ materials in scaled CMOS technologies (45 nm node and beyond)
+                                                                                       Fig. 11 shows the NBTI and PBTI lifetime characteristics forboth
+ faces significant difficulties due to severe Vth instability and
+                                                                                   planar and MuGFET devices with SF6/O2+SEG, as compared to
+ performance degradation of the devices. These problems are related
+                                                                                   reference BCl3/Cl2+SEG (degradation criterion: 30mV Vth shift). As
+ to the high amount of bulk defects and interface states in the high-
+                                                                                   we already mentioned, the effective area of the planar devices is
+ k/metal gate stack. Proper passivation of the dielectric is critical in
+                                                                                   dominated by the top surface (100), while in MuGFET devices, it is
+ order to overcome these problems. Passivation by F as a possible
+                                                                                   dominated by the sidewalls (110) [14]. The observed improvement
+ means to reduce the number of interface and bulk defects is an
+                                                                                   demonstrates that the presence of F at the interface is beneficial for
+ attractive alternative to H-passivation, and it was the subject of
+                                                                                   both (100) and (110) Si surface orientations. The higher lifetime
+ several recent studies [25-27].
+                                                                                   observed in the case of planar devices, compared to the MuGFET
+                                                                                   devices is consistent with the higher amount of available Si bonds in
+     The beneficial effect of F is due to the fact that Hf and Si bonds
+                                                                                   the (110) surface orientation, compared to (100) [14]. Si-F and Hf-F
+ formed with F are much stronger compared to Hf-H and Si-H bonds
+                                                                                   bonds have higher dissociation energies than Si-H and Hf-H [14],
+ [25,26]. The strength of the formed bonds allows the passivation to
+                                                                                   and are not broken during stress conditions, similar to or higher than
+ be maintained throughout the standard high temperature CMOS
+                                                                                   typical device operating conditions. In this way the degradation in
+ processing resulting in a more robust defect passivation. This in turn
+                                                                                   the cases of Fluorine passivated devices is still due to breaking of
+ allows better tolerance to the normal device operation, resulting in
+                                                                                   weaker Si-H/Hf-H bonds.
+ improved BTI behavior [25]. The conventional method for the
+ introduction of F is through implantation. However, several
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. 55
+                                                                                   Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                 Wfin-scaling on 45o rotated structures. The results are shown in Fig.
+                              1010 nMOS                                               pMOS       16, which show a slightly degraded NBTI of the wide fin devices and
+
+
+
+
+          Lif e ti m e [ s]
+                                                                                                 almost no degradation of the narrow fin devices. This is consistent
+                              108                                                                with N presence close to the top interface only. The lack of
+                              106 SEG:810o C                          SEG:750o C                 difference in PBTI between narrow and wide fin devices indicates
+                                                                        Planar Ref.              uniform distribution of the N present in the bulk dielectric
+                              104
+                                                                        Planar SF6/O2
+                              102                                       MuGFET Ref.                                           108                    NBTI      PBTI
+                                        T=125o C                        MuGFET SF6/O2
+                              100
+                                    1         2         4 6 8 10              2       4 6 8 10                                106
+
+
+
+                                                                                                               Lifetime [s]
+                                        EOX [MV/cm]                          EOX [MV/cm]
+     FIGURE 11 – BTI LIFETIME EXTRAPOLATIONS FOR PLANAR AND                                                                   104
+    MUGFET DEVICES. IMPROVEMENT IN LIFETIME IN THE CASES OF F
+  PASSIVATED DEVICES. PLANAR DEVICES EXHIBIT BETTER LIFETIME DUE                                                              102                             LG=1μm
+   TO FEWER INTERFACE STATES PRESENT IN (100) SURFACE ORIENTED                                                                          Ref. Wfin=25nm       T=125oC
+                        DOMINANT AREA [28].                                                                                             NH3 Wfin=25nm        Nfins=10
+                                                                                                                              100
+                                                                                                                                    1       2      4 6 810       2      4 6 8 10
+ 5.2. Effects of nitridation techniques on BTI                                                                                          EOX [MV/cm]            EOX [MV/cm]
+                                                                                                  FIGURE 13 – BTI COMPARISON BETWEEN REFERENCE (NON-NITRIDED)
+    Next we study the effect of nitridation on the various interfaces of
+                                                                                                       MUGFET DEVICES AND DEVICES WITH NH3 NITRIDATION.
+ a MuGFET device. The devices used in this study have poly-Si/TiN
+                                                                                                   DEGRADATION IN NBTI AND IMPROVEMENT IN PBTI, CONSISTENT
+ gate electrodes and HfSiON/SiO2 gate dielectrics. It has been
+                                                                                                              WITH DATA, OBTAINED ON PLANAR DEVICES.
+ reported that in planar devices an improvement of PBTI and a
+ degradation of NBTI with increasing Nitrogen content in HfSiON is
+ observed (Fig. 12) [32]. Also previous studies on BTI show that                                                                        NBTI                 PBTI
+                                                                                                                              108
+ NBTI is more sensitive to defects at the Si/SiO2 interface, while                                                                      45o rot.             45o rot.
+
+
+
+
+                                                                                                          Lif e ti m e [ s]
+ PBTI is mostly due to trapping in the native bulk traps [33]. In this
+ study two different nitridation techniques were studied – Decoupled                                                          106
+ Plasma Nitridation (DPN) and Ammonia Thermal Nitridation (NH3).                                                                        LG=1μ m
+                                                                                                                              104       T=125o C
+                                             10                                                                                         Nfins=10
+                                             10 Eox =4MV/cm, 2047 s                                                           102
+                                                                                                                                         Ref. Wfin=0.15μm      Ref. Wfin=1μm
+                                                          Ni31Si 12          NBTI                                              00        NH3 Wfin=0.15μm       NH3 Wfin=1μm
+
+
+                                        ΔVT [mV]
+                                                                                                                              1
+                                               11
+                                                                                                                                    1       2      4 6 810        2     4 6 8 10
+                                                                             TaN                                                        EOX [MV/cm]            EOX [MV/cm]
+                                                                                                      FIGURE 14 –VERY SIMILAR BTI BEHAVIOR OF WIDE AND NARROW
+                                                                         PBTI                    FIN DEVICES, INDICATING UNIFORM DISTRIBUTION OF THE N AT THE TOP
+                                                                      NiSi                            AND THE SIDEWALLS. IMPROVED PBTI AND DEGRADED NBTI,
+                                            0.1
+                                            0.1
+                                                                                                      CONSISTENT WITH THE DATA, OBTAINED ON PLANAR DEVICES.
+                              5
+                              5     10
+                                     10    1515     0
+                                                    0
+                          N in HfSiON [at.%]
+  FIGURE 12 – TRADE-OFF BETWEEN NBTI AND PBTI WITH N CONTENT                                                                  108
+                                                                                                                                        NBTI                  PBTI
+                  IN DPN NITRIDED HFSION [32].
+
+
+
+
+                                                                                                           Lifetime [s]
+     Fig. 13 shows BTI comparisons between reference and NH3                                                                  106
+ nitrided narrow fin MuGFET devices. As expected from the
+ observations on nitridation in planar devices, the NBTI is degraded,                                                         104
+ while the PBTI is improved. The next step is to investigate the
+                                                                                                                                                             LG=1μm
+ distribution of Nitrogen in the dielectric, comparing the top and the                                                        102
+ sidewall interfaces. For this purpose we did a comparison between                                                                      Ref. Wfin=25nm       T=125oC
+                                                                                                                                        DPN Wfin=25nm        Nfins=10
+ wide (1 μm) and narrow-fin devices (25nm). In order to decouple                                                              100
+ the effects of the Si crystal orientation from the effects of nitridation,                                                         1      2       4 6 810       2      4 6 8 10
+ 45o rotated structures resulting in (100) Si both at top and sidewalls                                                                 EOX [MV/cm]           EOX [MV/cm]
+ were studied. The results in Fig. 14 show negligible differences in
+ BTI between narrow and wide fin devices. This is an indication of a                              FIGURE 15 – BTI COMPARISON BETWEEN NARROW-FIN REFERENFCE
+ uniform distribution of the Nitrogen in the dielectric, both in the bulk                          (NON-NITRIDED) DEVICES AND DEVICES WITH DECOUPLED PLASMA
+ and close to the Si/SiO2 interfaces at all sides of the fins.                                   NITRIDATION. NEGLIGIBLE DEGRADATION IN NBTI AND IMPROVEMENT
+                                                                                                                      IN PBTI IS OBSERVED.
+     From Fig. 15, however, we can deduce that, when a directional
+ Decoupled Plasma Nitridation (DPN) is used, the Nitrogen reaches                                    In conclusion, MuGFET devices on wafers with standard
+ only the top Si/SiO2 interface of the fins and is evenly distributed in                         orientation exhibit worse BTI than planar devices due to the higher
+ the bulk dielectric. This results in a PBTI improvement but almost no                           availability of Si bonds (and thus more Si dangling bonds) at the
+ NBTI degradation in the narrow-fin MuGFET devices (Fig.15). Once                                (110) oriented fin sidewalls. This can be alleviated both by using 45o
+ again, in order to exclude the effect of crystal orientation, we study                          rotated structures and by applying appropriate interface passivation.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology.56
+                                                                                  Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+ The use of Fluorine is beneficial for both NBTI and PBTI in                       threshold voltage VT is reached. The IV curves deviate from the
+ MuGFET and planar SOI devices.                                                    linear behavior due to self-heating at higher current levels and for
+                                                                                   small gate lengths also bipolar conduction is seen at the highest
+                            109 NBTI                    PBTI
+                                                                                   current levels.
+                                   45o rot.             45o rot.
+                            107                                                                                                     0.1
+
+
+
+
+             Lifetime [s]
+                                                                                                                                                Gate Length (nm)
+                                                                                                                                                                               955
+                                                                                                                            0.08                                            355
+                            105                                                                                                                                       155
+                                   LG=1μm                                                                                                                       105
+                                                                                                                                                           75
+                                                                                                                            0.06                      55
+
+
+                                                                                                Current [A]
+                            103 T=125oC                                                                                                          45
+
+                                   Nfins=10
+                                                                                                                            0.04
+                            101     Ref. Wfin=25nm      Ref. Wfin=1μm
+                                    DPN Wfin=25nm       DPN Wfin=1μm                                                        0.02
+                            10-1
+                               1      2       4 6 810      2       4 6 8 10                                                             0
+                                    EOX [MV/cm] EOX [MV/cm]                                                                                 0              1                2          3          4             5
+                                                                                                                                                                             Voltage [V]
+   FIGURE 16 –SLIGHTLY DEGRADED NBTI OF THE WIDE-FIN DEVICES
+ AND ALMOST NO DEGRADATION OF THE NARROW-FIN DEVICES DUE TO
+                                                                                                                            0.1
+ THE PRESENCE OF N CLOSE TO THE TOP INTERFACE. THE LACK OF
+ DIFFERENCE IN PBTI BETWEEN NARROW AND WIDE-FIN DEVICES                                                                                         75
+                                                                                                                                                  105
+                                                                                                                                                       Gate Length (nm)
+                                                                                                                     0.08
+ INDICATES UNIFORM DISTRIBUTION OF THE N PRESENT IN THE BULK                                                                                         155
+                                                                                                                                                         355
+                                                                                                                                                            955
+ DIELECTRIC.
+
+                                                                                                Current [A]
+                                                                                                                     0.06
+
+
+     The MuGFET devices show similar BTI dependence on Nitrogen                                                      0.04
+ concentration as planar devices. When isotropic thermal NH3
+ nitridation is used, the Nitrogen reaches the Si interfaces uniformly at                                            0.02
+ all sides of the fins. This leads to an improvement in the PBTI of
+ NMOS devices and a slight degradation in the NBTI of PMOS                                                                          0
+                                                                                                                                        0                  1                2          3          4             5
+ devices. Directional DPN results in N close to the top interface only                                                                                                       Voltage [V]
+ and even distribution in the bulk dielectric leading to a PBTI
+ improvement and almost no NBTI degradation.                                        FIGURE 17 - N-TYPE MUGFET TLP IV CURVES FOR DIFFERENT GATE
+                                                                                       LENGTHS IN BOTH PARASITIC BIPOLAR (TOP) AND ACTIVE MOS
+         ELECTROSTATIC DISCHARGE SENSITIVITY                                          OPERATION MODE (BOTTOM). THE DEVICES HAVE A FIN WIDTH OF
+                                                                                        30 NM, 145 NM FIN SPACING AND 400 FINS IN PARALLEL. THE
+     Another important reliability issue for MuGFET devices is its                  EFFECTIVE DEVICE WIDTH IS 12 µM AND THE TOTAL DEVICE WIDTH IS
+ susceptibility to Electrostatic discharge. This is due to the highly                                         80 µM [36].
+ reduced silicon volume of MuGFET devices, by which they have a
+ strongly reduced heat dissipating capability. Understanding the ESD                                                          10
+
+ robustness of a MuGFET technology is therefore critical for their
+                                                                                                                                    8
+ applicability in real products [34, 35]. For this purpose we have
+                                                                                                       Normalized failure current
+ investigated the ESD robustness of grounded gate N-type FinFET’s                                                                   6
+ in both parasitic bipolar and active MOS operation mode by means
+
+                                                                                                             It2 [mA/um]
+ of on-wafer TLP measurements. We have investigated the layout                                                                      4
+                                                                                                                                                                Normalized per effective silicon width
+ parameters as well as the influence of processing [36]. In this case                                                                                           Normalized per total layout size
+ we studied devices with 65nm fin height, a 2nm HfSiON gate                                                                         2
+
+ dielectric on a 1 nm interfacial oxide, and a TiN gate with a 100nm
+ poly-Si on top.                                                                                                                    0
+                                                                                                                                        0             200             400         600       800          1000
+                                                                                                                                                                      Gate length [nm]
+
+ 6.1 Impact of layout
+                                                                                    FIGURE 18 - NORMALIZED IT2 AS A FUNCTION OF GATE LENGTH FOR N-
+     Fig. 17 shows TLP characteristics of MuGFET devices for                          TYPE MUGFET DEVICES IN BIPOLAR OPERATION MODE WITH A FIN
+ various gate lengths [36] in both parasitic bipolar (top) and active               WIDTH OF 30 NM, 145 NM FIN SPACING AND BOTH 40 AND 400 FINS IN
+ MOS operation mode (bottom). No snapback is seen in the TLP I-V                                            PARALLEL [36].
+ curves in the parasitic bipolar mode as the base of the parasitic
+ bipolar is floating. As a result, the device starts conducting current                The failure current It2 for N-type FinFET devices as a function of
+ immediately at its BVCEO. The ESD robustness, measured by the                     gate length is shown in Fig. 18 for the bipolar operation mode,
+ second breakdown current It2, increases with increasing gate length               normalized per effective silicon width and per total layout width. It
+ and drops down again for the largest gate lengths. This is explained              was verified that It2 scales with the number of fins. The ESD
+ by filaments between source and drain junctions that are believed to              robustness is 0.5 to 1 mA/μm of the total device width on wafer. This
+ form more easily, lowering the ESD robustness [37]. For larger gate               total width includes the fin-to-fin spacing (parameter S in Figure 1).
+ length, the volume of the gate increases which improves the heat                  However, the ESD current per effective silicon width is
+ dissipation. But at the same time the voltage drop increases with                 4 to 8 mA/μm, representing even higher intrinsic It2 than the results
+ increasing LG and therefore the dissipated energy is increasing,                  reported for planar SOI devices [38].
+ which leads to a maximum It2 at medium LG. In the active MOS
+ diode mode, It2 is seen to decrease monotonically with increasing LG.
+ The MOS-diode starts to significantly conduct soon after the
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. 57
+                                                                                   Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+                                            8                                                                                                       0.07
+                                            7         Normalized per effective silicon width
+                                                      Normalized per total layout size                                                              0.06
+                                                                                                                                                                              Gate Length (nm)                         900
+
+
+               Normalized failure current
+                                            6                                                                                                                                                          400
+                                                                                                                                                    0.05                                            250
+                                            5                                                                                                                                                150
+                                                                                                                                                                                        80
+
+
+                                                                                                                                      Current [A]
+                                            4
+                                                                                                                                                    0.04
+
+
+
+                     It2 [mA/um]
+                                            3                                                                                                       0.03
+                                                                                                                                                                          Standard
+                                            2                                                                                                                             SEG
+                                                                                                                                                    0.02
+                                            1
+                                                                                                                                                    0.01
+                                            0
+                                                0   500        1000           1500             2000
+                                                                                                                                                        0
+                                                           Fin width [nm]                                                                                   0             1             2          3                             4            5
+                                                                                                                                                                                         Voltage [V]
+
+  FIGURE 19 - NORMALIZED IT2 AS FUNCTION OF FIN WIDTH FOR N-TYPE                                               FIGURE 20 - MAXIMUM TLP CURRENT (IT2) OF N-TYPE FINFET AS A
+    GG-MUGFET’S IN BIPOLAR OPERATION MODE WITH 75 NM GATE                                                      FUNCTION OF GATE LENGTH FOR WAFERS PROCESSED WITH SEG AND
+  LENGTH, 145 NM FIN SPACING AND 40 OR 400 FINS IN PARALLEL [36].                                                STANDARD PROCESS. THE DEVICES HAVE A FIN WIDTH OF 25 NM,
+                                                                                                                     320 NM FIN SPACING AND 225 FINS IN PARALLEL [36].
+     Fig. 19 shows It2 as a function of the fin width for the bipolar
+ operation mode. As can be seen, an increase in It2 is measured for                                                                                                                                                              fully silicided, 200fins,
+                                                                                                                                                                                                                                 W fin=55nm, Ldrawn=200nm
+                                                                                                                                                    NMOS, fully silicided
+ decreased fin width when normalizing versus effective silicon width.                                                                               PMOS; fully silicided
+                                                                                                                                                                                                                                 silicide blocked, 200fins,
+                                                                                                                                                                                                                                 W fin=55nm, Ldrawn=200nm
+ This increase in It2 could be attributed to the higher effective heat                                              0.16                            NMOS, 400nm silicide blocking
+                                                                                                                                                    PMOS, 400nm silicide blocking
+                                                                                                                                                                                                                                 fully silicided, 100fins,
+                                                                                                                                                                                                                                 W fin=375nm, Ldrawn=300nm
+ capacity of the 3D-gate, which fully surrounds the fin [36]. For wider                                             0.14
+                                                                                                                               Ldrawn=200nm                                                                  0.4                 silicide blocked, 100fins,
+                                                                                                                                                                                                                                 W fin=375nm, Ldrawn=300nm
+ fins, this 3D-nature of the gate disappears and the device becomes                                                 0.12
+                                                                                                                               Wfin=55nm (processed)                                                        0.35
+                                                                                                                                                                                                                       NMOS,
+ very similar to a planar device, leading to a decrease in It2. When                                                 0.1         fully
+                                                                                                                                                            It2?
+                                                                                                                                                                              It2                            0.3       400nm silicide
+
+
+
+
+                                                                                                      current [A]
+                                                                                                                                                                                                                       blocking in S and D,
+ normalizing to the total layout size, however, the trend becomes                                                                silicided                         silicide                                 0.25       total silicon width
+
+
+                                                                                                                                                                                              current [A]
+                                                                                                                    0.08                                           blocked                                             =fincount*W fin
+ opposite. For smaller fins, there is relatively more area overhead due                                                           It2                                                                        0.2
+                                                                                                                    0.06
+ to the fin-to-fin spacing, making the fins less efficient than for wider                                                                               It2
+                                                                                                                                                                                                            0.15
+
+ fins. For wider fins, the difference between the two normalization                                                 0.04
+                                                                                                                               NMOS
+                                                                                                                                                                                 Lsi=                        0.1
+                                                                                                                                                                       Ldrawn-100nm
+ techniques obviously disappears because of the reduced fin-to-fin                                                  0.02                                                FinCount=200                        0.05
+                                                                                                                                                            PMOS
+ spacing overhead. The improved ESD performance per layout size                                                       0                                                                                       0
+                                                                                                                                                                                                                   0         1    2     3     4     5   6     7
+                                                                                                                           1      2                 3       4      5      6     7       8
+ with increasing fin width must be trade off with the worse control of                                                                                                                                                                voltage [V]
+                                                                                                                                                        voltage [V]
+ short channel current, and therefore of leakage current. An ESD
+ robustness of 2 mA/µm is measured for wide fin devices. Similar                                                       (a)                             (b)
+ trends were observed for the active MOS operation mode where a                                         FIGURE 21 – INFLUENCE OF SILICIDE BLOCKING ON TLP-CURVES OF
+ robustness was measured of 3 mA/µm for wide fin devices with the                                      MUGFETS (A) AND IMPACT OF FIN WIDTH AND SILICIDE BLOCKING (B).
+ same gate length of 75 nm.                                                                            WIDER FINS SHOW STRONG IT2-IMPROVEMENT AT LOW ON-RESISTANCE.
+                                                                                                        THE TOTAL DEVICE SILICON WIDTH IS LARGER IN CASE OF THE WIDER
+ 6.2 Impact of processing                                                                                                FINS (37.5 µM VS. 11 µM) [36]
+
+
+     Like in the case of planar devices, the processing options used to                                   In conclusion MuGFET devices can have a reasonable good
+ fabricate the MuGFET devices have a large impact on the ESD                                          intrinsic ESD robustness, but achieving it is critically dependent on
+ robustness. In [36], the effect of the extension implants, of the use of                             various design and process parameters. While process options are
+ selective epitaxially grown layers (SEG) which are introduced to                                     generally imposed by the technology, the ESD design engineer can
+ reduce S/D resistance of the fins, and of silicide blocking were                                     only change the layout parameters to find an optimal ESD layout and
+ reported. As an example, Fig. 20 shows the impact of the SEG on the                                  design strategy. The impact of fin width and gate length on the
+ TLP characteristics in bipolar operation mode. Although the holding                                  different ESD device parameters as presented in [36] are summarized
+ voltage is not affected, the maximum TLP current capability is                                       in Table2.
+ significantly increased with SEG and the reduction of the serial
+                                                                                                                                                             Short gate length                                         Long gate length
+ resistance is clearly visible. The improved robustness is explained by                                                    Narrow                                + Low Vh                                                Medium Vh
+ the better heat removal and storage from the drain-body junction of                                                         fin                                + Low Ron                                                Medium Ron
+ the fin due to the larger fin dimensions in the source and drain access                                                                                      + Low leakage                                             + Low leakage
+ region [36].                                                                                                                                              + High It2/eff. width                                     + High It2/eff. width
+                                                                                                                                                          - Low It2/layout width                                    - Low It2/layout width
+                                                                                                                           Wide                                  + Low Vh                                                 - High Vh
+     Fig. 21.a shows the impact of blocking the silicide in a region of                                                     fin                                 Medium Ron                                                - High Ron
+ 400nm next to and over the gate, while the source/drain landing pads                                                                                         - High leakage                                            + Low leakage
+                                                                                                                                                          Medium It2/eff. width                                     Medium It2/eff. width
+ are covered with silicide. A big improvement is observed, but at the                                                                                    Medium It2/layout width                                   Medium It2/layout width
+ price of an increase in the on-resistance, which leads to too high a
+                                                                                                                      TABLE 2. SUMMARY OF DIFFERENT DEVICE PARAMETERS AS A
+ voltage drop. Increasing the silicide blocking region further
+                                                                                                                    FUNCTION OF LAYOUT PARAMETERS GATE LENGTH AND FIN WIDTH.
+ degrades It2 and the resistance [36]. Again here the fin width plays a
+                                                                                                                     “+” INDICATES BENEFICIAL FOR ESD, WHEREAS “-“ INDICATES A
+ crucial role, as can be seen on Fig. 21.b, which compares devices
+                                                                                                                                       DETRIMENTAL EFFECT.
+ with fin widths of 55 and 375nm, both with and without silicide
+ blocking. Silicide blocking in the wider fins improves It2 but                                           Although the optimization is complex [39, 40], it is believed that
+ provides also a low on-resistance. Either narrow fully-silicided fins                                ESD sensitivity will not be a showstopper for the nanometer
+ or wide fins with silicide blocking are therefore recommended [36].                                  technologies, provided that ESD aspects are taken into account from
+                                                                                                      the beginning of the technology development.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology.58
+                                                                                  Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+                             CONCLUSIONS                                           [5]    J.G. Fossum, M.M. Chowdhury, V.P. Trivedi, T.J. King, Y.K.
+                                                                                          Choi, J. An, B. Yu, “Physical insights on design and modeling
+     In this paper we reviewed some recent results that have been                         of nanoscale FinFETs”, IEDM , pp. 679-682, 2003
+ obtained on the reliability aspects of Multiple gate MOSFET’s. We                 [6]    Y. Taur, “Analytic solutions of charge and capacitance in
+ have shown that by using a dedicated set of MuGFET structures                            symmetric and asymmetric double-gate MOSFETs”, IEEE
+ combined with the charge pumping technique we can obtain                                 Trans. Electron Devices, vol. 48, n. 12, pp. 2861-2869, 2001
+ information on the interface quality of both top and sidewall                     [7]    H.S.P. Wong, “Beyond the conventional transistor”, IBM J.
+ interfaces. Although the sidewall interface trap density is higher then                  Res. & Dev., vol. 46, n. 2/3, pp. 133-168, 2002
+ the top surface, its quality is still acceptable for good transistor              [8]    S.E. Thompson, R.S. Chau, T. Ghani, K. Mistry, S. Tyagi,
+ performance. It was also shown that, in order to have a good TDDB-                       M.T. Bohr, “In search of “forever”, continued transistor
+ performance, adequate corner rounding techniques of the fins have to                     scaling one new material at a time”, IEEE Trans. Electron
+ be carried out. At least for the investigated geometries, there are no                   Devices, vol. 18, n. 1, pp. 26-36, 2005
+ serious TDDB-problems in Multiple gate nFET’s when comparing                      [9]    V.Subramanian, B.Parvais, J.Borremans, A.Mercha, D.Linten,
+ them to planar nFET’s.                                                                   P.Wambacq, J.Loo, M.Dehan, N.Collaert, S.Kubicek,
+                                                                                          R.J.P.Lander,       J.C.Hooker,     F.N.Cubaynes,    S.Donnay,
+     Concerning BTI problems we found that MuGFET devices                                 M.Jurczak, G.Groeseneken, W.Sansen and S.Decoutere,.,
+ exhibit worse BTI than planar devices on wafers with standard                            “Device and circuit-level analog performance trade-offs: a
+ orientation, due to the higher availability of Si bonds at the (110)                     comparative study of planar bulk FETs versus FinFETs”,
+ oriented fin sidewalls. This can be alleviated both by using 45o                         IEDM Tech. Digest, p. 919, Washington DC, USA, 2005
+ rotated structures and by applying appropriate interface passivation.             [10]   A. Dixit et al., “Minimization of the MuGFET contact
+ The use of Fluorine was proposed and was found to be beneficial for                      resstance by integration of NiSi contacts on epitaxially raised
+ both NBTI and PBTI in MuGFET and planar SOI devices. The                                 source/drain regions”, ESSDERC, pp. 445-448, 2005
+ MuGFET devices show similar BTI dependence on Nitrogen                            [11]   A. Dixit, A. Kottantharayil, N. Collaert, M. Goodwin, M.
+ concentration as planar devices. When isotropic thermal NH3                              Jurczak, K. De Meyer, “Analysis of the parasitic S/D
+ nitridation is used, the Nitrogen reaches the Si interfaces uniformly at                 resistance in multiple-gate FETs”, IEEE Trans. Electron
+ all sides of the fins. This leads to an improvement in the PBTI of                       Devices, vol. 52, n. 6, pp. 1132-1140, 2005
+ NMOS devices and a slight degradation in the NBTI of PMOS                         [12]   A. Dixit, K. G. Anil, A. Mercha, N. Collaert, S. Brus, O.
+ devices. Directional DPN results in N close to the top interface only                    Richard, R. Rooyackers, M. Goodwin, M. Jurczak, and K. De
+ and even distribution in the bulk dielectric leading to a PBTI                           Meyer, “Towards Optimally Shaped Fins in P-Channel Tri-
+ improvement and almost no NBTI degradation.                                              Gate FETs: Can the fin height be reduced further?”, Proc.
+                                                                                          Technical Papers, IEEE International Symp. VLSI Tech.-
+     Finally we also investigated the ESD performance of MuGFET                           VLSI-TSA 2005, Hsinchu Taiwan, pp. 112-13, April 2005
+ devices, and found that they can have a reasonable good intrinsic                 [13]   Y.K. Choi, D. Ha, E. Snow, J. Bokor, T.J. King, “Reliability
+ ESD robustness, but achieving it is critically dependent on various                      study of CMOS FinFETs”, IEDM , pp. 177-180, 2003
+ design and process parameters. Although the optimization is complex               [14]   S. Maeda, J.-A. Choi, J.-H. Yang, Y.-S. Jin, S.-K. Bae, Y.-W.
+ [39, 40], it is believed that ESD sensitivity will not be a showstopper                  Kim, K.-P. Suh, “Negative bias temperature instability in
+ for the nanometer technologies, provided that ESD aspects are taken                      triple gate transistors”, IRPS, pp. 8-12, 2004
+ into account from the beginning of the technology development.                    [15]   H. Lee, C.H. Lee, D. Park and Y.K. Choi, “Negative bias
+                                                                                          temperature instability in SOI and body-tied double-gate
+                       ACKNOWLEDGEMENTS                                                   FinFETs”, Symp. VLSI Tech., pp.110-111, 2005
+                                                                                   [16]   G. Kapila, B. Kaczer, A. Nackaerts, N. Collaert, G.
+     This work was carried out as part of IMEC's Industrial Affiliation                   Groeseneken, ”Direct measurement of top and sidewall
+ Program, funded by IMEC’s core partners: Intel, Texas Instruments,                       interface trap density in SOI FinFET’s”, IEEE Electron Dev.
+ Micron, Infineon, Qimonda, NXP, ST, Matshushita, TSMC and                                Lett., vol. 28, p. 232, 2007.
+ Samsung. The authors would like to thank the IMEC pilot line and                  [17]   A. Shickova, N. Collaert, R. Rooyackers, An De Keersgieter,
+ the CMOSDR-department for the processing of the wafers used in                           T. Kauerauf, M. Jurczak, B. Kaczer and G. Groeseneken,
+ this study.                                                                              “Dielectric Breakdown Study of Multi-Gate Devices”,
+                                                                                          Proceedings of the ULIS conference, p. 141-144, 2006
+                                                                                   [18]   F. Crupi, B. Kaczer, R. Degraeve, V. Subramanian, P.
+                              REFERENCES                                                  Srinivasan, E. Simoen, A. Dixit, M. Jurczak and
+                                                                                          G.Groeseneken, “Reliability comparison of triple-gate versus
+  [1]   Jean-Pierre Colinge, “Silicon-on-insulator technology:                            planar SOI FETs”, IEEE Transaction on Electron Devices,
+        Materials to VLSI”, 2nd Edition, Kluwer Academic                                  vol. 53, p. 2351-2357, 2006
+        Publishers, 1997                                                           [19]   F. Crupi, B. Neri, S. Lombardo, “Pre-Breakdown in Thin SiO2
+ [2]    J.T. Park and J.P. Colinge, “Muliple-gate SOI MOSFET’s:                           Films”, IEEE Electron Device Lett., vol. 21, n. 6, pp. 319-321,
+        device design guidelines”, IEEE Trans. El. Dev., vol. 49, p.                      2000
+        2222, 2002.                                                                [20]   B. Linder, J. H. Stathis, D. J. Frank, S. Lombardo, A.
+ [3]    B. S. Doyle, S. Datta, M. Doczy, S. Hareland, B. Jin, J.                          Vayshenker, “Growth and scaling of oxide conduction after
+        Kavalieros, T. Linton, A. Murthy, R. Rios, and R. Chau,                           breakdown”, IRPS, pp. 402-405, 2003
+        “High performance fully depleted tri-gate CMOS transistors,”               [21]   F. Monsieur, E. Voncent, D. Roy, S. Bruyere, J. C. Vildeul, G.
+        IEEE Electron Device Lett., vol. 24, no. 4, pp. 263–265, Apr.                     Pananakakis, G. Ghibaudo, “A thorough investigation of
+        2003.                                                                             progressive breakdown in ultra-thin oxides. Physical
+ [4]    G. Pei, J. Kedzierski, P. Oldiges, M. Ieong, E.C.C. Kan,                          understanding and application for industrial reliability
+        “FinFET design considerations based on 3-D simulation and                         assessment” IRPS, pp. 45-54, 2002
+        analytical modeling”, IEEE Trans. Electron Devices, vol. 49,
+        n. 8, pp. 1411-1419, 2002
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. 59
+                                                                                   Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+ [22] R. Degraeve, G. Groeseneken, R. Bellens, M. Depas, and H.E.                 [31] B. Kaczer, V. Arkhipov, R. Degraeve, N. Collaert, G.
+      Maes, “A consistent model for the thickness dependence of                         Groeseneken, and M. Goodwin, Disorder-Controlled Kinetics
+      intrinsic breakdown in ultra thin oxides”, IEDM, p. 863-866,                      Model for Negative Bias Temperature Instability and Its
+      1995                                                                              Experimental Verification, Symp IRPS, p. 381, 2005.
+ [23] J.H. Stathis, “Percolation models for gate oxide breakdown”,                 [32] A. Shickova, T. Kauerauf, A. Rothschild, M. Aoulaiche, S.
+      Journal of Applied Physics, vol. 86, n. 10, p. 5757-5766, 1999                    Sahhaf, B. Kaczer, A. Veloso, C. Torregiani, L. Pantisano, A.
+ [24] S.Sahhaf, R.Degraeve, Ph.J.Roussel, T.Kauerauf ,B.Kaczer                          Lauwers, M. Zahid, T. Rost, H. Tigelaar, M. Pas, J. Fretwell,
+      and G.Groeseneken, “TDDB reliability prediction based on                          J. McCormack, T. Hoffmann, C. Kerner, T. Chiarella, S. Brus,
+      the statistical analysis of hard break-down including multiple                    Y. Harada, M. Niwa, V. Kaushik, H. Maes, P. P. Absil, G.
+      soft breakdown and wear out”, International Electron Devices                      Groeseneken, S. Biesemans and J. A. Kittl, VLSI Symp., p.
+      Meeting (IEDM), Tec. Dig. p. 501, 2007                                            158, 2007.
+ [25] K. Seo, R. Sreenivasan, P. C. McIntyre, and K. C. Saraswat                  [33] S. A. Krishnan, M. Quevedo-Lopez, H.-J. Li, P. Kirsch, R.
+      “Improvement in High-k (HfO2/SiO2) Reliability by                                 Choi, Ch. Young, J. J. Peterson, B. H. Lee, G. Bersuker and J.
+      Incorporation of Fluorine”, IEDM Tech. Dig., p. 647, 2005.                        C. Lee, “Impact of Nitrogen on PBTI Characteristics of
+ [26] H.-H. Tseng, P.J. Tobin, E. A. Hebert, S. Kalpat, M. E.                           HfSiON/TiN Gate Stacks”, IRPS, p. 325, 2006.
+      Ramón, L. Fonseca, Z. X. Jiang, J. K. Schaeffer, R. I. Hegde,               [34] C. Russ, H. Gossner, T. Schulz, N. Chaudhary, W. Xiong, A.
+      D. H. Triyoso, D. C. Gilmer, W. J. Taylor, C. C. Capasso, O.                      Marshall, C. Duvvury, K. Schruefer, R. Cleavelin, “ESD
+      Adetutu, D. Sing, J. Conner, E. Luckowski, B. W. Chan, A.                         Evaluation of the Emerging MUGFET Technology”,
+      Haggag, S. Backer, R. Noble, M. Jahanbani, Y. H. Chiu and                         Proceedings EOS/ESD Symposium, p. 280-289, 2005.
+      B. E. White, “Defect Passivation with Fluorine in a                         [35] H. Gossner, C. Russ, F. Siegelin, J. Schneider, K. Schruefer,
+      TaxCy/High-K Gate Stack for Enhanced Device Threshold                             T. Schulz, C. Duvvury, C. R. Cleavelin, W. Xiong “Unique
+      Voltage Stability and Performance”, IEDM Tech. Dig., p.696,                       ESD failure mechanism in a MuGFET technology”, IEDM
+      2005.                                                                             Tech. Dig., p. 2006.
+ [27] P. Pichler, Intrinsic Point Defects, Impurities and their                   [36] D. Trémouilles, S. Thijs, C. Russ, J. Schneider, C. Duvvury,
+      Diffusion in Silicon, 2004 Springer.                                              N. Collaert, D. Linten, M. Scholz, M. Jurczak, H. Gossner, G.
+ [28] A. Shickova, N. Collaert, P. Zimmerman, M. Demand, E.                             Groeseneken “Understanding the Optimization of Sub-45nm
+      Simoen, G. Pourtois, A. De Keersgieter, L. Trojman, I. Ferain,                    FinFET Devices for ESD Applications”, Proceedings
+      F. Leys, W. Boullart, A. Franquet, B. Kaczer, M. Jurczak, H.                      EOS/ESD Symposium, p., 2007
+      Maes, G. Groeseneken,” Novel, Effective and Cost-Efficient                  [37] K. Bock et al, “Influence of well profile and gate length on the
+      Method of Introducing Fluorine into Metal/Hf-based Gate                           ESD performance of a fully silicided 0.25um technology”,
+      Stack in MuGFET and Planar SOI Devices with Significant                           EOS/Symposium, pp. 308-315, 1997.
+      BTI Improvement”, VLSI Symp., p. 112, 2007.                                 [38] B. Keppens et al, “Concept for body coupling in SOI MOS
+ [29] H. Shang, L. Chang, X. Wang, M. Rooks, Y. Zhang, B. To, K.                        transistor to improve multi-finger triggering”, EOS/ESD
+      Babich, G. Totir, Y. Sun, E. Kiewra, M. Ieong and W.                              Symposium, pp. 172-178, 2006.
+      Haensch, “Investigation of FinFET devices for 32nm                          [39] S. Thijs et al, “Design Methodology for FinFET GG-NMOS
+      technologies and beyond”, VLSI Symp., p. 66, 2006.                                ESD Protection Devices”, accepted at IEW, 2008.
+ [30] Harold F. Winters, D. B. Graves, D. Humbird and Sven                        [40] S. Thijs et al, “Design Methodology of FinFET Devices that
+      Tougaard, “Penetration of fluorine into the silicon lattice                       Meet IC-Level HBM ESD Targets”, submitted at EOS/ESD
+      during exposure to F atoms,F2, and XeF2: Implications for                         Symposium, 2008.
+      spontaneous etching reactions”, J. Vac. Sci. Tech., p. 96, 2007.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology.60
+                                                                                  Downloaded on May 16,2026 at 12:30:48 UTC from IEEE Xplore. Restrictions apply.
+

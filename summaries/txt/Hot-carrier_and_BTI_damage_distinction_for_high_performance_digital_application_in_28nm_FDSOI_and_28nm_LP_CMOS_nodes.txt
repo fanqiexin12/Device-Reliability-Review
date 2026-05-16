@@ -1,0 +1,275 @@
+     (OT #ARRIER AND "4) $AMAGE $ISTINCTION FOR (IGH
+    0ERFORMANCE $IGITAL !PPLICATION IN NM &$3/) AND
+                  NM ,0 #-/3 NODES
+       ! "RAVAIX - 3ALIVA  & #ACHO 8 &EDERSPIEL # .DIAYE  3 -HIRA  % +USSENER % 0AULY 6 (UARD
+                               2%%2  )-.0 )3%. 5-2 #.23  0L ' 0OMPIDOU  4OULON &RANCE
+                                 2%%2  34-ICROELECTRONICS  2UE *EAN -ONNET  #ROLLES &RANCE
+                                 .OW AT 'LOBAL &OUNDRY 7ILSCHDORFER ,ANDSTR   $RESDEN 'ERMANY
+
+
+       !BSTRACT7E USE DEDICATED TEST STRUCTURES FOR HIGH                             FROM DEVICE LEVEL TO DIGITAL CELLS POINTING OUT THE CHALLENGE OF
+   PERFORMANCE LOW POWER ,0 #-/3 NODES DESIGNED WITH NM                            TEMPERATURE EFFECTS RELATED TO HEAT DISSIPATION THROUGH ACTIVITY
+   &$3/) AND NM ,0 DEVICES 4HESE ALLOW TO DISTINGUISH !# HIGH                      AS WELL AS INTRINSIC PHYSICAL MECHANISMS BETWEEN TRANSIENTS
+   FREQUENCY DEPENDENCE AS A FUNCTION OF HIGH TEMPERATURE  #                      LOCAL (#$ AND HIGHLOW STATES UNIFORM "4) INVOLVED IN THE
+   EXPERIMENTS FOR "IAS 4EMPERATURE )NSTABILITY "4) AND (OT                          GRADUAL DAMAGE PROCESS 3ECTION  PRESENTS TIMING ANALYSIS IN
+   #ARRIER $AMAGE (#$  FOR INVERTER CHAINS BUFFERS AND LOGIC                      2/S BUFFERS AND LOGIC GATES AS A FUNCTION OF !# $# RATIO AND
+   GATES IN ORDER TO OBTAIN !# $# RATIOS  IN STANDARD LOGIC GATE                    TEMPERATURE 3ECTION  FOCUS ON TIMING DEGRADATION WITH
+   PATHS FOR TIMING DEGRADATION WITH ACTIVITY AS A VARIABLE 4HIS                     ACTIVITY IN LOGIC GATE PATHS AS INVERTER MULTIPLEXER .!.$ AND
+   SHOWS THAT ."4) REMAINS THE WORST CASE OF DAMAGE AT HIGH
+                                                                                      ./2 GATES ! MORE COMPLEX BLOCK OF DATA PATHS IS FINALLY
+   TEMPERATURE WITH A FREQUENCY INDEPENDENCE DUE TO THE LIMITED
+                                                                                      COMPUTED WITH %,$/ CHECKING THE DISTINCT CONTRIBUTIONS OF
+   EFFECT OF RELAXATION WITH ACTIVITY LOWERING TONTOFF WHILE (#$ STILL
+   REPRESENTS A SIGNIFICANT DAMAGE CONTRIBUTION AT LOWER
+                                                                                      (#$ AND "4) EFFECTS
+   TEMPERATURE DUE TO THE FREQUENCY AND PULSE SHAPE DEPENDENCES                                         ĞůĂǇ
+                                                                                        sKƵƚ
+   DURING TRANSIENTS !N ACCURATE QUANTITATIVE ANALYSIS IS CHECKED IN                                                Wd/
+   A DATA PATH EXAMPLE WITH %,$/ SIMULATIONS THAT DISTINGUISHES
+                                                                                       dŚŽƚ͕Ŷ       Dϯ                                       sнsdW
+   EACH CONTRIBUTION                                                                                                                        Dϭ
+                                                                                                  DϮ
+       +EYWORDS(#$ "4) ."4) &$3/) RELAXATION ACTIVITY                                                            dŚŽƚ͕Ɖ                 DϮ
+                                                                                               Dϭ
+                                                                                                                                              Dϯ
+                             ) ).42/$5#4)/.                                                 sdE
+                                                                                       s/Ŷ                                                    Ed/
+       4HE NEED TO TRANSFER REAL AGING ISSUES AS "IAS 4EMPERATURE
+   )NSTABILITY "4) (OT #ARRIER $AMAGE (#$ AND $IELECTRIC                                                                                                   ;ĂͿ
+   "REAKDOWN $" TO HIGH PERFORMANCE DIGITAL APPLICATIONS IS                                               ƚƌ                         ƚĨ
+   BECOME MANDATORY AS A STANDARD EVALUATION TOOL GENERALLY                                      /KƵƚ                          d
+   CONSISTS IN USING ACCELERATING CONDITIONS AT WORST CASE $#                                                     /ŚŽƚ͕E
+   CONDITIONS AT THE WAFER LEVEL WHICH CAN BE FAR FROM REALISTIC
+   DIGITAL LIBRARIES AND MICROPROCESSOR AGING ; = 4HIS HAS BEEN                                                                             /ŚŽƚ͕W
+   DONE IN THE PAST BY USING ACCURATE MODELLING OF AGING FUNCTION
+   ;= !# $# FACTOR CHECKING ;= WHICH MIMIC STANDARD CELL
+   SENSITIVITY AND PROVIDES A FIRST DETERMINATION OF QUALITY AND                                 ;ďͿ                                                     ƚŽƉ
+   AGING RESISTANCE OF A GIVEN TECHNOLOGY 7ITH #-/3
+   TECHNOLOGY SCALING $ESIGN IN 2ELIABILITY $I2 FACES PROCESS                        &IG  A 3CHEMATICS OF INVERTER OPERATION WAVEFORMS SHOWING THE
+   VARIABILITY IMPACT AT TIME ZERO TO OR PROGRESSIVELY WITH USE                      DISTINCT AGING ZONES UNDER (#$ 4HOT N 4HOT P 0"4) .-/3 AND
+   TIME TOP DUE TO AGING PHENOMENA THAT REQUIRES EXTENSIVE                           ."4) 0-/3 DURING PULL DOWN PULL UP CYCLES RESPECTIVELY B
+   STATISTICS ;= FOR PRODUCT HARDENING THAT CAN BE IMPROVED BY                       #ORRESPONDING )HOT . AND )HOT P CURRENT TRANSIENTS DURING RISE AND FALL
+   ADAPTIVE WEAROUT MANAGEMENT WITH SIN SITU MONITORS ; =                          TIMES M )$3 M )35" 
+
+         7E SHOW IN THIS WORK THAT THE USE OF STANDARD LOGIC CELLS
+   AND DEDICATED TEST STRUCTURES ALLOW TO DISTINGUISH THE MAIN                            4WO TEST STRUCTURES 43 HAVE BEEN DESIGNED FOR HIGH
+   RELIABILITY ISSUES ENCOUNTERED IN ADVANCED CORE #-/3 NODES                         TEMPERATURE EXPERIMENTS  ONE TO STUDY !# $# FACTORS AND
+   FROM NM ,0 AND &$3/) TECHNOLOGIES (ENCE WE FOCUS ON                             THE FREQUENCY DEPENDENCE 43 OF THE DOMINANT DAMAGE IN
+   "4) AND (#$ INTRICACY IN ULTRA THIN EQUIVALENT OXIDE THICKNESS                     NM &$3/) &$  THE SECOND IS DEDICATED TO ACTIVITY
+   %/4NM WHILE THE SPECIFICITY OF )/ AND BUFFERS THICK                        EFFECTS AND VARIABILITY IMPACTS 43 ON LOGIC GATES IN ,OW
+   %/4 HAVE SHOWN AN OPTIMIZATION DESIGN FLOW IN PREVIOUS                             POWER NM NODE ,0  4HE FORMER CASE LED ALSO TO $"
+   WORKS ;= 4HE FIRST SECTION RECALLS THE BASICS ON (#$ AND "4)                     EFFECTS ON TIMING AS PREVIOUSLY STUDIED IN ;=
+
+
+
+
+                               2016 IEEE
+    978-1-5090-1507-8/16/$31.00 c                                               43
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:44:45 UTC from IEEE Xplore. Restrictions apply.
+        )) !# $# 2!4)/ $%'2!$!4)/. 7)4( 4%-0%2!452%
+          )NVERTER CHAIN OPERATION IS THE BASIC CELL WHICH ALLOWS TO
+   SEPARATE THE (#$ DURING TRANSIENTS FROM THE LOWHIGH                                 A
+   EQUIPOTENTIAL STATES WHERE ."4) 0"4) OCCURS IN 0-/3
+   .-/3 PULL UP 05 AND PULL DOWN 0$ NETWORK 4HIS CAN
+   RELATE THE DEFECT GENERATION RATES TO !# WAVEFORMS &IG WHERE
+   (#$ DURING TRANSIENTS IS SIMPLIFIED TO - MODE FOR 6)N  6/UT
+   WHERE HIGH ENERGY (IGH % CARRIERS AMOUNT IS PROPORTIONAL TO
+   SUBSTRATE CURRENT )35" IN THICK %/4 )N SHORT CHANNEL AND THIN
+   %/4 IT TURNS TO - MODE FOR 6)N  6/UT RELATED TO )$3 LOW %
+   (# !N AGE FUNCTION IS THEN DETERMINED WITH A VOLTAGE
+   MAPPING WHICH ENABLES TO COPE WITH ALL (#$ ; = DURING
+   TRANSIENTS THAT CAN BE RELATED TO THE DEGRADATION OF THE DELAY PER
+   GATE OR OSCILLATOR FREQUENCY WITH ΔττO Δ&OSC&OSCO  M
+   #Δ)$3)$3O WHERE )$3 IS THE DRAIN CURRENT AT 6'36$$ 6$3 
+   6$$ TO 6$3 6$$ WHICH BASICALLY REFLECTS THE GENERATION OF
+   PERMANENT DAMAGE AT SWITCHING BIAS
+                                                                                        B
+
+                                                                                    &IG A $ATA PATH EXAMPLE BASED ON VARIOUS GATES AS !.$
+                                                                                    .!.$ /2 ./2 8/2 B Δ$ELAY PER GATE IN LOGIC GATES AT  #
+                                                                                    STRESSED AT 6$$ 6 FOR DIFFERENT FREQUENCIES &!#
+
+
+                                                                                    OUTPUT WHICH CAN BE TRANSFERRED TO A CLEAR DIFFERENCE IN &!#
+                                                                                    DAMAGE WITH STRESS TIME 4HIS HAS BEEN DEMONSTRATED IN FOUR
+                                                                                    2/S COMPOSED OF INVERTERS MULTIPLEXERS .!.$ AND ./2
+                                                                                    GATES THAT SHOW &IG A SMALL DIFFERENCE IN THE FREQUENCY
+                                                                                    REDUCTION WHERE THE WORST CASE IS FOR ./2 GATES WITH SERIES
+                                                                                    0-/3 05 AND PARALLEL 0$ .-/3 WHERE THE MOST
+                                                                                    CONTRIBUTORS ARE THE NEAREST TO THE OUTPUT
+
+
+
+   &IG ΔDELAY PER GATE OF INVERTER CHAINS AT  # STRESSED AT 6$$
+   6 FOR DIFFERENT FREQUENCIES &!# COMPARED TO $# STRESS ,'
+   NM 7.70  MM &$3/)
+
+       )NVERTER CHAINS IN &IG  ARE STRESSED AT  # IN OPEN LOOP
+   43 WITH SELECTED &OSC '(Z '(Z AND -(Z 7E CAN
+   SEE THAT THERE IS ALMOST NO !# EFFECT DUE TO EQUAL AMOUNT OF
+   PERMANENT LARGE "4)        SMALL (#$ AND RECOVERABLE "4)
+   DAMAGE AS WITHIN PULSE SHAPE THE TIME WINDOW OF "4) DURATION
+   IS TBTI PS n PS 4HIS SUGGESTS THAT OXIDE TRAPS ARE NOT
+   INVOLVED AND THE DAMAGE RESULTS FROM PERMANENT DEGRADATION
+   FAR BELOW THE NS REQUIRED FOR SELF HEATING EFFECT IN NM
+   &$3/) ;= 4HE DIFFERENCE BETWEEN !# AND $# STRESS AT
+    # CAN BE OBTAINED AS Δτ!#   N Δτ$# WITH N THE TIME
+   POWER EXPONENT DUE TO THE FACT THAT !# CYCLING STRESSES EACH
+   GATE DURING  OF STRESS TIME WHILE $# IMPLIES THAT ONE GATE
+   OVER TWO IS STRESSED 4HIS SHOWS THAT ."4) REMAINS THE WORST                     &IG 3HIFT IN THE FREQUENCY OF FOUR 2/S BASED ON INVERTER
+   CASE OF DAMAGE AT  #                                                         MULTIPLEXERS .!.$ AND ./2 GATES STRESSED UNDER !# AND $#
+                                                                                    CONDITIONS AT  #
+     )N LOGIC GATES AS ILLUSTRATED IN &IGA WE OBSERVE NO !#
+   FREQUENCY EFFECT &IGB SHOWING THAT "4) DAMAGE IS
+   DOMINANT AT  # 5NLIKE TO THE PREVIOUS CASE THE  N !#                          -OREOVER WE SEE THAT THE LESS DEGRADED LOGIC GATE DIFFERS
+   $# RATIO DOES NOT MATCH THE DELAY DEGRADATION IN LOGIC GATES                    BETWEEN !# AND $# RESULTS &IG AS IT IS THE -58 2/ UNDER
+   !S EACH GATE IS DIFFERENT IN THE DATA PATH BETWEEN PARALLEL AND                  $# AND .!.$ GATES UNDER !# WHERE IN THIS LATTER 0$ .-/3
+                                                                                    ARE IN SERIES WITH EQUIVALENT INVERTER CHANNEL LENGTH ,NOM
+   SERIES CONNECTED .-/3 0-/3 TRANSISTOR WITH RESPECT TO THE
+   OUTPUT (#$ "4) HAVE NOT THE SAME STRENGTH ON THE DATA
+
+
+
+
+   44                 2016 IEEE 22nd International Symposium on On-Line Testing and Robust System Design (IOLTS)
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:44:45 UTC from IEEE Xplore. Restrictions apply.
+                                                                                    EFFECT OF RECOVERABLE TRAPS AND THE VARIABILITY IMPACT IS
+                                                                                    EVALUATED BY TAKING THE MEDIAN RESULTS ON FOUR DIES
+                                                                                        )N THE SAME WAY AS USING 43 THE DIFFERENCE IN ΔDELAY CAN
+                                                                                    BE OBTAIN BETWEEN DISTINCT PATHS ;= 4HE PATHS CAN BE
+                                                                                    COMPOSED OF INVERTERS OR LOGIC GATES WITH VARIABLE NUMBER OF
+                                                                                    STAGES    AND  AND VARIOUS DEVICE GEOMETRIES $ATA
+                                                                                    PATH ENABLES 2/ BUILD UP WHEN THE DIFFERENT GATES ARE CLOSED
+                                                                                    ON LOOP &IG SHOWS ΔDELAY PER GATE FOR AN INVERTER CHAIN AS A
+                                                                                    FUNCTION OF EFFECTIVE STRESS TIME 4EFF 4!# n TR  4HIS
+                                               68!'                           EVIDENCES NO ACTIVITY EFFECT FOR THE HIGH STATE OF INPUT SIGNAL
+                                                                                    WHICH IS ATTRIBUTED TO LARGER ."4) DAMAGE AT  # DURING TBTI
+                                                                                     4!# n TF WITH NO CLEAR IMPACT OF RELAXATION PERIOD 4HIS
+                                                                                    POINTS OUT THAT VERY HIGH FREQUENCY OPERATION WHILE VARYING
+                                                                                    ACTIVITY DOES NOT IMPLY RELAXATION EFFECT IN THE TIME WINDOW
+   &IG ΔDELAY PER GATE OF INVERTER CHAINS AT  # STRESSED AT 6$$
+                                                                                    ALTHOUGH A SHORT TIME FOR MEASUREMENT IS INVOLVED TO CATCH
+   6 43 FOR DIFFERENT FREQUENCIES &!# STRESS ,' NM 7.70                  Δ&OSC "4) &REQUENCY DEPENDENCE HAS SHOWN DIFFERENT RESULTS
+   MM                                                                     IN PREVIOUS WORKS AS THIS IS DIRECTLY DEPENDENT ON SPEEDSLOW
+                                                                                    MEASUREMENT SENSING TECHNIQUES ;= OR PHYSICALLY DEPENDENT
+      )N CONTRAST !# $# RATIOS BECOME LARGER WITH &OSC AT  #                      ON TIME FOR CAPTURE EMISSION OF RECOVERABLE TRAPS ; = 7E
+   WHICH SHOWS THAT THE DEGRADED DELAY IS MERGED TO A FREQUENCY                     SEE THAT AT '(Z TBTI  PS WITH TR F4!#   IS FAR SHORTER
+   INDEPENDENT LAW &IG WHEN ITS DEGRADATION IS PLOTTED AS A                       THAN THE TIME MAPPING FOR CAPTURE AND EMISSION RANGE S TO
+   FUNCTION OF THE NUMBER OF TRANSITIONS 4HIS GIVES A SIGNATURE OF                 MS OF HOLE TRAPS INVOLVE INTO THE RELAXATION PROCESS ;=
+   DOMINANT (#$ IMPACT AT HIGH FREQUENCY AND ROOM                                   #ONSEQUENTLY NO TIME IS LEFT FOR HOLE TRAPPINGDETRAPPING INTO
+   TEMPERATURE                                                                     THE GATE OXIDE ALTHOUGH DUE TO THE STOCHASTIC NATURE OF "4)
+                                                                                    THERE EXISTS A PROBABILITY OF CARRIER CAPTURE AND EMISSION FOR
+                                                                                    LONGER TIME DURING !# STRESS "4) DEGRADATION IS THUS
+     ))) !#4)6)49 )-0!#4 7)4( 4%-0%2!452% ). ,/')# '!4%3
+                                                                                    INDEPENDENT OF HIGH FREQUENCIES IN &IG &IGB  )T RESULTS
+       2EALISTIC USE OF DIGITAL CIRCUITS IMPLIES THAT EACH GATE ARE                 MAINLY FROM PERMANENT DAMAGE BY THE INTERFACE TRAPS CREATION
+   NOT STRESSED  OF TOP 43 IS DESIGNED WITH NM ,0
+   TECHNOLOGY WHICH DOES NOT INTRODUCE FUNDAMENTAL DIFFERENCE
+   WITH &$ ABOUT "4)(#$ DAMAGE AS THE GATE STACK IS
+   IDENTICAL HIGH + METAL GATE WITH SAME %/4 AND NOMINAL 6$$
+   WITHOUT USING STRESSING BACK BIAS
+
+
+
+
+                                                                                                                             -RZIVXIVGLEMR
+                                                                                                                                  '
+
+
+
+
+                                                 '                             &IG ΔDELAY PER GATE OF INVERTER CHAINS AT  # STRESSED AT SAME
+                                                                                    CONDITIONS THAN &IG FOR DIFFERENT ACTIVITIES   AND  FOR  
+                                                                                    '(Z ,' NM 7.70  MM 
+
+                                                                                        -OVING TO ROOM TEMPERATURE STRESSING &IG WE SEE THAT
+                                                                                    THE DELAY INCREASE AT '(Z FOR  ACTIVITY COMPARED TO
+   &IG ΔDELAY PER GATE OF INVERTER CHAIN AT  # STRESSED AT 6$$               '(Z FOR  ACTIVITY GIVES EQUAL NUMBER OF TRANSITIONS FOR
+   6 FOR DIFFERENT ACTIVITIES   AND  AND FREQUENCIES ,'              THE SELECTED PATH INPUT 4HIS CONFIRMS THAT (#$ REMAINS
+   NM 7.70  MM                                                        DOMINANT AT  # &OR AN INPUT PATH CONDITION AT '(Z PLOTTED
+                                                                                    IN &IG AS A FUNCTION OF 4EFF RELATIVE TO ACTIVITY LOWERING FROM
+                                                                                     TO  THE DELAY INVOLVED IN THE INVERTER PATH IS
+       43 ALLOWS TO CHOOSE AN ACTIVITY FOR INPUT SIGNAL AT SELECTED                EQUIVALENT 4HIS ORIGINATES FROM THE (#$ UNIVERSAL
+   FREQUENCIES '(Z '(Z AND -(Z !CTIVITY IS DEFINED HERE                        DEPENDENCE WITH TRANSITION NUMBER DURING EFFECTIVE STRESSING
+   AS THE EFFECTIVE RATIO TONTOFF SO BETWEEN PERMANENT VS POSSIBLE                PHASES AS PREVIOUSLY SHOWN IN &IG WITH THE !# DEPENDENCE
+
+
+
+
+                   2016 IEEE 22nd International Symposium on On-Line Testing and Robust System Design (IOLTS)                                               45
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:44:45 UTC from IEEE Xplore. Restrictions apply.
+                                                                                    Δ64PM6 AND Δ P≈ IE NO 'M IMPACT WHICH IS
+                                                                                    TRANSFERRED TO A DELAY Δτ"4) PS 4HEN THE RATIO Δτ"4) Δτ(#$
+                            +,^                                                    CONFIRMS THE LARGER IMPACT OF TEMPERATURE ON 05 STAGES
+                                                                                    AT HIGH FREQUENCY
+
+
+
+                                                                                                              )6 #/.#,53)/.
+                                                                                        7E HAVE DISTINGUISHED "4) AN (#$ IMPACTS IN HIGH
+                                                '                               PERFORMANCE NM &$3/) AND ,0 #-/3 NODES USING
+                                            -RZIVXIVGLEMR                         DEDICATED TESTS STRUCTURES 4HIS ENABLES TO ACCURATELY DETERMINE
+                                                                                    THE REAL IMPACT OF THE AGING PHENOMENA AT VERY HIGH FREQUENCY
+                                                                                    BETWEEN  # AND  # SHOWING THAT "4) DO NOT FOLLOW A
+                                                                                    FREQUENCY DEPENDENCE AT '(Z WITH ACTIVITY WHICH RULES OUT
+   &IG 3AME DATA THAN &IG FOR !# '(Z RESULTS AT THE INPUT DATA                THE POSSIBLE EFFECT OF RECOVERY IN FAVOR TO A FREQUENCY
+   PATH STRESSED AT  # FOR DIFFERENT ACTIVITIES   AND                     DEPENDENT (#$ THAT INVOLVES THE NUMBER OF TRANSIENTS AS A
+   SHOWING THE DEPENDENCE WITH TRANSIENT NUMBER                                    FUNCTION OF EFFECTIVE STRESS TIME DURING !# CYCLES
+
+       "4) AND (#$ ARE KNOWN TO PROGRESS WITH DIFFERENT RATES AS
+   THIS CAN BE FIRST DISTINGUISHED BY THEIR TIME EXPONENT
+   DEPENDENCE N AND LARGER TEMPERATURE ACTIVATION IN ."4)                                                   !#+./7,%$'-%.4
+   ."4) HAS A LARGER IMPACT ON Δ6TH AT THE DEVICE LEVEL WHILE                           4HE AUTHORS WANT TO THANK FOR THE RESEARCH FUNDINGS
+   (#$ CUMULATES MOBILITY REDUCTION Δ AND Δ64 THAT FULLY                          OBTAINED FROM THE $'% &RANCE AND FROM THE %UROPEAN
+   REDUCE CURRENT DRIVABILITY )ON )$3 LINSAT FOR BOTH 0$ AND 05                #OMMUNITYS THROUGH #!42%.% PROJECT #4 WHICH AIMS
+   NETWORKS 7E HAVE SIMULATED WITH %,$/ THE AGING OF A DATA                        THE CONCEPTION OF 2ESILIENT )NTEGRATED 3YSTEMS 2%3)34 
+   PATH COMPOSED OF VARIOUS LOGIC GATES AS TESTED IN &IG 4HIS IS
+   PERFORMED WITH AGE FUNCTIONS TRANSFERRED TO !# TIMING IN ORDER
+   TO COMPUTE ACCURATELY THE DEVICE PARAMETERS AS Δ64N P Δ N P
+   Δ)ON FURTHER TRANSFORMED TO DELAY AND FREQUENCY DEGRADATION                                                   2%&%2%.#%3
+   7E INDICATE IN &IGSA B THE WORSE DAMAGE FOR . 0 DEVICES
+   STRESSED AT '(Z UNDER "4) AND (#$ FOR A  YEAR LIFETIME                        ;= 6 (UARD & #ACHO 8 &EDERSPIEL 7 !RFAOUI - 3ALIVA $ !NGOT
+   OPERATION                                                                             4ECHNOLOGY SCALING AND 2ELIABILITY #HALLENGES AND /PPORTUNITIES
+                                                                                          )%$- 0ROC P 
+                                                                                    ;= - 3ALIVA & #ACHO 6 (UARD 8 &EDERSPIEL $ !NGOT ! "ENHASSAIN
+                                                                                          ! "RAVAIX , !NGHEL $IGITAL CIRCUITS RELIABILITY WITH IN SITU MONITORS
+                                                                                          IN NM FULLY DEPLETED 3/) $!4% #ONF 0ROC P  
+                                                                                    ;= # 'UÏRIN 6 (UARD ! "RAVAIX 4HE %NERGY $RIVEN (OT #ARRIER
+                                                                                          $EGRADATION -ODES OF N-/3&%4S 4RANS $EV !ND -AT 2ELAIB 6OL
+                                                                                           .  P 
+                                                                                    ;= ! "RAVAIX 9 - 2ANDRIAMIHAJA 6 (UARD $ !NGOT 8 &EDERSPIEL
+                                                                                          7 !RFAOUI 0 -ORA & #ACHO - 3ALIVA # "ESSET 3 2ENARD $ 2OY
+                                                                                          % 6INCENT )MPACT OF THE GATE STACK CHANGE FROM NM NODE 3I/. TO
+                                                                                          NM (IGH + -ETAL 'ATE ON THE (OT #ARRIER AND "IAS 4EMPERATURE
+                                                                                          DAMAGE )203 0ROC $ 
+                                                                                    ;= $ !NGOT 6 (UARD , 2AHHAL ! #ROS 8 &EDERSPIEL ! "AJOLET 9
+                                                                                          #ARMINATI - 3ALIVA % 0ION & #ACHO ! "RAVAIX "4) VARIABILITY
+                                                                                          &UNDAMENTAL UNDERSTANDINGS AND )MPACT ON DIGITAL LOGIC BY THE USE OF
+                                                                                          EXTENSIVE DATASET )%$- 0ROC P  
+                                                                                    ;= 6 (UARD & #ACHO & 'INER - 3ALIVA ! "ENHASSAIN $ $ATEL .
+   &IG 3IMULATION OF AN AGED DATA PATH FOR A  YEAR LIFETIME AT '(Z                  4ORRES 3 .AUDET ! *AIN # 0ARTHASARATHY !DAPTIVE 7EAROUT
+   IN THE CASE WHERE A (#$ IS DOMINANT AT  # B WHEN ."4) IS                           -ANAGEMENT WITH IN SITU !GING -ONITORS )203 0ROC " 
+   DOMINANT AT  # 3ENSITIVE DEVICES ARE CIRCLED AND WORSE                       ;= & #ACHO ! 'UPTA ! !GGARWAL ' -ADAN . "ANSAL - 2IZVI 6
+   PARAMETER VALUES ARE INDICATED                                                        (UARD 0 'ARG # !RNAUD 2 $ELATER # 2OMA ! 2IPP )/ $ESIGN
+                                                                                          /PTIMZATION &LOW &OR 2ELIABILITY )N !DVANCED #-/3 NODES )203
+       &OR (#$ WE OBSERVE THAT .-/3 DEVICES EXHIBIT THE LARGER                            0ROC $ 
+   EFFECT WITH Δ64N M6 IN THE FIRST .!.$ TO INVERTER GATE                      ;= - !LAM ! #RITICAL %XAMINATION OF THE -ECHANICS OF $YNAMIC ."4)
+                                                                                          FOR P-/3&%4S IN )%$- 0ROC P  
+   THAT IS SUBSTANTIALLY REDUCED IN THE PATH TO REACH M6 AT THE
+                                                                                    ;= 6 (UARD - $ENAIS & 0ERRIER . 2EVIL # 0ARTHASARATHY ! "RAVAIX
+   ENDING STAGE .!.$  7E NOTE THAT THE 0-/3 DEVICES CLOSEST                             % 6INCENT ! 4HOROUGH )NVESTIGATION OF -/3&%4S ."4) $EGRADATION
+   TO THE OUTPUT IN EACH STAGE CONTRIBUTE SIGNIFICANTLY WITH                              -IC 2ELIAB 6OL  .O  P  
+   Δ P TO  AND TO Δ64P IN THE PATH WHICH INDUCES A                       ;= 4 'RASSER? " +ACZER? ( 2EISINGER 0 * 7AGNER - 4OLEDANO
+   NET DELAY Δτ(#$ PS &OR "4)  # THE 0-/3 DEVICES                                ,UQUE /N THE &REQUENCY $EPENDENCE OF THE "IAS 4EMPERATURE
+   ARE THE WORST DAMAGED WITH RESPECT TO THE PATH TOPOLOGY TILL                           )NSTABILITY )%$- 0ROC 84 
+
+
+
+
+   46                 2016 IEEE 22nd International Symposium on On-Line Testing and Robust System Design (IOLTS)
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:44:45 UTC from IEEE Xplore. Restrictions apply.
+

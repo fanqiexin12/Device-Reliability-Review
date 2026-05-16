@@ -1,0 +1,664 @@
+ 2672                                                                 IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 67, NO. 7, JULY 2020
+
+
+
+
+                 A Review of Hot Carrier Degradation in
+                    n-Channel MOSFETs—Part II:
+                         Technology Scaling
+                     Souvik Mahapatra , Fellow, IEEE, and Uma Sharma , Student Member, IEEE
+
+
+   Abstract — Transistor parametric drift due to conduction                        reported across a wide range of TOX variation covering higher
+ mode hot carrier degradation (HCD) is reviewed. The time                          [1], [3], [4] and lower [8] stresses VD . The operating voltage
+ kinetics in n-channel MOSFETs and FinFETs is analyzed                             (VDD) reduces with technology scaling and scaling of device
+ for channel length (LCH ) variation from ∼2 μm to ∼20 nm
+ and oxide thickness (TOX ) scaling from ∼20 to ∼1 nm, for                         dimensions (L CH and TOX ). The dependence on stress VD can
+ drain bias (VD ) variation from ∼8 to ∼1 V, and gate bias (VG )                   be obtained from the time-axis scaling shown in Section IV of
+ chosen to achieve a maximum HCD for a particular type of                          part I of this article, and the voltage acceleration factor (VAF)
+ device. The time kinetics shape variation from long-channel                       is ∼25–30 for most devices with single (gradual) and lightly
+ heavily doped abrupt junction devices through moderately                          doped drain (LDD)/source–drain extension (SDE)–based dual
+ long-channel lightly doped drain (LDD) devices to short-
+ channel devices featuring moderately doped source–drain                           source/drain (S/D) junctions.
+ extensions (SDEs) is reviewed. The temperature (T ) depen-                           HCD time kinetics shows power law with slope n ∼0.5 in
+ dence of HCD and the comparison of dc and ac HCD stress                           most cases (device type and measurement probe) at VG ∼
+ kinetics are reviewed in long LCH at high VD and in short                         VD /2 stress in long L CH devices though there are exceptions
+ LCH at low VD stress. The observed data are qualitatively                         (see Table I of part I of this article and related discussions in
+ explained.
+                                                                                   Section IV-B). The slope reduces at VG > VD /2 and VB < 0 V
+    Index Terms — Defect generation, device scaling, hot car-                      in most of such devices. Furthermore, the slope is ∼0.5 at
+ riers, parametric drift, T dependence.                                            VG ∼ VD /2 and VG = VD in most of the short L CH devices (see
+                                                                                   Table II of part I of this article); again there are exceptions.
+                         I. I NTRODUCTION
+                                                                                   Such mostly universal features are reported for the scaling of
+
+ T     HE drift of transistor parameters, such as threshold
+       voltage (VT ), linear (IDLIN ) and saturation (IDSAT )
+ drain current, transconductance (G M ), and subthreshold
+                                                                                   L CH (∼100X), TOX (∼20X), and stress VD (∼10X).
+                                                                                      However, there are notable exceptions for the time kinetics.
+                                                                                   The single-junction and SDE dual-junction MOSFETs, FDSOI
+ slope (S), due to hot carrier degradation (HCD) is an                            MOSFETs, and FinFETs show power-law time kinetics, while
+ important reliability issue. The HCD magnitude depends on                         some LDD devices show a nonpower-law self-saturated trend
+ stress gate (VG ), drain (VD ), and substrate (VB ) bias, as shown                (refer to Fig. 8 and Tables I and II of part I of this article).
+ in part I of this article. HCD peaks at VG ∼ VD /2 but reduces                    This self-saturated time kinetics is widely reported for worst
+ at VG < VD /2 and VG > VD /2 stress, and higher HCD is                            case VG ∼ VD /2 stress in LDD devices [9]–[13], also for worst
+ observed at VB < 0 V stress, for long L CH devices having                         case low VG stress in drain-extended devices [14], and for high
+ thick TOX and at high stress VD (see part I of this article                       stress VD , and sensed by charge pumping (CP) and IDLIN .
+ for relevant definitions; L CH : channel length and TOX : oxide                   Moreover, most devices show similar power-law time slope for
+ thickness). HCD peaks at VG ≥ VD , while the impact of VB                         various measurement probes (see Tables I and II of part I of
+ is reduced due to the reduction in body effect, for short L CH                    this article). However, this feature is not seen in some LDD
+ devices having thin TOX and at low stress VD .                                    devices under high VD stress [15]–[20]. Such LDD devices
+    HCD increases at smaller L CH if VD is kept fixed, which                       indeed show power-law time kinetics but show lower slope n
+ is expected and is reported across wide variation in L CH                         for IDLIN compared with VT or G M . The lower than n ∼
+ covering higher [1]–[4] and lower [5]–[7] stress VD . Reduction                   0.5 value is also reported in some short L CH devices at low
+ in TOX , however, reduces HCD if VD is kept fixed, which is                       VD stress for different measurement probes (CP [21], IDLIN
+   Manuscript received April 19, 2020; revised May 4, 2020; accepted               [6], [22], [23], and VT [24], see Table II of part I of this
+ May 6, 2020. Date of publication May 25, 2020; date of current version            article). Note that, in modern technology nodes, the low VD
+ June 19, 2020. The review of this article was arranged by Editor C. Monzio        core devices show the correlation of parameters from various
+ Compagnoni. (Corresponding author: Souvik Mahapatra.)
+   The authors are with the Department of Electrical Engineering,                  probes, while the high voltage input–output (I/O) devices show
+ IIT Bombay, Mumbai 400076, India (e-mail: souvik@ee.iitb.ac.in;                   higher n for VT and IDSAT compared with IDLIN [25].
+ sharma.uma2211@gmail.com).                                                           As mentioned in part I of this article, there are other
+   Color versions of one or more of the figures in this article are available
+ online at http://ieeexplore.ieee.org.                                             differences as well. The temperature (T ) activation is
+   Digital Object Identifier 10.1109/TED.2020.2994301                              negative (HCD increases at lower T ) in long L CH devices
+
+                     0018-9383 © 2020 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                                   See https://www.ieee.org/publications/rights/index.html for more information.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND SHARMA: REVIEW OF HCD IN n-CHANNEL MOSFETs—II                                                                                                2673
+
+
+
+
+ for VG ∼ VD /2 worst case stress at high VD [5], [26]–[32],
+ while it is positive (HCD increases at higher T ) in short L CH
+ devices at VG = VD worst case condition and low VD [5],
+ [22], [33], [34]. The difference between stress versus sense T
+ [31], [35] and the self-heating (SH) effect in modern devices
+ [36], [37] plays important roles. Furthermore, the long L CH
+ devices at high VD ac stress show higher HCD compared with
+ dc (at VG ∼ VD /2 worst case condition) [38]–[42]. However,
+ the short L CH devices at low VD ac stress show lower HCD
+ compared with dc (at VG ≥ VD worst case condition) [7],
+ [22], [34]. It is remarkable that larger drift is obtained for
+ ring-oscillator (RO) clocking at higher frequency ( f ) for fixed                 Fig. 1. Measured time kinetics of (a) ΔVT and (b) ΔGM for stress at
+ duration stress, as the number of high/low transitions are large                  VG ∼ VD /2 and a different (high) VD in single-junction MOSFET [1].
+ [34]. However, the opposite can happen when devices suffer
+ from significant SH effect (since SH reduces at higher f and                      varies between reports) under worst case stress condition.
+ HCD has positive T activation in short L CH devices) [37].                        Moreover, the slope n is identical for different measurement
+    The HCD time kinetics at varying VG /VD ratio without and                      probes from a given report. As an example, Fig. 1 shows the
+ with reverse VB and a different stress VD is reviewed in part                     plots of the measured time kinetics of VT [see Fig. 1(a)]
+ I of this article. The physical mechanisms likely responsible                     and G M [see Fig. 1(b)] at VB < 0 V and a different stress
+ for the transition from classical-to-nonclassical VG /VD depen-                   VD in a single-junction MOSFET [1]. HCD increases at high
+ dence of HCD and the impact of stress VB are qualitatively                        VD when L CH and TOX are held fixed, with power-law time
+ discussed. The worst case stress condition is identified for the                  slope n that does not vary between different probes and when
+ long and short L CH devices, respectively, at higher and lower                    VD is varied. Note that identical power-law kinetics and n
+ stresses VD . The reasons for widely varying time power-law                       are also obtained from CP measurements in this device (not
+ slope (n ∼ 0.2–0.5) across various reports are not well under-                    explicitly shown) [43]. Similar VD dependence is reported
+ stood and needs more work. The SH related effects are recently                    in Fig. 8(a), (c), and (d) of part I of this article in other
+ reviewed [37] and, hence, are not considered in this article.                     MOSFETs [24], [26] and FinFET [33].
+    In this article, Section II discusses the time kinetics of HCD                    However, the shape of HCD kinetics drastically changes for
+ at worst case dc stress condition in devices having different                     gradual-junction LDD devices. Fig. 2 shows the plots of the
+ S/D junction structures. The nonpower-law time kinetics in                        measured time kinetics of IDLIN [see Fig. 2(a)] and ICP
+ some LDD MOSFETs and a different slope n for different                            [see Fig. 2(b)] at a different VD (but VB = 0 V), in LDD
+ measurement probes (when obtained from the same device)                           MOSFET [10] having similar L CH and TOX values, as shown
+ in some other LDD MOSFETs are qualitatively explained.                            in Fig. 1. Interestingly, the kinetics does not show a simple
+ The impact of L CH and TOX scaling for higher and low VD                          power law but a self-saturating trend. The early part time slope,
+ stresses is discussed in Section III. The T dependence of HCD                     for a power-law fit over a small but fixed measurement time
+ and the comparison of ac and dc stress kinetics in long and                       range, is n ∼ 0.5 for IDLIN and somewhat higher (∼0.6)
+ short L CH devices are discussed, respectively, in Sections IV                    for ICP for the lowest VD data set, but n reduces at high
+ and V. Finally, this article is concluded in Section VI, with                     VD . However, the longer time asymptotic slope is ∼0.25 for
+ comments on the capabilities of technology CAD (TCAD)                             both IDLIN and ICP , across all VD . This behavior is first
+ simulation to capture scaling trends.                                             reported in [9] and elsewhere (see Fig. 8(b) of part I of this
+    All data are reported at VG ∼ VD /2 in long L CH devices and                   article) [11]–[13], including in drain extended devices under
+ at VG = VD in short L CH devices, as these are the worst case                     low stress VG but varying VD [14]. Note that such a self-
+ stress conditions in the respective type of devices. All data are                 saturation trend is found to be stronger in devices having lower
+ at room temperature (RT), unless otherwise mentioned.                             L CH and thin TOX [9].
+                                                                                      Note that the presence (see Fig. 1) or absence (see Fig. 2) of
+                                                                                   reverse VB has nothing to do with the time kinetics shape (we
+           II. T IME K INETICS U NDER DC S TRESS
+                                                                                   could not find a better example of abrupt and LDD MOSFETs,
+   In this section, experimental data demonstrating power-law                      with similar L CH /TOX and stress VD /T, with two different
+ and nonpower-law time kinetics are shown first, and the impact                    probes). It is noteworthy that the data shown in Fig. 8(a) of part
+ of measurement probes on power-law time slope is shown in                         I of this article are at VB = 0 V stress and also show simple
+ the following. The mechanisms responsible for different time                      power-law time kinetics. The reason for the difference in time
+ kinetics shapes are analyzed afterward.                                           kinetics shape between single-junction and LDD devices is
+                                                                                   discussed in Section II-C.
+ A. Power-Law Versus Nonpower Law
+   As shown in Figs. 4, 6, and 8 and Tables I and II of                            B. Impact of Measurement Probe on Power-Law Slope
+ part I of this article, the long L CH single-junction MOSFETs                       The slope of power-law time kinetics is generally identical
+ and the short L CH SDE bulk and FDSOI MOSFETs and                                 across measurement probes; however, there are few exceptions.
+ FinFETs show power-law time kinetics (although the slope                          Fig. 3 shows the plots of the measured time kinetics of G M
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ 2674                                                                               IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 67, NO. 7, JULY 2020
+
+
+
+
+                                                                                   Fig. 4. Schematic of (a) an LDD MOSFET and (b) time evolution of
+                                                                                   defects as per discussions in [12] and [13].
+
+ Fig. 2. Measured time kinetics of (a) ΔIDLIN and (b) ΔICP for stress at
+ VG ∼ VD /2 and a different (high) VD in LDD MOSFET [10]. The shorter
+                                                                                   undegraded (barring close to the drain junction). Hence, VT
+ and longer time data can be individually “fit” with different power-law           and G M are due to generated channel charges and show
+ dependence, shown for the lowest data set.                                        correlation (see [44] for additional details).
+                                                                                      Several reports have attempted to explain the soft-saturated
+                                                                                   time kinetics in LDD devices [10]–[13], [18]–[20]. Note that
+                                                                                   the drain voltage drops across both the channel and the
+                                                                                   drain extension regions in LDD MOSFETs due to the lighter
+                                                                                   doping and longer length of the LDD region. This implies
+                                                                                   the availability of hot carriers in the channel near the drain
+                                                                                   junction (relatively less hot) and in the overlap/LDD region
+                                                                                   (relatively hotter). As a result, defect generation starts at the
+                                                                                   gate/spacer edge of the overlap/LDD region at a shorter time.
+                                                                                   The defect generation rate slows down due to the finite density
+ Fig. 3. Measured time kinetics of (a) ΔGM and ΔIDLIN for different
+ junction profiles [15] and (b) ΔVT and ΔIDLIN for different spacer types          of defect precursors and due to the charges in the generated
+ [17] in LDD MOSFETs under VG ∼ VD /2 and high VD stress.                          defects that push the carrier energy maximum away from the
+                                                                                   gate/spacer edge toward the channel with the passage of time.
+ and IDLIN [see Fig. 3(a)] in LDD devices with different drain                    This increases the carrier energy in the channel, and defect
+ junction types [15] and VT and IDLIN [see Fig. 3(b)] in                         generation gradually moves toward the channel at longer stress
+ LDD devices with different spacer types [17], under VG ∼                          time. This mechanism is proposed using the analysis of CP
+ VD /2 condition. The slope n of IDLIN is lower than that                         and IDLIN measurements in [12] and [13] and is illustrated in
+ of G M for different junction types shown in Fig. 3(a),                          Fig. 4. The CP and IDLIN measurements probe a different trap
+ and notably, the type showing lower G M shows higher                             generation magnitude and the rate at various spatial locations
+ IDLIN , and vice versa. Moreover, both VT and IDLIN                            of the LDD MOSFET for a given time window, with higher
+ show similar slope n for the oxide-padded polysilicon spacer                      degradation but slower rate or saturation in the overlap /LDD
+ device; however, n is lower for IDLIN than VT for the oxide                     and relatively lower degradation but faster rate toward the
+ spacer in Fig. 3(b). There are other examples (see Table I of                     channel. Overall, ICP and IDLIN are the sum of different
+ part I of this article).                                                          power-law rates at different spatial locations and can explain
+    Note that VT is impacted by charges in the channel, G M                      the nonpower-law time kinetics, as shown in Fig. 2.
+ by charges in the channel (via mobility degradation, μEFF ),                        If the early part is avoided (either due to faster degradation
+ and in the LDD and spacer regions (via series resistance                          rate or by choosing the measurement window at a longer time),
+ degradation, RS ). Charges in all regions impact IDLIN .                        the degradation would show power law (the asymptotic longer
+ Therefore, the data in Fig. 3 indicate different contributions of                 time part of Fig. 2) with lower slope n. This is presumably
+ degradation from the channel and the LDD or spacer regions                        the case of Fig. 3, which is further discussed in the following.
+ in these devices. This aspect is discussed in detail in the next                     The charging of the channel and LDD regions would show
+ section.                                                                          up as μEFF and RS . Prestress and poststress transfer ID
+                                                                                   versus VG sweeps (ID is the drain current) can be fit by
+                                                                                   compact models to find μEFF and RS [18]–[20]. Fig. 5
+ C. Explanation of Time-Kinetics Shape                                             shows the plots of the time kinetics of extracted μEFF [see
+    The drain voltage drops primarily across the channel region                    Fig. 5(a)] and RS [see Fig. 5(b)], obtained from measured
+ in long L CH single-junction MOSFETs because of high S/D                          time kinetics of IDLIN and G M at VG ∼ VD /2 and different
+ doping. HCD at worst case VG ∼ VD /2 stress is due to                             stresses VD in LDD MOSFET [20]. Note that power-law time
+ generated defects in the channel region and near the drain                        kinetics is obtained, and the % drift in RS is larger than
+ junction of the device. Hence, simple power-law time kinetics                     that of μEFF , while the slope n of RS is smaller (∼0.2)
+ is obtained. As mentioned in Section IV-B of part I of this                       than that of μEFF (∼0.6), for identical stress condition
+ article, the slope n is ∼0.5 in all such devices if measurement                   and measurement window. This indicates a higher defect
+ issues are considered. The S/D overlap lengths are large                          generation magnitude but a lower rate in the overlap/LDD
+ in these devices, and the drain-side overlap remains mostly                       compared with the channel region, which is expected. It is
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND SHARMA: REVIEW OF HCD IN n-CHANNEL MOSFETs—II                                                                                                2675
+
+
+
+
+                                                                                   Fig. 6. Measured time kinetics of (a) ΔVT for a different LCH in single-
+ Fig. 5. Extracted time kinetics of (a) mobility and (b) series resistance         junction MOSFET [2] and (b) ΔIDLIN for a different LCH and TOX in LDD
+ drift in LDD MOSFET under VG ∼ VD /2 and high VD stress [20].                     MOSFETs [10], [11], [13], at high VD stress.
+
+
+ remarkable that the time slope of μEFF is ∼0.6, which is
+ due to defect generation in the channel region and is the same
+ as in the abrupt junction devices (see Fig. 1). The RS slope
+ is lower as the ∼saturated part is captured. This explains
+ lower n probed by IDLIN compared with VT and G M
+ in LDD devices. This is consistent with reported [16] slopes
+ of VT (∼0.67, due to defects generated in the channel),
+ G M (∼0.33, due to defects in the channel impacting μEFF
+ and RS ), and IDLIN (∼0.22, due to defects everywhere),
+ with lower defect generation rate in the channel and higher
+ (∼saturation) rate in the overlap/LDD regions. This can also                      Fig. 7. Measured ISUB and fixed time ΔGM and ΔICP for variation in
+ explain higher slope n for IDSAT than IDLIN in I/O devices                      (a) LCH (at fixed TOX ) and (b) TOX (at fixed LCH ) in LDD MOSFETs at
+                                                                                   high VD stress [4].
+ [25] since the impact of charges in the overlap/LDD region
+ gets screened at higher sense VD . Finally, electron trapping in
+ devices having a nonoptimized spacer can further impact RS                       reduced time slope at high VD for a given measurement time
+ and, hence, IDLIN [17].                                                          window. The soft-saturated time kinetics is reported in devices
+    The drain voltage drops partly across the SDE but primarily                    from various sources [see Fig. 6(b)]; refer to the original
+ across the channel region in short L CH SDE bulk and FDSOI                        references for the measured time kinetics at a different VD .
+ MOSFETs and FinFETs due to moderately high SDE doping                             HCD increases with a reduction in L CH at fixed stress VD as
+ and shorter SDE length. Therefore, although the overlap/SDE                       expected [see Fig. 6(a)]. This is also observed in Fig. 6(b);
+ and channel (near the drain junction) regions are degraded,                       however, note that the exact comparison is difficult because
+ the impact of defects on RS is smaller than LDD devices.                         TOX is also varied, as data are from different sources.
+ Hence, IDLIN is primarily governed by VT and μEFF ,                               As described in Section III of part I of this article, HCD at
+ and identical slopes are obtained across different measurement                    peak ISUB (VG ∼ VD /2) stress condition is due to acceptor-like
+ probes [25], [45] similar to abrupt junction devices [1].                         defect generation at (or near) the channel/gate oxide interface;
+                                                                                   no net trapping occurs due to coinjection of electrons and
+            III. I MPACT OF D IMENSIONAL S CALING                                  holes. Therefore, scaling of L CH and TOX would impact:
+ A. High VD Stress                                                                 1) carrier heating (as measured by ISUB ) at a given VD ;
+    As mentioned in Section I and reviewed in detail in part                       2) defect generation due to carrier heating; and 3) impact of
+ I of this article, classical HCD implies the correlation of the                   generated defects on device ID –VG characteristics.
+ substrate current (ISUB ) and device parametric drift peaks at                       Fig. 7 shows the plots of the measured ISUB and fixed time
+ VG ∼ VD /2 condition under high VD (>3V) stress in long                           G M and ICP for variations in L CH (at fixed TOX ) [see
+ L CH devices. Hence, the impact of device dimensional scaling                     Fig. 7(a)] and TOX (at fixed L CH ) [see Fig. 7(b)] at fixed stress
+ on HCD is studied at peak ISUB stress conditions in these                         VD [4]. ISUB increases with a reduction in L CH and TOX . Both
+ devices.                                                                          ICP and G M increase at lower L CH , while ICP increases,
+    Fig. 6 shows the plots of the measured time kinetics of VT                    but G M does not vary (within measurement error) as TOX
+ in abrupt, highly doped junction devices having different L CH                    is reduced.
+ but fixed TOX and stress VD [see Fig. 6(a)] [2], and IDLIN                          Fig. 8 shows the plots of the measured fixed time NIT [see
+ in different LDD devices having varying L CH and TOX but                          Fig. 8(a)] [3] and ICP [see Fig. 8(b)] [4] as a function of
+ fixed stress VD [see Fig. 6(b)] [10], [11], [13]. As discussed                    peak ISUB for variations in L CH and TOX . Note that generated
+ before, single-junction devices show simple power-law time                        defects can be correlated with peak ISUB (at VG ∼ VD /2 stress)
+ kinetics; the time slope n does not change with VD [1], and                       for a range of device dimensions, and this holds true for both
+ the same holds for variation in L CH [see Fig. 6(a)]. Table I of                  reports. The increase in ICP observed in Fig. 7 at lower
+ part I of this article lists the time slopes for different long L CH              L CH and TOX can, therefore, be correlated with the increase
+ devices. LDD devices show nonpower-law time kinetics, with                        in carrier heating (peak ISUB ) in these devices.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ 2676                                                                               IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 67, NO. 7, JULY 2020
+
+
+
+
+ Fig. 8. Measured fixed time (a) ΔNIT in single-junction MOSFET [3] and            Fig. 10.    Measured time kinetics of ΔIDSAT at a different LCH at
+ (b) ΔICP in LDD MOSFET [4] versus ISUB for variations in LCH and TOX ,            (a) VG ∼ 0.6∗VD stress with fixed VD at different LCH [7] and (b) VG = VD
+ at high VD stress. In (b), TOX variation is with fixed LCH (= 0.3 µm), and        stress but with VD suitably reduced at lower LCH [5]: SDE MOSFETs.
+ LCH variation is with fixed TOX (= 11 nm).
+
+                                                                                   postmetallization anneal (PMA) by deuterium [50], impact
+                                                                                   HCD reliability. Biaxial mechanical strain also helps improve
+                                                                                   HCD [51] although this is not a standard process. HCD
+                                                                                   is expected to reduce with technology scaling due to the
+                                                                                   reduction in VDD , which, however, is not the case (refer to
+                                                                                   Section IV-B of part I of this article for related discussion).
+
+                                                                                   B. Low VD Stress
+                                                                                      As shown in Section III of part I of this article, the condition
+                                                                                   for peak HCD gradually shifts from VG ∼ VD /2 to VG = VD
+ Fig. 9. Measured fixed time ΔGM and ΔICP for variation in (a) LCH (at             as L CH is scaled, and the exact VG /VD ratio of maximum HCD
+ fixed TOX ) and (b) TOX (at fixed LCH ) under high VD but iso-ISUB stress
+ [4]. Data from Fig. 7 are also shown after normalizing to the ratio of ISUB       depends on L CH and TOX for low VD (<3 V) stress.
+ of a device to ISUB of (a) largest LCH or (b) thickest TOX device: LDD               Fig. 10 shows the plots of the time kinetics of the measured
+ MOSFETs.                                                                          IDSAT as L CH is varied, under VG ∼ 0.6∗VD stress with fixed
+                                                                                   VD in devices having fixed TOX [see Fig. 10(a)] [7] and VG =
+    Fig. 9 shows the plots of the measured fixed time G M                         VD stress at suitably varying VD in devices having varying
+ for variations in L CH (at fixed TOX ) [see Fig. 9(a)] and TOX                    TOX [see Fig. 10(b)] [5], all are SDE MOSFETs. Note that
+ (at fixed L CH ) [see Fig. 9(b)] under fixed ISUB [4]. Note that                  the VG /VD ratio is suitably chosen for maximum HCD in the
+ ISUB can be kept constant as L CH and TOX are reduced by                          device of interest. The time kinetics shows power law, and
+ suitably reducing the stress VD . Furthermore, data from Fig. 7                   the time slope n remains the same across L CH when VD is
+ (constant VD stress) are replotted by normalizing by the ratio                    kept fixed but reduces at lower L CH as stress VD is reduced
+ of ISUB of a given device and ISUB of the device having the                       at smaller L CH . Table II of part I of this article lists the time
+ largest dimension (L CH or TOX ). Note that G M increases                        slopes in various short L CH devices. HCD increases at lower
+ at short L CH even if ISUB is kept fixed since the fraction                       L CH when stress VD is kept constant [see Fig. 10(a)] or when
+ of the degraded channel is higher at short L CH . However,                        stress VD is reduced at lower L CH [see Fig. 10(b)]. However,
+ an increase in G M is ∼2X at constant ISUB as opposed                            as the TOX and VD are also reduced with L CH in Fig. 10(b),
+ to ∼6X at constant VD (see Fig. 7) for extreme L CH values                        the increase in IDLIN is lower than that would have been if
+ (scaling by ∼3X) due to the impact of both higher ISUB and                        TOX and VD were held fixed [as in Fig. 10(a)]. It is observed in
+ larger fraction of the degraded channel under constant VD                         FDSOI MOSFETs that IDLIN increases as L CH is reduced,
+ stress. However, when normalized to ISUB , G M shows ∼2X                         while it reduces as TOX is reduced under fixed VG and VD
+ increase even for constant VD stress.                                             across device dimensions (refer to Fig. 5 of part I of this article
+    However, G M reduces as TOX is scaled, ∼2.5X between                          [6], [8]). However, the peak IDLIN (note that the peak shifts
+ the extreme TOX values (scaling by ∼2.5X) for both constant                       to higher VG values at lower L CH and thicker TOX ) increases
+ ISUB and constant VD (when normalized by ISUB ) stress,                           at lower L CH (discussed in the following) but remains similar
+ showing a 1:1 dependence. The same is also shown elsewhere                        across TOX when normalized to TOX variation (3.4–4.5 nm).
+ [3], where IDLIN /ISUB is reported to reduce with TOX . This is                  It is notable that the ISUB values are not available for data
+ attributed to a reduction in the impact of defects on the ID –VG                  shown in Fig. 10, and ISUB cannot be measured in FDSOI
+ characteristics (VT shift and μEFF reduction) at lower TOX .                      MOSFETs. Thus, an analysis similar to the previous section
+    Although TOX scaling helps, drain junction engineering has                     is not possible.
+ been used to keep HCD under control when L CH is scaled,                             Fig. 11 shows the plots of the fixed time IDLIN [see
+ but VDD is not identically reduced (e.g., the introduction of                     Fig. 11(a)] [6], [8] and IDSAT [see Fig. 11(b)] [5], [7] versus
+ LDD S/D junctions) [15], [46]. Other processes, such as gate                      L CH in FDSOI [see Fig. 11(a)] and SDE MOSFETs [see
+ oxide growth temperature [47], nitrogen [48] and/or fluorine                      Fig. 11(b)]. It is important to note that the original data are
+ [49] incorporation in the gate oxide, and replacing hydrogen                      at the same TOX and VD for IDLIN (for a particular data
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND SHARMA: REVIEW OF HCD IN n-CHANNEL MOSFETs—II                                                                                                2677
+
+
+
+
+ Fig. 11. Estimated (see text for explanation) fixed time (a) ΔIDLIN in
+ FDSOI MOSFETs [6], [8] and (b) ΔIDSAT in SDE MOSFETs having a
+ different LCH . The time is 1 ks in (b), taken from Fig. 10, and not available
+ for (a). Due to different sense conditions, the relative magnitude should
+ not be compared across data sets.
+
+
+                                                                                   Fig. 13. Measured (a) ΔICP and (b) ΔVT time kinetics at a different
+                                                                                   T. Lifetime based on extrapolated (c) ΔICP and (d) ΔVT for a different
+                                                                                   stress and sense T. Data from single-junction MOSFETs [31].
+
+
+                                                                                      As explained in part I of this article, Section III, HCD at
+                                                                                   VG ∼ VD /2 stress condition is primarily due to generated
+                                                                                   defects, and the impact of T can be explained as follows.
+                                                                                      1) Carrier heating increases at lower T due to reduced
+                                                                                   phonon scattering, as evident from higher ISUB at lower T
+ Fig. 12. Measured time kinetics of (a) ΔVT [26] and (b) ΔGM [28] at               [29], [31].
+ various T under VG ∼ VD /2 stress at high VD in long LCH single-junction
+ MOSFETs.                                                                             2) Defect generation reduces at lower T since any bond
+                                                                                   dissociation is a thermally activated process.
+                                                                                      3) Impact of locally generated defects near the drain junc-
+ set) but are at a different TOX and VD for IDSAT (even for a
+                                                                                   tion of the device on the potential barrier, which is higher at
+ particular data set). Therefore, data from original reports are
+                                                                                   lower T [27].
+ scaled to VD = 1 V (time-scaled using VAF = 25 as shown
+                                                                                      Fig. 13 shows the plots of the time kinetics of measured
+ in Section IV-A of part I of this article) and normalized by
+                                                                                   ICP [see Fig. 13(a)] and VT [see Fig. 13(b)] at VG ∼
+ TOX to make “fair” comparison (within the uncertainties of
+                                                                                   VD /2 stress for T range of 77 K–295 K [31]. Note that the
+ such extrapolations). HCD increases exponentially at reduced
+                                                                                   increase in VT is much larger than ICP at lower T although
+ L CH for a particular data set. A higher rate is obtained for
+                                                                                   the slope n remains unchanged. Fig. 13 also shows the plots of
+ IDSAT compared with IDLIN . The rate would depend on
+                                                                                   the measured lifetime (time to reach a particular degradation
+ the damage region (∼potential drop) near the drain junction
+                                                                                   level, obtained by using temporal extrapolation of measured
+ of the device. It would also depend on the pre- and post-ID
+                                                                                   data) as a function of ISUB /IS (IS is the source current) for
+ sense conditions. Therefore, it is not possible to conclusively
+                                                                                   ICP [see Fig. 13(c)] and VT [see Fig. 13(d)] when stress
+ comment on the differences in the L CH -dependent rate across
+                                                                                   and measurement T are both high (HH) and low (LL) [31].
+ different data sets shown in Fig. 11.
+                                                                                   In Fig. 13(c), the condition when stress T is low but the
+    Moreover, to the best of our knowledge, a detailed study of
+                                                                                   measurement T is high (LH) is shown, while in Fig. 13(d),
+ device scaling is not yet available for FinFETs. It is important
+                                                                                   both LH and HL (stress high T but measurement low T ) are
+ to note that care should be given regarding SH effect related
+                                                                                   shown. The lifetime is multiplied by IS for a fair comparison.
+ HCD increase as dimensions are scaled in FDSOI MOSFETs
+                                                                                      Note that higher ICP lifetime versus ISUB /IS slope at
+ and FinFETs [36], [37].
+                                                                                   higher ISUB /IS (it is obtained by reducing VG at a fixed VD )
+                                                                                   suggests the more efficient generation of defects under hot hole
+              IV. T EMPERATURE D EPENDENCE                                         injection [see Fig. 13(c)]. This is consistent with the results
+ A. Classical Behavior (Long LCH and High VD )                                     shown in Section III of part I of this article. For a fixed
+    Fig. 12 shows the plots of the time kinetics of measured                       ISUB /IS , the lifetime is higher (and ICP is lower) for LH
+ VT [see Fig. 12(a)] [26] and G M [see Fig. 12(b)] [28]                          compared with the LL case, and this is a measurement issue
+ at a different T, for peak ISUB (VG ∼ VD /2) stress of                            due to the T dependence of CP current [31]. For identical
+ maximum HCD in long L CH devices under high stress VD .                           sense T, however, the lifetime is indeed lower for HH than
+ It is remarkable that HCD increases at lower T, but the time                      LH at iso ISUB /IS and is due to positive T activation of the
+ slope n remains unchanged. This negative T activation is seen                     defect generation (bond dissociation) process.
+ over a wide T range, covering above and below RT, and is                             For VT [see Fig. 13(d)], the lifetime is similar between LL
+ defined as classical T dependence.                                                and HL and also between LH and HH, implying similar VT
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ 2678                                                                               IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 67, NO. 7, JULY 2020
+
+
+
+
+ Fig. 14. Measured time kinetics of (a) ΔIDSAT at VG > VD in SDE                   Fig. 15. Lifetime estimated from measured HCD kinetics versus ID
+ MOSFET [22] and (b) ΔVT at VG = VD in FinFET [33] for low VD stress               (varying VG but fixed VD ) at a different T for (a) long LCH devices at
+ at a different T.                                                                 moderate stress VD and (b) short LCH devices at low stress VD ; all are
+                                                                                   SDE MOSFETs [5].
+
+ (due to generated defects) at low and high stresses T when
+ stressed at fixed ISUB /IS . The lifetime is lower (VT is higher)                generation (always positively activated) can overcompensate
+ for LL and HL compared with the LH and HH cases due to                            for the impact of locally generated defects on the potential
+ the higher impact of locally generated defects on the potential                   barrier (always larger at lower T and is negative T activated),
+ barrier at lower T, which is first reported in [27]. Hence,                       and so the overall T activation of HCD becomes positive in
+ the carrier heating and impact of localized defects on the                        these devices. Remarkably, the positive T activation of ISUB in
+ potential barrier (both are higher at lower T ) overcompensates                   smaller L CH devices [5] is contrary to the negative T activation
+ for the positive T activation of defect generation, and hence,                    of ISUB in long L CH devices shown in [29] and [31], where
+ the overall HCD has negative T activation in these devices                        phonon scattering impact would dominate over the reduction
+ (long L CH and stressed under high VD stress).                                    in VT at higher T.
+                                                                                      Fig. 15 shows the plots of the measured lifetime versus ID
+                                                                                   during stress (ID is varied by varying VG , but VD is kept fixed)
+ B. Nonclassical Behavior                                                          in relatively long [see Fig. 15(a)] and short[see Fig. 15(b)]
+    Fig. 14 shows the plots of the time kinetics of measured                       L CH devices at a different T [5]. In long L CH devices stressed
+ IDSAT at VG > VD [see Fig. 14(a)] [22] and VT at                                at moderate VD , lower lifetime (or higher HCD) is seen
+ VG = VD [see Fig. 14(b)] [33] at a different T, in short                          at lower T up to a particular VG (or ID ) value; however,
+ L CH devices for low VD stress. Note that the power-law                           the situation flips for higher VG (or ID ) stress, and lower
+ time slope n is ∼0.25 in Fig. 14(a) and ∼0.5 in Fig. 14(b);                       lifetime (or higher HCD) is seen at higher T [see Fig. 15(a)].
+ however, they do not vary with T for a particular device. The                     This holds for a different L CH studied in this case. Hence,
+ T activation is positive (higher HCD at higher T ) in these                       the classical-to-nonclassical transition is observed in this case
+ experiments, which is identified as the nonclassical effect.                      as VG (or ID ) crosses a particular threshold. We speculate
+    However, it is important to ascertain that the contribution                    that the T activation of defect generation can be higher at
+ from positive bias temperature instability (PBTI) [51]–[54] is                    higher VG since the AHI-initiated process gets triggered (see
+ not significant in these devices. Note that the T activation                      Section V of part I of this article), which can explain the
+ energy (EA ) is higher, while the power-law time slope n is                       observed flipping of the T dependence of lifetime. Moreover,
+ lower for PBTI [51], [54], compared with HCD in short L CH                        note that a broader defect distribution profile (at higher stress
+ devices [22], [33]. Hence, if present, the ratio of PBTI/HCD                      VG , due to gate-assisted AHI) would certainly reduce the
+ would become higher, and the overall slope n would reduce                         “higher impact of localized defects at lower T ” and can also
+ at higher T, which is not seen in Fig. 14 but is indeed                           explain the results. However, lower lifetime is seen at higher
+ shown in [36]. The PBTI absence is easier to ascertain in                         T for all VG (or ID ) values in short L CH devices under low
+ Fig. 14(b), as the slope (∼0.5) is much larger than the PBTI                      stress VD [see Fig. 15(b)] and nonclassical HCD is observed,
+ slope (∼0.17), and the devices have replacement metal gate                        which is consistent with the results reported in Fig. 14.
+ (RMG)-based high-K metal gate (HKMG) process that shows                              Since the impact of localized defects on I –V has negative
+ negligible PBTI [53]. The slope is lower (∼0.25) in Fig. 14(a),                   T dependence (more impact at lower T ), E A of HCD would
+ making it hard to fully ascertain if PBTI is present (or not).                    depend on whether sense T is kept fixed and stress T is
+ Note that the gate-first (GF) HKMG process is used in the                         only varied, or whether both stress and sense T are varied
+ devices shown in Fig. 14(a), which has nonnegligible PBTI                         (and they are same); refer to [35] for further details. This
+ [22], [51], [54]. The importance of PBTI is discussed in                          is consistent with the observations of Fig. 13(b) [31]. This
+ Section IV-D of part I of this article although it is notable                     is of importance in FDSOI and FinFETs suffering from SH
+ that its impact would reduce at VD > 0 V stress.                                  effects [36], [37].
+    Note that the T activation of ISUB is positive in such
+ devices [5]. This is presumably due to: 1) higher IS due to                                 V. T IME K INETICS D URING AC S TRESS
+ a large reduction in prestress VT and 2) lower impact of                            Early reports show very high HCD for ac compared with
+ phonon-scattering in these short-channel devices, at higher                       dc stress, with significant variation with the rise/fall times of
+ T. Hence, the positive T dependence of ISUB and defect                            the ac gate pulse [38], [39], which was later identified as
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND SHARMA: REVIEW OF HCD IN n-CHANNEL MOSFETs—II                                                                                                2679
+
+
+
+
+                                                                                   to hole trapping. Note that ac stress alternating between low
+                                                                                   and high VG shows negligible net trapping, as both holes and
+                                                                                   electrons are injected at low and high VG , respectively, and
+                                                                                   the generated neutral electrons traps get exposed [40], [55].
+                                                                                   Moreover, defect generation due to the trapped hole/injected
+                                                                                   electron recombination happens under alternating stress. These
+                                                                                   are believed to be the reasons behind higher ac HCD than the
+                                                                                   maximum HCD under dc stress at VG ∼ VD /2 condition.
+                                                                                      As mentioned earlier, the injection of holes or electrons
+ Fig. 16. Measured time kinetics of ΔIDLIN during (a) inverter-like ac             into the gate oxide is negligible under low VD (<3 V) stress.
+ and dc stress at VG ∼ VD /2 and (b) alternating dc stress between low             Fig. 17 shows the plots of the time kinetics of HCD under dc
+ and high VG and dc stresses at VG ∼ VD /2 and VG = VD , under high                and ac stress at low stress VD , measured in relatively long [see
+ stress VD [41].
+                                                                                   Fig. 17(a)] and short [see Fig. 17(b)] L CH planar MOSFETs
+                                                                                   by IDSAT [7] and in short L CH FinFETs by VT [see
+                                                                                   Fig. 17(c)] [33] and IDSAT [see Fig. 17(d)] [34]. The peak
+                                                                                   HCD condition is at VG ∼ 0.6∗VD in Fig. 17(a) and at VG =
+                                                                                   VD in Fig. 17(b)–(d) under dc stress. Note that the time kinet-
+                                                                                   ics shape shows power law with n ∼ 0.5 in Fig. 17(a) and (c),
+                                                                                   n ∼ 0.4 in Fig. 17(b), and n ∼ 0.45 with soft saturation in
+                                                                                   Fig. 17(d), but it is similar between dc and ac stress. The ac
+                                                                                   HCD is lower than dc stress (at peak HCD condition), which
+                                                                                   is as expected. The difference between Figs. 16 and 17 is the
+                                                                                   presence or absence of hot carrier injection-related effects,
+                                                                                   respectively, at high and low stresses VD .
+
+                                                                                                           VI. C ONCLUSION
+                                                                                      The following conclusions can be drawn regarding the HCD
+                                                                                   physical mechanism changes as the technology scales and the
+ Fig. 17.    Measured time kinetics of (a) and (b) ΔIDSAT in planar                suitability of TCAD to address the same.
+ MOSFETs having a different LCH [7], and (c) ΔVT [33] and (d) ΔIDSAT                  Scaling involves the reduction in L CH , TOX , VDD , and
+ [34] in FinFETs for dc and ac stresses under low stress VD .
+                                                                                   changes in drain junction structure. These, in turn, impact
+                                                                                   carrier heating, generation of defects (the primary mechanism
+ artifacts due to the inductive ringing effects [40]. However,                     at worst case), and the impact of generated defects on ID . The
+ even after taking care of inductive ringing and verifying no                      carrier heating increases when L CH and/or TOX are reduced at
+ rise/fall time dependence, ac stress still results in higher HCD                  constant stress VD . It also depends on the potential drop in the
+ compared with dc stress at peak-ISUB condition, for high VD                       pinch-off and near-drain regions and junction doping profile.
+ stress [40]–[42].                                                                 Higher carrier heating results in higher generated defects. For
+    Fig. 16(a) shows the plots of the time kinetics of measured                    a given density of generated defects, HCD parametric drift
+ IDLIN during dc stress at VG ∼ VD /2 condition at two values                     is higher in smaller L CH devices as a larger fraction of the
+ of VD and for inverter-like ac stress with alternating gate and                   channel gets degraded, and it reduces when TOX is reduced as
+ drain pulses with maximum VG /VD equal to the low VD value                        the impact of defects on VT and μEFF also reduces. TCAD
+ used for dc stress [41]. IDLIN for ac is lower than that of                      is capable of simulating the impact of geometry and bias
+ dc at a short time, but ac HCD has higher rate, and hence,                        changes on carrier heating. It can also calculate the impact of
+ it surpasses the dc HCD at a longer time compared at the same                     charges, generated in various physical locations of the device,
+ VD and tends to move closer to dc HCD at high VD . Fig. 16(b)                     on the parametric drift. However, the physical mechanisms of
+ shows the plots of the time kinetics of the measured IDLIN                       defect generation time kinetics are yet to be implemented and
+ during dc stress at VG ∼ VD /2 and for dc stress alternating                      validated, as discussed in detail in part I of this article.
+ between VG < VD /2 and VG = VD conditions, for same VD in                            The HCD time kinetics shape depends on the drain junc-
+ both cases [41]. IDLIN at VG ∼ VD /2 is highest for pure dc                      tion structure and whether the overlap/junction region is
+ stress as expected. However, the dc stress alternating between                    affected (and plays an important role) or not. The region
+ low and high VG conditions shows higher IDLIN than that at                       is not affected for long L CH single-junction devices, and
+ VG ∼ VD /2 pure dc stress.                                                        although affected, it does not have a significant effect on short
+    As discussed in Section III in part I of this article, the ICP                L CH SDE devices. HCD shows power-law time kinetics, and
+ versus VG plot is broader with peak located at somewhat lower                     different parameters stay correlated. The region is affected
+ VG than the VG ∼ VD /2 condition corresponding to peak ISUB                       and impacts parametric drift in long L CH LDD devices. HCD
+ although the G M peak coincides with that of peak ISUB due                       shows nonpower-law time kinetics, and different parameters
+ to hole trapping at VG < VD /2. The generated neutral electron                    are not correlated. The impact of structure on the carrier
+ traps in the oxide at VG < VD /2 also remain invisible due                        heating location can be properly simulated using TCAD.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ 2680                                                                               IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 67, NO. 7, JULY 2020
+
+
+
+
+ Self-consistent solutions are needed, as charges in the gen-                       [6] W. Arfaoui et al., “Energy-driven hot-carrier model in advanced nodes,”
+ erated defects impact the subsequent carrier heating process.                          in Proc. IEEE Int. Rel. Phys. Symp., Jun. 2014, pp. XT.12.1–XT.12.5,
+                                                                                        doi: 10.1109/IRPS.2014.6861189.
+ This would affect simulation run time, more so for FinFETs                         [7] C. Schlunder et al., “Circuit relevant HCS lifetime assessments
+ and other 3-D cases.                                                                   at single transistors with emulated variable loads,” in Proc. IEEE
+    The T dependencies of hot carrier density, defect generation,                       Int. Rel. Phys. Symp. (IRPS), Apr. 2017, pp. 2D-2.1-2D-2.7, doi:
+                                                                                        10.1109/IRPS.2017.7936262.
+ and impact of generated defects determine the T activation of                      [8] W. Arfaoui, X. Federspiel, A. Bravaix, P. Mora, A. Cros, and D. Roy,
+ HCD. Defect generation has positive T activation (increases at                         “Application of compact HCI model to prediction of process effect in
+ higher T ), but the impact of generate defects on I –V increases                       28FDSOI technology,” in Proc. IEEE Int. Integr. Rel. Workshop Final
+                                                                                        Rep. (IIRW), South Lake Tahoe, CA, USA, Oct. 2014, pp. 69–72, doi:
+ at lower T (negative T activation), and so these sort of balance                       10.1109/IIRW.2014.7049513.
+ each other over T. However, the hot carrier density reduces at                     [9] K. M. Cham, J. Hui, P. V. Voorde, and H. S. Fu, “Self-limiting
+ higher T in long L CH but increases at higher T in short L CH                          behavior of hot carrier degradation and its implication on the validity
+                                                                                        of lifetime extraction by accelerated stress,” in Proc. 25th Int. Rel.
+ devices. Hence, HCD has negative and positive T activations,                           Phys. Symp., San Diego, CA, USA, Apr. 1987, pp. 191–194, doi:
+ respectively, in long and short L CH devices. Carrier heating                          10.1109/IRPS.1987.362177.
+ and impact of localized charges on ID can be simulated using                      [10] V.-H. Chan and J. E. Chung, “Two-stage hot-carrier degradation and its
+                                                                                        impact on submicrometer LDD NMOSFET lifetime prediction,” IEEE
+ TCAD in its present form at various T.                                                 Trans. Electron Devices, vol. 42, no. 5, pp. 957–962, May 1995, doi:
+    The ac stress shows higher HCD than the peak dc stress                              10.1109/16.381994.
+ due to additional defect generation by hot hole and electron                      [11] J.-S. Goo, Y.-G. Kim, H. L’Yee, H.-Y. Kwon, and H. Shin, “An analytical
+ injection effects in long L CH devices for high VD stress.                             model for hot-carrier-induced degradation of deep-submicron n-channel
+                                                                                        LDD MOSFETs,” Solid-State Electron., vol. 38, no. 6, pp. 1191–1196,
+ Injection- and trapping-related effects are not seen in short                          1995, doi: 10.1016/0038-1101(94)00221-Z.
+ L CH devices due to low VD and thin TOX , and ac stress shows                     [12] A. Raychaudhuri, M. J. Deen, W. S. Kwan, and M. I. H. King,
+ lower HCD than dc stress. The high-VD injection effects are                            “Features and mechanisms of the saturating hot-carrier degradation
+                                                                                        in LDD NMOSFETs,” IEEE Trans. Electron Devices, vol. 43, no. 7,
+ not available in TCAD at this moment and are needed for the                            pp. 1114–1122, Jul. 1996, doi: 10.1109/16.502423.
+ simulation of long L CH , high VD noncore devices.                                [13] D. Ang and C. Ling, “On the time-dependent degradation of LDD n-
+    Conventional theory suggests the reduction in HCD as VDD                            MOSFETs under hot-carrier stress,” Microelectron. Rel., vol. 39, no. 9,
+                                                                                        pp. 1311–1322, 1999, doi: 10.1016/S0026-2714(99)00053-0.
+ is scaled with technology scaling, down to ∼1 V for sub-20-                       [14] D. Varghese, P. Moens, and M. A. Alam, “On-state hot carrier
+ nm nodes. However, HCD is still present in scaled FinFETs                              degradation in drain-extended NMOS transistors,” IEEE Trans. Elec-
+ and is presumably due to vertical field-induced enhancements                           tron Devices, vol. 57, no. 10, pp. 2704–2710, Oct. 2010, doi:
+                                                                                        10.1109/TED.2010.2059632.
+ and also SH effects. Careful adjustment of the drain doping                       [15] C. Min-Liang, L. Chung-Wai, W. T. Cochran, W. Jungling, C. Dziuba,
+ profile to optimize the potential drop in the pinch-off region                         and Y. Tungsheng, “Suppression of hot-carrier effects in submicrometer
+ and the reduction of SH effects by optimal layouts are needed                          CMOS technology,” IEEE Trans. Electron Devices, vol. ED-35, no. 12,
+                                                                                        pp. 2210–2220, Dec. 1988, doi: 10.1109/16.8795.
+ to keep HCD under control. The gate oxide thermal budget and                      [16] S. Aur, “Kinetics of hot carrier effects for circuit simulation,” in Proc.
+ its link to the density and bond strength of defect precursors                         27th Annu. Int. Rel. Phys. Symp., Phoenix, AZ, USA, 1989, pp. 88–91,
+ also need to be understood and optimized. Finally, since                               doi: 10.1109/RELPHY.1989.36323.
+ HCD in digital logic circuits depends on activity (∼clock),                       [17] I.-C. Chen, C. C. Wei, and C. W. Teng, “Simple gate-to-drain overlapped
+                                                                                        MOSFETs using poly spacers for high immunity to channel hot-electron
+ the f dependence of SH and HCD needs to be properly                                    degradation,” IEEE Electron Device Lett., vol. 11, no. 2, pp. 78–81,
+ estimated.                                                                             Feb. 1990, doi: 10.1109/55.46934.
+    Finally, it is important to remark that the process variability                [18] Y. Pan, K. K. Ng, and C. C. Wei, “Hot-carrier induced electron
+                                                                                        mobility and series resistance degradation in LDD NMOSFET’s,” IEEE
+ and stochastic defect generation would become important as                             Electron Device Lett., vol. 15, no. 12, pp. 499–501, Dec. 1994, doi:
+ the device dimensions continue to scale. These aspects are not                         10.1109/55.338416.
+ reviewed in this article.                                                         [19] C.-L. Lou, W.-K. Chim, D. S.-H. Chan, and T. Pan, “A novel
+                                                                                        single-device DC method for extraction of the effective mobility
+                                                                                        and source-drain resistances of fresh and hot-carrier degraded drain-
+                                 R EFERENCES                                            engineered MOSFET’s,” IEEE Trans. Electron Devices, vol. 45, no. 6,
+  [1] E. Takeda and N. Suzuki, “An empirical model for device degradation               pp. 1317–1323, Jun. 1998, doi: 10.1109/16.678559.
+      due to hot-carrier injection,” IEEE Electron Device Lett., vol. EDL-4,       [20] G. G. Oh, W. K. Chim, D. S. H. Chan, and C. L. Lou, “Series resistance
+      no. 4, pp. 111–113, Apr. 1983, doi: 10.1109/EDL.1983.25667.                       and effective channel mobility degradation in LDD nMOSFETs under
+  [2] K.-L. Chen, S. A. Saller, I. A. Groves, and D. B. Scott, “Reliability             hot-carrier stressing,” in Proc. 7th Int. Symp. Phys. Failure Anal. Integr.
+      effects on MOS transistors due to hot-carrier injection,” IEEE Trans.             Circuits, Singapore, 1999, pp. 99–103, doi: 10.1109/IPFA.1999.791314.
+      Electron Devices, vol. EDL-32, no. 2, pp. 386–393, Feb. 1985, doi:           [21] L. Brunet et al., “Impact of backside interface on hot carriers degra-
+      10.1109/T-ED.1985.21953.                                                          dation of thin film FDSOI nmosfets,” in Proc. IEEE Int. Rel. Phys.
+  [3] Y. Toyoshima, H. Iwai, F. Matsuoka, H. Hayashida, K. Maeguchi,                    Symp. (IRPS), Anaheim, CA, USA, Apr. 2012, pp. 3B.2.1–3B.2.5, doi:
+      and K. Kanzaki, “Analysis on gate-oxide thickness dependence of                   10.1109/IRPS.2012.6241806.
+      hot-carrier-induced degradation in thin-gate oxide nMOSFET’s,” IEEE          [22] A. Bravaix et al., “Impact of the gate-stack change from 40 nm node
+      Trans. Electron Devices, vol. 37, no. 6, pp. 1496–1503, Jun. 1990, doi:           SiON to 28 nm High-K metal gate on the hot-carrier and bias tempera-
+      10.1109/16.106245.                                                                ture damage,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Anaheim, CA,
+  [4] S. Mahapatra, C. D. Parikh, V. R. Rao, C. R. Viswanathan, and                     USA, Apr. 2013, pp. 2D.6.1–2D.6.9, doi: 10.1109/IRPS.2013.6531961.
+      J. Vasi, “Device scaling effects on hot-carrier induced interface and        [23] M. Bina et al., “Predictive hot-carrier modeling of n-channel MOS-
+      oxide-trapped charge distributions in MOSFETs,” IEEE Trans. Electron              FETs,” IEEE Trans. Electron Devices, vol. 61, no. 9, pp. 3103–3110,
+      Devices, vol. 47, no. 4, pp. 789–796, Apr. 2000, doi: 10.1109/16.830995.          Sep. 2014, doi: 10.1109/TED.2014.2340575.
+  [5] A. Bravaix, C. Guerin, V. Huard, D. Roy, J. M. Roux, and E. Vincent,         [24] M. Duan et al., “Interaction between hot carrier aging and PBTI
+      “Hot-carrier acceleration factors for low power management in DC-                 degradation in nMOSFETs: Characterization, modelling and lifetime
+      AC stressed 40 nm NMOS node at high temperature,” in Proc. IEEE                   prediction,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Monterey, CA,
+      Int. Rel. Phys. Symp, Apr. 2009, pp. 531–548, doi: 10.1109/IRPS.2009.             USA, Apr. 2017, pp. XT-5.1-XT-5.7, doi: 10.1109/IRPS.2017.7936419.
+      5173308.                                                                     [25] C. Edoardo, private communication, Analog Devices.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND SHARMA: REVIEW OF HCD IN n-CHANNEL MOSFETs—II                                                                                                2681
+
+
+
+
+ [26] F.-C. Hsu and K.-Y. Chiu, “Temperature dependence of hot-                    [42] K. R. Mistry and B. Doyle, “AC versus DC hot-carrier degradation in
+      electron-induced degradation in MOSFET’s,” IEEE Electron                          n-channel MOSFETs,” IEEE Trans. Electron Devices, vol. 40, no. 1,
+      Device Lett., vol. EDl-5, no. 5, pp. 148–150, May 1984, doi:                      pp. 96–104, Jan. 1993, doi: 10.1109/16.249430.
+      10.1109/EDL.1984.25865.                                                      [43] E. Takeda, A. Shimizu, and T. Hagiwara, “Role of hot-hole
+ [27] J. Y. C. Sun and M. R. Wordeman, “Degradation of 77-K MOSFET                      injection in hot-carrier effects and the small degraded channel
+      characteristics due to channel hot electrons,” IEEE Trans. Electron               region in MOSFET’s,” IEEE Electron Device Lett., vol. EDL-
+      Devices, vol. ED-31, no. 12, p. 1970, Dec. 1984, doi: 10.1109/T-                  4, no. 9, pp. 329–331, Sep. 1983, doi: 10.1109/EDL.1983.
+      ED.1984.21849.                                                                    25751.
+ [28] J. J. Tzou, C. C. Yao, R. Cheung, and H. Chan, “Hot-electron-                [44] C. Hu, S. C. Tam, F.-C. Hsu, P.-K. Ko, T.-Y. Chan, and K. W. Terrill,
+      induced MOSFET degradation at low temperatures,” IEEE Elec-                       “Hot-electron-induced MOSFET degradation–model, monitor, and
+      tron Device Lett., vol. EDL-6, no. 9, pp. 450–452, Sep. 1985, doi:                improvement,” IEEE J. Solid-State Circuits, vol. 20, no. 1, pp. 295–305,
+      10.1109/EDL.1985.26189.                                                           Feb. 1985, doi: 10.1109/JSSC.1985.1052306.
+ [29] T.-C. Ong, P. K. Ko, and C. Hu, “50-Å gate-oxide MOSFET’s at 77 k,”          [45] D. Varghese, M. A. Alam, and B. Weir, “A generalized, IB-independent,
+      IEEE Trans. Electron Devices, vol. ED-34, no. 10, pp. 2129–2135,                  physical HCI lifetime projection methodology based on universality
+      Oct. 1987, doi: 10.1109/T-ED.1987.23207.                                          of hot-carrier degradation,” in Proc. Int. Rel. Phys. Symp., 2010,
+ [30] T.-C. Ong, M. Levi, P.-K. Ko, and C. Hu, “Recovery of threshold voltage           pp. 1091–1094, doi: 10.1109/IRPS.2010.5488666.
+      after hot-carrier stressing,” IEEE Trans. Electron Devices, vol. ED-35,      [46] J. J. Sanchez, K. K. Hsueh, and T. A. DeMassa, “Drain-engineered
+      no. 7, pp. 978–984, Jul. 1988, doi: 10.1109/16.3354.                              hot-electron-resistant device structures: A review,” IEEE Trans. Elec-
+ [31] P. Heremans, G. Van den Bosch, R. Bellens, G. Groeseneken, and                    tron Devices, vol. 36, no. 6, pp. 1125–1132, Jun. 1989, doi:
+      H. E. Maes, “Temperature dependence of the channel hot-carrier degra-             10.1109/16.24357.
+      dation of n-channel MOSFET’s,” IEEE Trans. Electron Devices, vol. 37,        [47] A. Joshi and D.-L. Kwong, “Study of the growth temperature depen-
+      no. 4, pp. 980–993, Apr. 1990, doi: 10.1109/16.52433.                             dence of performance and reliability of thin MOS gate oxides,” IEEE
+ [32] M. Song, K. P. MacWilliams, and J. C. S. Woo, “Comparison of NMOS                 Trans. Electron Devices, vol. 39, no. 9, pp. 2099–2107, Sep. 1992, doi:
+      and PMOS hot carrier effects from 300 to 77 K,” IEEE Trans. Electron              10.1109/16.155883.
+      Devices, vol. 44, no. 2, pp. 268–276, Feb. 1997, doi: 10.1109/16.557714.     [48] B. S. Doyle and A. Philipossian, “P-channel hot-carrier optimiza-
+ [33] Y. Qu et al., “Ultra-fast (<1 ns) electrical characterization of self-            tion of RNO gate dielectrics through the reoxidation step,” IEEE
+      heating effect and its impact on hot carrier injection in 14 nm                   Electron Device Lett., vol. 14, no. 4, pp. 161–163, Apr. 1993, doi:
+      FinFETs,” in IEDM Tech. Dig., Dec. 2017, pp. 39.2.1–39.2.4, doi:                  10.1109/55.215164.
+      10.1109/IEDM.2017.8268520.                                                   [49] N. Kasai, P. J. Wright, and K. C. Saraswat, “Hot-carrier-degradation
+ [34] A. Kerber, S. Cimino, F. Guarin, and T. Nigam, “Assessing device                  characteristics for fluorine-incorporated nMOSFET’s,” IEEE Trans.
+      reliability margin in scaled CMOS technologies using ring oscillator cir-         Electron Devices, vol. 37, no. 6, pp. 1426–1431, Jun. 1990, doi: 10.1109/
+      cuits,” in Proc. IEEE Electron Devices Technol. Manuf. Conf. (EDTM),              16.106236.
+      Feb. 2017, pp. 28–30, doi: 10.1109/EDTM.2017.7947495.                        [50] K. Hess, I. C. Kizilyalli, and J. W. Lyding, “Giant isotope effect in hot
+ [35] X. Federspiel, G. Torrente, W. Arfaoui, F. Cacho, and V. Huard, “Tem-             electron degradation of metal oxide silicon devices,” IEEE Trans. Elec-
+      perature sense effect in HCI self-heating de convolution: Application to          tron Devices, vol. 45, no. 2, pp. 406–416, Feb. 1998, doi: 10.1109/16.
+      28 nm FDSOI,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Apr. 2016,              658674.
+      pp. XT-09-1-XT-09-4, doi: 10.1109/IRPS.2016.7574651.                         [51] D. Onsongo, D. Q. Kelly, S. Dey, R. L. Wise, C. R. Cleavelin,
+ [36] H. Jiang, X. Liu, N. Xu, Y. He, G. Du, and X. Zhang, “Investigation               and S. K. Banerjee, “Improved hot-electron reliability in strained-Si
+      of self-heating effect on hot carrier degradation in multiple-fin SOI             nMOS,” IEEE Trans. Electron Devices, vol. 51, no. 12, pp. 2193–2199,
+      FinFETs,” IEEE Electron Device Lett., vol. 36, no. 12, pp. 1258–1260,             Dec. 2004.
+      Dec. 2015, doi: 10.1109/LED.2015.2487045.                                    [52] A. Kerber and E. A. Cartier, “Reliability challenges for
+ [37] M. A. Alam, B. K. Mahajan, Y.-P. Chen, W. Ahn, H. Jiang, and                      CMOS technology qualifications with hafnium oxide/titanium
+      S. H. Shin, “A device-to-system perspective regarding self-heating                nitride gate stacks,” IEEE Trans. Device Mater. Rel., vol. 9,
+      enhanced hot carrier degradation in modern field-effect transistors:              no. 2, pp. 147–162, Jun. 2009, doi: 10.1109/TDMR.2009.
+      A topical review,” IEEE Trans. Electron Devices, vol. 66, no. 11,                 2016954.
+      pp. 4556–4565, Nov. 2019.                                                    [53] S. Ramey et al., “Intrinsic transistor reliability improvements from
+ [38] W. Weber, C. Werner, and G. Dorda, “Degradation of n-MOS-transistors              22 nm tri-gate technology,” in Proc. IEEE Int. Rel. Phys. Symp.
+      after pulsed stress,” IEEE Electron Device Lett., vol. EDL-5, no. 12,             (IRPS), Apr. 2013, pp. 4C.5.1–4C.5.5, doi: 10.1109/IRPS.2013.
+      pp. 518–520, Dec. 1984, doi: 10.1109/EDL.1984.26010.                              6532017.
+ [39] J. Y. Choi, P. K. Ko, and C. Hu, “Hot-carrier-induced MOSFET                 [54] S. Mukhopadhyay et al., “Trap generation in IL and HK lay-
+      degradation: AC versus DC stressing,” in Symp. VLSI Technol. Dig. Tech.           ers during BTI/TDDB stress in scaled HKMG N and P MOS-
+      Papers, Karuizawa, Japan, 1987, pp. 45–46.                                        FETs,” in Proc. IEEE Int. Rel. Phys. Symp., Waikoloa, HI,
+ [40] K. Mistry and B. Doyle, “The role of electron trap creation in enhanced           USA, Jun. 2014, pp. GD.3.1–GD.3.11, doi: 10.1109/IRPS.2014.
+      hot-carrier degradation during AC stress (n-channel MOSFET),” IEEE                6861146.
+      Electron Device Lett., vol. 11, no. 6, pp. 267–269, Jun. 1990, doi:          [55] B. S. Doyle et al., “The generation and characterization of elec-
+      10.1109/55.55276.                                                                 tron and hole traps created by hole injection during low gate volt-
+ [41] M. Brox and W. Weber, “Dynamic degradation in MOS-                                age hot-carrier stressing of n-MOS transistors,” IEEE Trans. Electron
+      FET’s. I. The physical effects,” IEEE Trans. Electron Devices, vol. 38,           Devices, vol. 37, no. 8, pp. 1869–1876, Aug. 1990, doi: 10.1109/16.
+      no. 8, pp. 1852–1858, Aug. 1991, doi: 10.1109/16.119025.                          57138.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:24:22 UTC from IEEE Xplore. Restrictions apply.
+

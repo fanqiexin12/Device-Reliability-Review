@@ -1,0 +1,417 @@
+                                                                                                                                                                      2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+
+                                                                                                                                                                          Reliability Assessment and Life Time Prediction of
+                                                                                                                                                                          FinFET Devices for Future Electronic Applications
+                                                                                                                                                                                      Jami Venkata Suman                            G.M.Anitha Priyadarshini                          Chandra Sekhar Rao Tekuru
+                                                                                                                                                                               Assistant Professor,Department of             Assistant Professor Department of ECE                    Professor, Department of ECE
+                                                                                                                                                                                              ECE                                       Anurag University                       Sri Venkateswara College of Engineering
+                                                                                                                                                                                GMR Institute of Technology                       Hyderabad, Telangana, India                        Tirupati, Andhra Pradesh, India
+                                                                                                                                                                                Rajam, Andhra Pradesh, India                 anithapriyadarshiniece@anurag.edu.in                  chandrasekhar.t@svcolleges.edu.in
+
+
+
+
+2024 Second International Conference on Advances in Information Technology (ICAIT) | 979-8-3503-8386-7/24/$31.00 ©2024 IEEE | DOI: 10.1109/ICAIT61638.2024.10690465
+                                                                                                                                                                                venkatasuman.j@gmrit.edu.in
+
+                                                                                                                                                                      Abstract— FinFET technology is a major leap from the                                  methods of their elimination and investigation, application
+                                                                                                                                                                      traditional MOSFET and hence can really be a game changer                             of relevant methodologies for their assessment and the
+                                                                                                                                                                      for the electronic devices in terms of high performance and low                       assessment of the most effective and sustainable approaches
+                                                                                                                                                                      power operation and the present work is established based                             to ensure that the device performs as expected for a required
+                                                                                                                                                                      experiments and simulations on reliability and life time                              period of time. Considerably deep understanding of all the
+                                                                                                                                                                      estimation. Although better in terms of performance, FinFETs                          physics of failure and the modeling of lifetime for the given
+                                                                                                                                                                      are more susceptible for challenges compared to the planar                            device are required to make informed decisions about the
+                                                                                                                                                                      FETs, such as gate oxide breakdown or hot carrier injection, so                       design and manufacturing of the efficient FInFET and the
+                                                                                                                                                                      that special understanding of the basic physics of silicon
+                                                                                                                                                                                                                                                            effective provision of its reliability. The structure of FinFET
+                                                                                                                                                                      FinFET devices and preventive circuit techniques should be
+                                                                                                                                                                      employed for the long lifetime operation of future circuits. This
+                                                                                                                                                                                                                                                            is presented in Figure 1 for the sake of reference.
+                                                                                                                                                                      study reveals vital insights into the failure mechanisms of
+                                                                                                                                                                      FinFETs and suggests a way to make sure they work as
+                                                                                                                                                                      intended in new electronic systems.
+                                                                                                                                                                      Keywords— FinFET reliability, Failure mechanisms, Hot
+                                                                                                                                                                      carrier injection, Lifetime prediction, Bias temperature
+                                                                                                                                                                      instability, Gate oxide breakdown.
+
+                                                                                                                                                                                               I. INTRODUCTION
+                                                                                                                                                                          The chase after Moore's Law drives semiconductor
+                                                                                                                                                                      industry with creativity and progress. FinFET technology
+                                                                                                                                                                      overcomes challenges of traditional transistors at nanometer
+                                                                                                                                                                      scales. FinFETs with unique fin-like structure offer superior                                                Fig. 1. Structure of FinFET [1]
+                                                                                                                                                                      control and better performance for future electronics.                                    Overall, this research endeavors to provide essential
+                                                                                                                                                                          The introduction of FinFET technology marks the                                   insights and guidelines for enhancing the reliability and
+                                                                                                                                                                      beginning of a significant advancement in the field of                                longevity of FinFET devices, thereby unlocking their full
+                                                                                                                                                                      semiconductor device creation and design. Compared with                               potential for future electronic applications.
+                                                                                                                                                                      conventional planar MOSFET transistors, these FinFETs are                             A. Background and Motivation
+                                                                                                                                                                      now being implemented in contemporary and future
+                                                                                                                                                                      electronic systems, computers, and various other                                           The advance in the field of semiconductor technology
+                                                                                                                                                                      applications due to their excellent performance and distinct                          has led to the development of FinFET devices as the new
+                                                                                                                                                                      three-dimensional fin-shaped design. The new architecture                             generation transitors as compared with the conventional
+                                                                                                                                                                      talents of FinFET technology benefit electronic circuits in                           planar MOSFETs. They are superior in terms of three-
+                                                                                                                                                                      numerous ways, from enhancing the scale of electrostatic                              dimensional configuration that boost their functionality and
+                                                                                                                                                                      control to favourably influencing their leakage current,                              power stability in future electronics. However, reliability
+                                                                                                                                                                      which aids in minimizing power consumption in many                                    and durability are the major issues that need closer attention
+                                                                                                                                                                      semiconductor systems.                                                                in order to use FinFETs in electronic systems effectively.
+                                                                                                                                                                          Still, FinFETs have a potential to be effectively                                 However, different kinds of breakdowns such as gate oxide
+                                                                                                                                                                      implemented in the electronic devices of the nearest future,                          breakdown and bias temperature instability are some of the
+                                                                                                                                                                      but only under condition that their reliability and lifetime are                      challenges that are associated with FinFETs. Existing
+                                                                                                                                                                      ensured. As has been noted, despite multiple benefits,                                methods to estimate lifespan are often imprecise and
+                                                                                                                                                                      FinFETs are subjected to a variety of failure modes                                   unsuitable for implementation across different operational
+                                                                                                                                                                      impacting on their reliability and performance. The key                               contexts. Thus, there is the essential need to investigate fin-
+                                                                                                                                                                      reliability issues pertaining to FinFET device include gate                           shaped field-effect transistor (FinFET) reliability more
+                                                                                                                                                                      oxide breakdown, hot carrier injection, and bias temperature                          thoroughly and with greater precision. This research seeks to
+                                                                                                                                                                      instability. Indeed, each of the aforementioned reliability                           fill this gap by optimizing the design of FinFETs, improving
+                                                                                                                                                                      issues comes with numerous challenges concerning the
+
+                                                                                                                                                                      979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+                                                                                                                                                                      Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+its reliability, and increasing the usable life cycle to allow                        F. Methodology
+for the next great leap forward in electronics to occur with
+                                                                                          Experimental stress testing and sophisticated simulation
+FinFETs.                                                                              are used in the research. The main steps are:
+B. Problem Statement                                                                          FinFET devices are stressed to imitate real-world
+    The integration of FinFET devices into future electronic                                   operation. To test device voltage, temperature,
+applications faces challenges related to reliability and                                       dependability and stress duration are modified.
+lifetime prediction due to failure mechanisms like gate oxide                                 Performance indicators including threshold voltage
+breakdown, hot carrier injection, and bias temperature                                         changes, leakage currents, and driving current
+instability, which need to be understood and addressed                                         degradation are used to assess FinFET dependability.
+comprehensively; hence, this study aims to enhance                                             This data reveals the main failure mechanisms.
+reliability assessment and create accurate lifetime prediction
+                                                                                              Advanced models are created to forecast FinFET
+models for FinFETs to improve design and operation.
+                                                                                               lifespan based on experimental data. These models
+C. Research Objectives                                                                         estimate lifespan based on failure causes and stress
+                                                                                               conditions.
+    To include FinFET devices into future electronics, their
+longevity and reliability must be determined. This research                                   Stress test data validates and calibrates the models.
+seeks to achieve precisely that. The complete dependability                                    This phase assures lifetime forecast accuracy and
+of electronic devices that employ FinFETs is determined by                                     dependability.
+how effectively we understand and address their reliability
+difficulties, which in turn impacts their performance and                                                   II. LITERATURE REVIEW
+durability.                                                                               A detailed assessment of current literature indicates
+                                                                                      major achievements and continuing issues in the area of
+   This research seeks to identify and investigate important                          FinFET (Fin area-Effect Transistor) dependability. Early
+FinFET reliability issues and develop and test models that                            studies have underlined the enhanced performance and
+predict their lifespan.                                                               electrical efficiency of FinFETs over planar MOSFETs.
+    To propose ideas for enhancing the design and operation                           Nevertheless, as FinFET technology advances, reliability
+of FinFETs in order to expand their lifetime and boost their                          difficulties have become more obvious. Key research have
+reliability.                                                                          found numerous types of failure that might impact the
+                                                                                      lifetime and operation of FinFETs. These mechanisms
+D. Scope of the Research                                                              include:
+    The scope of this research encompasses a comprehensive                            A. Gate Oxide Breakdown: The small gate oxide in FinFETs
+evaluation of FinFET reliability through experimental and                             is subject to electrical stress, causing to breakdown over
+simulation-based      methodologies.     It     includes   the                        time. This phenomena is crucial as it might result in higher
+identification of common failure mechanisms, such as hot                              leakage currents and ultimately device failure.
+carrier injection, bias temperature instability and gate oxide
+breakdown. Additionally, this research involves the                                   B. Hot Carrier Injection: High-energies carriers may get
+development of lifetime prediction models that are                                    trapped in the gate oxide, producing variations in the
+                                                                                      threshold voltage and reducing the device’s performance.
+calibrated and validated using empirical data. The insights
+                                                                                      This effect is worsened by the strong electric fields found in
+gained from this study will be crucial for guiding the design                         FinFET devices.
+and manufacturing of robust FinFET-based devices for a
+wide range of electronic applications.                                                C. Bias Temperature Instability (BTI): BTI, covering both
+                                                                                      positive BTI and negative BTI is a severe type of risk. It
+E. Research Gap                                                                       includes mainly deterioration of the transistor’s threshold
+    Despite improvements in FinFET technology, there                                  value owing to extended stress under bias circumstances,
+exists a large research gap in the full knowledge and exact                           influencing the long-term reliability of FinFETs.
+prediction of FinFET reliability and durability. Existing                                 Recent research has mainly focused on creating models
+research usually focus on particular failure mechanisms or                            to anticipate the life duration of FinFETs under different
+apply simplistic lifespan prediction models that do not                               scenarios. The models which follow integrate practical data
+reflect the numerous linkages between multiple stress                                 with strength findings from testing to predict the lifespan of
+factors. Furthermore, empirical validation of these models is                         the operation of the devices. But the precision and
+weak, restricting their practical applicability. This research                        usefulness of such typr of simulations remain areas of
+seeks to overcome these gaps by performing a thorough                                 current investigation. This study seeks to improve on earlier
+reliability evaluation, spanning multiple failure modes, and                          findings by presenting a more detailed and rigorous
+creating confirmed lifespan prediction models fitted to the                           technique to lifetime prediction.
+unique features of FinFET devices under varied operating
+scenarios.
+
+
+
+979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+               III.FINFET DEVICE FUNDAMENTALS                                             FinFET technology finds widespread applications across
+                                                                                      various electronic systems, including:
+   FinFET transistors offer a major divergence from typical
+planar MOSFET geometries, providing high performance                                          HPC and data centers, where FinFETs enable faster
+and energy efficiency. Understanding the core ideas driving                                    and more energy-efficient processing of large
+FinFET working is crucial for determining their reliability                                    datasets.
+and longevity. This section presents an overview of the key
+                                                                                              Mobile devices, such as smartphones and tablets,
+parts that make up FinFET device fundamentals.
+                                                                                               benefit from FinFETs' low power consumption and
+A. Structure and Operation                                                                     improved battery life.
+    At the center of a FinFET device is its dimensional fin-                                  IoT devices, where FinFETs offer a balance of
+like structure, which replaces the planar channel of regular                                   performance and energy efficiency for connected
+MOSFETs. The fin, normally made of silicon, extends from                                       devices in diverse applications.
+the the substrate's with the gate electrode looped over it on
+three sides. This unusual building enables for stronger                               FinFET technology has extensive applications across
+electrostatic regulation of the channel, greatly decreasing                           numerous electrical infrastructure, including:
+leakage currents and enhancing switching performance. By                                      HPC and info centers, where FinFETs offer quicker
+narrowing the channel vertically, FinFETs eliminate the                                        and more green processing of huge datasets.
+short-channel effects that hinder the scaling potential of
+planar MOSFETs, allowing greater shrinking and tighter                                        Mobile devices, such as cellphones and tablets,
+integration of semiconductors on silicon devices.                                              benefit from FinFETs' reduced power consumption
+                                                                                               and extended battery life.
+                                                                                              IoT equipment, where FinFETs offer a mix of
+                                                                                               performance and energy efficiency for linked devices
+                                                                                               in different applications.
+                                                                                                        III. RELIABILITY ASSESSMENT
+                                                                                          Reliability analysis is helpful to evaluate the
+                                                                                      effectiveness of the FinFET devices used in electronic fields
+                                                                                      due to its importance for the dependable performance. The
+   Fig. 2. Various FinFET logic styles are compared in terms of 2-input               followed procedures and methodologies while assessing the
+     NAND gate configurations utilizing both SG and IG devices [2]                    reliability of FinFETs are as follows: This section discusses
+                                                                                      the identification of Failure Mechanisms in the device plus
+B. Advantages over Planar MOSFETs
+                                                                                      the country of device performance under stressed conditions
+   FinFETs have many improvements over planar                                         [11-13].
+MOSFETs, making them well-suited for advanced
+                                                                                              The first step in the failure analysis procedure is the
+semiconductor applications:
+                                                                                               identification of the failure mechanisms, which is
+A. Improved Electrostatic Control: The three-dimensional                                       mentioned as point A.
+structure of FinFETs offers superior gate control over the
+                                                                                              The reliable assessment process is the recognition and
+channel, lowering leakage currents and boosting
+                                                                                               description of the most important failure mechanisms,
+subthreshold slope and on/off ratio.
+                                                                                               which can be potential threats for the performance
+B. Greater Drive Current: The fin structure allows for a                                       and the lifetime of FinFET devices. Common failure
+bigger drive current compared to planar MOSFETs of the                                         mechanisms include:
+same gate length, enabling quicker switching rates and
+                                                                                              Gate Oxide Breakdown: FinFET performance is
+improved performance.
+                                                                                               sensitive to the thickness of the gate oxide layer:
+C. Reduced Short-Channel Effects: FinFETs successfully                                         delaminated and broken thin gate oxides result in
+tackle the issues connected to short-channel effects,                                          increased electrical stress causing leakage currents.
+including degradation of subthreshold slope and drain-
+                                                                                              Hot Carrier Injection: For example, high-energy
+induced barrier lowering. This permits for the continual
+                                                                                               carriers can be accumulated in the gate oxide layer
+decrease of device size.
+                                                                                               and result in shifts of the threshold voltage and
+D. Lower Power Consumption: By minimizing leakage                                              thereby a degradation of the device characteristic
+currents and boosting electrostatic control, FinFETs offer                                     over time.
+lower power consumption, making them excellent for
+                                                                                              Bias Temperature Instability (BTI): While stress
+energy-efficient electrical equipment.
+                                                                                               under bias conditions increases the threshold voltage
+C. Applications                                                                                fluctuations, an appropriate stress duration is required
+                                                                                               to enhance the instability of FinFETs.
+
+
+
+979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+B. Experimental Stress Testing                                                           Physics-Based Models: Equipment based on basic
+                                                                                      physical notions, such as transit on carriers and technical
+Empirical stress testing serves to expose FinFET devices to                           degradation processes.
+different stresses while replicating real-world operational
+situations. The factors of temperature, voltage, and stress                               Empirical Models: A model driven by data that relate
+duration are carefully controlled and adjusted to assess their                        device performance characteristics with stress circumstances
+impact on the device's reliability. Stress testing protocols                          using statistical approaches.
+may encompass several methods:
+                                                                                      Hybrid Models: Blend of principles-based including
+       Constant Voltage Stress entails the administration of                         empirical methods designed to capture all of the physical
+        a steady voltage to the equipment as evaluating any                           principles at work and findings from experiments.
+        variations in device performance throughout a period
+        of time.                                                                      B. Stress Factors and Parameters
+
+       Temperature cycling entails exposing the device to                                Lifetime forecasting algorithms combine a number of
+        varied temperatures for the purpose to examine how it                         stress elements and parameters that effect item including
+        functions under thermal stress.                                               humidity, voltage, dependability, operating situations, and
+                                                                                      material quality. These variables were carefully chosen and
+       Dynamic stressing includes the use of dynamic                                 designed to appropriately reflect real-world operating
+        voltage or current shocks to imitate transient                                conditions and stress circumstances experienced by FinFET
+        operational circumstances.                                                    devices during their lifespan.
+C. Performance Characterization                                                       C. Validation and Calibration
+    During stress testing, the capacity of FinFET devices is                              Validation and calibration of lifespan forecasting
+measured using significant parameters such as leakage                                 techniques are crucial to insure their correctness and
+currents, minimum voltage, and trans conductance. These                               reliability. Actual findings gathered from reliability
+metrics are monitored prior to, throughout, and following                             evaluation studies are employed to validate models by
+the stress application to detect changes in device operations                         comparing predicted lifespan predictions with actually
+as well as possible reliability concerns. Advanced                                    device operation under stress circumstances. Crafty
+characterization      methods,      comprising        electrical                      processes like calibration may be employed to adjust model
+measurements and photographic approaches, may be applied                              settings and increase the accuracy of estimates.
+to provide insights into device deterioration causes.
+                                                                                      D. Model Applicability
+D. Data Analysis and Interpretation
+                                                                                          The utility of lifespan forecasting models extends to a
+    The data obtained from reliability evaluation tests are                           wide number of technical domains whenever FinFET
+reviewed to derive vital information regarding the security                           devices are utilized. These models supply important insights
+of FinFET devices. Statistical methods and modeling                                   regarding device dependability and aid impact design
+approaches may be applied to quantify the amount of device                            decisions, optimization methods, and reliability assurance
+depreciation and relate it to particular stress circumstances.                        processes. By appropriately estimating the real length of
+The identification of significant failure modes and the core                          FinFETs, such models let producers and developers of
+causes of them is crucial for devising strategies to alleviate                        systems to make educated selections regarding unit hiring,
+reliability problems and improve equipment layout and
+                                                                                      usage, and trustworthy administration.
+operation.
+                                                                                                        V. RESULTS AND DISCUSSION
+               IV. LIFETIME PREDICTION MODELS
+                                                                                           The Results and Discussion section provides the
+    Developing trustworthy lifetime prediction models is                              findings from reliability evaluation experiments and lifetime
+crucial for predicting the practical lifespan of FinFET under                         models of prediction for FinFET devices. This portion gives
+varied stress settings. This section discusses the technique
+                                                                                      an in-depth assessment of the data obtained, emphasizes
+and techniques used to determine and anticipate the
+                                                                                      notable observations, and evaluates their ramifications for
+functional life of FinFETs, integrating empirical data
+alongside accounting for important failure mechanisms.                                device functionality and dependability.
+
+A. Model Development                                                                  A. Reliability Assessment Results
+    Lifetime forecasting methodologies for FinFET devices                                  The dependability evaluation studies offer essential
+are created based on empirical data gathered from reliability                         insight regarding the functionality and process of
+evaluation studies. These models are meant to represent the                           deterioration of FinFET devices beneath stress settings. Key
+deep relationships between different stress variables and                             discoveries include:
+failure processes that effect the dependency of electronics.                             Identification of critical failure mechanisms, like bias
+Various modeling methodologies may be applied, including:                                    temperature variability, hot carrier injection, and gate
+                                                                                             oxide breakdown.
+
+
+
+979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+       Measurement of device degradation metrics,                                          The operating temperature effects in FinFET a based
+        including leakage currents, threshold voltage                                 circuit at 7nm size is illustrated in figure 4.
+        variations, and trans conductance deterioration.
+       Correlation between stress measures, such as device
+        dependability, temperature and voltage, revealing
+        insights into the real deterioration mechanisms.
+B. Lifetime Prediction Modeling Results
+     The lifespan forecasting methods derived from
+empirical data offer valuable insight on the operational
+endurance of FinFET chips under diverse operating
+scenarios. Key breakthroughs include:
+   Accurate assessment of device lifespan under diverse
+        stress settings, enabling proactive dependable
+        management and optimization methods.
+   Validation of assumptions made by the model against
+                                                                                         Fig. 4. Temperature delays in FinFET-based circuits are at the 7 nm [1]
+        experimental data, confirming the reliability and
+        effectiveness of the modeling approach.                                                            VI. CONCLUSION
+   Sensitivity evaluation of the model's beliefs and stress                                The work on reliability assessments and anticipating
+        factors, highlighting their impact on device.                                 the future of FinFET devices has provided additional vital
+C. Discussion                                                                         insights and accomplishments to the world of technology.
+     The debate offers concerns regarding the evaluation for                          By using a single approach to establishing the endurance of
+durability and lifetime of FinFET devices plus the outcomes                           FinFET and even establishing credible lifespans forecasting
+of a study and prediction models.                                                     computer programs, this current research takes on the most
+   The effects of the discovered methods of failure for                              squeezing troubles along with substantial suggestions to
+        product reliability and performance:                                          enhance FinFET agreement and functionality for future
+   Measures of decreasing the reliability difficulties and                           projects involving electronic.
+        enhancing the security of the FinFET devices for                                    From completion of the reliability evaluation tests,
+        usage as electronics.                                                         important failures mechanisms including hot transport
+   Verification of research finding by matching                                      injection, bias temperature instability, and gate oxide
+        experimental results with past work as well as                                cracking have been revealed. These insights may thus assist
+        presumptions of the durability assessment procedure                           increase our knowledge of the degradation processes that
+        and modeling technique applied.                                               impact FinFET capability and durability under diverse stress
+   A few are indicated as the probable study fields                                  circumstances.
+        where may be investigated in future to overcome the                                 The methodologies of construction and implementation
+        present restrictions and expand the comprehension of                          of the lifetime prediction models that employ statistic data
+        FinFET reliability more thoroughly.                                           offer trustworthy instrument for estimating the associated
+   Dependability to offer improved responses in the                                  longevity of FinFET devices. These models provide
+        future.                                                                       predictive sturdiness promotion and upgrading methods to
+    The Power loss in a FinFET based SRLC circuitry is                                support producers and device exploitation analysts create
+being explored with different temperatures at a 7 nm scale                            well-reasoned decisions regarding device choices, utilizes,
+as depicted in figure 3.                                                              and durability maintenance procedures.
+                                                                                            Some intriguing possibilities for additional research
+                                                                                      might be a continuation of the investigation with lifetimes
+                                                                                      preliminary designs’ growth by incorporating more stress
+                                                                                      incidents and modifications in devices, looking for for new
+                                                                                      substances along with predicts that might improve the
+                                                                                      reliant nature of FinFET, or interacting with business
+                                                                                      customers in order to put the study conclusions into business
+                                                                                      and create new advances in technology.
+                                                                                            The work was successful in for current and due studies
+                                                                                      in FinFET validity assessments and life expectancy will be
+                                                                                      collected, fostering the continuous expansion of
+                                                                                      semiconductor develops, putting out up chances for its extra
+ Fig. 3. Power dissipation in a FinFET based SRLC circuit is being studied            advancement and improvement to the inside and future
+               with different temperatures at a 7 nm scale [1]                        categories of equipment and technology.
+
+
+
+979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+2024 Second International Conference on Advances in Information Technology (ICAIT-2024)
+
+
+                              REFERENCES
+[1]  A. Navaneetha and K. Bikshalu, “Reliability Analysis of FinFET
+     Based High Performance Circuits,” Electronics, vol. 12, no. 6, p.
+     1407, Mar. 2023.
+[2] X. Guo and M. R. Stan, “Design and Aging Challenges in FinFET
+     Circuits and Internet of Things (IoT) Applications,” Circadian
+     Rhythms for Future Resilient Electronic Systems, pp. 143–189, Jun.
+     2019.
+[3] S. Kumar et al., “Cross-Layer Reliability Modeling of Dual-Port
+     FeFET: Device-Algorithm Interaction,” IEEE Transactions on
+     Circuits and Systems I: Regular Papers, vol. 70, no. 7, pp. 2891–
+     2903, Jul. 2023.
+[4] A. Navaneetha et al., “Reliability Analysis of FinFET Based High
+     Performance Circuits,” Electronics, vol. 12, no. 6, p. 1407, Mar.
+     2023.
+[5] H. Ma et al., “Research on the Reliability Test and Life Assessment
+     Methods of Relays Used in Circuit Breaker Operating Mechanism,”
+     Energies, vol. 16, no. 13, p. 4843, Jun. 2023.
+[6] F. Indmeskine et al., “Review on accelerated life testing plan to
+     develop predictive reliability models for electronic components based
+     on design‐of‐experiments,” Quality and Reliability Engineering
+     International, vol. 39, no. 6, pp. 2594–2607, Mar. 2023.
+[7] Jami Venkata Suman et al., “FinFET Technology: Modeling and RF
+     Characterization for 5nm Node Technology: A Review”,
+     International Journal of Scientific Research in Engineering and
+     Management, vol. 7, no. 12, pp. 1-6, 2023
+[8] R. Chen et al., “Reliability Prediction Method for Low-Cycle Fatigue
+     Life of Compressor Disks Based on the Fusion of Simulation and
+     Zero-Failure Data,” Applied Sciences, vol. 12, no. 9, p. 4318, Apr.
+     2022.
+[9] K. O. Petrosyants et al., “Evaluation of the effect of FinFET structure
+     parameters on electrical characteristics using TCAD modeling tools,”
+     Izvestiya Vysshikh Uchebnykh Zavedenii. Materialy Elektronnoi
+     Tekhniki = Materials of Electronics Engineering, vol. 24, no. 4, pp.
+     222–228, Jan. 2022.
+[10] N. Pandey et al., “Physics and Modeling of Multidomain FeFET With
+     Domain Wall-Induced Negative Capacitance,” IEEE Transactions on
+     Electron Devices, vol. 69, no. 8, pp. 4659–4666, Aug. 2022.
+[11] J. Min et al., “Reliability Analysis of Artificial Intelligence Systems
+     Using Recurrent Events Data from Autonomous Vehicles,” Journal of
+     the Royal Statistical Society Series C: Applied Statistics, vol. 71, no.
+     4, pp. 987–1013, Apr. 2022.
+[12] R. Manfredi et al., “Long-Term Stability in Electronic Properties of
+     Textile Organic Electrochemical Transistors for Integrated
+     Applications,” Materials, vol. 16, no. 5, p. 1861, Feb. 2023.
+[13] Jami Venkata Suman et al., “Design of Polymer-Based Trigate
+     Nanoscale FinFET for the Implementation of Two-Stage Operational
+     Amplifier”, International Journal of Polymer Science, vol. 2022, pp.
+     1-12, 2022.
+
+
+
+
+979-8-3503-8386-7/24/$31.00©2024 IEEE
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:25:08 UTC from IEEE Xplore. Restrictions apply.
+

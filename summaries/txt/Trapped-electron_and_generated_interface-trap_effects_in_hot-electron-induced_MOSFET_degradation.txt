@@ -1,0 +1,437 @@
+   IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-34, NO. 11, NOVEMBER 1987                                                                                   229 1
+
+
+             Trapped-Electron and Generated Interface-Trap
+               Effects in Hot-Electron-Induced MOSFET
+                              Degradation
+                                                                  TOSHIAKITSUCHIYA
+
+
+     Abstract-A new experimental methodis proposed to distinguish the
+  electron-trapping effect inthe gate oxide from the interface-trap gen-
+  eration effect in hot-electron-induced nMOSFET degradation. In this
+  method, by selecting the appropriate bias conditions, hot electrons         and/                                 REGION A‘.-----
+  or hot holes are intentionally injected into the oxide region above the Fig. 1 . Device degradations are caused by the hot carriers injected into the
+  channel outside the drainlayer, which affectsMOSFET characteristics                      gate oxide above the channel outside the drain (Region A ) .
+  such as threshold voltage and transconductance.         The negative charges
+  of electrons trappedin the oxide during     hot-electroninjection are com-
+  pletely compensated for by the positive charges of subsequently in-                tually due to hot electrons and hot holes that are injected
+  jected and trapped holes, and the trapped electron effect in the deg-
+  radation is eliminated. Using this method, the causesfor hot-electron-             into the oxide and reach the gate electrode. However, the
+  induced transconductance degradation( A g,/g,)           are analyzed. As the      current should consist of hot carriers injected into the ox-
+  degradation increases, the trapped-electron effect decreases, and the              ide inside the drain layer as well as those injected into
+  generated interface-trap effect increases.  The relationship of( A g , / g , ) i , Region A because hot carriers are also injected into the
+   = A ( A g , / g , ) - B is obtained, where ( A g m / g m ) i tis g , degradation  oxide above the drain layer [6]. Furthermore, the current
+  due to generated interface-traps,and A and B are fixed numbers. Fur-
+  thermore q5it/h (the ratio of the critical value in hot-electron energy            strongly depends upon the electric field in the oxide [7] ;
+  for interface-trap generation to the meanfree path of hot electrons in             the injected electrons are likely to reach the gate electrode
+  Si) is experimentally obtained to be 5.7 X lo6 eV/cm. Using X = 9.2                in the linear region in nMOSFET’s (the electric field in
+  nm [ll, a value of        = 5.2 eV is derived.                                     the oxide is favorable to electrons in the linear region).
+                                                                                     As a result, significant gate current due tohot electrons is
+                        I.INTRODUCTION                                               measured in the linear region rather than in the saturation
+                                                                                     region. However, the device degradation is more serious
+   H    OT-CARRIER-INDUCED         MOSFET          degradation
+        has been thought to be due to carrier trapping in the
+  gate oxide and/or interface-trap generation [2]-[5]. How-
+                                                                                     in the saturation region, which is mainly because a large
+                                                                                     amount of electrons are injected into Region A in the sat-
+                                                                                     uration region rather than in the linear region [6]. There-
+  ever, it istill unclear l ) whether the degradation is mainly                      fore, it isdifficult to determine even which hot-carrier type
+  caused by hot electrons or hot holes, or both; 2) what the                         is injected into Region A , merely by measuring the gate
+  main roles of hot electrons and hot holes in the degrada-                          current.
+  tion are; and 3 ) how the trapped carriers and the generated
+  interface traps affect device characteristics such as thresh-                         Substrate current, which is due to holes produced by
+  old voltage, transconductance, and subthreshold slope.                             impact ionization near the drain, is widely used for eval-
+     Hot carriers are injected into the gate oxide near the                          uating device degradation [8]. However, this variable is
+  drain. However, it should be noted that the device deg-                            not directly related to thehot carriers injected into Region
+  radation is caused by the hot carriers injected into the ox-                       A ~91,[lo].
+  ide above the channel outside the drain layer. This oxide                             Recently, a new experimental method to determine into
+  region will be called Region A , as shown in Fig. 1. Al-                           which oxide portion the hot carriers are injected has been
+  though the lateral length of Region A is thought to be de-                         proposed [6]. It has been shown that 1) the hot-carrier
+  pendent upon stress bias conditions and stress time, it may                        type injected into Region A (i.e., the hot carrier type that
+  be about 0.1 pm [ 3 ] . In order to clarify the degradation                        causes device degradation) varies with bias conditions,
+  mechanism, it is most important to know which carrier                              and hot holes injection into Region A occur only at drain
+  type is injected into Region A .                                                   voltages higher than a critical value; 2) the degradation in
+     Gate current during stressing is considered to be ac-                           transconductance and subthreshold slope can be caused
+                                                                                     even by trapped electrons in Region A , but not by gener-
+                                                                                     ated interface traps; and 3) enhanced degradation appears
+      Manuscript received January 14, 1987; revised April 24, 1987.                  when both hot electrons and hot holes are injected into
+      The author is with the NTT Electrical Communications Laboratories,
+   3-1 Wakamiya Morinosato, Atsugi-shi, Kanagawa, 243-01 Japan.                      Region A , which is caused by electrons trapped in neutral
+      IEEE Log Number 8716414.                                                       trap centers produced by hot-hole injection [9], [ 101.
+
+                                                   0018-9383/87/1100-2291$01.00 0 1987 IEEE
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+2292                                                              IEEE TRAllSACTIONS ON ELECTRON DEVICES, VOL. ED-34, NO. 11, NOVEMBER 1987
+
+
+   Using the new method, the dependence of various bias
+conditions on hot-carrier type injected into Region A can
+be obtained. Consequently , hot electrons and/or hot holes
+can be intentionally injected into Region A by selecting
+appropriate bias conditions. In this paper, a second ex-
+perimental method to distinguish the trapped-electron ef-                                                           CWTI&L   v,
+fect from the generated interface-trap effect in hot-elec-                                                     DRAIN VOLTAGE VD
+tron-induced nMOSFET degradation is proposed. Using                               Fig. 2 . Schematic diagram of the change in hot-camer types injected into
+this second new method, the causes for hot-electron-in-                                                Region A under bias conditions.
+duced transconductance degradation are analyzed, and the
+critical hot-electron energy for interface-trap generation
+is experimentally obtained.                                       When hot electrons are injected into the oxide, inter-
+                                                               face traps can be generated,and a portion of the electrons
+                 11. SAMPLEPREPARATION                         can be trapped in the oxide. To demonstrate these phe-
+    The nMOSFET’s used for the present research were nomena, reverse-biased junction currents, asa function of
+ fabricated using a poly-Si gate CMOS process. The 30- gate voltage in gate-controlled p-n diodes, were measured
+nm-thick gate oxide was grown at 950°C in dry 0,. The both before and after substrate-hot-electron injection. A
+poly-Si gate lengths of the MOSFET’s used were 1.2 and cross section of the gate-controlled p-n diode is shown in
+ 1.5 pm. The poly-Si was doped by diffusion ( 1000°C) Fig. 3. The MOS area of the diode is7.2 X                       cm’,
+from phosphorus-doped SiO, for the 1.2-pm MOSFET’s,            and the n + area is 1.8 X       cm’. Electrons are injected
+and by phosphorus implantation for the 1.5-pm MOS- into the substrate close to the diode from an adjacent for-
+FET’s. The conclusions described in this paper, however: ward-biased p-n junction. The injected electrons are ac-
+are basically independent of the doping methods of poly- celerated toward the surface in the depletion layer electric
+Si. The 0.25-pm-deep source-drain layers wereformed            field obtained by grounding the n + layers and applying
+by As implantation. The insulation layer between poly-Si. reverse bias ( -4 V) to the substrate. The gate voltage
+gates, the aluminum interconnection layer, and the final during stressing is 5 V, and the stress time is 1 h. The
+passivation layer was CVD phosphorus-doped SiQ, results are shown in Fig. 4.The currents were measured
+(PSG). The glass reflow condition of the insulation layer. at a reverse voltage of 0 . 3 V. The currents increase after
+was 1000°C for 10 min in dry N, unless otherwise men- HE injection. Furthermore, the bell-shaped current shifts
+tioned. The surface boron concentrations of the channel toward the positive direction along the gate voltage axis
+region were 3 X 10l6and 6 X 10l6 cm-3 forthe 1.2- and after HE injection. The shift is thought to be due to the
+the 1.5-pm gate MOSFET’s, respectively. To reduce ex-. negative charges of electrons trapped in the oxide. The
+perimental errors, MOSFET’s with the same initial char-. currents result from recombination-generation centers at
+acteristics were carefully selected before stressing. Al-. the Si-SiO, interface, and the surface generation velocity
+measurements were performed at room temperature.               is strongly correlated withinterfacetrap     density 1131.
+                                                               Therefore, the increase in current after HE injection in-
+ 111. EXPERIMENTAL TECHNIQUE       FOR INTENTIONAL      HOT- dicates an increase in interface trap density.
+          ELECTRON   AND/OR HOT-HOLE      INJECTION               When hot electrons are injected into Region A , a num-
+    The probability that each hot carrier is injected into the ber of interface traps can be induced, and a portion of the
+gate oxide depends on the distance ( YT)that each hot car- electrons can be trapped in the oxide. Subsequently, if hot
+rier must travel before it reaches the Si-SiO, interface, holes are injected into the region without significant in-
+and on the effective barrier height ( 4BE)for each carrier terface-trap generation, the negative charges of the trap-
+ [I 11. YT and 4BEvary not only with the bias conditions, ped electrons may be completely compensated for by the
+but also along the channel from the drain toward the positive charges of the injected and trapped holes, and the
+source, even at a fixed bias condition [6]. As a result, hot- HE-induced interface traps may remain constant. There-
+carrier types injected into Region A , which affects MOS- fore,the trapped-electron effect in HE-induced device
+FET characteristics, vary with the bias conditions [9], degradation may be quantitatively distinguished from the
+[lo], as schematically shown in Fig. 2. In this figure, Re- generated interface-trap effect.
+gion A is subjected to mainly hot-electron (HE) injection         Changes in threshold voltage ( VT)and linear transcon-
+at drain voltages lower than a critical value (the critical ductance (8,) after 24-h HE injection and subsequent HH
+value depends on device parameters). By contrast, at drain injection are shown in Fig. 5(a) ( L p = 1.2 pm). The cor-
+voltages higher than the critical value, both hot holes and responding source current (I,) versus gate voltage ( V G )
+hot electrons can be injected into Region A . In particular, characteristics in the linearregion are shown in Fig. 5(b).
+at gate voltages close to the threshold voltage and drain These characteristics were measured in the reverse mode
+voltages higher than the critical value, Region A is sulb- (i-e., with interchanged source and drain) at a drain volt-
+jected to mainly hot-hole (HH) injection. consequently, age V, of 0.1 V, and a substrate voltage V,,, of 0 V. VT
+hot carrier types injected into Region A can be controlled was obtained using an extrapolation method from the Is-
+by varying the bias conditions.                                VGcharacteristics in the linear region. In these devices,
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+   TSUCHIYA: TRAPPED-ELECTRON AND INTERFACE-TRAPEFFECTS                                                                                                       ?293
+
+                                                                                     can be completely covered by the HH-injected region. As
+                                                                                     the drain voltage for HH-injection increases, the HH-in-
+                                                                                     jected region spreads toward the source [9], [ 101. Here,
+                                                                                     it was confirmed that hot holes are not injected into Re-
+                                                                                     gion A at the bias conditions appropriate for HEinjection.
+                                                                                     If hot holes as well as hot electrons are injected into Re-
+                                         P-SUB                                       gion A , enhanced degradation is alwaysobserved 191,
+                                 ‘vsue                                                1101.
+   Fig. 3. Cross section of gate-controlled p-n diode. The MOS area is 7.2              From Fig. 5(a), it is found that the subsequent HH in-
+               X       cm’, and the n c area is 1.8 X      cm2.                      jection completely recovers the HE-induced V, shift, and
+                                                                                     partially (35 percent) recovers the degraded g,. Further-
+                                                                                     more, the g, recovery rate becomes saturated as the HH
+                            -
+                            -
+                            Q,         1   AFTER HOT ELECTRON
+                                                    INJECTION
+                                                                      1              injection time increases. The recovery of the V , shift can
+                                                                                     be interpreted as follows: the negative charges of elec-
+                                                                                     trons trapped in Region A during the HE injection were
+                                                                                     completely compensated for by the positive charges of the
+                                                                                     subsequently injected and trapped holes. Since g , degra-
+                                                                                     dation can be caused partially by trapped electrons [9],
+                                                                                      [lo], the compensation effect can result in recovery of the
+                                                                                     degraded g,. Therefore, a reasonable interpretation is that
+                                              v,         IV)                         the recovered portion of the degraded g, (35 percent)
+   Fig. 4. Reverse-biased junction current as a function of gate voltage be-          corresponds to the degradation due to trapped electrons
+     fore and after substrate-hot-electron injection in gate-controlled p-n diode    during the HE injection, and the remainder is caused by
+     with a p-type substrate. V , = 5 V and V,,, = -4 V during hot-electron          the generated interface traps duril g the HE injection.
+     injection for 1 h.
+                                                                                     Here, it should be noted that, in order to separate the ef-
+                                                                                     fects of trapped electrons and generated interface traps,
+                                 160                           0.53                  the subsequent HH injection has to be continued until the
+                                                                                     HE-induced V, shift is completely recovered.
+                                                                                        It must be confirmed that the subsequent HH injection
+                                                                                     does not result in any undesirable effects except the com-
+                                                                                     pensation effect. It has been shown that only HH injection
+                                                                                     into Region A in nMOSFET’s leads to a slight decrease
+                                                                                     in threshold voltage and an increase in g, [9], [ 101. The
+                                                                                     HH injection may cause interface trap generation as well
+                                                                                     as hole trapping in the gate oxide. When the generated
+                                                                                     interface traps are trivalent Si, interface traps in the upper
+                                                                                     part of the energy gap are acceptor-like, and traps in the
+                                                                                     lower part of the gap are donor-like [14]. For nMOSFET’s
+                                                                                     in the inversion case, acceptor-like interface traps below
+                                                                                     the quasi-Fermi level EF are negatively charged, and the
+                                                                                     acceptor-like interface traps above EF and donor-like in-
+                                                                                     terface traps are neutral. Therefore, nMOSFET charac-
+                                                                                     teristics can be affected by negatively charged interface-
+                                                                                     traps in addition to the positive charges of the trapped
+                                           GATE
+                                             VOLTAGE           (V)                   holes. The negative charges and/or mobility degradation
+                                                   (b)                               in channel carriers due to interface traps should lead to a
+   Fig. 5 . (a) Changes in threshold voltage V , and linear transconductance         decrease in g,. However, experimental results show an
+     g,,, after 24-h. Hot-electron (HE) injection and subsequent hot-hole (HH)       increase in g, only after HH injection, which suggests
+     injection. (b) Source current versus gate voltage characteristics in the        that the negative charge effect of interface traps and the
+     linear region. I-initial; 11-after HE injection; 111-after subsequent HH
+     injection. Lp = 1.2 pm.                                                         carrier-mobility degradation effect are negligibly small
+                                                                                     compared with the positive charge effect of trapped holes.
+                                                                                     The changes in nMOSFET characteristics due to HH in-
+   since the critical drain voltage was 6 V, V,, V,, and V,,,                        jection are thought to be caused mainlyby the short-chan-
+   were set at 6.0, 2.9, and 0 V, respectively, during HE                            ne1 effect due to positive charges of trapped holes in the
+   injection (which gives the maximum substrate current),                            oxide. A similar short-channel effect also appears in
+   and at 6.2, 0.5, and 0 V, respectively during HH injec-                           pMOSFET’s due to the negative charges of trapped elec-
+   tion. A higher drain voltage was selected for HH injection                        trons in the oxide [6]. The reason HH-induced interface
+   than for HE injection in order that theHE-injected region                         traps affect nMOSFET characteristics so little may be due
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+2294                                                               IEEE TIMANSACTIONS
+                                                                               ELECTRON                     DEVICES, VOL. ED-34, NO. 11, NOVEMBER 1987
+
+
+to a relatively short HH-injection time. As shown in Pig.
+5(a), the HE-induced V, shift is completely recovered 3y
+a subsequent HH injection in a relatively short time, a.?d
+the decrease in V, due to the HH injection does not ap-
+pear. It therefore is considered likely that the negative
+charges of electrons trapped during HE injection are corn-
+pletely compensated for by the positive charges of the
+subsequently injected andtrapped holes, andinterfac':-
+trap generation due to thesubsequent HH injection hard!y
+                                                                                                          E
+                                                                                                          *
+                                                                                                          't
+                                                                                                          0,
+                                                                                                               0
+                                                                                                                      1,
+                                                                                                                       0.1
+                                                                                                                                   ,
+                                                                                                                                  a2
+                                                                                                                                            1
+                                                                                                                        A W g m
+affects MOSFET characteristics. Here, it should be noted
+                                                                                  Fig. 6. Dependence of the degraded g, recovery rate ( I t s m ) after hot-hole
+that, although HE injection after HH injection causes en-                           injection following hot-electron injection the hot-electron-induced g,
+hanced degradation due to enhanced electron trapping in                             degradation. A-generated interface-trap effect; B-trapped electron       ef-
+neutral trap centers produced by HH injection [9], [loll,                           fect. Lp = 1.2 Bm,
+HH injection after HE injection does not producethe same
+enhanced degradation.
+   Therefore, the effects of trapped electrons and gener-                                                                              1
+ated interface traps in HE-induced nMOSFET degrada-
+tion can be distinguished using subsequent HH injectio.1
+without undesirable effects except the compensation ef-
+fect.
+                                                                                                                                        I
+                   IV. CAUSESFOR g , DEGRADATION                                                                                       1
+   The dependence of the degraded g, recovery rate (R,,,
+percent) afterHH injection following HE injection on HE-
+                                                                                  Fig. 7. g,,, degradationrateduetohot-electron-inducedinterface-traps
+induced g, degradation ( A g , / g , ) is shown in Fig. 6 (Li,                      (Agm/g& as a function of        hot-electron-inducedg,
+                                                                                                                                         degradation
+ = 1.2 p m ) . Various g , degradation rates shown on t h e :                       ( Ag,/g, ). A-generated interface-trap effect; B-trapped electron ef-
+abscissa in Fig. 6 were obtained by changing the HE-in-                             fect. Lp = 1.2 pm.
+jection time at a constant stress-bias condition of V, =
+6.0 V, VG = 2.9 V, and VsuB = 0 V. That is, the electric
+field distribution (or hot-electron energy distribution) near                        It can be concluded that HE-induced g , degradation in
+the drain for eachHE injection was kept constant. During                          nMOSFET's is caused by both trapped electrons and gen-
+the HH injection, V,, VG,and VsuB were 6 . 2 , 0.5, and r0                        erated interface traps, and as the degradation increases,
+V, respectively. From the figure, it can be seen that R,,                         the trapped electron effect decreases and the generated in-
+significantly decreases when A g,/g, increases. The de-                           terface-trap- effect increases. Botheffects are equal at
+gree to which A g m / g mis recovered is considered to be                         A g , / g , = 0.1 for the devices used in our experiments.
+induced by trapped electrons and the unrecovered portion                          g, degradation due to generated interface traps
+is thought to be caused by generated interface traps, as                          ( A g m / g m ) i t is represented by             = A                        -
+mentioned above. Therefore, Fig. 6 shows that 1) with                             (Agrn/grn) - B .
+increasing A g , / g , , the trapped electron effectas the
+cause for g, degradation decreases, and the generated in-                          V. CRITICALELECTRON ENERGY           FOR INTERFACE-TRAP
+terface-trap effect increases, and 2) both effects become                                                 GENERATION
+equal at A g , / g , = 0 . 1 .                                                       The dependence of A g, / g , and R,,. on stress gate volt-
+   The unrecovered portion of A g m / g mrepresents the g,                        age VAGduring HE injection is shown m Fig. 8 ( L p = 1.5
+degradation due togenerated interface traps,which is de-                          pm). V, during HE injection was held constant at 7 V.
+noted by (Agm/gm)it,           and described as (Ag,/g,), = ( 1                   In this case, the electric field near the drain (or hot-elec-
+ - Rg,/lOO) (Ag,/g,). As a function of Ag,/g,,                                    tron energy) increases as VAGdecreases. During the HH
+( A g , / g , ) i , is shown in Fig. 7. From the figure, the re-                  injection, V, and V, were 7.5 and 1.0 V, respectively.
+lationship between ( A g,/g, )it and A g , / g , is given as                      From Fig. 8, it is found tht Rgmremains at 1 0 0 percent
+                       -
+( A g , / g , ) i , = A (Ag,/g,) - B , withA = 8.4 X 10-1                         for VAG > 5 V, andmonotonically decreases with de-
+and B = 3.4 X IO-*. The coefficients A and B may be                               creasing VAG(i.e., with increasing the electric field near
+dependent upon fabrication process technologies. Previ-                           the drain) for VAG< 5 V, which suggests the presence of
+ously, it was thought that Ag,/g, is proportional to the                          a critical value in HEenergy for interface trap generation.
+generation rate of the interface traps ADit/Dit [31. Ac-                          It has been suggested that the structureof interface traps
+tually, however, ( A g m / g m ) i tshould be proportional to                     may be trivalent silicon [14]. However, it is not clear what
+ADi,/Dil. The apparent relationship of A g , / g , cx                             original structure changes into the trivalent silicon after
+ADj,/Dit is based on the fact that A g , / g , is almost pro-                     HE injection. From this viewpoint, it is important to find
+portional to ( A g , / g , ) i , , especially in the high A g , / g ,             the critical HE energy for interface trap generation & (in
+region ( A g , / g , > 0.1).                                                      electronvolts).
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+   TSUCHIYA:TRAPPED-ELECTRONAND                             INTERFACE-TRAP EFFECTS                                                                                                          2295
+
+                                -
+                                 E
+                                     'Go                                                                        3 1d-x               PROCESS:
+                                                                                                                                                                                        I
+
+                                                                                                                S         .   'A.         B
+                                c
+                                8 60
+                                                                                                                e
+                                                                                                                f-
+                                                                                                                --:
+                                                                                                                -         .
+                                                                                                                                      \               ....--+
+                                                                                                                                                       x      x
+                                                                                                                                                                  '.-.-.A
+                                                                                                                                                                   x
+                                                                                                                                                                            x
+
+                                                                                                                ?
+                                                                                                                 E        -
+                                                                                                                                                                                3.x.
+                                                                                                                 2 10"-
+                                                                                                                 v
+                                                                                                                L
+
+                                           STRESSGATEVOUAGE IV)                                                                  I        I      I     I      I         I         I
+
+                                                                                                                          2.2   2.3      2.4    2.5   2.6    27        2.8        2.9
+   Fig. 8. Dependence of Ag,/g, and R,, on stress gate voltage during hot-                                                               I/Em         x 166 ( V / c r n i '
+                     electron injection. L, = 1.5 pm.
+                                                                                                  Fig. 9. ( A g m / g m ) i r / l s E mversus 1/E, forMOSFET'sfabricatedusing
+                                                                                                    different reflow processes. A-1000°C reflow for 10 min in dry N,; B-
+                                                                                                    800°C reflow for 30 min in steam. Lp = 1.5 pm.
+     Based on the lucky electron model [l], the number of
+   electrons A, reaching the Si-Si02 interface with energy
+   > q5it can be expressed as                                                                     Experimentally obtained In ( A g,/g,)it/ZsE,           depen-
+                                 L                                                                dences upon l/Em for two devices fabricated using dif-
+            A e a 1s     j       P,(&/X~)
+                                 0
+                                     ~ ( 4 i t )                                                  ferent processes are shown in Fig. 9 ( L p = 1.5 pm). To
+                                                                                                  obtain various E, values, V, during HE injection was held
+                                 L
+                      zs j (6.25 x 1 0 - 3 / ~ ) ( ~ x E ~ / 4 , )
+                                                                                                  constant at 7 V, and VAGwas varied in the range of 2-6
+                  =                                                                               V. V, and V, during the subsequent HH injection were
+                                 0
+                                                                                                  7.5 and 1.0 V, respectively. In the figure, reflow condi-
+                                                                            dE,                   tions of processes A and B are 1000°C for 10 min in dry
+
+                                                                                   s
+                      *       ~ X (P - 4 i t / q h E x ) ( h / d E , )
+                                                                                       Em         N2 and 800°C for 30 min in steam, respectively. Except
+                  = 6.02 x 10-3(Zs/h,)/(dEx/~),                                                   the reflow process, the two devices were fabricated using
+                                                                                    0             identical processes. From Fig. 9, it is found that the slope
+                                                                                                  of the linear relationship is not dependent on the fabrica-
+                      *       (qhErn/4it)           ~ X (P - + i t / q X E m )     d ~ x - (1)    tion processes. From the slope, &/X = 5.7 X lo6eV/cm
+   Using (dEX/h), = E,/~Tox Dl,                                                                   is obtained. Using X = 9.2 nm [l], q5it = 5.2 eV is de-
+                                                                                                  rived, which is larger than 3.7 eV, the value previously
+             A e 0: 1-25 X 10-2(ZsTox/X,)(qhEm/4it)                                               reported by Hu et al. [ 5 ] . +it (5.2 eV) is largerthan stan-
+                          *    ~ X P( - + i t / q X E m )                                         dard 5-V supply voltage, which does not mean that device
+                                                                                                  degradation cannot be caused by using supply voltages
+                  a                  ~ X P( - + i t / q X E r n )
+                                                            (2)                                   less than 5-V, however. As pointed out by Hu et al. [ 5 ] ,
+   where P ( +if)  is the probability of an electron acquiring                                    we also think electron energy is not limited to qV,, due
+   &j  and retaining momentum toward the interface after re-                                      to Boltzmann electron energy distribution at energies
+   direction, P 1 is the probability that an HE travels to the                                    above V,.
+   interface without suffering any collisions after undergoing                                       Here, there is a suspicion that E, can be affected by the
+   a redirecting collision at varying depths below the inter-                                     charges generated in the oxide above the drain depletion
+   face, q is the electric magnitude, E, is the channel electric                                  layer inside the drain layer during the HE injection [6].
+   field at the drain end, To, is the gate oxide thickness, X,                                    However, the changes in the ratio of ZsUB/ZD (by which
+   is the redirection scattering mean free path, and h is the                                     E, can be evaluated) during the HE injection are about 10
+   HE scattering mean free path as a fitting parameter. Tam                                       percent at the most. The corresponding change in E, es-
+   et al. [l] obtained 9.2 nm for h giving the best fit. E, can                                   timated by ZsuB/ZD = C1 exp (-1.7 X 106/E,) [5] is
+   thus be expressed as [15]                                                                      about 0.3 percent, which is negligibly small.
+           E,    = (V, - VDsAT)/o.22                         TbCXj''                        (3)                                       VI. SUMMARY
+       vDSAT     = ( VG -              v,) LE^^^/( V, - V, + LESAT)                         (4)     A new experimental method for distinguishing the ef-
+   where VDSAT and E s A T are the drain voltage and the crit-                                    fect of trapped electrons in the gate oxidefrom the effect
+   ical electric field at which carrier velocity saturates, re-                                   of generated interface traps in hot-electron-induced
+   spectively, L is the channel length, and % is the source-                                      nMOSFET degradation has been proposed. In this
+   drain junction depth.                                                                          method, the negative charges of electrons trapped in the
+      From the assumption of ( A g , / g , ) i t 0: ADit/Di, a A ,                                gate oxide during hot-electron injection are completely
+   (it is assumed that the number of electrons reaching Re-                                       compensated for by the positive charges of subsequently
+   gion A is almost proportional to A e ) , the following rela-                                   injected and trapped holes, and the trapped-electron effect
+   tionship is obtained:                                                                          in the,degradation is eiiminated. By using this method,
+                                                                                                  the causes for hot-electron-induced transconductance (g,)
+                (ASm/gm)it/(ZsE,)                    a exp ( - 4 i j / q h E , )            (5)   degradation have been quantitatively analyzed. It was
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+2296                                                              IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-34, NO. 11, NOVEMBER 1987
+
+
+found that the g , degradation is caused by both trapped                          [8] E. Takeda and N. Suzuki, “An empirical model for device degrada-
+                                                                                      tion due to hot-carrier injection,” ZEEE Electron Device Lett., vol.
+hot electrons and generated interface traps, and the gen-                             EDL-4, pp. 111-113, 1983.
+erated interface-trap effect becomes increasingly impw-                           [9] T. Tsuchiya, T. Kobayashi, and S. Nakajima, “Hot carrier degra-
+tant as the degradation progresses. This may be becausa                               dation mechanism in Si NMOSFET’s,” in Entended Abstracts 17th
+                                                                                      Con$ Solid State Devices and Materials (Tokyo), pp. 21-24, 1985.
+the number of trapped electrons becomes saturated. Th:                           [lo] T. Tsuchiya, T. Kobayashi, and S. Nakajima, “Hot-carrier-injected
+                                              -
+relationship of (Ag,,,/g,,,)it = A ( A g m / g m ) - B was                            oxide region and hot-electron trapping as the main cause in Si NMOS-
+obtained, where ( A g m / g m ) j tsignifies g , degradation due                      FET degradation,” IEEE Trans. Electron Devices, vol. ED-34, no.
+                                                                                      2, pp. 386-391, Feb. 1987.
+to generated interface traps. Moreover, it was found that                        [ll] E. Takeda, Y. Nakagome, H. Kume, and S. Asai, “New hot-carrier
+the critical hot-electron energy for interface trap genera-                           injection and device degradation in submicron MOSFET’s,” IEE
+tion is present. The ratio of the critical value in hot-elec-                         Proc., vol. 130, pt. I, no. 3, pp. 144-149, 1983.
+                                                                                 [12] B. Eitan, D. Frohmann-Bentchkowsky, J. Shappir, and M. Balog,
+tron energy for interface-trap generation & to the mean                               “Electron trapping in Si0,-An injection modedependent phenome-
+free path of hot-electrons in Si X was experimentally ob-                             non,” Appl. Phys. Lett., vol. 40, no. 6, pp. 523-525, Mar. 1982.
+tained to be 5.7 X lo6 eV/cm. Using X = 9.2 nm as                                [13] T. Katsube, I. Sakata, and T. Ikoma, “Hot-hole effect on surface-
+                                                                                      state density and minority-carrier generation rates in Si-MOS diodes
+reported by Tam et al., a value of rpjt = 5.2 eV is derived,                          measured by DLTS,” IEEE Trans. Electron Devices, vol. ED-27,
+                                                                                      pp. 1238-1243, 1980.
+                   ACKNOWLEDGMENT                                                [14] P. M. Lenahan and P. V. Dressendorfer, “Hole traps and trivalent
+                                                                                      silicon centers in metal/oxide/silicon devices,” J. Appl. Phys., vol.
+  The author wishes to express his gratitude to Dr. M                                 55, no. 10, pp. 3495-3499, 1984.
+Kondo, Dr. N. Ohwada and Dr. E. Arai for their contin.                           [15] T. Y. Chan, P.-K. KO, and C. Hu, “Dependence of channel electric
+uous encouragement, and S. Nakajima and S . Horiguch:,                                field on device scaling,” IEEE Electron Device Lett., vol. EDL-6,
+                                                                                      pp. 551-553,1985.
+for valuable discussions with them.
+                             REFERENCES
+[l] S . Tam, P.-K. KO, and C. Hu, “Lucky-electron model ofchannei                                                       *
+    hot-electron injection in MOSFET’s,” IEEE Trans. Electron De-
+    vices, vol. ED-31, pp. 1116-1125, 1984.
+[2] P.E. Cottrell, R. R. Troutman, and T. H. Ning, “Hot-electron emis-
+    sion in n-channel IGFET’s,” IEEE Trans. Electron Devices, vol. ED-
+    26, pp. 520-533, 1979.                                                                                 Toshiaki Tsuchiya was born in Japan on May 3,
+[3] E. Takeda, A. Shimizu, and T. Hagiwara, “Role of hot-hole injection                                     1951. He received the B.S. and M.S. degrees in
+    in hot-carrier effects and the small degraded channel region in MOS-                                   electtical engineering from Waseda University,
+    FET’s,” IEEE Electron DeviceLett., vol. EDL-4, pp. 329-331,                                            Tokyo, Japan, in 1974 and 1976, respectively.
+    1983.                                                                                                     In 1976, he joinedthe Musashino Electrical
+[4] T. Poorter and P. Zoestbergen, “Hot carrier effects in MOS transis-                                    Communication Laboratory, Nippon Telegraph
+    tors,” in IEDM Tech. Dig., pp. 100-103, 1984.                                                          and Telephone Public Corporation (NTT), Mu-
+[5] C. Hu, S. Tam, F.-C. Hsu, P.-K. KO, T.-Y. Chan, and K. W. Temll,                                       sashino-shi, Tokyo, Japan. He is now with the At-
+    “Hot-electron-induced degradation-Model, monitor, and improve-                                         sugi Electrical Communications Laboratories,
+    ment,’’ IEEE Trans. Electron Devices, vol. ED-32, pp. 375-385,                                         NTT, Atsugi-shi, Kanagawa, Japan. Since 1976,
+    1985.                                                                                                  he has been engaged in research on physics and
+[6] T. Tsuchiya and J. Frey, “Relationship between hot-electrondholes            technologies of short-channel MOSFET’s and dynamic MOS memory de-
+    and degradation of p- and n-channel MOSFET’s,” IEEE Electron De-             vices. His current research interests include hot-carrier effects in Si MOS-
+    vice Lett., vol. EDL-6, pp. 8-11, 1985.                                      FET’s. From 1983 to 1984, he was a Visiting Fellow at the School of
+[7] S. Tam, P.-K. KO, C. Hu, and R. S. Muller, “Correlation between              Electrical Engineering, Cornel1 University, Ithaca, NY.
+    substrate and gate current in MOSFET’s,” IEEE Trans. Electron De-               Mr. Tsuchiya is a member of the Japan Society of Applied Physics and
+    vices, vol. ED-29, pp. 1740-1744, 1982.                                      the Institute of Electronics and Communication Engineers of Japan.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:13 UTC from IEEE Xplore. Restrictions apply.
+

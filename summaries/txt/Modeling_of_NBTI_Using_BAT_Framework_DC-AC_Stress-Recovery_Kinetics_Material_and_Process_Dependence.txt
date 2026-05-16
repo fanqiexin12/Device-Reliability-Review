@@ -1,0 +1,1140 @@
+ 4                                                              IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+ Modeling of NBTI Using BAT Framework: DC–AC
+        Stress-Recovery Kinetics, Material,
+             and Process Dependence
+                            Souvik Mahapatra , Fellow, IEEE, and Narendra Parihar , Member, IEEE
+                                                                       (Invited Paper)
+
+
+
+
+    Abstract—Threshold voltage shift (VT ) due to Negative Bias                   significant [8]. Finally, extrapolation of measured data can be
+ Temperature Instability (NBTI) in p-MOSFETs is modeled using                      done using empirical fit-based methods, although, a physical
+ the BTI Analysis Tool (BAT) framework. The VT time kinet-                        model-based approach as described in [9] should be used for
+ ics during and after DC and AC stress at different stress
+ (VGSTR ) and recovery (VGREC ) biases, temperature (T), pulse                     better accuracy [10], [11].
+ duty cycle (PDC) and frequency (f ) is modeled. The influ-                           Before proceeding further, it is important to remark that
+ ences of Nitrogen content (N%) in the gate insulator stack,                       the physical mechanism of NBTI has remained as a topic
+ Germanium content (Ge%) in the channel, and mechanical strain                     of great debate. This has been discussed at length in many
+ due to dimension scaling and layout are explained. The frame-                     publications [12]–[20] and therefore is not discussed again
+ work is used to analyze measured data from planar, Fully
+ Depleted Silicon on Insulator (FDSOI) and FinFET devices                          in this paper. At present there are two competing NBTI
+ having Silicon (Si) and Silicon Germanium (SiGe) channels.                        modeling frameworks: “BAT” [9] and “Comphy” (Compact
+                                                                                   Physics), [21], [22].
+    Index Terms—NBTI, interface and bulk trap generation, hole
+ trapping, RD model, Si and SiGe channels, Germanium impact,                          BAT calculates the time kinetics of VT using uncorre-
+ Nitrogen impact, mechanical strain impact.                                        lated contributions from interface (VIT ) and bulk insulator
+                                                                                   (VOT ) trap generation and hole trapping in pre-existing
+                                                                                   traps (VHT ), as shown in Fig. 1. Double-interface Reaction-
+                            I. I NTRODUCTION                                       Diffusion (RD) model is used for calculating the genera-
+       BTI is a well-known p-MOSFET reliability concern [1].                       tion and passivation of interface trap density (NIT ) [16].
+ N     It causes parametric shift (e.g., VT ) during stress, when
+ the gate bias (VG ) is at VGSTR , due to gradual buildup of
+                                                                                   Transient Trap Occupancy Model (TTOM) is used for the
+                                                                                   charge occupancy of interface traps and hence their contri-
+ positive charges in the gate insulator of the FET. However,                       bution (VIT ). Empirical equations are used for VHT and
+ the accrued charges and VT during stress partially recover                       VOT contributions. Comphy relies on uncorrelated contribu-
+ when the VG is reduced (in magnitude) from VGSTR to                               tions from recoverable (∼ hole trapping) and semi-permanent
+ VGREC [2], [3], thereby resulting in lower VT for AC when                        (presumably trap generation) components to compute VT .
+ compared to DC stress [2]. NBTI tolerant process develop-                         Non-radiative Multi-Phonon (NMP) model is used for the
+ ment requires estimation of VT at end-of-life (EOL) under                        recoverable and Double Well Thermionic (DWT) model for the
+ use (VG = VDD ) condition. This is done by measuring VT                          semi-permanent component. Capabilities of the BAT frame-
+ during short time accelerated stress tests (at VG = VGSTR )                       work to explain different NBTI features, including the material
+ and extrapolation to EOL at use VDD . It is now well-known                        and process impact, are reviewed in this paper. The reader may
+ that VT should be measured using fast (1ms delay) [3], [4],                      refer to [21], [22] for modeling capabilities of the Comphy
+ or even better, ultra-fast (1-10µs delay) [5]–[7] methods,                        framework.
+ in order to minimize data corruption due to recovery arti-                           Note, any useful NBTI modeling framework should be able
+ facts (examples of recovery artifacts are discussed in [4]–[7]).                  to explain the experimental features listed below:
+ Moreover, the maximum VGSTR value should be carefully cho-                          (a) Time kinetics of VT during DC, Mode-A and Mode-B
+ sen, so that the physical effect that is relevant at VG = VDD                            AC stress and subsequent recovery after stress. Impact
+ condition gets accelerated, and other effects do not become                              of measurement delay on DC and AC stress. Different
+                                                                                          AC stress modes are explained in Section III-B, Fig. 19.
+    Manuscript received December 15, 2019; accepted January 15, 2020. Date           (b) Impact of VGSTR and T, including the T dependence of
+ of publication January 17, 2020; date of current version March 6, 2020.                  Voltage Acceleration Factor (VAF) if observed, for DC
+ (Corresponding author: Souvik Mahapatra.)
+    The authors are with the Department of Electrical Engineering,                        and AC stress. Note that pulse high (VGHIGH ) is denoted
+ Indian Institute of Technology Bombay, Mumbai 400076, India                              as VGSTR for AC stress.
+ (e-mail: mahapatra.souvik@gmail.com; np.electro@gmail.com).                         (c) Impact of VGREC on recovery after stress, for different
+    Color versions of one or more of the figures in this article are available
+ online at http://ieeexplore.ieee.org.                                                    stress time (tSTR ).
+    Digital Object Identifier 10.1109/TDMR.2020.2967696                              (d) Impact of PDC, f and pulse low (VGLOW ) for AC stress.
+                                   2020 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                        1530-4388 c
+                                      See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                      5
+
+
+
+
+ Fig. 1. Schematic of the BTI Analysis Tool (BAT) framework. The details of
+ different model subcomponents and fixed parameters are explained in Table I
+ through Table IV [9]. Refer to individual papers (cited in other figures) for
+ list of adjustable parameters (also listed in Table V).
+
+
+   (e) Impact of N% in the gate insulator stack and Ge% in
+        the channel on time kinetics, bias and T dependence.
+    (f) Impact of mechanical strain due to changes in layout or
+        scaling of device dimensions.
+    BAT has been used to explain and model the above features
+ across multiple technologies, as discussed in various pub-
+ lished reports: Gate First (GF) High-K Metal Gate (HKMG)
+                                                                                   Fig. 2. Schematic of RD model. (a) Inversion layer hole assisted breaking of
+ planar MOSFETs with Si [9] and Si-capped SiGe [23] chan-                          X-H defects at or near the channel/gate insulator interface. (b) Diffusion of H,
+ nels, GF HKMG FDSOI MOSFETs with Si and SiGe                                      Y-H defect assisted dimerization and diffusion of H2 during stress. Example is
+ channels [24], [25], Replacement Metal Gate (RMG) HKMG                            shown for HKMG stack, where the second interface is at IL/High-K interface.
+                                                                                   (c) Reverse process of (b) resulting in recovery after end of stress. Stochastic
+ bulk FinFETs with Si and SiGe channels [10], [11], and RMG                        hopping and lock-in effects for H2 (see text) are considered. Refer to [9], [16]
+ HKMG SOI FinFETs [26]. The scope of this paper is to                              for details.
+ assimilate all those scattered publications and provide a com-
+                                                                                   layer holes tunnel into the Hydrogen (H) passivated defects
+ prehensive analysis of NBTI experimental data. Note, BAT
+                                                                                   (defined as X-H bonds) at or near the channel/gate insulator
+ has also been used to model older Silicon Oxynitride (SiON)
+                                                                                   interface during stress, get captured and make them weak; the
+ MOSFETs [27], [28] and latest RMG HKMG Gate All
+                                                                                   bonds are subsequently broken by thermal process [30]. The
+ Around (GAA) Nano Sheet (NS) FETs [29], these reports are
+                                                                                   released H atoms diffuse and dimerize into H2 molecules by
+ left out of this review.
+                                                                                   reacting with H passivated defects (Y-H bonds) inside the gate
+    The BAT framework for NBTI is reviewed in
+                                                                                   insulator [9], [16]. Interface trap generation kinetics at long
+ Section II. Different basic NBTI features listed above
+                                                                                   (technologically relevant) time is governed by H2 diffusion.
+ in (a) through (d) are modeled in Section III. The impact of
+                                                                                      Note that the X-H and Y-H defects are physically assigned
+ material and process changes, listed above in (e) and (f), are
+                                                                                   respectively to the channel/gate insulator (first interface) and
+ modeled in Section IV. Estimation of EOL NBTI is discussed
+                                                                                   at a “suitable” second interface inside the gate insulator stack
+ in Section V. Finally, the paper is concluded in Section VI.
+                                                                                   for ease of calculation. The second interface is assigned to
+                                                                                   the gate insulator/poly-Si interface for Silicon Dioxide (SiO2 )
+          II. B TI A NALYSIS T OOL (BAT) F RAMEWORK                                or SiON gate insulator [31], and to the interlayer (IL)/High-
+    Fig. 1 shows the BAT model framework. The equations                            K interface for HKMG stack [9]. After the removal of stress,
+ for VIT , VHT and VOT model subcomponents, classi-                             H2 molecules diffuse back and passivate broken Y- defects,
+ fication of process independent (fixed across technologies)                       while the resulting H atoms diffuse and passivate broken
+ and process/material dependent model parameters, and the                          X- defects. Stochastic H2 hopping and lock-in effects are
+ values of fixed parameters are already listed in [9], and are                     incorporated in the continuum RD framework by slowing
+ briefly reviewed in this paper for the benefit of the reader.                     down H2 diffusivity with time during recovery, as explained
+ Experimental evidences are shown and explained in order to                        in [9], [16], [32], [33]. Note, RD model is agnostic to the
+ justify the requirement of different model subcomponents. The                     exact chemical nature of the X- and Y- defects,1 as long as
+ impact of material and process changes on the model subcom-                       the defects support H chemistry shown in Fig. 2.
+ ponents and different process dependent model parameters is
+                                                                                      1 Note that the spin-active Pb center is usually denoted as precursor to N IT
+ also reviewed.
+                                                                                   generation in Si/SiO 2 (Silicon/Silicon-Dioxide) interface [34]. However, it
+                                                                                   has been shown that the electrically active defects are much larger in density
+ A. Reaction-Diffusion (RD) Model for Interface Traps                              and of different (unknown) physical nature than the spin-active ones [35], [36].
+                                                                                   In addition, the chemical nature of defects in modern gate stacks with Nitrogen
+    Fig. 2 shows the double-interface RD model to calculate                        is debated, refer to [37]–[40] for details. Therefore, we prefer to remain silent
+ the generation and passivation of interface traps. Inversion                      on the exact chemical nature of defects responsible for NBTI.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 6                                                              IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+                               TABLE I
+       M ODEL E QUATIONS AND PARAMETERS D ESCRIPTION OF T WO
+                I NTERFACE R EACTION -D IFFUSION M ODEL
+
+
+
+
+    Table I lists RD model equations, including trap gen-                          Fig. 3. RD model verification using DCIV measured and delay corrected
+ eration and passivation at the first (Eq. (1)) and second                         data. For DC stress, (a, c, e) NIT time kinetics at different VGSTR and T, as
+                                                                                   well as (b, d, f) fixed time NIT versus VGSTR at different T are modeled.
+ (Eq. (2)) interfaces, the reaction and diffusion balance for                      Examples are shown from (a, b) Si, (c, d) SiGe low N% and (e, f) SiGe high
+ Hydrogen atoms (H) and molecules (H2 ) and diffusion of H                         N% FinFETs with RMG HKMG gate stack. For AC stress, fixed time NIT
+ and H2 (Eq. (3) through Eq. (6)). The parameter KF1 governs                       versus (g) PDC and (h) frequency are modeled for Si and SiGe high N%
+                                                                                   FinFETs. Symbols: data, lines: RD model. Refer to [10], [11] for details.
+ X-H dissociation (using capture of inversion holes, Fig. 2 (a)),
+ Eq. (7). It depends on VGSTR (via field acceleration factor (E )
+ and the oxide electric field (EOX )) and T (via Arrhenius acti-                   Slope [44], Charge Pumping [4], [45]–[48], Direct Current
+ vation energy EAKF1 ), and is also material/process dependent.                    I-V (DCIV) [2], [9]–[11], [38], [49]–[51] and Low-Voltage
+ The pre-factor (KF10 ) and T independent EOX acceleration (0 )                   Stress Induced Leakage Current [1], [31], [49]. DCIV2 has
+ terms are dependent on the gate insulator quality, hole tun-                      been used to measure the NIT time kinetics during DC
+ neling barrier (ϕB ) and effective mass (mT ); ϕB and mT are                      and AC stress in Gate First (GF) HKMG planar p-MOSFETs
+ governed by the bandstructure of the valence band, hence in-                      with different N% [9] and in Replacement Metal Gate (RMG)
+ turn depend on Ge% in the channel, N% in the gate insulator                       HKMG p-FinFETs with different Ge% and N% [10], [11].
+ stack (especially near the interface between channel and gate                     Note, DCIV method is implemented in a slow measure-stress-
+ insulator) and mechanical strain due to changes in layout or                      measure (MSM) mode, and hence the measured NIT kinetics
+ device dimensions [9]–[11], [24], [25], [41]–[43]. The activa-                    suffers from recovery artifacts and needs delay correction,
+ tion energy (EAKF1 ) depends on Ge% and N%, and the bond                          see [9] for further details.3 The measured and delay corrected
+ polarization term (a) depends only on Ge% [9]–[11]. All other                     DCIV data have been used to independently validate the RD
+ RD model parameters (KF2 for forward reaction at the second                       model [9]–[11].
+ interface, KR1 and KR2 for reverse reactions at the first and
+ second interfaces, diffusivities of H and H2 ) are process agnos-                    2 In DCIV, the source/drain of the MOSFET are forward biased (V ), gate
+                                                                                                                                                         F
+ tic and depend only on T (show Arrhenius T activation) [9].                       is swept from inversion to accumulation, and the interface trap assisted hole-
+                                                                                   electron recombination current is measured at the substrate [50], [51].
+ Stochastic hopping/lock-in effects are implemented using H2                          3 Recovery during measurements results in lower magnitude of N (when
+                                                                                                                                                        IT
+ diffusivity reduction (Eq. (8)). The process independent RD                       compared to the supposedly “un-recovered” data). The as-measured data are
+ model parameters are also listed in Table I.                                      corrected to obtain the un-recovered data by using an empirical universal
+    Different experimental techniques have been used for direct                    NIT recovery equation of the form proposed in [52]. Identical post-corrected
+                                                                                   NIT kinetics are obtained from as-measured DCIV data obtained using dif-
+ estimation of interface trap generation and passivation during                    ferent measurement delay, which verifies the accuracy of the method. Refer
+ and after NBTI stress: Capacitance Voltage [44], Subthreshold                     to [9] for further details.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                     7
+
+
+
+
+                                                                                   Fig. 5. (a) E-k dispersion relation for Si and SiGe (different Ge%) channels,
+                                                                                   obtained using tight-binding method [53]. (b) T activation of field acceleration
+                                                                                   factor (E ) measured in Si and SiGe channel devices, to determine intercept
+                                                                                   (0 ) and slope (∼ α). Refer to [10], [11] for details.
+
+
+
+                                                                                   for Si and SiGe channels with different Ge%, obtained using
+ Fig. 4. DCIV measured and delay corrected power-law time slope as a func-         tight binding calculations [42], [53]. The degeneracy points
+ tion of: (a) VGSTR and (b) T for DC stress and (c) PDC and (d) frequency          for both bands are lifted up at higher Ge%, which increases
+ for AC stress. The RD model prediction of n ∼ 1/6 is always observed.             ϕB for hole tunneling. However, no significant change is seen
+ Symbols: data (linear fit range of 1s-1Ks), lines: RD model. GF HKMG planar
+ MOSFETs are used, refer to [9], [16], [51] for details.                           in the E-k curvature with changes in Ge%, hence mT remains
+                                                                                   unchanged. The calculations are shown for the (110) sidewall
+                                                                                   relevant for FinFETs, similar trends are obtained for (100)
+     Fig. 3 plots the measured (and delay corrected) and modeled                   surface relevant for planar and FDSOI devices [24], [25].
+ (a, c, e) NIT time kinetics at different VGSTR and T, as well                       As described in Fig. 2 (a), higher ϕB reduces KF10 and hence
+ as (b, d, f) fixed time NIT as a function of VGSTR at differ-                    can explain the NIT magnitude reduction at higher Ge%,
+ ent T in p-FinFETs having (a, b) Si and (c-f) SiGe channels                       see Fig. 3. Note that higher VGSTR is used in SiGe devices
+ with (c, d) low N% and (e, f) high N%, under DC stress [10].                      to obtain comparable NIT as of Si device.5 Higher ϕ B also
+ Fig. 3 also plots the (g) PDC and (h) frequency dependence of                     reduces 0 as per Fig. 2 (a), although the overall E (= 0 +
+ measured (and delay corrected) and modeled fixed time NIT                        α/kT) increases since α is larger for SiGe devices [10], [11].
+ under AC stress for Si and SiGe p-FinFETs [11]. Note that                         As a verification, Fig. 5 (b) plots measured E as a function
+ only four RD model parameters related to KF1 (i.e., KF10 ,                        1/kT (obtained from measured VAF at different T), showing
+ 0 , α and EAKF1 ) are varied for varying Ge% and N%, of                          lower intercept (0 ) and higher slope (∼α) at higher Ge%.
+ which, KF10 and 0 are obtained from bandstructure calcu-                         Note, the parameter α determines the reduction in VAF at
+ lations as discussed below. The other two, α and EAKF1 , are                      higher T, which is found to be more for SiGe devices (Fig. 3).
+ fitting parameters. The model can reproduce several measured                         On the other hand, ϕB reduces at larger N% due to smaller
+ features, e.g., power-law time kinetics with long-time slope of                   SiON bandgap compared to SiO2 . Moreover, mT also reduces
+ n ∼ 1/6, universal dependence on PDC4 and f independence.                         with increase in N%.6 Therefore, KF10 and the magnitude of
+ Moreover, the model can also explain the VAF variation with                       NIT increases with N%, while VAF reduces as the reduction
+ T (VAF reduces at higher T), which is more pronounced for                         in mT is more than that of ϕB in these samples (see Fig. 3).7
+ the SiGe channel devices.                                                            Mechanical stress induced compressive strain also impacts
+     It is noteworthy that the n ∼ 1/6 power law time kinetics                     the E-k bandstructure, but with different implications for (110)
+ of NIT is universally observed at longer-time DC and AC                          sidewalls in FinFET and (100) surface for planar and ultra-thin
+ stress, as shown in Fig. 4 as a function of (a) VGSTR , (b) T,                    body (UTB) FDSOI MOSFETs [25], [43]. As shown in Fig. 6,
+ (c) PDC and (d) f, for DCIV measured (and delay corrected)                        increase in compressive strain (a) increases mT for fin sidewall
+ data from GF HKMG planar p-MOSFETs [9], [16], [51]. This                          but has no impact on ϕB (not plotted), while (b) changes ϕB
+ feature is readily predicted by the double-interface RD model                     for UTB FDSOI channel, note that ϕB increases for TH band
+ (without any parameter adjustment) [16], and is due to the H2                     but reduces for BH band because of quantum confinement,
+ diffusion-controlled kinetics of NIT at longer stress time. As                   and no significant impact is seen on mT (not plotted) [25].
+ explained later, the time slope n of measured VT is different                       As shown in Sections III and IV, VIT (∼ NIT ) dom-
+ from that of VIT (∼ NIT ) due to additional contributions                       inates measured VT for various experimental conditions.
+ from the other (VHT and/or VOT ) subcomponents.                                 Hence, the above results have important consequences on the
+
+                                                                                      5 Higher Ge% increases E
+ B. Material/Process Impact on RD Parameters                                                                          AKF1 , which also helps in reducing
+                                                                                   KF10 [10], [11]. However, the variation of EAKF1 with Ge% is used
+   Fig. 5 (a) plots the energy-momentum dispersion relation                        as a fitting parameter. First-principles calculations are needed to explain this
+ (E-k diagram) for top hole (TH) and bottom hole (BH) bands,                       trend.
+                                                                                      6 Verified using gate leakage current modeling in MOS gate stacks having
+   4 Note that the PDC dependence of N does not show any jump or kink             varying N% [54].
+                                           IT
+ near DC, which is unlike the PDC dependence of VT shown in Section II-              7 Higher N% reduces E
+                                                                                                              AKF1 , which also helps in increasing KF10 [9]–[11].
+ C. The reason for this difference is explained in Sections II-C and III-C.        In [55], this feature is explained using first-principles calculations.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 8                                                               IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+ Fig. 6. Impact of mechanical stress (compressive strain) on E-k bandstructure
+ calculated using tight-binding method [53]. Changes in (a) mT (normalized to
+ m0 , the rest mass of electron) for (110) fin sidewall in FinFET, and (b) ϕB for   Fig. 8. Validation of the TTOM enabled RD model (lines) using ultra-fast
+ TH and BH bands for (100) FDSOI channel. Refer to [25], [43] for details.          data (symbols) measured for Mode-B AC stress: (a) time kinetics of VT at
+                                                                                    various PDC and VGLOW , and (b) VT at fixed time (of 1Ks) versus PDC at
+                                                                                    different VGLOW . GF HKMG with low N% MOSFETs are used, refer to [9]
+                                                                                    for further details. All times are actual stress time. The Mode-B AC stress is
+                                                                                    illustrated in Fig. 19.
+
+                                                                                                              TABLE II
+                                                                                    M ODEL E QUATIONS AND PARAMETERS D ESCRIPTION OF TTOM M ODEL
+
+
+
+
+ Fig. 7. Transient Trap Occupancy Model (TTOM). Energy band diagrams
+ shown for (a) stress and (b) recovery. All donor-like X- defects at or near the
+ channel/oxide interface contribute to VT provided their energetic location is
+ above the Fermi level. (c) Input gate pulse and the corresponding RD model
+ and TTOM solutions are shown. Refer to text and [9] for details.
+
+                                                                                    During stress, all X- defects above the Fermi level would con-
+                                                                                    tribute to VIT . As VG magnitude is reduced from VGSTR
+ impact of material and process changes on NBTI (i.e., changes
+                                                                                    to VGREC after stress, a fraction (denoted by fFAST ) of X-
+ in Ge% and N%, fin dimension scaling and layout varia-
+                                                                                    defects would go below the Fermi level, capture electrons and
+ tion) [9]–[11], [25], [41], [43], discussed later in this paper
+                                                                                    get neutralized. Therefore, these traps would not contribute to
+ in Section IV.
+                                                                                    VIT , although they exist physically and can eventually get
+                                                                                    neutralized at a later time by the H back-diffusion process (RD
+ C. Transient Trap Occupancy Model (TTOM)                                           model).8
+                                                                                       TTOM is implemented using stretched exponentials in BAT
+    RD model computes the generation and passivation of traps
+                                                                                    framework [9]. Table II lists the expressions for stress (Eq. (9))
+ (density NIT ) respectively during and after stress. However,
+                                                                                    and recovery (Eq. (10)) phases, which computes the contribu-
+ it is the occupancy or charged state of these traps, computed
+                                                                                    tion (VIT ) of RD model calculated traps (density NIT ) for
+ by TTOM and shown by the energy band diagrams in Fig. 7,
+ that determines their contribution (VIT ) to VT [9]. It is pre-                     8 All X- defects with physical location at or near the Si/SiO 2 interface are
+ sumed that the generated interface traps (X- defects), Fig. 2,                     collectively denoted as donor like interface traps (note, they are lumped at the
+ are donor like, i.e., they are neutral when filled with elec-                      Si/SiO 2 interface in RD model for ease of implementation). Their energetic
+                                                                                    location is such that a fraction of them changes sign as VG changes from
+ trons (energy location below the Fermi level) and positively                       VGSTR to VGREC . The Y- defects are presumed neutral while calculating
+ charged when empty (energy location above the Fermi level).                        VIT .
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                   9
+
+
+
+ cycle-by-cycle simulation. Fig. 7 also shows the input gate
+ pulse, RD and TTOM output. Only fraction (fFAST ) of traps
+ that undergo electron capture, and the electron capture time
+ constant (tEC ) are process dependent, all other parameters are
+ independent of process. The TTOM enabled RD model, there-
+ fore, has a total of six adjustable parameters (two of which
+ come from energy bandstructure calculations).
+    Note that NBTI induced VT , in general, is the uncorrelated
+ sum of VIT , VHT and VOT subcomponents. However,
+ VHT is negligible for Mode-B AC stress when measurement
+ is done after the end of pulse full cycle (discussed later in
+ Section III-B) [9]. Moreover, VOT contribution is not signif-
+ icant unless the AC stress is done at large values of VGSTR
+ and T [26], [56].
+    Therefore, the TTOM enabled RD model can be vali-
+ dated using ultra-fast (10µs delay) measured VT kinetics for
+ Mode-B AC stress (different AC stress modes are explained                         Fig. 9. Time evolution of ultra-fast measured VT and DCIV measured
+                                                                                   VIT (∼ NIT ) after delay and bandgap correction, and their difference
+ later, see Fig. 19 in Section III-B). Fig. 8 plots the measured                   (VHT ) for (a) DC and (b) Mode-B AC stress. The time slope n extracted
+ and modeled (a) time kinetics of VT at different PDC and                         from ultra-fast VT kinetics for DC and Mode-B AC stress is plotted ver-
+ VGLOW , and (b) fixed time VT as a function of PDC at                            sus (c) VGSTR and (d) T. GF HKMG with low N% MOSFETs are used, refer
+                                                                                   to [9], [57] for details.
+ different VGLOW , in GF HKMG planar p-MOSFET [9]. It
+ is noteworthy that the time kinetics of VT has power-law
+ dependence with n ∼ 1/6 slope at different PDC and VGLOW ,
+ similar to that of DCIV measured NIT (in Fig. 3 (a)). This                          Fig. 9 plots the time kinetics of ultra-fast measured VT
+ is because VT ∼ VIT and negligible VHT and VOT                                and DCIV measured (with delay and bandgap correction)
+ for Mode-B AC stress. However, note that the magnitude of                         VIT for (a) DC and (b) Mode-B AC stress in GF HKMG
+ VT reduces at lower magnitude of VGLOW since more traps                          p-MOSFET [57] (Mode-B AC stress is explained later, see
+ get neutralized by electron capture (higher fFAST ). The PDC                      Section III-B). The difference is the extracted VHT subcom-
+ dependent shape of VT (∼ VIT ) is also similar to that                          ponent, which is saturated for the timescale used in DC stress,
+ of NIT (in Fig. 3 (g)) up to high values of PDC, although                        and is negligible for Mode-B AC stress (refer to the discus-
+ the magnitude of VT (∼ VIT ) is lower than the RD model                         sion related to Fig. 8). The time slope n for VT is lower
+ trend line due to fast electron capture. Interestingly and unlike                 than that of DCIV measured VIT (∼ NIT ) as the slope n
+ NIT , the PDC dependence of VT shows a jump or kink near                        is ∼ 0 (saturated) for VHT . This is re-verified by plotting
+ DC, the magnitude of this jump is larger at lower magnitude                       n from ultra-fast VT measurements during DC and Mode-B
+ of VGLOW and vice-versa. This is due to the absence of elec-                      AC stress, versus VGSTR , Fig. 9 (c) and T, Fig. 9 (d). Note
+ tron capture induced trap neutralization and the presence of                      that the slope n is ∼ 1/6 for AC stress due to negligible VHT
+ VHT under DC stress.                                                             (therefore, VT ∼ VIT ), while n < 1/6 is seen during DC
+                                                                                   stress due to the presence of VHT . As mentioned before,
+                                                                                   VOT is not significant unless VGSTR and T are high.
+ D. Hole Trapping in Pre-Existing Traps                                               It is also noteworthy that the Arrhenius T activation energy
+    As mentioned before, the VOT subcomponent is negligi-                         (EA ) for VHT is smaller than that of VIT [9], [16].
+ ble for stress at low to moderate VGSTR and T. In such cases,                     Although VIT , VHT and hence VT would reduce at lower
+ VT is due to contributions from only VIT and VHT .                             T, smaller EA for VHT implies lower reduction in VHT
+ Since VIT can be directly measured by DCIV (∼ NIT ),                            when compared to VIT , and so relatively higher VHT con-
+ the difference of VT and VIT (∼ NIT ) can be used                              tribution at lower T. This is verified using ultra-fast measured
+ to obtain VHT . However, two corrections are needed on                           VT over extended T range in GF HKMG p-MOSFET [9].
+ as-measured DCIV data before comparing with ultra-fast mea-                       The time kinetics of VT shows reduction in slope n at lower
+ sured VT [9], [16]. First, DCIV is a slow MSM method                             T, Fig. 10 (a), as relatively higher VHT would result in
+ and hence requires measurement delay correction, which is                         lower n. Moreover, VT has non-Arrhenius T dependence
+ mentioned before. Moreover, DCIV scans only a portion of                          over an extended T range, Fig. 10 (b), with higher EA for
+ the Si energy bandgap (at or near the Si/SiO2 interface),                         the high-T part and lower EA for the low T part. This is con-
+ but traps throughout the Si energy bandgap impact measured                        sistent with the relative dominance of VHT at lower T, while
+ VT . Therefore, delay corrected DCIV data need to be further                     VIT dominates VT at higher T. Note that the device used
+ corrected for bandgap differences.9                                               in Fig. 10 has high N% in the gate stack, which is known to
+                                                                                   result in negligible VOT even at high T, hence VT is only
+    9 The energy zone scanned by DCIV technique is ∼ q.V , where V is              due to the VIT and VHT subcomponents [9].
+                                                              F           F
+ the forward bias applied to source-drain terminals [50], [51]. The correction        Note that the VHT magnitude in a device is proportional to
+ factor for bandgap is EG /q.VF , where EG is the substrate bandgap.               the density of pre-existing process-induced defects in the gate
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 10                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+                                                                                                               TABLE III
+                                                                                        M ODEL E QUATIONS AND PARAMETER D ESCRIPTION FOR H OLE
+                                                                                                      T RAPPING AND D E -T RAPPING
+
+
+
+
+ Fig. 10. (a) Ultra-fast measured VT time kinetics and (b) T activation of
+ fixed time VT (at 1Ks) for stress using identical VGSTR but extended T
+ range. GF HKMG with high N% MOSFETs are used, refer to [9] for details.
+
+
+
+
+                                                                                   E. Bulk Trap Generation
+ Fig. 11. (a) Time slope n (linear fit range of 1s-1Ks) as a function of              NBTI stress at higher VGSTR and/or T results in gener-
+ VGSTR , and (b) correlation of n and T activation EA , extracted using ultra-     ation of bulk gate insulator traps (∼ creation of Oxygen
+ fast measured VT kinetics from devices having different N% in the gate           vacancies); besides contributing to VT (VOT subcom-
+ insulator. GF HKMG MOSFETs are used, refer to [9], [27] for details.
+                                                                                   ponent), these traps also result in Stress Induced Leakage
+                                                                                   Current (SILC) [8], [65] and Time Dependent Dielectric
+                                                                                   Breakdown (TDDB) [66]. The presence of VOT subcom-
+ insulator (quality of gate insulator), the latter was determined
+                                                                                   ponent is justified below.
+ by Flicker Noise measurements in pre-stress [58], [59]. It has
+                                                                                      Fig. 12 plots the time kinetics of (a, c) VT and (b, d) SILC
+ been shown that Nitrogen in the gate insulator results in larger
+                                                                                   (change in gate leakage, DIG ) for NBTI stress at different (a, b)
+ pre-existing defects for hole trapping10 [60], and hence, higher
+                                                                                   VGSTR and (c, d) low VGSTR but different reverse substrate bias
+ VHT . This would result in lower n and EA for devices hav-
+                                                                                   (VB ) [8]. Data are obtained from thick SiO2 p-MOSFETs and
+ ing higher N% in the gate stack. This is verified in Fig. 11,
+                                                                                   measured by slow (delay ∼ seconds) MSM method. Measured
+ where (a) time slope n from ultra-fast VT measurements
+                                                                                   VT kinetics shows power-law dependence with a single slope
+ is plotted versus VGSTR , and (b) T activation EA is plotted
+                                                                                   n for the entire measurement window when VGSTR is low and
+ versus time slope n, for different GF HKMG p-MOSFETs hav-
+                                                                                   VB = 0V, and no SILC is observed. However, VT increases
+ ing varying N% in the gate stack [27]. Higher N% results in
+                                                                                   at longer time and shows higher slope n for stress at high
+ higher VHT and therefore lower n and EA , and so an appar-
+                                                                                   VGSTR or VB > 0V, when SILC is also present. Note that VT
+ ent “correlation” between the parameters n and EA is seen
+                                                                                   kinetics at lower VGSTR (VB = 0V) is due to VIT , although
+ in Fig. 11 (b). This is consistent with the saturated VHT at
+                                                                                   the slope n is somewhat larger than the usual n ∼ 1/6 value
+ longer time (Fig. 9), and lower EA for VHT compared to
+                                                                                   due to recovery artifact since these are slow MSM data.11
+ VIT (Fig. 10 (b)).
+                                                                                   As discussed later in Section III, the VHT contribution is
+    Empirical stretched exponentials are used to calculate hole
+                                                                                   lower when measured by using slower MSM method. The
+ trapping (Eq. (11)) and detrapping (Eq. (12)) kinetics in
+                                                                                   VOT contribution becomes significant at longer time when
+ the BAT framework, Table III [9] (although more physical
+                                                                                   stress is done at higher VGSTR (and/or VB >0V),12 and it shows
+ models such as NMP [33] or Activated Barrier Double-Well
+                                                                                   power-law time kinetics with a slope of n ∼ 1/3-1/4. Therefore,
+ Thermionic (ABDWT) [61]–[63] can be used). The pre-factor
+                                                                                   overall VT shows increased n at longer time. Such increase
+ (∼ density of pre-existing traps), as well as trapping (tHT ) and
+                                                                                   in time slope n at higher VGSTR has also been reported in
+ detrapping (tDT ) time constants depend on material/process
+                                                                                   SiON devices [67].
+ changes, all other parameters are process independent. Note,
+                                                                                      Empirical dispersive and stretched exponential time kinet-
+ contribution from VHT is usually small for all matured, pro-
+                                                                                   ics are used to calculate VOT respectively during and after
+ duction quality gate insulator stacks (this conclusion is made
+ from the analysis of different process technologies listed ear-                      11 Recovery during measurement delay results in lower V magnitude and
+                                                                                                                                                    T
+ lier, and the same is independently verified in [64]). This is                    larger time slope n, and the artifacts are more pronounced at higher T [4]–[7].
+                                                                                      12 During NBTI stress, electrons tunnel from gate to substrate and generate
+ discussed in detail later in Sections III and IV.
+                                                                                   electron-hole pairs via impact ionization in the substrate. The resulting holes
+                                                                                   are injected back into the gate insulator and results in bulk trap generation [8].
+   10 The same is observed for gate stacks having higher intermixing of the IL     This Anode Hole Injection process [66] is enhanced under larger VGSTR
+ and High-K layers, caused by penetration of Hafnium from Hafnium Dioxide          and/or large reverse VB . SILC is observed due to trap assisted tunneling
+ (HfO2 ) High-K into SiO2 IL, refer to [59], [60] for details.                     via generated bulk traps [65].
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                    11
+
+
+
+
+ Fig. 12. Time evolution of measured (a, c) VT and (b, d) SILC (DIG ) during
+ stress under different (a, b) VGSTR (but VB = 0V) and (c, d) reverse VB (but
+ low VGSTR ). Data obtained from thicker SiO2 MOSFETs and measured using
+ slow MSM method. Refer to [8] for details.
+
+                            TABLE IV
+   M ODEL E QUATIONS AND PARAMETER D ESCRIPTION FOR G ENERATION
+                  AND PASSIVATION OF B ULK T RAPS
+
+
+
+
+                                                                                   Fig. 13. Modeling of time kinetics of ultra-fast measured VT (a, b) during
+                                                                                   and (c, d) after DC stress and (e, f) during consecutive stress-recovery cycles.
+                                                                                   The underlying subcomponents are shown in (a, c, f). GF HKMG with high
+                                                                                   N% MOSFETs are used. Symbols: data, lines: BAT. Refer to [9] for details.
+
+
+
+
+ stress in the BAT framework (Eq. (13) through Eq. (16) in
+ Table IV) [9]. Only one parameter (pre-factor) depends on
+ material/process, all others are process independent. However,                    Fig. 14. Modeling of time kinetics of ultra-fast measured VT (a, b) dur-
+                                                                                   ing and (c, d) after DC stress, the underlying subcomponents are shown in
+ the pre-factor is found to be f dependent [11], [56] (frequency                   (a, c). RMG HKMG with low N% FinFETs are used. Symbols: data, lines:
+ dependent AC TDDB is reported in [68], [69]), the reason for                      BAT. Refer to [26] for details.
+ which is not understood yet.
+                                                                                   the original references for further details. The process depen-
+           III. M ODELING OF BASIC NBTI F EATURES                                  dent parameters are listed in Table V. The fixed, process
+                                                                                   independent ones are listed in Tables I through Table IV.
+    Any practical NBTI framework should be able to model
+ the time kinetics of VT during and after DC and AC
+ stress, and explain the VGSTR (or VGHIGH for AC), VGREC                           A. Stress-Recovery Kinetics (DC)
+ (VGLOW ), T, PDC and f dependence. The capabilities of BAT                           TTOM enabled RD and hole trapping models explain ultra-
+ to model the above features are reviewed in this section. VT                     fast measured VT stress-recovery kinetics when VOT is not
+ stress-recovery time kinetics are measured using the ultra-fast                   significant. This is described in Fig. 13, where the time kinet-
+ (10µs delay) method (unless mentioned otherwise), refer to                        ics of VT (a, b) during and (c, d) after stress is measured
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 12                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+ Fig. 15. Modeling of fixed time (of 1Ks) VT as a function of (a) VGSTR
+ (fixed T), (b) T (fixed VGSTR ) and (c) VGSTR at different T. The subcompo-
+ nents are shown in (a, b). In (d), measured and modeled time slope n (linear
+ fit range of 1s-1Ks) is shown versus VGSTR at different T. DC stress in RMG
+ HKMG low N% FinFETs are used. Symbols: data, lines: BAT. Refer to [26]
+ for details.                                                                      Fig. 16. Modeling of time kinetics of ultra-fast measured VT recovery after
+                                                                                   DC stress at different (a) VGSTR , (b) T and (c) tSTR . (d) The hole detrapping
+ in GF HKMG p-MOSFET with high N% in the gate insulator                            time constant tDT is varied with tSTR to model data in (c), all other parameters
+                                                                                   are identical to stress. (e) Modeling of VT recovery time kinetics at different
+ stack, and modeled by BAT framework [9]. Modeling of over-                        VGREC after DC stress using shorter and longer tSTR . (f) The fraction of traps
+ all VT along with the underlying subcomponents are shown                         fFAST undergoing electron capture is varied a function of VGREC to model
+ in (a, c) at a fixed VGSTR and T, while VT kinetics at differ-                   data in (e), all other parameters are kept fixed. RMG HKMG low N% FinFETs
+                                                                                   are used. Symbols: data, lines: BAT. Refer to [26] for details.
+ ent VGSTR and T is modeled in (b, d). Note that VIT builds
+ up rapidly at the onset of stress and asymptotically merges
+ onto the n ∼ 1/6 power-law dependence at long stress time.                        recovery seen in this device is smaller than that for the device
+ The VIT recovery is stretched over several orders of magni-                      of Fig. 13, as VOT shows negligible recovery while VHT
+ tude in time, which is due to combinations of faster electron                     recovers fast.
+ capture and slower trap passivation processes. VHT evolves                          Fig. 15 plots the measured and modeled fixed time VT and
+ rapidly but saturates fast during stress, and also recovers fast                  the underlying subcomponents versus (a) VGSTR (at fixed T)
+ after stress. Modeling of multiple consecutive stress-recovery                    and (b) T (at fixed VGSTR ) for RMG HKMG SOI FinFET [26].
+ cycles with arbitrary time stamps is shown in Fig. 13 (e),                        Note that the values of VAF and EA are largest for VOT and
+ the underlying VIT and VHT subcomponents are shown                              smallest for VHT subcomponents. VIT dominates measured
+ in Fig. 13 (f). More such arbitrary waveform experiments are                      VT , and VOT is not significant unless at high VGSTR and T.
+ modeled in [9]. No parameters are re-adjusted between the                            Of particular interest is the non-Arrhenius T activation over
+ modeling of simple, one cycle stress-recovery and multiple                        an extended T range, which is attributed to the relatively higher
+ stress-recovery cycles. The contribution from VHT is large                       VHT at lower T and of VIT (also VOT ) at higher T. Such
+ in this device due to high N%, although the overall VT is                        behavior is also observed in the GF planar device (Fig. 10 (b)).
+ still dominated by the VIT subcomponent.                                         The modeling of measured VT versus VGSTR at different T
+    Fig. 14 plots the time kinetics of measured and modeled                        is shown in Fig. 15 (c). Note that the VAF reduces at higher T,
+ VT (a, b) during and (c, d) after stress; where the overall                      in spite of larger relative contribution from VIT and VOT .
+ model and subcomponents are shown in (a, c) at a fixed VGSTR                      This is due to bond polarization effect, refer to [9]–[11] for
+ and T, and data at different VGSTR and T are modeled in (b,                       further details. Finally, Fig. 15 (d) plots the time slope n ver-
+ d), for RMG HKMG SOI FinFET [26]. Note that VT is                                sus VGSTR for different T. The slope increases at higher T
+ modeled by VIT , VHT and VOT subcomponents in this                             due to larger relative contribution from VIT (also VOT ).
+ device. The time kinetics of stress and recovery for VIT                         A reduction with VGSTR is seen at very high T, and is due to
+ and VHT are same as mentioned above. VOT shows n ∼                              self-saturation due to oxide field (EOX ) reduction effect (higher
+ 1/3-1/4 slope during stress and small recovery after end of                       VT at high VGSTR and/or T reduces the EOX for stress and
+ stress. The contribution from VHT is small in this device                        hence the degradation self-saturates [30]).
+ due to low N%, the overall VT is dominated by the VIT                              Fig. 16 plots the time kinetics of measured and modeled
+ subcomponent. The VOT contribution is significant due to the                     VT recovery after stress for different (a) VGSTR (at fixed T),
+ use of relatively high VGSTR and T. As a result, the fractional                   (b) T (at fixed VGSTR ) and (c) stress time (tSTR ) in RMG SOI
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                  13
+
+
+
+
+                                                                                   Fig. 18. Modeling of ultra-fast measured VT time kinetics (a, b) during
+                                                                                   and (c, d) after stress, the underlying subcomponents are shown in (a, c). DC
+                                                                                   stress in RMG HKMG with moderate N% SiGe FinFETs are used. Symbols:
+                                                                                   data, lines: BAT. Refer to [10] for details.
+
+
+
+
+ Fig. 17. Modeling of VT time kinetics measured using (a, c) ultra-fast
+ (10µs delay) and (b, d) fast (1ms delay) MSM methods, underlying subcom-
+ ponents are shown in (a, b). The time kinetics shown in (b, d) is simulated
+ by inserted stress off phases to mimic actual measurements, which results in
+ recovery for (e) VIT and (f) VHT (but none for VOT ) subcomponents.
+ DC stress in GF HKMG with low N% MOSFETs are used. Symbols: data,
+ lines: BAT. Refer to [9] for details.
+
+ FinFET [26]. No parameters are adjusted except tDT , which
+ is found to increase with tSTR and saturate at larger tSTR
+ (>10s), Fig. 16 (d). The modeling of recovery kinetics at
+ different VGREC is shown in Fig. 16 (e) for short and long
+ tSTR . The model can explain the re-stressing of the device
+ during recovery at high |VGREC |after stress for shorter tSTR .
+ No parameters are adjusted except fFAST , which reduces with
+ increase in |VGREC |, Fig. 16 (f).
+    Fig. 17 shows the measured and modeled time kinetics of
+ VT for different measurement delay. The modeling of overall
+ VT together with the underlying subcomponents are shown                          Fig. 19. Modeling of ultra-fast measured VT time kinetics (a, c) during and
+ in (a, b), while VT at different VGSTR and T is modeled                          (b, d) after (a, b) Mode-A and (c, d) Mode-B AC stress, the subcomponents
+ in (c, d). GF HKMG p-MOSFET is used, all the three sub-                           are shown. Symbols: data, lines: BAT. The schematic on top illustrates the
+                                                                                   measurement conditions used for AC stress modes. GF HKMG with low N%
+ components are present in this device due to low N% in the                        MOSFETs are used, refer to [9] for details.
+ gate stack [9]. Note that measured data for larger measure-
+ ment delay can be modeled by inserted recovery phases to                          VHT while VOT does not change. As shown in Fig. 17 (e),
+ mimic the actual time points for measurements,13 as shown in                      shorter time VIT recovery is due to electron capture (TTOM)
+ Fig. 17 (e) and (f). This would cause reduction in VIT and                       and trap passivation (RD) but longer time recovery is primarily
+    13 In principle, all ultra-fast V time kinetics should also be modeled by     due to electron capture for the delay used in this experiment.14
+                                      T
+ inserted delay. However, the impact of recovery on VIT is negligible, while
+ that on VHT is very small, for very short measurement delay (10µs). Hence           14 Trap passivation (RD model) depends on the ratio of recovery to stress
+ for all practical purposes, such data can be thought of “recovery free” and       time. Since the measurement (recovery) time is short and fixed, passivation
+ can be modeled only using stress.                                                 is low during measurement following higher stress time.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 14                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+ On the other hand, a large reduction in VHT is seen due to
+ fast hole detrapping, Fig. 17 (f). VOT shows no recovery (as
+ delay is small) and hence no change. Therefore, VT time
+ kinetics in panels (a) through (d) consists of identical VOT
+ but different VIT and VHT . Note that the lower envelopes
+ shown in Fig. 17 (e) and (f) are used to model the higher
+ delay data, and this is repeated at various VGSTR and T. The
+ model parameters are obtained by modeling simple stress and
+ recovery kinetics (like that shown in Fig. 13) [9], and are used
+ to model the impact of measurement delay.
+    It is noteworthy that the VHT contribution is less and VT
+ is primarily due to VIT and VOT in RMG HKMG SiGe
+ p-FinFET [10]. This is shown in Fig. 18, where the time kinet-
+ ics of measured and modeled VT are plotted (a, b) during
+ and (c, d) after stress. The subcomponents are shown in (a, c),
+ lower (∼ negligible) contribution from VHT is clearly evi-                       Fig. 20. Modeling of ultra-fast measured fixed-time VT versus (a, b)
+ dent, while VIT dominates overall VT . Note, relative VOT                      PDC for (a) Mode-A and (b) Mode-B stress at different VGLOW , and
+ contribution is higher in SiGe devices, which is discussed in                     (c, d) frequency for Mode-A and Mode-B stress for different (c) PDC
+                                                                                   and (d) VGLOW . Symbols: data, lines: BAT. GF HKMG with low N%
+ further detail in Section IV. Also note, negligible VHT and                      MOSFETs are used for AC stress, refer to [9] for details.
+ higher (relative) VOT result in higher slope n and lower frac-
+ tional recovery in these devices. The modeling of VT time
+ kinetics at different VGSTR and T is shown in (b, d), which                       difference between Mode-A and Mode-B stress diminishes
+ verifies accuracy of the model parameters.                                        at higher f ). Higher magnitude and f dependence of Mode-
+                                                                                   A VT at lower f are due to additional VHT contribution,
+ B. Stress-Recovery Kinetics (AC)                                                  which becomes negligible at high f. Hence, for all practi-
+    Fig. 19 plots the measured and modeled VT time kinetics                       cal and relevant cases (Mode-B AC stress at high f ), NBTI
+ (a, c) during and (b, d) after (a, b) Mode-A and (c, d) Mode-B                    is f independent. Note that f independence is reported till
+ AC stress in GF HKMG planar p-MOSFET [9]. As illustrated                          ∼ GHz [70], [71].
+ by the schematic, measurement is done in Mode-A after the                            It is important to remark that the f independence of
+ pulse on phase and in Mode-B after the pulse off phase. The                       Mode-B AC stress is observed if VIT dominates over-
+ underlying subcomponents are also shown. The time slope n is                      all VT , as VIT (∼ NIT ) is also f independent.
+ lower for Mode-A due to the presence of VHT , and recovery                       This holds if VOT contribution is not significant, and
+ starts soon after the end of stress because of hole detrapping                    is definitely true for most experimental conditions includ-
+ and fast electron capture processes. However, these processes                     ing that at VG = VDD . However, note that since
+ occur in the pulse off phase before the onset of measurement                      VOT shows f dependence [11], [56], [68], [69], overall VT
+ during Mode-B stress. Therefore, the time slope n is higher for                   would also show the same for experiments (especially for
+ Mode-B due to negligible VHT , and the recovery is delayed,                      high VGSTR and T) and devices (SiGe channel having
+ since it is primarily due to the slow trap passivation process.                   low N%) with significant contribution from VOT , refer
+ It is noteworthy that the VOT contribution is relatively small                   to [56] for detailed analysis. This is not a typical NBTI
+ as moderate values of VGSTR and T are used during stress.                         condition and therefore is not discussed further in this
+    Mode-A and Mode-B stress experiments are done using AC                         paper.
+ gate pulse having different PDC, f and VGLOW . Fig. 20 plots                         Fig. 21 plots the time kinetics of measured and modeled
+ the measured and modeled fixed time VT versus (a, b) PDC                         VT (a) during and (b) after Mode-B AC stress at differ-
+ and (c, d) frequency, for (a) Mode-A and (b) Mode-B at                            ent VGSTR and T for RMG HKMG SiGe p-FinFET [11] (the
+ different VGLOW , as well as both Mode-A and Mode-B at dif-                       DC data are modeled in Fig. 18). The model subcomponents
+ ferent (c) PDC and (d) VGLOW , in GF HKMG p-MOSFET [9].                           are plotted for the dataset having lowest magnitude of VT .
+ The PDC dependent shape, including the kink or jump near                          The modeling of fixed time VT together with the underly-
+ DC15 can be modeled for both Mode-A and Mode-B stress                             ing subcomponents are also shown as a function of (c) VGSTR
+ and at different VGLOW . Mode-B VT shows f independence                          (at fixed T) and (d) T (at fixed VGSTR ). Note that VHT is
+ at different values of PDC and VGLOW . The corresponding                          negligible for Mode-B AC stress, while VIT dominates the
+ Mode-A VT shows f dependence and higher VT magni-                               overall VT for the range of VGSTR and T values used in these
+ tude than Mode-B at lower f. However, Mode-A VT merges                           experiments. The validity of the model is further tested using
+ with Mode-B at high f and shows f independence (as the                            VGSTR dependence of VT at different T for (e) DC and the
+                                                                                   corresponding (f) Mode-B AC stress. Remarkably, the reduc-
+   15 The jump near DC is absent for DCIV measured N (see Fig. 3 (g))             tion in VAF at higher T can be accurately modeled, which is
+                                                             IT
+ but present for ultra-fast measured VT (also see Fig. 8 (b)). In VT mea-        due to the bond polarization as mentioned before. More exam-
+ surement, the large difference (in magnitude) between high PDC AC and DC
+ data is due to fast electron capture in generated interface traps (TTOM) for      ples of the modeling of different SiGe devices can be found
+ Mode-B AC and hole trapping (VHT ) for DC stress.                                in [10], [11].
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                  15
+
+
+                                                                      TABLE V
+                                            P ROCESS D EPENDENT M ODEL PARAMETERS FOR D IFFERENT D EVICES
+
+
+
+
+     IV. M ODELING OF P ROCESS AND M ATERIAL I MPACT                               DC and AC stress for different processes, and for list of all
+    Any practical framework should also be able to explain and                     process dependent model parameters (re-listed in Table V).
+ model the material and process dependencies of NBTI. As the
+ generic capability of BAT for modeling different DC and AC                        A. Impact of N% in the Gate Stack
+ stress-recovery experiments are shown in Section III, only the                      Fig. 23 plots the time kinetics of measured and modeled
+ DC stress is reviewed in this section. All data are measured by                   VT with the underlying VIT , VHT and VOT subcom-
+ using ultra-fast (10µs delay) MSM method (unless mentioned                        ponents at a particular VGSTR and T, while Fig. 24 plots the
+ otherwise). The reader may refer to the original references to                    measured and modeled VT time kinetics at different VGSTR
+ note the full stress and recovery modeling during and after                       and T. In both the plots, data are shown for (a, b) GF HKMG
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 16                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+                                                                                   Fig. 23. Modeling of ultra-fast measured VT time evolution during DC
+                                                                                   stress in (a, b) Si MOSFETs and (c, d) SiGe FinFETs having (a, c) low N%
+                                                                                   and (b, d) high N% in gate stack. Symbols: data, lines: BAT. The underlying
+                                                                                   model subcomponents are shown. Refer to [9], [10] for details.
+
+
+
+
+ Fig. 21.    Modeling of ultra-fast measured VT time evolution (a) dur-
+ ing and (b) after stress, and of fixed-time VT (at 1Ks) versus (c) VGSTR
+ and (d) T, for Mode-B AC stress, the underlying subcomponents are shown.
+ Fixed time VT is modeled as a function of VGSTR at different T dur-
+ ing (e) DC and (f) Mode-B AC stress. Symbols: data, lines: BAT. Refer to
+ Fig.18 for corresponding DC kinetics modeling. RMG HKMG with moderate
+ N% SiGe FinFETs are used, refer to [10], [11] for details.
+
+
+
+
+                                                                                   Fig. 24. Modeling of ultra-fast measured VT time evolution during DC
+                                                                                   stress in (a, b) Si MOSFETs and (c, d) SiGe FinFETs having (a, c) low N%
+                                                                                   and (b, d) high N% in gate stack at various VGSTR and T. Symbols: data,
+                                                                                   lines: BAT. Refer to [9], [10] for details.
+
+ Fig. 22. PDC dependence of fixed time VT (at 1Ks) for Mode-B AC stress,
+ measured using different delay. The DC data are also shown. Symbols: data,
+ lines: BAT. GF HKMG with low N% MOSFETs are used, refer to [27] for               N% [60], and the latter is independently verified using Flicker
+ details.                                                                          Noise data [58], [59]. The reason for reduction in VOT is not
+                                                                                   fully understood, although, it is important to note that TDDB
+ Si p-MOSFET and (c, d) RMG HKMG SiGe p-FinFET having                              also reduces for gate stacks having higher N% [72].
+ (a, c) low and (b, d) high N% in the gate stack [9], [10]. Note,                     The measured and modeled fixed time VT is plotted as
+ VT increases at higher N%. Moreover, VIT and VHT                               a function of VGSTR (at fixed T) in Fig. 25 and as a function
+ increase while VOT reduces as N% is increased, which is                          of T (at fixed VGSTR ) in Fig. 26, together with the underly-
+ observed for both Si and SiGe channel devices. However,                           ing VIT , VHT and VOT subcomponents. The modeling
+ VIT dominates VT for all devices as shown.                                      of fixed time VT as a function of VGSTR at different T is
+    Increase in VIT (∼ NIT ) is due to the reduction                             shown in Fig. 27. In all these plots, data are shown from (a, b)
+ in ϕB , mT and EAKF1 at higher N%, as discussed in                                GF HKMG Si p-MOSFET and (c, d) RMG HKMG SiGe p-
+ Section II-B. Increase in VHT is attributed to larger density                    FinFET having (a, c) low and (b, d) high N% in the gate
+ of pre-existing (process related) gate insulator traps at higher                  stack [9], [10].
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                  17
+
+
+
+
+ Fig. 25. Modeling of ultra-fast measured fixed time VT (at 1Ks) as a func-
+ tion of VGSTR (at fixed T) during DC stress in (a, b) Si MOSFETs and (c, d)
+ SiGe FinFETs having (a, c) low N% and (b, d) high N% in gate insulator.
+ Symbols: data, lines: BAT. The underlying subcomponents are shown. Refer
+ to [9], [10] for details.
+
+                                                                                   Fig. 27. Modeling of ultra-fast measured fixed time VT (at 1Ks) as a func-
+                                                                                   tion of VGSTR at different T during DC stress in (a, b) Si MOSFETs and (c, d)
+                                                                                   SiGe FinFETs having (a, c) low N% and (b, d) high N% in gate insulator.
+                                                                                   Symbols: data, lines: BAT. Refer to [9], [10] for details.
+
+
+
+
+ Fig. 26. Modeling of ultra-fast measured fixed time VT (at 1Ks) as a func-
+ tion of T (at fixed VGSTR ) during DC stress in (a, b) Si MOSFETs and (c, d)
+ SiGe FinFETs having (a, c) low N% and (b, d) high N% in gate insulator.
+ Symbols: data, lines: BAT. The underlying subcomponents are shown. Refer
+ to [9], [10] for details.
+
+
+
+    As mentioned before, VIT and VHT increase while
+ VOT reduces as N% is increased. Moreover, the VAF and
+ EA values are largest for VOT and smallest for VHT sub-                         Fig. 28. Modeling of ultra-fast measured VT time evolution during DC
+ component. It is important to remark that the above N%                            stress in RMG HKMG (a, c) Si and (b, d) SiGe FinFETs with moderate
+ dependent features hold good for both Si and SiGe channel                         N% in the gate stack. Symbols: data, lines: BAT. The underlying model
+                                                                                   subcomponents are shown in (a, b). Refer to [10] for details.
+ devices. Therefore, the VAF and EA for overall VT reduce at
+ higher N%, due to relative increase in VHT and reduction in
+ VOT contributions. However, VIT dominates overall VT                           It is remarkable that contrary to the N% impact discussed
+ for all the cases shown in Fig. 25 through Fig. 27; the VAF of                    before, VT and the underlying VIT , VHT and VOT
+ VIT reduces with larger N% due to the reasons mentioned in                       subcomponents reduce with increase in Ge%. However, the
+ Section II-B. The model can explain the reduction in VAF at                       VHT reduction is largest and VOT shows least reduc-
+ higher T for both Si and SiGe channel devices having different                    tion; hence the relative contribution of VOT increases while
+ N% in the gate stack.                                                             that of VHT reduces at increased Ge%. Nevertheless, VIT
+                                                                                   dominates VT for all devices as shown.
+                                                                                      Note that the reduction in VT at higher Ge% in the chan-
+ B. Impact of Ge% in the Channel                                                   nel has been observed by different groups [73]–[76]. However,
+   Fig. 28 plots the measured and modeled time kinetics of                         the mechanism for the same is debated, as it is attributed
+ VT (a, b) with the underlying subcomponents at fixed VGSTR                       to higher pre-existing interface traps that lead to lower trap
+ and T and (c, d) at different VGSTR and T in RMG HKMG                             generation [73], misalignment in valence band resulting in
+ p-FinFETs having (a, c) Si and (b, d) SiGe channels [10].                         reduced VHT (while VT is fully attributed to VHT ) [74],
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 18                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+                                                                                   Fig. 31. Modeling of (a, b) VT time kinetics and (c, d) fixed time VT
+                                                                                   (at 1.9Ks) versus VGSTR for planar (a, c) Si and (b, d) Si capped SiGe
+                                                                                   MOSFETs. Experimental data are obtained from [74], and refer to [23] for
+                                                                                   modeling details. Symbols: data, lines: BAT.
+
+
+
+
+ Fig. 29. Modeling of ultra-fast measured fixed time VT (at 1Ks) versus
+ (a, b) VGSTR at fixed T, (c, d) T at fixed VGSTR , and (e, f) VGSTR at
+ different T, during DC stress in RMG HKMG (a, c, e) Si and (b, d, f) SiGe
+ FinFETs with moderate N% in the gate stack. Symbols: data, lines: BAT. The
+ underlying model subcomponents are shown in (a) through (d). Refer to [10]
+ for details.
+
+
+
+
+ Fig. 30. Schematic of Si capped SiGe MOSFETs and list of various process
+ analyzed by BAT in [23]. Refer to [74] for device detail.
+
+
+                                                                                   Fig. 32. Modeling of fixed time VT (at 1.9Ks) as a function of VGSTR in
+ misalignment of generated interface traps and valence band                        Si capped SiGe MOSFETs for variations in (a) Si cap thickness (Si device
+                                                                                   is also shown), (b) SiGe Quantum Well (QW) thickness and (c) Ge% in the
+ leading to reduced charge occupancy [75], and generated                           SiGe QW. In (d), the energy band diagram for Si and Si capped SiGe devices
+ acceptor like traps (with negative charges) energetically near                    are shown, to explain data in (b). Experimental data are obtained from [74],
+ the Si valence band [76].                                                         and refer to [23] for modeling details. Symbols: data, lines: BAT.
+    The reduction in VHT at higher Ge% for SiGe channel, as
+ shown in Fig. 28, is indeed due to the misalignment of valence
+ band and pre-existing traps. The reduction in VIT (∼ NIT )                      reduction in VHT . However, VIT dominates overall VT ,
+ is due to the increase in ϕB and EAKF1 as discussed in                            and the VAF of VIT (∼ NIT ) increases with Ge% due to
+ Section II-B. Increase in ϕB also causes a reduction in VOT                      larger a, as discussed in Section-IIB. Note that the reduction of
+ if the Anode Hole Injection model is invoked (higher barrier                      VAF at higher T is more pronounced for SiGe channel due to
+ for injection of hot holes; these are generated from impact                       higher a. The EAKF1 for VIT is also larger for SiGe devices,
+ ionization in the substrate caused by electrons tunneling from                    which is purely a fitting parameter.
+ gate) [66].                                                                          BAT has been used to model the time kinetics of VT stress
+    Fig. 29 plots the measured and modeled fixed time VT for                      and recovery [23], measured using a slower MSM method in
+ (a, c, e) Si and (b, d, f) SiGe channel based RMG HKMG p-                         Si capped SiGe planar p-MOSFETs [74]. Fig. 30 illustrates
+ FinFETs, as a function of (a, b) VGSTR (at fixed T) and (c, d) T                  the schematic of these devices and various dimensions of
+ (at fixed VGSTR ) together with the underlying subcomponents.                     interest [74]. The modeling of measured (a, b) time kinetics
+ The modeling of VT is shown in (e, f) as a function of VGSTR                     of VT at a fixed VGSTR and T and (c, d) VGSTR dependence
+ at multiple T. The VAF and EA values of overall VT increase                      of fixed time VT at fixed T are plotted in Fig. 31, along with
+ at higher Ge% due to larger relative contribution of VOT and                     the underlying subcomponents, for (a, c) Si and (b, d) SiGe
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                  19
+
+
+
+
+                                                                                    Fig. 34. Modeling of (a, c, e) VT time kinetics at different VGSTR and
+                                                                                    T, and (b, d, f) fixed time VT (at 1Ks) versus VGSTR at different T for
+                                                                                    RMG HKMG FinFETs having different FL. Symbols: data, lines: BAT. Refer
+                                                                                    to [41], [43] for details.
+
+ Fig. 33. TCAD simulated (a) 3D plot and (b) 1D cut at different directions
+ at the center of the fin of mechanical stress in FinFET due to epitaxial source-
+ drain regions [43]. Fin length scaling impact on (c) mechanical stress and the     C. Impact of Mechanical Strain
+ related (d) tunnel effective mass mT (from tight-binding method [53]), as well        TCAD simulation can be used to calculate the compressive
+ as RD model parameters (e) KF10 and (f) 0 (calculated using Fig. 2 [30]).
+                                                                                    stress (and strain) in the channel due to epitaxial SiGe source
+                                                                                    drain regions, which is shown in Fig. 33 (a) for RMG HKMG
+                                                                                    p-FinFET [43]. Fig. 33 (b) plots the stress profile at the center
+ devices. Note that the modeling is done by inserting a delay                       of the fin sidewall from source to drain for different directions
+ to be consistent with measurements (see Fig. 17 and related                        of stress. Note that stress along the fin length (ZZ) direction
+ discussions). Also note that VIT dominates overall VT for                        is much larger (and compressive) compared to fin height (XX)
+ both devices (unlike that suggested in [74] where the time                         and fin width (YY) directions. The compressive stress along
+ kinetics is not modeled), the relative contribution from VHT                      ZZ direction increases with reduction in fin length (FL) and
+ reduces while that from VOT increases for the SiGe device.                        is shown in Fig. 33 (c). As discussed in Section II-B, this
+ This is consistent with the SiGe p-FinFET results discussed                        would result in higher mT , Fig. 33 (d), and therefore, lower
+ earlier in this section.                                                           KF10 and higher 0 , Fig. 33 (e) and (f), as FL is scaled;
+    Fig. 32 plots the measured and modeled fixed time VT as                        see Fig. 2 (a) for explanation of the same. Therefore, the
+ a function of VGSTR for variations in the (a) Si cap thickness,                    VIT magnitude would reduce and its VAF would increase
+ (b) SiGe Quantum Well (QW) thickness and (c) Ge% in the                            at lower FL.
+ SiGe QW in these devices (see Fig. 30 for device details).                            Fig. 34 plots the modeling of measured (a, c, e) time kinet-
+ All data are shown at fixed T. Note that the magnitude of                          ics of VT at different VGSTR and T, and (b, d, f) fixed time
+ VT reduces and VAF increases with reduction in the Si cap                         VT versus VGSTR at different T, obtained from RMG HKMG
+ thickness and increase in Ge% in the SiGe QW. Note, both                           SOI p-FinFETs having various FL [41], [43]. As analyzed
+ these processes would result in higher Ge concentration at the                     earlier in Section III-A (see Figs. 14 and 15), VIT domi-
+ Si (cap)/SiO2 interface, caused by Ge out-diffusion from SiGe                      nates overall VT in these devices. As expected from Fig. 33,
+ QW via the Si cap during thermal processes (as these devices                       VT (∼ VIT ) magnitude reduces and the VAF increases as
+ are based on GF HKMG flow). As mentioned before, higher                            FL is scaled due to increase in mechanical strain (∼ stress).
+ Ge% reduces VIT magnitude and increases its VAF, and also                         Similar analysis has been used in [43] to explain the fin width
+ reduces the relative contribution of VHT but increases that                       dependence.
+ of VOT . As a result, the overall VT magnitude reduces                              Note that the layout, i.e., the distance (SA) between the STI
+ and VAF increases as shown. Furthermore, smaller QW thick-                         (Shallow Trench Isolation) and device active, illustrated using
+ ness would result in higher hole tunneling across the Si cap                       Fig. 35 (a) for planar MOSFET, also impacts the compres-
+ due to higher sub-band energy levels (as explained using the                       sive stress in the channel [24]. Due to stress relaxation at the
+ energy band diagram in Fig. 32 (d)), resulting in higher VT                       STI edge, devices with higher SA show higher compressive
+ (∼ VIT ) as shown.                                                                stress at the device active, as plotted in Fig. 35 (b) for FDSOI
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 20                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+
+                                                                                   Fig. 36. Modeling of VT time kinetics measured at higher VGSTR but
+                                                                                   relatively shorter time for (a) DC and (b) Mode-B AC stress and extrapolated
+                                                                                   to end of life at lower VGSTR . The projection is subsequently validated with
+                                                                                   longer time measured data. RMG HKMG with low N% FinFETs are used.
+                                                                                   Symbols: data, lines: BAT. Refer to [26] for details.
+
+
+
+
+ Fig. 35. (a) Schematic illustration of the layout parameter SA, and (b) TCAD
+ simulation of compressive strain in FDSOI MOSFETs for different SA [24].
+ (c) Modeling of fixed time VT (at 1Ks) and (d) underlying subcomponents
+ versus SA. Symbols: data, lines: BAT. Refer to [24], [25] for details.
+
+
+
+ devices and obtained from TCAD simulation [24]. Fig. 35 (c)
+ and (d) plot the measured and modeled fixed time VT along
+ with the underlying VIT and VOT subcomponents (VHT
+ is negligible and hence is not shown) versus SA for SiGe chan-
+ nel FDSOI devices having different Ge% in the channel and
+ N% in the gate insulator stack [24], [25]. First, for a given SA,
+ VT and underlying subcomponents reduce at higher Ge%,                            Fig. 37. Model extrapolated VT to end of life at use VDD and the under-
+ while VT , and VIT increase but VOT reduce at higher                           lying VIT , VT and VT subcomponents for (a, b) DC and (c, d) Mode-B
+                                                                                   AC stress in RMG HKMG Si and SiGe channel FinFETs having different (a,
+ N% as expected. Note that VOT dominates overall VT due                          c) Ge% in the channel and (b, d) N% in the gate insulator stack. Refer to [11]
+ to the use of high VGSTR in these experiments [24], which                         for details.
+ however does not vary with SA. On the other hand, VIT
+ reduces as SA is increased due to mechanical strain, resulting
+ in reduction in overall VT .
+
+      V. D ETERMINATION OF E ND OF L IFE D EGRADATION
+    The ultimate outcome of any practical modeling exercise is
+ to reliably determine the EOL VT at use VDD . As mentioned
+ before, measured VT from short-time accelerated stress can
+ be fitted and extrapolated in time and VG to achieve the same.
+ However, since VT is due to VIT , VHT and VOT , and
+ they have different time, VAF and T activation, the conven-
+ tional fit based methods can be error prone if not carefully
+ executed.                                                                         Fig. 38. Comparison of model extrapolated and empirical fit based approach
+                                                                                   to determine VT at end of life under use VDD for Si and SiGe (different N%)
+    Alternatively, BAT is used to model the shorter-time data at                   RMG HKMG FinFETs for (a) DC and (b) Mode-B AC stress. Refer to [11]
+ high VG and extrapolate to EOL at VDD . Fig. 36 plots VT                         for details.
+ time kinetics measured at high VG for (a) DC and (b) Mode-B
+ AC stress and modeled using BAT in RMG HKMG SOI p-
+ FinFET [26]. Projection to EOL (10 years) is done at a lower                      (a, b) DC and (c, d) Mode-B AC stress [11]. This is attributed
+ VDD , and is verified by longer-time (∼ 100Ks) measured                           to the saturation of VHT at longer time while VIT con-
+ data as shown.                                                                    tinues to increase (power-law dependence with n ∼ 1/6), and
+    Although VIT , VHT and VOT subcomponents impact                             VOT reduction at VDD due to its very high VAF. The pro-
+ the measured VT at shorter-time accelerated stress, it is                        jected VIT and VT reduce with higher Ge% and increase
+ VIT that completely dominates overall VT at EOL at use                          with higher N% as expected. Similar VIT domination of EOL
+ VDD . This is shown in Fig. 37 for RMG HKMG Si and SiGe                           VT is also observed for other types of devices explored using
+ p-FinFETs, for variation in (a, c) Ge% and (b, d) N%, for                         the BAT framework.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                   21
+
+
+
+    Fig. 38 compares the EOL VT at use VDD obtained                                [6] E. N. Kumar et al., “Material dependence of NBTI physical mechanism
+ by using the BAT and empirical fit-based methods in RMG                                in silicon oxynitride (SiON) p-MOSFETs: A comprehensive study by
+                                                                                        ultra-fast on-the-fly (UF-OTF) IDLIN technique,” in IEDM Tech. Dig.,
+ HKMG Si and SiGe p-FinFETs [11]. In empirical method,                                  2007, pp. 809–812, doi: 10.1109/IEDM.2007.4419071.
+ the power-law time dependence of VT during longer-time                            [7] N. Goel, N. Nanaware, and S. Mahapatra, “Ultrafast AC–DC NBTI
+ stress is fitted and extrapolated to EOL at different VGSTR .                          characterization of deep IL scaled HKMG p-MOSFETs,” IEEE
+ The extrapolated VT at different VGSTR is subsequently fit-                           Electron Device Lett., vol. 34, no. 12, pp. 1476–1478, Dec. 2013,
+                                                                                        doi: 10.1109/LED.2013.2284668.
+ ted and extrapolated in VG to use VDD , using power-law or                         [8] S. Mahapatra, P. B. Kumar, and M. A. Alam, “Investigation
+ exponential VG dependence. It is evident that the empirical                            and modeling of interface and bulk trap generation during neg-
+ methods overestimate EOL VT for all (variation in Ge% and                             ative bias temperature instability of p-MOSFETs,” IEEE Trans.
+                                                                                        Electron Devices, vol. 51, no. 9, pp. 1371–1379, Sep. 2004,
+ N%) devices used in this work. Therefore, the model-based                              doi: 10.1109/TED.2004.833592.
+ approach is preferred.                                                             [9] N. Parihar, N. Goel, S. Mukhopadhyay, and S. Mahapatra, “BTI analysis
+                                                                                        tool—Modeling of NBTI DC, AC stress and recovery time kinetics,
+                                                                                        nitrogen impact, and EOL estimation,” IEEE Trans. Electron Devices,
+                            VI. C ONCLUSION                                             vol. 65, no. 2, pp. 392–403, Feb. 2018, doi: 10.1109/TED.2017.2780083.
+    The BAT framework with uncorrelated contributions from                         [10] N. Parihar, R. G. Southwick, M. Wang, J. H. Stathis, and S. Mahapatra,
+ VIT , VHT and VOT subcomponents can model the VT                                   “Modeling of NBTI kinetics in RMG Si and SiGe FinFETs, part—I:
+                                                                                        DC stress and recovery,” IEEE Trans. Electron Devices, vol. 65, no. 5,
+ time kinetics during and after DC, Mode-A and Mode-B AC                                pp. 1699–1706, May 2018, doi: 10.1109/TED.2018.2819023.
+ stress. It is shown that the underlying subcomponents have dif-                   [11] N. Parihar, R. G. Southwick, M. Wang, J. H. Stathis, and
+ ferent time kinetics during and after stress, and demonstrate                          S. Mahapatra, “Modeling of NBTI kinetics in replacement metal
+                                                                                        gate Si and SiGe FinFETs, part—II: AC stress and recovery,” IEEE
+ different bias and T dependencies. Measured data under dif-                            Trans. Electron Devices, vol. 65, no. 5, pp. 1707–1713, May 2018,
+ ferent VGSTR and VGREC (VGHIGH and VGLOW for AC), T,                                   doi: 10.1109/TED.2018.2819020.
+ PDC and f can be successfully modeled. This is demonstrated                       [12] S. Mahapatra et al., “On the physical mechanism of NBTI in sili-
+ for different types of devices, covering planar and FDSOI                              con oxynitride p MOSFETs: Can differences in insulator processing
+                                                                                        conditions resolve the interface trap generation versus hole trap-
+ MOSFETs and bulk as well as SOI FinFETs. The variations in                             ping controversy?” in Proc. Int. Rel. Phys. Symp., 2007, pp. 1–9,
+ the subcomponents as the material and process are varied are                           doi: 10.1109/RELPHY.2007.369860.
+ also explained, in order to model the impact of varying Ge% in                    [13] V. Huard, “Two independent components modeling for negative bias
+ the channel, N% in the gate stack and mechanical strain (due                           temperature instability,” in Proc. Int. Rel. Phys. Symp., 2010, pp. 33–42,
+                                                                                        doi: 10.1109/IRPS.2010.5488857.
+ to device dimension and layout changes). The model-based                          [14] T. Grasser et al., “The paradigm shift in understanding the bias tempera-
+ determination of EOL VT at use VDD is shown to be more                                ture instability: From reaction–diffusion to switching oxide traps,” IEEE
+ accurate than conventional fit-based methods. Explanation of                           Trans. Electron Devices, vol. 58, no. 11, pp. 3652–3666, Nov. 2011,
+                                                                                        doi: 10.1109/TED.2011.2164543.
+ different experimental features as discussed in this paper are
+                                                                                   [15] T. Grasser, “Stochastic charge trapping in oxides: From random
+ essential for the qualification of any model for practical use.                        telegraph noise to bias temperature instabilities,” Microelectron.
+                                                                                        Rel., vol. 52, no. 1, pp. 39–70, 2012. [Online]. Available:
+                                                                                        doi.org/10.1016/j.microrel.2011.09.002
+                           ACKNOWLEDGMENT
+                                                                                   [16] S. Mahapatra et al., “A comparative study of different physics-
+    N. Goel and S. Mukhopadhyay for help with measurements,                             based NBTI models,” IEEE Trans. Electron Devices, vol. 60, no. 3,
+ R. Tiwari and K. Thakor for TCAD simulations. V. Huard and                             pp. 901–916, Mar. 2013, doi: 10.1109/TED.2013.2238237.
+                                                                                   [17] T. Grasser, K. Rott, H. Reisinger, M. Waltl, F. Schanovsky, and
+ J. Franco for providing measured data from FDSOI and Silicon                           B. Kaczer, “NBTI in nanoscale MOSFETs—The ultimate modeling
+ capped SiGe devices respectively. M. Wang, R. Southwick                                benchmark,” IEEE Trans. Electron Devices, vol. 61, no. 11,
+ and J. Stathis for help with measurement of FinFET devices.                            pp. 3586–3593, Nov. 2014, doi: 10.1109/TED.2014.2353578.
+ A. Alam and A. E. Islam for stimulating discussions. IBM for                      [18] N. Parihar et al., “Resolution of disputes concerning the physical mech-
+                                                                                        anism and DC/AC stress/recovery modeling of negative bias temperature
+ faculty award (to SM) and internship opportunity (to NP).                              instability (NBTI) in p-MOSFETs,” in Proc. Int. Rel. Phys. Symp., 2017,
+                                                                                        pp. 1–11, doi: 10.1109/IRPS.2017.7936415.
+                               R EFERENCES                                         [19] J. H. Stathis, S. Mahapatra, and T. Grasser, “Controversial
+                                                                                        issues in negative bias temperature instability,” Microelectron.
+  [1] N. Kimizuka et al., “NBTI enhancement by nitrogen incorporation into              Rel., vol. 81, pp. 244–251, Feb. 2018. [Online]. Available:
+      ultrathin gate oxide for 0.10-μm gate CMOS generation,” in Proc. Symp.            doi.org/10.1016/j.microrel.2017.12.035
+      VLSI Technol., 2000, pp. 92–93, doi: 10.1109/VLSIT.2000.852782.              [20] S. Mahapatra and N. Parihar, “A review of NBTI mechanisms and mod-
+  [2] G. Chen, M. F. Li, C. H. Ang, J. Z. Zheng, and D. L. Kwong,                       els,” Micro. Rel., vol. 81, pp. 127–135, Feb. 2018. [Online]. Available:
+      “Dynamic NBTI of p-MOS transistors and its impact on MOSFET                       https://doi.org/10.1016/j.microrel.2017.12.027
+      scaling,” IEEE Electron Device Lett., vol. 23, no. 12, pp. 734–736,          [21] G. Rzepa et al., “Comphy—A compact-physics framework for unified
+      Dec. 2002, doi: 10.1109/LED.2002.805750.                                          modeling of BTI,” Microelectron. Rel., vol. 85, pp. 49–65, Jun. 2018.
+  [3] S. Rangan, N. Mielke, and E. C. C. Yeh, “Universal recovery behavior              [Online]. Available: doi.org/10.1016/j.microrel.2018.04.002
+      of negative bias temperature instability [PMOSFETs],” in Proc. IEDM,
+      2003, pp. 14.3.1–14.3.4, doi: 10.1109/IEDM.2003.1269294.                     [22] G. Rzepa et al., “Complete extraction of defect bands responsible for
+  [4] D. Varghese, D. Saha, S. Mahapatra, K. Ahmed, F. Nouri, and                       instabilities in n and pFinFETs,” in Proc. IEEE Symp. VLSI Technol.,
+      M. A. Alam, “On the dispersive versus Arrhenius temperature activation            Honolulu, HI, USA, 2016, pp. 1–2, doi: 10.1109/VLSIT.2016.7573437.
+      of NBTI time evolution in plasma nitrided gate oxides: Measurements,         [23] N. Parihar and S. Mahapatra, “Prediction of NBTI stress and recov-
+      theory, and implications,” in IEDM Tech. Dig., 2005, pp. 684–687,                 ery time kinetics in Si capped SiGe p-MOSFETs,” in Proc. IEEE
+      doi: 10.1109/IEDM.2005.1609444.                                                   Int. Rel. Phys. Symp. (IRPS), Burlingame, CA, USA, 2018, pp. 1–7,
+  [5] C. Shen et al., “Characterization and physical origin of fast Vth tran-           doi: 10.1109/IRPS.2018.8353700.
+      sient in NBTI of pMOSFETs with SiON dielectric,” in Proc. Int.               [24] V. Huard et al., “Key parameters driving transistor degradation in
+      Electron Devices Meeting, San Francisco, CA, USA, 2006, pp. 1–4,                  advanced strained SiGe channels,” in Proc. Int. Rel. Phys. Symp., 2018,
+      doi: 10.1109/IEDM.2006.346776.                                                    pp. 1–6, doi: 10.1109/IRPS.2018.8353699.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ 22                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 20, NO. 1, MARCH 2020
+
+
+
+ [25] N. Parihar et al., “Modeling of process (Ge, N) dependence                   [43] R. Tiwari et al., “A 3-D TCAD framework for NBTI, part—II: Impact
+      and mechanical strain impact on NBTI in HKMG SiGe GF                              of mechanical strain, quantum effects and FinFET dimension scaling,”
+      FDSOI p-MOSFETs and RMG p-FinFETs,” in Proc. Simulat.                             IEEE Trans. Electron Devices, vol. 66, no. 5, pp. 2093–2099, May 2019,
+      Semicond. Process. Devices (SISPAD), 2018, pp. 167–171,                           doi: 10.1109/TED.2019.2906293.
+      doi: 10.1109/SISPAD.2018.8551724.                                            [44] S. Tsujikawa et al., “Negative bias temperature instability of pMOSFETs
+ [26] N. Parihar, U. Sharma, R. G. Southwick, M. Wang, J. H. Stathis, and               with ultra-thin SiON gate dielectrics,” in Proc. Int. Rel. Phys. Symp.,
+      S. Mahapatra, “Ultrafast measurements and physical modeling of NBTI               2003, pp. 183–188, doi: 10.1109/RELPHY.2003.1197743.
+      stress and recovery in RMG FinFETs under diverse DC–AC experimen-            [45] V. Huard et al., “A thorough investigation of MOSFETs NBTI degra-
+      tal conditions,” IEEE Trans. Electron Devices, vol. 65, no. 1, pp. 23–30,         dation,” Microelectron. Rel., vol. 45, no. 1, pp. 83–98, 2005. [Online].
+      Jan. 2018, doi: 10.1109/TED.2017.2773122.                                         Available: https://doi.org/10.1016/j.microrel.2004.04.027
+ [27] N. Goel, K. Joshi, S. Mukhopadhyay, N. Nanaware, and S. Mahapatra,           [46] W. J. Liu et al., “On-the-fly interface trap measurement and its
+      “A comprehensive modeling framework for gate stack process depen-                 impact on the understanding of NBTI mechanism for p-MOSFETs with
+      dence of DC and AC NBTI in SiON and HKMG p-MOSFETs,”                              SiON gate dielectric,” in IEDM Tech. Dig., Dec. 2007, pp. 813–816,
+      Microelectron. Rel., vol. 54, no. 3, pp. 491, 2014. [Online]. Available:          doi: 10.1109/IEDM.2007.4419072.
+      doi.org/10.1016/j.microrel.2013.12.017                                       [47] Y. Mitani, H. Satake, and A. Toriumi, “Influence of nitrogen
+ [28] N. Goel and S. Mahapatra, “Modeling of DC and AC NBTI degrada-                    on negative bias temperature instability in ultrathin SiON,” IEEE
+      tion and recovery for SiON and HKMG MOSFETs,” in Fundamentals                     Trans. Device Mater. Rel., vol. 8, no. 1, pp. 6–13, Mar. 2008,
+      of Bias Temperature Instability in MOS Transistors (Springer Series               doi: 10.1109/TDMR.2008.917314.
+      in Advanced Microelectronics), 1st ed., S. Mahapatra, Ed. New Delhi,         [48] S. Mahapatra et al., “A critical re-evaluation of the usefulness of
+      India: Springer, 2015, pp. 209–263.                                               R-D framework in predicting NBTI stress and recovery,” in Proc. Int.
+ [29] N. Choudhury, U. Sharma, H. Zhou, R. G. Southwick, M. Wang, and                   Rel. Phys. Symp., Monterey, CA, USA, 2011, pp. 6A.3.1–6A.3.10,
+      S. Mahapatra, “Analysis of BTI, SHE induced BTI and HCD under                     doi: 10.1109/IRPS.2011.5784544.
+      full VG/VD space in GAA nano-sheet N and P FETs,” in Proc. IRPS,             [49] J. H. Stathis, G. LaRosa, and A. Chou, “Broad energy distribu-
+      Mar. 2020.                                                                        tion of NBTI-induced interface states in p-MOSFETs with ultra-
+ [30] A. E. Islam, H. Kufluoglu, D. Varghese, S. Mahapatra, and M. A. Alam,             thin nitride oxide,” in Proc. Int. Rel. Phys. Symp, 2004, pp. 1–7,
+      “Recent issues in negative-bias temperature instability: Initial degra-           doi: 10.1109/RELPHY.2004.1315292.
+      dation, field dependence of interface trap generation, hole trapping         [50] A. Neugroschel et al., “An accurate lifetime analysis methodology incor-
+      effects, and relaxation,” IEEE Trans. Electron Devices, vol. 54, no. 9,           porating governing NBTI mechanisms in high-k/SiO2 gate stacks,” in
+      pp. 2143–2154, Sep. 2007, doi: 10.1109/TED.2007.902883.                           IEDM Tech. Dig., Dec. 2006, pp. 1–4, doi: 10.1109/IEDM.2006.346772.
+ [31] A. T. Krishnan et al., “Material dependence of hydrogen diffusion:           [51] S. Mukhopadhyay et al., “Trap generation in IL and HK
+      Implications for NBTI degradation,” in IEDM Tech. Dig., Dec. 2005,                layers during BTI/TDDB stress in scaled HKMG N and P
+      pp. 688–691, doi: 10.1109/IEDM.2005.1609445.                                      MOSFETs,” in Proc. Int. Rel. Phys. Symp., Jun. 2014, pp. 1–11,
+ [32] A. Chaudhary, B. Fernandez, N. Parihar, and S. Mahapatra, “Consistency            doi: 10.1109/IRPS.2014.6861146.
+      of the two component composite modeling framework for NBTI in large          [52] T. Grasser, W. Gos, V. Sverdlov, and B. Kaczer, “The universal-
+      and small area p-MOSFETs,” IEEE Trans. Electron Devices, vol. 64,                 ity of NBTI relaxation and its implications for modeling and char-
+      no. 1, pp. 256–263, Jan. 2017, doi: 10.1109/TED.2016.2630311.                     acterization,” in Proc. Int. Rel. Phys. Symp., 2007, pp. 268–280,
+ [33] R. Anandkrishnan et al., “A stochastic modeling framework for NBTI                doi: 10.1109/RELPHY.2007.369904.
+      and TDDS in small area p-MOSFETs,” in Proc. Int. Conf. Simulat.              [53] Band Structure Lab. Accessed: Mar. 2019. [Online]. Available:
+      Semicond. Processes Devices (SISPAD), Austin, TX, USA, 2018,                      https://nanohub.org/resources/bandstrlab
+      pp. 181–185, doi: 10.1109/SISPAD.2018.8551647.                               [54] H. Y. Yu, Y. T. Hou, M. F. Li, and D.-L. Kwong, “Hole tunneling
+ [34] J. H. Stathis and E. Cartier, “Atomic hydrogen reactions with Pb cen-             current through oxynitride/oxide stack and the stack optimization for
+      ters at the (100) Si/SiOz interface,” Phys. Rev. Lett., vol. 72, no. 17,          p-MOSFETs,” IEEE Electron Device Lett., vol. 23, no. 5, pp. 285–287,
+      pp. 2745–2748, 1994, doi: 10.1103/PhysRevLett.72.2745.                            May 2002, doi: 10.1109/55.998878.
+ [35] J. H. Stathis and D. J. DiMaria, “Identification of an interface             [55] S. S. Tan, T. P. Chen, C. H. Ang, and L. Chan, “Atomic modeling of
+      defect generated by hot electrons in SiO2 ,” Appl. Phys. Lett.,                   nitrogen neighboring effect on negative bias temperature instability of
+      vol. 61, no. 24, pp. 2887–2889, 1992. [Online]. Available:                        pMOSFETs,” IEEE Electron Device Lett., vol. 25, no. 7, pp. 504–506,
+      https://doi.org/10.1063/1.108066                                                  Jul. 2004, doi: 10.1109/LED.2004.831213.
+ [36] E. Cartier, J. H. Stathis, and D. A. Buchanan, “Passivation and              [56] N. Parihar, U. Sharma, R. G. Southwick, M. Wang, J. H. Stathis, and
+      depassivation of silicon dangling bonds at the Si/SiO2 interface by               S. Mahapatra, “On the frequency dependence of bulk trap generation
+      atomic hydrogen,” Appl. Phys. Lett., vol. 63, no. 11, p. 1510, 1993,              during AC stress in Si and SiGe RMG P-FinFETs,” in Proc. Int. Rel.
+      doi: 10.1063/1.110758.                                                            Phys. Symp., 2019, pp. 1–8, doi: 10.1109/IRPS.2019.8720577.
+ [37] S. Fujieda, Y. Miura, M. Saitoh, E. Hasegawa, S. Koyama, and                 [57] S. Mahapatra, V. Huard, A. Kerber, V. Reddy, S. Kalpat, and
+      K. Ando, “Interface defects responsible for negative-bias tempera-                A. Haggag, “Universality of NBTI—From devices to circuits and
+      ture instability in plasmanitrided SiON/Si(100) systems,” Appl. Phys.             products,” in Proc. Int. Rel. Phys. Symp., 2014, pp. 3B.1.1–3B.1.8,
+      Lett., vol. 82, no. 21, pp. 3677–3679, 2003. [Online]. Available:                 doi: 10.1109/IRPS.2014.6860615.
+      https://doi.org/10.1063/1.1578535                                            [58] G. Kapila, N. Goyal, V. D. Maheta, C. Olsen, K. Ahmed, and
+ [38] J. P. Campbell, P. M. Lenahan, A. T. Krishnan, and S. Krishnan, “NBTI:            S. Mahapatra, “A comprehensive study of flicker noise in plasma nitrided
+      An atomic-scale defect perspective,” in Proc. Int. Rel. Phys. Symp., 2006,        SiON p-MOSFETs: Process dependence of pre-existing and NBTI stress
+      pp. 442–447, doi: 10.1109/RELPHY.2006.251259.                                     generated trap distribution profiles,” in IEDM Tech. Dig., Dec. 2008,
+ [39] J. P. Campbell, P. M. Lenahan, A. T. Krishnan, and S. Krishnan,                   pp. 1–4, doi: 10.1109/IEDM.2008.4796625.
+      “Location, structure, and density of states of NBTI-induced defects in       [59] K. Joshi et al., “HKMG process impact on N, P BTI: Role
+      plasma nitrided pMOSFETs,” in Proc. Int. Rel. Phys. Symp., 2007,                  of thermal IL scaling, IL/HK integration and post HK nitrida-
+      pp. 503–510, doi: 10.1109/RELPHY.2007.369942.                                     tion,” in Proc. Int. Rel. Phys. Symp., 2013, pp. 4C.2.1–4C.2.10,
+ [40] J. T. Ryan, P. M. Lenahan, A. T. Krishnan, S. Krishnan, and                       doi: 10.1109/IRPS.2013.6532014.
+      J. P. Campbell, “Spin dependent recombination study of the                   [60] S. Mahapatra, S. De, K. Joshi, S. Mukhopadhyay, R. K. Pandey, and
+      atomic-scale effects of fluorine on the negative bias temperature                 K. V. R. M. Murali, “Understanding process impact of hole traps and
+      instability,” in Proc. Int. Rel. Phys. Symp., 2009, pp. 988–991,                  NBTI in HKMG p-MOSFETs using measurements and atomistic sim-
+      doi: 10.1109/IRPS.2009.5173396.                                                   ulations,” IEEE Electron Device Lett., vol. 34, no. 8, pp. 963–965,
+ [41] N. Parihar, R. Tiwari, and S. Mahapatra, “Modeling channel                        Aug. 2013, doi: 10.1109/LED.2013.2270003.
+      length scaling impact on NBTI in RMG Si p-FinFETs,” in Proc.                 [61] S. Bhagdikar and S. Mahapatra, “A stochastic hole trapping-detrapping
+      Simulat. Semicond. Processes Devices (SISPAD), 2018, pp. 176–180,                 framework for NBTI, TDDS and RTN,” in Proc. Int. Conf. Simulat.
+      doi: 10.1109/SISPAD.2018.8551740.                                                 Semicond. Processes Devices (SISPAD), Udine, Italy, 2019, pp. 1–4,
+ [42] R. Tiwari et al., “A 3-D TCAD framework for NBTI, part—I:                         doi: 10.1109/SISPAD.2019.8870524.
+      Implementation details and FinFET channel material impact,” IEEE             [62] N. Choudhury, N. Parihar, N. Goel, A. Thirunavukkarasu, and
+      Trans. Electron Devices, vol. 66, no. 5, pp. 2086–2092, May 2019,                 S. Mahapatra, “A model for hole trapping-detrapping kinetics during
+      doi: 10.1109/TED.2019.2906339.                                                    NBTI in p-channel FETs,” in Proc. EDTM, Mar. 2020.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+ MAHAPATRA AND PARIHAR: MODELING OF NBTI USING BAT FRAMEWORK                                                                                                  23
+
+
+
+ [63] N. Choudhury, N. Parihar, and S. Mahapatra, “ Analysis of the hole trap-     [70] R. Fernandez et al., “AC NBTI studied in the 1 Hz–2 GHz range
+      ping detrapping component of NBTI over extended temperature range,”               on dedicated on-chip CMOS circuits,” in Proc. Int. Electron
+      in Proc. IRPS, Mar. 2020.                                                         Devices Meeting, San Francisco, CA, USA, 2006, pp. 1–4,
+ [64] D. Son, K. Hong, H. Shim, S. Pae, and H. Shin, “New insight into                  doi: 10.1109/IEDM.2006.346777.
+      negative bias temperature instability degradation during self-heating in     [71] V. Huard et al., “Managing SRAM reliability from bitcell to library
+      nanoscale bulk FinFETs,” IEEE Electron Device Lett., vol. 40, no. 9,              level,” in Proc. IEEE Int. Rel. Phys. Symp., Anaheim, CA, USA, 2010,
+      pp. 1354–1357, Sep. 2019, doi: 10.1109/LED.2019.2930077.                          pp. 655–664, doi: 10.1109/IRPS.2010.5488755.
+ [65] M. A. Alam, “SILC as a measure of trap generation and predictor of           [72] L. K. Han et al., “Electrical characteristics and reliability of sub-3 nm
+      TBD in ultrathin oxides,” IEEE Trans. Electron Devices, vol. 49, no. 2,           gate oxides grown on nitrogen implanted silicon substrates,” in IEDM
+      pp. 226–231, Feb. 2002, doi: 10.1109/16.981211.                                   Tech. Dig., 1997, pp. 643–646, doi: 10.1109/IEDM.1997.650466.
+ [66] M. A. Alam, J. Bude, and A. Ghetti, “Field acceleration for oxide            [73] S. Krishnan et al., “A manufacturable dual channel (Si and SiGe) high-k
+      breakdown-can an accurate anode hole injection model resolve the E                metal gate CMOS technology with multiple oxides for high performance
+      vs. 1/E controversy?” in Proc. Int. Rel. Phys. Symp., 2000, pp. 21–26,            and low power applications,” in Proc. Electron Devices Meeting IEDM,
+      doi: 10.1109/RELPHY.2000.843886.                                                  2011, pp. 28.1.1–28.1.4, doi: 10.1109/IEDM.2011.6131628.
+ [67] C. L. Chen, Y. M. Lin, C. Wang, and K. Wu, “A new finding on                 [74] J. Franco et al., “SiGe channel technology: Superior reliability toward
+      NBTI lifetime model and an investigation on NBTI degradation char-                ultrathin EOT devices—Part I: NBTI,” IEEE Trans. Electron Devices,
+      acteristic for 1.2nm ultra thin oxide [MOSFETs],” in Proc. IEEE 43rd              vol. 60, no. 1, pp. 396–404, Jan. 2013, doi: 10.1109/TED.2012.2225625.
+      Annu. Int. Rel. Phys. Symp., San Jose, CA, USA, 2005, pp. 704–705,           [75] P. Srinivasan et al., “SiGe composition and thickness effects on NBTI
+      doi: 10.1109/RELPHY.2005.1493214.                                                 in replacement metal gate/high-κ technologies,” in Proc. Int. Rel. Phys.
+ [68] R. Ranjan, Y. Liu, T. Nigam, A. Kerber, and B. Parameshwaran, “Impact             Symp., 2014, pp. 6A.3.1–6A.3.6, doi: 10.1109/IRPS.2014.6861099.
+      of AC voltage stress on core NMOSFETs TDDB in FinFET and                     [76] G. Jiao et al., “Acceptor-like trap effect on negative-bias temperature
+      planar technologies,” in Proc. Int. Rel. Phys. Symp., 2017, pp. 1–5,              instability (NBTI) of SiGe pMOSFETs on SRB,” in IEDM Tech. Dig.,
+      doi: 10.1109/IRPS.2017.7936367.                                                   Dec. 2016, pp. 31.2.1–31.2.4, doi: 10.1109/IEDM.2016.7838518.
+ [69] M. Rafik, A. P. Nguyen, X. Garros, M. Arabi, X. Federspiel, and
+      C. Diouf, “AC TDDB extensive study for an enlargement of its
+      impact and benefit on circuit lifetime assessment,” in Proc. IEEE
+      Int. Rel. Phys. Symp. (IRPS), Burlingame, CA, USA, 2018, pp. 1–6,
+      doi: 10.1109/IRPS.2018.8353576.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:36:57 UTC from IEEE Xplore. Restrictions apply.
+

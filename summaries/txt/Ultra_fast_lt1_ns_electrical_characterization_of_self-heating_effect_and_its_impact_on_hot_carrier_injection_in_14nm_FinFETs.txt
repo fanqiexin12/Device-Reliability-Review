@@ -1,0 +1,601 @@
+        8OWUD)DVW QV (OHFWULFDO&KDUDFWHUL]DWLRQRI
+        6HOIKHDWLQJ(IIHFWDQG,WV,PSDFWRQ+RW&DUULHU
+                   ,QMHFWLRQLQQP)LQ)(7V 
+                                                             =HMLH=KHQJ-LZX/X%LQJ&KHQDQG<L=KDR 
+        <LPLQJ4X;L/LQ-XQNDQJ/L5DQ&KHQJ;LDR<X
+                   
+                     &ROOHJHRI,QIRUPDWLRQ6FLHQFH (OHFWURQLF(QJLQHHULQJ=KHMLDQJ8QLYHUVLW\+DQJ]KRX&KLQD
+                         
+                           &ROOHJHRI(OHFWULFDODQG,QIRUPDWLRQ(QJLQHHULQJ+XQDQ8QLYHUVLW\&KDQJVKD&KLQD
+                                                              (PDLO\L]KDR#]MXHGXFQ
+                                                                            
+     Abstract²:H GHPRQVWUDWH HOHFWULFDO FKDUDFWHUL]DWLRQV $V WKH FRQWURO VDPSOHV VKRUW FKDQQHO L*  QP  SODQDU
+ ZLWKLQ VXE QV WR LQYHVWLJDWH WKH VHOIKHDWLQJ HIIHFW 6+(  LQ 026)(7VZHUHDOVRIDEULFDWHGRQEXON6LVXEVWUDWHVXVLQJWKH
+ QP)LQ)(7VIRUWKHILUVWWLPH7KDQNVWRWKHH[WUHPHO\IDVW VLPLODU SURFHVV 'HYLFHV XVHG LQ WKLV VWXG\ DUH ZLWK
+ ,9 PHDVXUHPHQW VSHHG a SV  WKH KHDW JHQHUDWLRQ DQG JURXQGVLJQDOJURXQG *6*  OD\RXW DV VKRZQ LQ )LJ  WR
+ GLVVLSDWLRQ SURFHVV LQ WKH WUDQVLVWRU FKDQQHO DUH SUHFLVHO\ DFKLHYH KLJK VSHHG PHDVXUHPHQWV 0XOWLSXOVHG ,9 03,9 
+ FDSWXUHG )XUWKHUPRUH WKH XQLTXH FRUUHODWLRQ EHWZHHQ FKDQQHO PHWKRGLVXVHGIRUXOWUDIDVWFKDUDFWHUL]DWLRQVRIWKHGUDLQFXUUHQW
+ WHPSHUDWXUHDQGGUDLQFXUUHQWDWGLIIHUHQWJDWHDQGGUDLQELDVHV GHJUDGDWLRQ FDXVHG E\ 6+( )LJ  VKRZV WKH VNHWFK RI VLJQDO
+ LV REWDLQHG :LWK WKLV FRUUHODWLRQ WKH WUDQVLHQW DQG VWDWLF WUDFLQJ IRU WKHRXWSXWFKDUDFWHULVWLF DQGWUDQVIHUFKDUDFWHULVWLF
+ FKDQQHO WHPSHUDWXUHV FRXOG EH H[WUDFWHG IRU GHYLFHV ZLWK DQ\ VHSDUDWHO\7\SLFDOHGJHWLPHtUDQGtIRIWKHJDWHVLJQDOLVSV
+ ZRUNLQJ FRQGLWLRQV DQG VZLWFKLQJ VSHHGV 7KH LPSDFW RI 6+( DQGtPHDVLVSVWR REWDLQ WKHVHOIKHDWLQJIUHHI'7RVXSSUHVV
+ RQ+&,GHJUDGDWLRQXQGHUUHDOFLUFXLWVWUHVVLVDOVRLQYHVWLJDWHG WKH VLJQDO QRLVH ZH UHFRUG WKH GUDLQ FXUUHQW RYHU tDYJ IRU
+ VKRZLQJ WKDW HYHQ XQGHU KLJK IUHTXHQF\ ZRUNLQJ FRQGLWLRQV DYHUDJLQJWKHQDVLQJOHGDWDSRLQW vGiGPHDV LVDFTXLUHGV'
+  *+]ZLWKUDQGRPVLJQDOV 6+(VWLOOKDVVLJQLILFDQWLPSDFWRQ ZLWKDOLWWOHKLJKHUDPSOLWXGHLVWKHQDSSOLHGDQGWKHVHFRQGvJ
+ +&,GHJUDGDWLRQLQQP)LQ)(7V                                        SXOVHZLOOFRPHIRUWKHDFTXLUHPHQWRIQH[WGDWD vGiGPHDV 
+                                                                           DQG VR RQ 7KH LQWHUYDO WLPH tORZ LV ORQJHU WKDQ  V WR FRRO WKH
+                                ,,QWURGXFWLRQ
+                                                                           GHYLFHGRZQ$VIRUWUDQVIHUVLPLODUVDPSOHPHWKRGDQGVHWXSLV
+     )RU EHWWHU FRQWURO RI VKRUW FKDQQHO HIIHFWV 6&(V  WULJDWH
+                                                                           DGRSWHG7KHRQO\GLIIHUHQFHLVWKDWWKHKLJKOHYHORIvJLQFUHDVHV
+ )LQ)(7VWUXFWXUHKDVEHHQDGRSWHGE\WKHLQGXVWU\VLQFHQP
+                                                                           YROWDJHE\YROWDJHZKLOHvGRQKROGDWWKHVDPHvGRQLQHDFKSXOVH
+ WHFKQRORJ\ QRGH +RZHYHU GXH WR WKH YHU\ ORZ WKHUPDO
+                                                                               7KH DFWXDO XOWUDIDVWPHDVXUHPHQW V\VWHP IRU6+( VWXG\ LV
+ FRQGXFWLYLW\ RI 6L ILQV DQG WKH YHU\ KLJK RQVWDWH FXUUHQW 6L
+                                                                           VKRZQ LQ )LJ  $ SXOVH JHQHUDWRU 3*  SURYLGHV V* YLD DQ
+ )LQ)(7V VXIIHU IURP VHYHUHU VHOIKHDWLQJ HIIHFW 6+(  DV
+                                                                           LPSHGDQFH PDWFKHG 5) SUREH %\ DQRWKHU 5) SUREH WKH I'
+ FRPSDUHG ZLWK WKH EXON SODQDU WUDQVLVWRUV >@ (YHQ XVLQJ
+                                                                           UHVSRQVHLVVHQVHGE\D KLJK VSHHG GLJLWDO RVFLOORVFRSH '62 
+ FRPPHUFLDO IDVW PHDVXUHPHQW V\VWHP tPHDVXUH   QV  WKH
+                                                                           WKURXJKDSLFNRIIWHH7KLVSLFNRIIWHHDPRXQWHGRQWKH'62
+ 6+(HIIHFWRQGUDLQFXUUHQWI'FRXOGVWLOOEHREVHUYHG )LJ 
+                                                                           SURYLGHV DQ LQJHQLRXV ZD\ WR DSSO\ GUDLQ ELDVHV ZLWKRXW
+ 6+( FRXOG QRW RQO\ FDXVH WKH I21 GHWHULRUDWLRQ EXW DOVR
+                                                                           VDFULILFLQJ WKH VLJQDO LQWHJULW\ >@ V' LV VXSSOLHG E\ D
+ DFFHOHUDWH WKH OLIHWLPH GHJUDGDWLRQ RI )LQ)(7V HVSHFLDOO\ IRU
+                                                                           SURJUDPPDEOH'&YROWDJHSRZHU6KRUW5)FDEOHVDQGORZJDWH
+ WKH KRW FDUULHU LQMHFWLRQ +&,  LQGXFHG GHJUDGDWLRQ 7KLV LV
+                                                                           FDSDFLWDQFHGHYLFHDUHXVHGWRPLQLPL]HWKHSDUDVLWLFHIIHFWV3*
+ EHFDXVH XQGHU +&, VWUHVV WKH ODUJH FXUUHQW IORZ WKURXJK WKH
+                                                                           '62DQG'&YROWDJHSRZHUDUHFRQWUROOHGE\DFRPSXWHU 3& WR
+ FKDQQHO ZRXOG LQWURGXFH VHULRXV 6+( )XUWKHUPRUH DV +&, LV
+                                                                           DXWRPDWH WKH 03,9 PHDVXUHPHQWV %\ PRQLWRULQJ WKH JDWH
+ VWURQJO\WHPSHUDWXUHTGHSHQGHQWWKHKHDWHGXSFKDQQHOZRXOG
+                                                                           YROWDJHDQGV\QFKURQRXVO\WUDFLQJWKHVLJQDORIWKHGUDLQFXUUHQW
+ OHDGWRDVHYHUHU+&,GHJUDGDWLRQ+RZHYHULWLVTXLWHGLIILFXOW
+                                                                           XOWUDIDVW,9FXUYHVWKHQEHUHYLYHG
+ WRGLUHFWO\PHDVXUHRUH[WUDFWWKHWUDQVLHQWFKDQQHOWHPSHUDWXUH
+ T& GXH WR WKH H[WUHPHO\ IDVW KHDW JHQHUDWLRQ VSHHG 6R IDU                           ,,,5HVXOWVDQG'LVFXVVLRQ
+ SXOVHG ,9 $& FRQGXFWDQFH5)PHDVXUHPHQWV WHPSHUDWXUH A. Self-heating effect in basic I-V characterization
+ VHQVRU QHDUE\ '87 DQG RSWLFDO PHWKRG KDYH EHHQ SURSRVHG              )LJVKRZVWKHI'V' SORW RI S DQG Q)LQ)(7V REWDLQHG
+ >@ +RZHYHU GXH WR WKH PHDVXUHPHQW VSHHG DQG WHVW            ZLWKGLIIHUHQWPHDVXUHPHQWVSHHGV            '&QVDQGSV ,W
+ VWUXFWXUH OLPLWDWLRQV WKHUH LV VWLOO QR WHFKQLTXH DYDLODEOH WR  FRXOG  EH   FOHDUO\ REVHUYHG      WKDW WKH PHDVXUHPHQW VSHHG KDV
+ GLUHFWO\REWDLQWKHLQWULQVLFHOHFWULFDOFKDUDFWHULVWLFVIRUGHYLFHV     VLJQLILFDQW   HIIHFW RQ I '  IRU  )LQ)(7V   ZKLOH OHVV RQ EXON 6L
+ ZLWKRXWDQ\6+(                                                        026)(76        VKRZQ   LQ  )LJ     7KH  UHPDLQHG   VOLJKW FXUUHQW
+                                                                           GLIIHUHQFHLQEXON026)(7VPLJKWEHGXHWRWKHLQWHUIDFHWUDSV
+     7KHUHIRUHZHSURSRVHDQRYHOPHWKRGWRFKDUDFWHUL]H6+(
+                                                                           ZLWKGLIIHUHQWWLPHFRQVWDQWVDVUHSRUWHGLQ>@$VVXPPDUL]HG
+ DQG REWDLQ VHOIKHDWLQJ IUHH HOHFWULFDO FKDUDFWHULVWLFV RI  QP
+                                                                           LQ )LJ  WKH )LQ)(7V VXIIHU PRUH VHYHUH 6+( WKDQ WKH EXON
+ )LQ)(7VE\XWLOL]LQJVXEQVIDVWPHDVXUHPHQWV\VWHPDQG5)
+                                                                           GHYLFHV DQG FDUHIXO 6+( FKDUDFWHUL]DWLRQV DUH PDQGDWRULO\
+ WHVWVWUXFWXUHV)XUWKHUPRUHDVWKH+&,GHJUDGDWLRQLQ*+],&
+                                                                           UHTXLUHG WR XQGHU LWV LPSDFW RQ GHYLFH SHUIRUPDQFHV V7+ DQG
+ FLUFXLW LV VWLOO XQNQRZQ DQG KLJKO\ FRQFHUQHG WKH LPSDFW RI
+                                                                           I'6$7HWF DQGUHOLDELOLW\EHKDYLRUV)RUDFFXUDWHV7+H[WUDFWLRQ
+ 6+(RQGHYLFHUHOLDELOLW\XQGHUSVHXGRUDQGRPFLUFXLWVLJQDOV
+                                                                           IDVW I'V* PHDVXUHPHQWV DUH QHFHVVDU\ )LJ  DQG  VKRZ WKH
+ LVDOVRLQYHVWLJDWHGLQWKLVZRUN
+                                                                           I'V*FXUYHVRISDQGQ)LQ)(7VDWWKUHHPHDVXUHPHQWVSHHGV
+              ,,'HYLFH)DEULFDWLRQDQG&KDUDFWHUL]DWLRQ                 ([FHOOHQWFRQVLVWHQFHRIQVPHDVXUHPHQWUHVXOWVIURPERWK
+     *DWHODVWSURFHVVZDVXVHGIRUWKH)LQ)(7VIDEULFDWLRQ)LQV WKH FRPPHUFLDO V\VWHP DQG RXU 03,9 PHWKRG VWURQJO\
+ ZHUHIDEULFDWHG ILUVWO\E\PXOWLSOHSDWWHUQLQJZKLFKLVIROORZHG YDOLGDWHV WKH HIIHFWLYHQHVV RI RXU V\VWHP 2Q WKH RWKHU KDQG
+ E\ WKH GXPP\ JDWH IRUPDWLRQ 6' LPSODQW DQG DFWLYDWLRQ DUH IURP5HI>@WKHKHDWJHQHUDWLRQWLPHFRXOGEHDURXQGQDQR
+ SHUIRUPHGDIWHUVLOLFRQHWFKLQJDQGHSLWD[LDOJURZWK+I2EDVHG VHFRQG VFDOH ZKLFK FRLQFLGHV ZLWK RXU H[SHULPHQWDO UHVXOWV
+ KLJKkR[LGHZDVGHSRVLWHGDQGGLIIHUHQWPHWDOVWDFNVZHUHXVHG VKRZQ EHORZ 7KHUHIRUH  SV PHDVXUHPHQW FRXOG KDYH
+ IRUJDWHVRI13W\SHGHYLFHVWRREWDLQGLIIHUHQWZRUNIXQFWLRQV VXSSUHVVHG6+(DOPRVWFRPSOHWHO\DQGZHPLJKWFRQVLGHUWKH
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:03 UTC from IEEE Xplore. Restrictions apply.
+  978-1-5386-3559-9/17/$31.00 ©2017 IEEE                                     39.2.1                                                                 IEDM17-864
+  UHVXOWV DV 6+(IUHH 7KHQ E\ WXQLQJ WKH FKXQN WHPSHUDWXUH VLPXODWH WKH LPSDFW RI 6+( RQ WKH FKDUDFWHULVWLF RI LQYHUWHUV
+  ³UHDO´I'V*FXUYHVDQGWKHFRUUHVSRQGLQJWKUHVKROGYROWDJHRI ULQJRVFLOODWRUVDQG65$0FHOO,WFRXOGEHIRXQGWKDW6+(KDV
+  QP )LQ)(7V DW GLIIHUHQW WHPSHUDWXUHV DUH REWDLQHG E\ VLJQLILFDQWHIIHFWRQWKHLQYHUWHUGHOD\DQG52IUHTXHQF\ )LJ
+  FRQYHQWLRQDO'&DQGSV03,9PHWKRG )LJ :LWK   ZKLOH LW KDV OLWWOH LPSDFW RQ WKH VWDWLF QRLVH PDUJLQ RI
+  '&RUWUDGLWLRQDOIDVWPHDVXUHPHQWPHWKRGWKHLPSDFWRI6+( 65$0 )LJ   )RU WKH LQYHUWHU DV WKHUH LV DQ DPRXQW RI
+  RQPHDVXUHPHQWFRXOGQRWEHQHJOHFWHG,WLVZRUWKQRWLQJKHUH FXUUHQW IORZLQJ WKURXJK WUDQVLVWRUV KHDW ZLOO EH JHQHUDWHG DQG
+  WKDW WKH I'6$7 GHFUHDVHV GXH WR WUDQVSRUW SURSHUW\ FKDQJLQJ DIIHFW WKH LQYHUWHU SHUIRUPDQFH )RU 52 WKH DYHUDJH
+  FRXOGEHSDUWLDOO\FRPSHQVDWHGVLQFHWKHV7+GHFUHDVHVZLWKWKH WHPSHUDWXUHLQ52ZLOOLQFUHDVHGXHWR6+(DQGWKHIUHTXHQF\
+  WHPSHUDWXUH ULVLQJ ,I WKH I'6$7 VKLIW GXH WR V7+ VKLIW LV ZLOOVKLIW:KLOHIRU65$0FHOOZKHQWKHQRGHVVWDWHFKDQJH
+  VXEWUDFWHG PXFK ODUJHU I' GHFUHDVLQJ FRXOG EH REVHUYHG DV WKHUH ZLOO EH QRW VR PXFK FXUUHQW IORZLQJ ZLWKLQ WKH FHOO DQG
+  VKRZQLQ)LJ,WVKRXOGEHQRWHGWKDWILUVWO\6+(GRHVQRW 6+(ZLOOQRWKDYHPXFKHIIHFWRQLW 
+  DOZD\VGHFUHDVHVDWXUDWLRQGUDLQFXUUHQWLHWKHPDJQLWXGHRI D. Impact of SHE on HCI of 14nm FinFET
+  WKH ILQDO VDWXUDWLRQ FXUUHQW LV WKH FRPELQHG HIIHFW RI V7+               6LQFH KRW FDUULHU LQMHFWLRQ +&,  HIIHFW KDV VWURQJ
+  GHFUHDVHDQGWKHPRELOLW\GHJUDGDWLRQGXHWR6+(EHVLGHVWKH GHSHQGHQFHRQWHPSHUDWXUH6+(VKRXOGKDYHLPSDFWRQ+&,LQ
+  UHGXFWLRQ RI WKH I' YHUVXV WHPSHUDWXUH LV TXLWH FRQVLVWHQW ZLWK )LQ)(7V)URPWKHDERYHUHVXOWVWKHKHDWJHQHUDWLRQSURFHVVLV
+  WKH H[SHULPHQWDO PRELOLW\ GDWD DW GLIIHUHQW WHPSHUDWXUH 7KH TXLWH IDVW ZKLOH WKH KHDW GLVVLSDWLRQ LV UHODWLYHO\ VORZ
+  WUHQG RI I'6$7 VKLIW UDWLR PDWFKHV ZHOO ZLWK WKH PRELOLW\ 7KHUHIRUH WKH +&, VWUHVV YROWDJH ZDYHIRUPV SHULRG DQG GXW\
+  GHJUDGDWLRQ ZLWK WHPSHUDWXUH DW  ! )LJ   7KLV F\FOH  ZLOO KDYH VWURQJ LPSDFW RQ WKH +&, LQGXFHG GHYLFH
+  DOVR GHPRQVWUDWHV WKH IHDVLELOLW\ RI RXU V\VWHP IRU GHYLFH GHJUDGDWLRQ $V VKRZQ LQ )LJ  DQG  RXU Q)LQ)(7V VKRZ
+  FKDUDFWHUL]DWLRQIURPDQRWKHUSRLQWRIYLHZ                                 QRUPDO +&, LQGXFHG GHJUDGDWLRQ ZLWK GLIIHUHQW VWUHVV YROWDJHV
+  B. Self-heat generation and dissipation process                              DQG WHPSHUDWXUHV 7R LOOXVWUDWH WKH WHPSHUDWXUH HIIHFW QRUPDO
+       )LJ  VKRZV WKH ZDYHIRUPV RI V* ZLWK GLIIHUHQW ULVH +&,GHJUDGDWLRQLVDOVRFKDUDFWHUL]HGDW.DQG.7KH
+  WLPH  SVa ȝV  IRU ERWK S DQG Q)LQ)(7V 7KHLU V7+VKLIWVDUHDSSDUHQWO\ODUJHUDWKLJKHUWHPSHUDWXUHDVVKRZQ
+  FRUUHVSRQGLQJGUDLQFXUUHQWVDUHVKRZQLQ)LJ,WFRXOGEH LQ )LJ  7R DQDO\]H WKH LPSDFW RI 6+( RQ +&, GLIIHUHQW
+  IRXQGWKDWIRUERWKSDQGQ)LQ)(7VZKHQWKHULVHWLPHLVORQJHU YROWDJHZDYHIRUPV'&*+]$&ELWV35%6ZLWKa
+  WKDQ  QV WKH PD[LPXP GUDLQ FXUUHQW GHFUHDVHV ZLWK WKH GXW\F\FOHDQG*+]UDQGRP  VLJQDOZLWKGXW\F\FOH
+  LQFUHDVHRIWKHULVHWLPHLQGLFDWLQJWKHKHDWJHQHUDWLRQVKRXOGEH DUH XVHG DV VKRZQ LQ )LJ  ,W FRXOG EH REVHUYHG WKDW '&
+  ZLWKLQQV,QRWKHUZRUGVLIZHZDQWWRREWDLQ6+(IUHH,9 VWUHVVJHQHUDWHVPXFKPRUHGHYLFHGHJUDGDWLRQWKDQ*+]$&
+  FKDUDFWHULVWLFV,9PHDVXUHPHQWVKDYHWREHILQLVKHGZLWKLQQV DQG 35%6 VWUHVV DIWHU WKH VDPH HIIHFWLYH VWUHVV WLPH )LJ  
+  ZKLFK LV PXFK IDVWHU WKDQ WKH PHDVXUHPHQW VSHHG OLPLW RI )XUWKHUPRUH DW VDPH IUHTXHQF\ 35%6 VWUHVV FRXOG LQGXFH
+  FRQYHQWLRQDO VHPLFRQGXFWRU SDUDPHWHU DQDO\]HUV DQG IDVW PRUHGHJUDGDWLRQWKDQ$&VWUHVV7KLVLVEHFDXVHLQWKHFDVHRI
+  PHDVXUHPHQW V\VWHPV $OVR LI ZH KDYH D ORRN DW WKH KHDWLQJ 35%6 WKHUH LV SRVVLELOLW\ WR KDYH VRPH FRQWLQXRXV ³´ ELWV
+  SURJUHVV ZLWKLQ  QV LQ )LJ VHYHUDO QDQR VHFRQGV DUH ZKLFKKDYHVWURQJ6+($OVRDWORZGXW\F\FOH  UDQGRP
+  UHTXLUHG WR VWDUW KHDWLQJ XS WKH FKDQQHO DQG WR REVHUYH WKH   VWUHVV ZKLFK LV PXFK VLPLODU DV WKH VLWXDWLRQ LQ UHDO
+  DFWXDOO\ FXUUHQW GHJUDGDWLRQ 7KH 6HQWDXUXV VLPXODWLRQ UHVXOWV FLUFXLWVWKH+&,VWUHVVOLIHWLPHLVPXFKODUJHUWKDQaGXW\
+  DOVR VXSSRUW RXU FKDUDFWHUL]DWLRQ UHVXOWV DV VKRZQ LQ )LJ  F\FOH 35%6 DQG  *+] $& VWUHVV DV VKRZQ LQ )LJ  ,W
+  >@                                                                        LQGLFDWHV WKDW DOWKRXJK WKHUH H[LVW VWURQJ 6+( LQ )LQ)(7V WKH
+       6LQFH LQ UHDO FLUFXLWV WUDQVLVWRUV VZLWFK RQ DQG RII ZLWK UHDO LPSDFW RI 6+( RQ FLUFXLWV ZLOO EH VWURQJO\ GHSHQG RQ WKH
+  KLJK IUHTXHQFLHV WKH FRROLQJ RU KHDW GLVVLSDWLRQ WLPH LV UHDOYROWDJHZDYHIRUPVDSSOLHGWRWKHGHYLFH
+  LPSRUWDQW 7KHH[WUDFWLRQPHWKRGIRUGLVVLSDWLRQWLPHZLWKRXU                                                  ,9&RQFOXVLRQ
+  V\VWHP LV VKRZQ LQ )LJ  'LIIHUHQW FRROLQJ WLPH DIWHU WKH            ,QWKLVZRUNWKHVXEQVIDVWHOHFWULFDOFKDUDFWHUL]DWLRQVRI
+  GHYLFH ZDV IXOO\ KHDWHG ZHUH VHW DQG WKH GUDLQ FXUUHQW ZDV VHOIKHDWLQJHIIHFWLQQP)LQ)(7VKDYHEHHQSHUIRUPHGIRU
+  PHDVXUHGZLWKDULVHWLPHRISVWRHQVXUHQRKHDWJHQHUDWLRQ WKHILUVWWLPH,WKDVEHHQH[SHULPHQWDOO\FRQILUPHGWKDWWKHKHDW
+  GXULQJ WKH PHDVXUHPHQW 7KHUH LV D ODUJHU ǻI'6$7 ZKHQ WKH JHQHUDWLRQ WLPH LQ  QP )LQ)(7V LV VKRUWHU WKDQ QV
+  FRROLQJWLPHLVVKRUWHUEHFDXVHWKHFKDQQHOWHPSHUDWXUHLVPXFK 7KHUHIRUH WR HOLPLQDWH WKH HIIHFW RI 6+( RQ GHYLFH
+  KLJKHU WKDQ WKH DPELHQW WHPSHUDWXUH $VVKRZQLQ)LJLQ FKDUDFWHUL]DWLRQ VXEQV PHDVXUHPHQW VSHHG VKRXOG EH
+  ERWK S DQG Q)LQ)(7VRIWKLVVWXG\DURXQGȝVLVQHHGHGWR UHTXLUHG :LWK WKH XOWUDIDVW tPHDV SV  PHDVXUHPHQW
+  GLVVLSDWHWKHKHDWWKRURXJKO\                                               PHWKRGRORJ\ SURSRVHG LQ WKLV VWXG\ WKH WUDQVLHQW DQG VWDWLF
+  C. Transient SHE parameter extraction and application                          FKDQQHOWHPSHUDWXUHLQQP)LQ)(7VKDYHEHHQVXFFHVVIXOO\
+    7KHUHDOWLPHRUWUDQVLHQWT&LVYHU\FULWLFDOIRUHVWDEOLVKLQJD H[WUDFWHG IRU WKH SUHFLVH GHYLFH PRGHOLQJ HVSHFLDOO\ RI WKH
+  SUHFLVHWUDQVLHQWPRGHOIRU)LQ)(7V:LWK'&WHVWV\VWHPVLWLV VZLWFKLQJ VSHHG YHUVXV TF )XUWKHUPRUH GXH WR WKH ORQJ KHDW
+  LPSRVVLEOH WR SUHFLVHO\ FRUUHODWH I' WR WKH T& EHFDXVH WKH GLVVLSDWLRQ WLPH HYHQ LQ KLJK VSHHG FLUFXLWV ! *+]  6+(
+  PHDVXUHPHQWSURFHVVLWVHOIFRXOGLQWURGXFHKHDWLQJ,QWKLVZRUN FRXOGVWLOOGHWHULRUDWHWKHRQVWDWHSHUIRUPDQFHDQG+&,OLIHWLPH
+  ZHFRXOGPHDVXUHWKHWUDQVLHQWI'DWVXEQVOHYHO%\PHDVXULQJ RIQP)LQ)(7V
+  I'ZLWKDSVULVHWLPH QR6+( DWYDULRXVFKXQNWHPSHUDWXUH
+   )LJ   LW LV VXSSRVHG WKDW TFWUDQV VKRXOG EH WKH VDPH DV WKH                             $&.12:/('*0(17
+  FKXQN WHPSHUDWXUH XQWLO WKH FXUUHQW UHDFKHV WKH SHDN ZKLFK LV           7KLV ZRUN ZDV VXSSRUWHG E\ 1DWLRQDO 1DWXUDO 6FLHQFH
+  FRUUHODWHGWRWKHGHYLFHTF )LJ :LWKWKLVI'TFWUDQVUHODWLRQ )RXQGDWLRQRI&KLQD 1R DQG=KHMLDQJ3URYLQFLDO
+  TFWUDQVDWGLIIHUHQWFKXQNWHPSHUDWXUHVFRXOGEHH[WUDFWHG)URP 1DWXUDO6FLHQFH)RXQGDWLRQRI&KLQD 1R/5)  
+  5HI>@DQGWKHVLPXODWLRQUHVXOWVLQ)LJLWLVFRQILUPHGWKDW 5HIHUHQFH >@ ( %XU\ HW DO IEDM 7  >@ & 3UDVDG HW DO IRPS
+  TFWUDQVLQ)LQ)(7VFRXOGUDQJHIURPWR.:HPHDVXUHG $>@6(/LXHWDO IRPS$>@.HLWK$-HWDO
+  WKH I'V* FKDUDFWHULVWLFV IRU ERWK S DQG Q)LQ)(7V DW YDULRXV TED>@:-LQ HWDO TED>@(%XU\ HWDO
+                                                                                 IEDM ;7  >@ ) 6WHOODUL HW DO TED    >@ /X HW DO
+  FKXQNWHPSHUDWXUH $VVKRZQLQ)LJTFWUDQVLVVXFFHVVIXOO\ VLSISS>@;<XHWDOIEDM>@77DNDKDVKLHWDO
+  H[WUDFWHG8VLQJWKHTFWUDQVDQGI'REWDLQHGZLWKRXU V\VWHPZH IEDM>@6HQWDXUXV7&$'0DQXDO6\QRSV\V
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:03 UTC from IEEE Xplore. Restrictions apply.
+IEDM17-865                                                                       39.2.2
+                                                                                                                                                              WUDFHG
+                                      QVSXOVH        /* QP
+                                                                                                                                                     *
+                                                                                                                                                                    VLJQDO                                                                                                                                                                           26&
+                                                                                                                                      *                                                                                                                                @vG                                        3*
+                                      '&VZHHS
+                         a
+                         
+                                                    _9*_WR9
+                                                                                                                                                                   vJRQ                                                @vG              vJRQ
+                                                                                                                                                                                                                                            iGPHDV
+
+
+
+
+     'UDLQFXUUHQW P$                                                                'UDLQFXUUHQW P$
+                                                                                                                                                                    iGPHDV
+                                        S)LQ)(7          Q)LQ)(7                                                                                                                       tDYJ                                                                  tDYJ
+                                                                                                                                                                                                                                                                                                                               PRQLWRUHGV*
+                         
+                                                                                                                                                                  vJRII    tU                                                                     tU                       «                                                                             3LFNRIIWHH
+
+
+                                                                              
+                                                                                                                                         6             6            WUDFHG
+                                                                                                                                                                                tPHDV tKLJK                      tI                 tORZ               tPHDV tKLJK       tI     t V
+                                                                                                                                                                                                                                                                                                                  DSSOLHGV*
+                                                                                                                                                                                                                                                                                                                                           VHQVHGI'
+
+                                                                                                                                                                   VLJQDO
+                                                                                                                                                                       vJ
+                                                                                                                                                                                                                           @vGRQ
+                                                                                                                                                                                                                                              vJ
+                                                                                                                                                                                                                                                                       @vGRQ
+                                                                                                                                                                                                                                                                                                             5)SUREH
+                                                                                                                                                                                                                                                                                                                                                             3RZHU
+                                                                                                                                                                                                                                      iGPHDV
+                                                                                                                                                                    iGPHDV
+                                                                                                                                      *               *
+                                                                                                                                                                                                                                                             tDYJ                                                                                      )LQ)(7 LQ5)
+                                                                                                                                                                                       tDYJ
+                         
+                                                                                                                                                                                                                                                                                                                                                       VWUXFWXUH
+                                                                                                                                                                    
+                                                                                                                                                                      vJRII    tU                                                                     tU                       «
+                                                                 
+                                                                                                                                                                                tPHDV tKLJK                      tI                 tORZ               tPHDV tKLJK       tI     t V
+                                          'UDLQYROWDJH 9
+             
+            )LJ  'HYLFH SHUIRUPDQFH RI                                                             )LJ  /D\RXW RI WKH )LJ   ,OOXVWUDWLRQV RI ZDYHIRUPV                                                                                                                       )LJ  6FKHPDWLF RI WKH
+            S DQG Q)LQ)(7V L*  QP                                                                 IDEULFDWHG )LQ)(7 ZLWK IRU WKH DSSOLHG V* DQG PHDVXUHG I'                                                                                                                        XOWUDIDVW     PHDVXUHPHQW
+             
+            VKRZVGLIIHUHQFHLQSXOVHG,9                                                                *6*SDGVWUXFWXUH        WUDFHG E\ 03,9 PHWKRG IRU                                                                                                                                  V\VWHPXVHGLQWKLVVWXG\
+            DQG'&VZHHS                                                                                                            VHOIKHDWLQJDVVHVVPHQW
+                                          
+                                                                                                                                                                                                                                                                                                                
+                                      SVSXOVH                                                                                           SVSXOVH /: PP                                                                                                                                                         SVSXOVHE\03,9
+                                      QVSXOVH
+                                                             / QP
+                                                                                 
+                                                                                                                                              QVSXOVH                                                               ǻI' I'SVRUSVI''&                                                                           QVSXOVHE\03,9
+                                  '&
+                                                     _V*_WR9
+                                                                                                                                               '&           _V*_WR9
+                                                                                                                                                                                                                                                                  ,'SV                                                   FRQYHQWLRQDOQVSXOVH
+                                                                                                                                                                                     
+
+
+
+
+                                                                                      'UDLQFXUUHQW P$
+                                                                                                                                                                                                                                                                                                                                   FRQYHQWLRQDO'&
+
+
+
+
+          
+                                                                                                                                                                                       'UDLQFXUUHQW P$
+
+
+                                                                                                                         
+                                        S)LQ)(7           Q)LQ)(7
+
+
+
+
+                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                              'UDLQFXUUHQW P$
+                                                                                                                                       S026)(7 Q026)(7                                                                                                        ,'QV
+                                                                                                                                                                                                
+
+
+                                                                                                                 'UDLQFXUUHQW P$
+                                                                                                                                                                                                                                                                                                                                           S)LQ)(
+                         
+
+   'UDLQFXUUHQW P$
+                                                                                                                                                                                                                                                                                                                                V* 9 L QP
+                                                                                                                                                                                                                                                                                                                                             *
+
+
+                                                                                                                                                                                         I'I''& 
+                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                  
+                                                                                 
+                                                                                                                                                                                                                                                                                                                                                V* 9
+                                                                                                                                                                                                                                                                                                            
+
+                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                          Q)LQ)(7 Q%XON S)LQ)(7 S%XON                                                                                                     
+                                                                                                                                                'UDLQYROWDJH 9                                                                           'HYLFHW\SH
+                                            'UDLQYROWDJH 9                                                                                                                                                                                                                                                                       *DWHYROWDJH 9
+                &RPSDULVRQ RI ,'9'
+            )LJ                                                                                         )LJ  7KH ,'9' SORWV RI EXON )LJ  &RPSDULVRQ RI I' SV )LJI'V*FKDUDFWHULVWLFVRI
+            FKDUDFWHULVWLFV IRU WKH )LQ)(7                                                            6L026)(7VPHDVXUHGDWWKUHH DQG I' QV RYHU I''& IRU  QP S)LQ)(7V XVHG LQ WKLV
+              
+            ZLWK L*  QP PHDVXUHG DW                                                               GLIIHUHQW VSHHGV VKRZ VLPLODU )LQ)(7VDQGEXON)(7V7KHI' VWXG\ PHDVXUHG E\ '& DQG
+            WKUHHGLIIHUHQWVSHHGV                                                                      HOHFWULFDOFKDUDFWHULVWLFV           GLIIHUHQFH EHWZHHQ WKH WZR WHVW 03,9PHWKRGV
+                                                                                                                                                 VSHHGV LV PXFK KLJKHU IRU
+                                                                                                                                                )LQ)(7VWKDQWKHEXON)(7V     
+                                                                                                                                                                                                                                                                                       
+                                    SVSXOVHE\03,9
+                                                                                                                          
+                                                                                                                                         &RQYHQWLRQDO'&      SVSXOVH
+                                                                                                                                                                                                                
+                                                                                                                                                                                                                        &RQYHQWLRQDO'& SVSXOVH                                                               S)LQ)(7                Q)LQ)(7
+                                        QVSXOVHE\03,9                                                                            T.WR.    03,9                                                      T.WR. 03,9                                                                                        L* QP            
+                                                                                                                                                                                                                                                                                                                   L* QP
+                                     FRQYHQWLRQDOQVSXOVH
+                                       FRQYHQWLRQDO'&                                                                   S)LQ)(7                                                                              Q)LQ)(7
+
+
+
+
+         'UDLQFXUUHQW P$                                                                                                                                                                  'UDLQFXUUHQW P$
+                                                                                                      'UDLQFXUUHQW P$
+                                                                                                                              L* QP                                                                           L QP                                                                                                                               
+                                                                                                                                                                                                                     *
+                                  Q)LQ)(7
+                                                                                                                                                                                                                                                                                                                                                                       V7+ 9
+                                                                                                                                         TLQFUHDVHV         TLQFUHDVHV
+                                                                                                                                                                                                                                                                                V7+ 9
+                                                                                                                          
+                                    L* QP              V* 9
+                                                                                                                                                                                                                     TLQFUHDVHV              TLQFUHDVHV                                                                                              
+                                                                                                                                                                                                                
+                                                V* P9                                                                  
+                                                                                                                                                                                                                                                                                                                 '&                   '&     
+                                                                                                                                                                                                                                                                                                                         SV               SV
+                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+                                                                                                                                                                                                                                   *DWHYROWDJH 9
+                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                                               TFKXQN .  TFKXQN .
+                                         *DWHYROWDJH 9                                                                                         *DWHYROWDJH 9
+              )LJ  I'V* FKDUDFWHULVWLFV RI )LJ  I'V* FXUYHV RI                                                                                                                         )LJ  I'V* FXUYHV RI                                                  )LJ&RPSDULVRQRIV7+±7
+                
+               QP Q)LQ)(7V XVHG IRU WKH S)LQ)(7V IURP  . WR                                                                                                                           Q)LQ)(7V IURP  . WR                                                SORWV IRU PHDVXUHPHQWV ZLWK
+              VHOIKHDWLQJ VWXG\ PHDVXUHG DW . PHDVXUHG E\ '& DQG SXOVH                                                                                                                       .PHDVXUHGE\'&DQGSXOVH                                                   '&DQG03,9PHWKRGV 
+                
+              WKUHHVZHHSVSHHGV                   ZLGWK SV PHWKRGV                                                                                                                               ZLGWK SV PHWKRGV                                                       
+              
+                                                                                                                                                                                                                                                                                     
+                                                                              
+                                   S)LQ)(7                Q)LQ)(7                                                                                             V*IRUS)LQ)(7                                                                         V*IRUQ)LQ)(7                                                            )RUtU SV6+(VWDUWVWR
+                                   L* QP                                                                                                                                                                                                                                                                                GHJUDGHI'
+                                                          L* QP                                                                                                                                                
+                                                                              
+
+
+
+
+                                                                                                              *DWHYROWDJH 9                                                                                                                                                            'UDLQFXUUHQW P$
+                                                                                                                                                                                                 
+                                                                                                                                                                                                                   t LQFUHDVHV                                                                       
+
+     ǻI'6$7                                                                       ǻI'6$7 
+                                                                                                                                             tULQFUHDVHV                                                                    U
+                                                                                
+                                                                                                                                                                        tU SV
+
+
+                                                                                                                                                                                           *DWHYROWDJH 9
+                                                                                                                                                                                                                                                        tU SV
+                                                                                                                                                                         tU SV                                                                               tU SV                                  
+                                                                                                                                                                   tU QV                                                                                   tU QV
+                                                                                                                                                                                                                  
+                                     7RWDOǻI'                                                                                                                         tU QV                                                                                  tU QV
+                                                                                                                                                                                                                                                                                                                               S)LQ)(7                    tU SV
+                                         'HFUHDVHGE\          ,QFUHDVHG                                                                                              tU QV                                                                             tU QV
+                                                                                                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                                                   L* QP                   tU QV
+                                PHIIGHJUDGDWLRQ E\V7+VKLIW                                                                                             tU PV                                                                               tU ȝV
+
+                                                                                                                                                                                                                                                                                                           
+                                      'HYLFHWHPSHUDWXUH .                                                                                             7LPH QV                                                                            7LPH QV                                                                       7LPHDIWHUV* V' V'' QV
+
+               
+              )LJ¨I'6$7GXHWRV7+VKLIW                                                               )LJ  7KH JDWH YROWDJH                                                                    )LJ  7KH JDWH YROWDJH                                                   )LJ  I' UHVSRQVH RI WKH
+              DQGGXHWRPRELOLW\GHJUDGDWLRQ                                                                VLJQDOV ZLWK GLIIHUHQW ULVH WLPH                                                             VLJQDOVZLWKGLIIHUHQWULVHWLPH                                                ILUVW  QV ULJKW DIWHU WKH
+              FKDQJHV
+                       DV D IXQFWLRQ RI                                                                  DSSOLHGRQWKHS)LQ)(7VXQGHU                                                                    DSSOLHG RQ WKH Q)LQ)(7V                                                      GHYLFH VWDUWV WR ZRUN DW V* 
+              WHPSHUDWXUH                                                                                  WHVW UDQJLQJ IURP                                                                         XQGHU WHVW UDQJLQJ IURP                                                 V' V'' 
+                                                                                                             SLFRVHFRQGWRPLFURVHFRQG                                                                     SLFRVHFRQGWRPLFURVHFRQG
+                                                                                                              
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:03 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                     39.2.3                                                                                                                                                               IEDM17-866
+                                                                                                                                                                                                                                                      
+
+
+
+
+                                                                                                                                                                                              *DWHYROWDJH 9
+                                    I'UHVSRQVHRIS)LQ)(7                                                                                                                                                                                                                                                                          D ORQJFRROLQJWLPH
+                                                                                                                      I UHVSRQVHRIQ)LQ)(7
+                                                                                                                                   '                                                                                                      t                t t t                                                                      PXFKǻI'6$7
+                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                    I'                                                       %
+                                                                                                                                                                                                                                                                                                                                                $
+
+
+
+
+                                                                                                    'UDLQFXUUHQW P$
+                                                                                                                                                                                                                                                                                                                                    V*
+
+
+
+
+      'UDLQFXUUHQW P$
+                                                   WKHVDPHI'DIWHU                                                                      WKHVDPHI'DIWHU                                                                         S                        Q
+                                                                                                                                                                                                                                       7LPH V
+                                                     KHDWVDWXUDWLRQ
+                                                                               tU SV
+                                                                                                                                             KHDWVDWXUDWLRQ
+                                                                                                                                                               tU SV                                                           7RS0HWDO
+                                                                                                                                                                                                                                                      
+
+
+
+                                                                                                                                                                                                                                                                                                                                                   7LPH
+                                                                            tU SV                                                                      tU SV                                                                                                                                                      E VKRUWFRROLQJWLPH
+                                                                               tU QV                                                                        tU QV                                                                                                                                                                    OHVVǻI'6$7
+                                                                              tU QV
+                                                                                                                           
+                                                                                                                                                               tU QV                                                                                                                                                       I'               %
+                          
+                                                                               tU QV                                                                      tU QV                                                                                                                                                      V          $
+                                                                                                                                                                                                                                                                                                                                     *
+                                                                               tU ȝV                                                                       tU PV                                    
+                                                                                                                                                                                                                  'UDLQ      6RXUFH
+                                                                                                                                                                                                                                                                                                                                          7LPH
+                                                           7LPH QV                                                                           7LPH QV
+                     
+            )LJ  I' DV D IXQFWLRQ RI )LJ  I' DV D IXQFWLRQ RI                                                                                                             )LJ  6LPXODWHG WHPSHUDWXUH                                                                       )LJ  :DYHIRUPV RI V*DQG
+            PHDVXUHPHQW WLPH PHDVXUHG PHDVXUHPHQW WLPH PHDVXUHG                                                                                                                         GLVWULEXWLRQ RI WKH GHYLFH                                                                           WKH FRUUHVSRQGLQJ I' ZUW
+              
+            ZLWKYDULRXVt UIRUS)LQ)(7      ZLWKYDULRXVtUIRUQ)LQ)(7                                                                                                                   FKDQQHO DW IRXU GLIIHUHQW WLPH                                                                      WLPH7KHFRROLQJWLPHLQ D LV
+                                                                                                                                                                                               SRLQWV                                                                                                 ORQJHUWKDQWKDWLQ E 
+                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                                 
+                                   ǻI'               I'$I'% I'$                                                           I'DWYDULRXVTFKXQN                                                                                                                                                                               S)LQ)(7L* QP
+                                                                                                                              IURPWR.
+                                                                                                                                                                                                                                                                                                                                    
+
+                                                                                                                                                                                         
+                                                                                                                                                                                                                                                                          
+
+
+
+                                                                                                                                                                                                                                                                                     I'RIQ)LQ)(7 P$
+                                                                                                       'UDLQ&XUUHQW P$
+                                                                                                                                               TGHFUHDVHV
+                                                                                                                                                                                                                                                                                                                                                                             TFKDQQDOZUWlog W
+
+                     
+                                                                                                                                                                                                                                                                                                                                                                      
+
+                                                                                                                                                                                                                                                                                                                                    
+       ǻI'                                                                                                                                                                                                                                                                                             Tc,trans. .
+                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                       Tc,trans. .
+
+
+                                                                                                                                                                                I'RIS)LQ)(7 P$
+                                                                                                                                                                                                                                                                                                                                                                                                         
+                           
+                                                                     L* QP                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                                                                  
+
+                                                                         Q)LQ)(7                                                                                                                                       5HDO I'#V* V' V''
+                                                                                                                                                                                                                                                                                                                                                                      7LPHDIWHUV* V' V'' QV
+
+
+                                                                          S)LQ)(7                                                                                                                  XQGHUYDULRXVT                                                                                                                                        @TDPELHQW .
+                                                                                                                          
+                                                                                                                                                                                                                        FKXQN
+
+                                    
+                                   
+                                                 
+                                               
+                                                                           
+                                                                                     
+                                                                                          
+                                                                                                                                                                                                                                                                                                                                   
+                                             &RROLQJWLPH V                                                                                  7LPH QV                                                                               TFWUDQV .                                                                                             7LPHDIWHUV* V' V'' QV
+                     
+          )LJ  ǻI' LQFUHDVHV IRU                                                                        )LJ  7KH PHDVXUHG I'                                                         )LJ  I' RI Q DQG                                                                       )LJ  ([WUDFWHG TFWUDQV DIWHU
+          ORQJHU FRROLQJ WLPH LQ Q DQG                                                                    UHVSRQVH RI S)LQ)(7 DW V*                                                       S)LQ)(7V GHFUHDVHV ZUW                                                                       WKH GHYLFH VWDUWV WR ZRUN DW
+            
+          S)LQ)(7V                                                                                             V' V''DWYDULRXVTFKXQN                                                           LQFUHDVHV WUDQVLHQW FKDQQHO                                                                    V'' 
+                                                                                                                                                                                                      WHPSHUDWXUHTFWUDQV
+                     
+                                                                 
+                          
+                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                         
+                     a                                                        D LQYHUWRU
+                                                                                                                             
+                                                                                                                                                             765$0                                                      Q)LQ)(7L* QP                                                                                                    Q)LQ)(7L* QP
+                                                                                                                                                                                                                                                                                                                                              V' P9
+      VOUT (V)
+                                                                         ZR6+(                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                   
+
+
+
+
+                                                                                                                                                                                                                                                                                                                'UDLQFXUUHQW P$
+                                                                            Z6+(
+                                                                                                                            
+
+
+                                                                                                                                                                                           V7+VKLIW P9
+                          
+
+                                                                                                               V287 9
+                                                                                                                                                                                                    
+                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                VWUHVVWLPH
+                                                          VIN 9                                                            
+                                        ZR6+(                               E 52                                                                                                                                                                     VVWUHVV 9
+                                                                                                                                                                                                                                                                                                                                                                                aV
+                                            Z6+(                                                                                                                                                          
+                                                                                                                                                                                                                                                              VVWUHVV 9
+                                                                                                                          
+      VRXW 9                                                                                                                               ZR6+(                                                                                                         VVWUHVV 9                                                                                                    #.
+                                                                                            
+                                                                                                                                            Z6+(                                                                              #.                     VVWUHVV 9                                                                                                    V* V' 9
+                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                          
+                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                     
+                                                                                        
+                                                     7LPH SV                                                                                      V,1 9                                                                    (IIHFWLYHVWUHVVWLPH V                                                                                            *DWHYROWDJH 9
+
+          )LJ  6LPXODWHG V287 IRU                                                                      )LJ  6LPXODWHG KROG DQG                                                    )LJ  V7+ VKLIW ZUW                                                                        )LJ  I'V* SORWV RI
+            
+          LQYHUWRU DQG ULQJ RVFLOODWRU                                                                      UHDG EXWWHUIO\ FKDUDFWHULVWLFV                                                   HIIHFWLYH VWUHVV WLPH DW IRXU                                                                   Q)LQ)(7DIWHU'&+&,VWUHVV
+          VKRZ WKH LPSDFW RI 6+( RQ                                                                       IRU765$0                                                                       GLIIHUHQW '& +&, VWUHVV
+          EDVLF,&FLUFXLW
+                                                                                                                                                                                                   YROWDJHV
+
+                                                                                                                                                                                                                                                                                                       
+                            
+
+                                    Q)LQ)(7L* QP                                                                        V* '&VWUHVV                                                                                  Q)LQ)(7L* QP
+                                                                                                                                                                                                                     
+                               
+                                                                                                                                                                            t                                                                                                                                                                                                           \HDUV
+                                                                   VVWUHVV 9                                                                                                                                       #.                                                                                                    
+                                                                                                                                                                                                                                                                                                                                      
+
+
+
+
+     V7+VKLIW P9
+                                                                                                                        V*       $&VWUHVV *+]            ELW SV
+
+
+
+
+                                                                                                                                                                                                                                                                                                             +&,OLIHWLPH V
+                                                                                                                                                                                              V7+VKLIW P9
+                               
+                          
+                                                                                                                                                                            t
+                                                                     VVWUHVV 9                                                                                                                             
+                                                                                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                                                                      
+
+
+                               
+                                                                                                                          V* 35%6VWUHVV                  ELW SV                                                                               '&VWUHVV                                                                            '&VWUHVV
+                                                                                                                                                                                                                                                          35%6VWUHVV
+                                                                        #.
+                                                                                                                                                                            t
+                                                                                                                                                                                                                                                          $&VWUHVV
+                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                35%6VWUHVV
+                                                                                                                                                                                                                                                                                                                                             $&VWUHVV
+                                                                           #.                                          V* 5DGRP  VWUHVV           ELW SV                                      V        9
+                                                                                                                                                                                                                     VWUHVV                                                                                                                     5DQGRP  VWUHVV
+                                                                                                                                                                                                                                                                                                                                      
+                                  
+                                                     
+                                               
+                                                                                    
+                                                                                                                                                                            t
+                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                                                                               
+                                         (IIHFWLYHVWUHVVWLPH V                                                                                                                                                           (IIHFWLYHVWUHVVWLPH V                                                                                          6WUHVVYROWDJH 9
+
+                                                                                                                 )LJ  )RXU JDWH VWUHVV                                                   )LJ  V7+ VKLIW ZUW                                                                         )LJ  +&, OLIHWLPH Z U W
+           )LJV7+VKLIWZUWHIIHFWLYH
+           VWUHVVWLPHDW.DQG.                                                                       SDWWHUQV '& $& 35%6 DQG                                                   HIIHFWLYH     VWUHVV    WLPH                                                                       VWUHVV YROWDJH IRU WKH IRXU
+                                                                                                                 UDQGRP VWUHVV  DUH XVHG WR                                                   VVWUHVV  9  PHDVXUHG E\                                                                       GLIIHUHQWVWUHVVSDWWHUQV
+                                                                                                                  DVVHVV WKH HIIHFW RI 6+( RQ                                                '&$&DQG35%6VWUHVV
+                                                                                                                 +&,GHJUDGDWLRQ
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:48:03 UTC from IEEE Xplore. Restrictions apply.
+IEDM17-867                                                                       39.2.4
+

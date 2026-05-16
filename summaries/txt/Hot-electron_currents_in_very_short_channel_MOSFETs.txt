@@ -1,0 +1,224 @@
+IEEE DEVICE
+     ELECTRON                  LETTERS, VOL. EDL-4, NO. 7 ,JULY 1983                                                                                        249
+
+
+
+
+    Hot-Electron Currents in Very Short Channel
+                    MOSFET’s
+
+   Abstract-The behaviors of the hot-electron gate and substrate                 to assumemanyvaluesrangingfrom1.1                    to 2.2 eV.Inany
+currents in very short channel devices were studied. For a test device           case, it should be no less than the silicon band gap (1.1 eV).
+with electrical channel length of 0.14 pm, the hot-electron substrate            The gate current is due to those electrons having high enough
+current can be detected at 0.9-V drain voltage which is lower than the
+silicon band gap. The gate current can be measured at 2.35-V drain
+                                                                                 energy t o go over the oxide-silicon energy barrier. The energy
+voltage, which is lower than the oxide-silicon energy barrier for                barrierforelectrons       athe       oxide-siliconinterface         is well
+electrons. These measurements support the qoasi-thermal-equilib-                 accepted to be -3.2 eV [18]. Although the verticalfield at
+rium approximation and suggest that the hot-electron-induced prob-               theinterfacecansomewhatlowerithrough                          image force
+lems cannot be eliminated in future VLSI MOSFET’s of arbitrarily                 effect (Schottky-barrier lowering), if the potential drop across
+short channels by reducing the drain bias below some constant critical
+energies. An empirical relationship between the effective electron               the oxide is small, the barrier height at the drain junction will
+temperature and the field is found to be T , = 9.05 x 10-3E.                     not be lower than -2.7 eV. The occurrences of the above two
+                                                                                 processes depend on the channel electron’s acquiring sufficient
+                         I. INTRODUCTION                                         energy from the drift field.
+                                                                                     Simplelucky-electronmodel             [ 101 , [ 111 [ 121 assumes
+                                                                                                                                            !
+       OT-ELECTRON-INDUCED effects in short-channel MOS-
+H      FET’s such as excess substrate and gate currents [ l ] , [21 ,
+long-termthreshold-voltagedrift,andtransconductancedeg-
+                                                                                 that the energy of an electron is gained from the drift field
+                                                                                 by traveling a distance without suffering any inelastic collision.
+                                                                                 Themaximumenergyanelectroncanacquireafterdrifting
+radation [ 3 ] , [ 4 ] , avalanche-induced source-drainbreak-                    along thechannel,therefore,            is limitedtothemaximum
+down [ 5 ] , [ 6 ] , andminority-carriercurrentinthesubstrate                    potentialdifferencealongthesurface’.              Based on the lucky-
+[ 7 ] , [8] imposesevere limitations onthe applicabledrain                       electronmodel,oncethedrain                bias is reducedbelow the
+voltages. As the feature size for individual devices is reduced,                 criticalenergies,i.e.,    1.1 and 2.7 V, the corresponding hot-
+the electric field inside the device is higher and the hot-elec-                 electron current should drop very fast and no longer presents
+tron-related problems become more severe.                                        any problem.
+    Thebehaviors of these.hot-electroncurrents             havebeen                  Thequasi-thermal-equilibriumapproach[13]                   , [ 141 as-
+studied extensivelyfor         MOSFET’s with    channellengths                   sumes that the electron gas in the channel is in quasi-equilib-
+longer than 0.6 pm [8], [9], The validity of extending exist-                    rium with the electric field at       all times. The energy distribu-
+ing models to predict thehot-electroncurrentbehaviorsin                          tion,therefore,followsFermi-Diracstatistics(or                   Maxwell-
+very short-channel MOSFET’s, however, is not certain as the                      Boltzmann statistics, approximately) and can be characterized
+energy distribution of the hot-electron gas in the channel is                    by an “effective electron temperature,” which               is determined
+not known. In this letter, the two commonly used approxi-                        bythedriftfield.         Based onthe quasi-thermal-equilibrium
+mations for the electron      energy distribution, Le., the lucky-               model,theenergydistributionfunction                 of thehot-electron
+electronapproximation         [ 101 , [l 11 , [ 121 andthequasi-                 gas is determined by the electric field, but          is not directly re-
+thermal-equilibriumapproximation            [ 131 , [ 141and     their           lated to the external voltage applied. As long as the channel
+implications onthe voltage limitation of VLSI devices,are                        electric field is high enough, a fraction         of the total electron
+examined through the use of very short channel devices.                          population can always gain enough energy               to initiate impact
+              11. COMPARISON OF TWO MODELS                                       ionization or to surpass the oxide barrier. The implication              of
+   The substrate current is caused by impact ionization from                     thisapproximationforVLSI              scaling is thatnomatterhow
+energeticelectrons.Thethreshold(critical)electronenergy                          low the drain voltage is, as long as the channel field is high,
+forcreatinganimpactionizationhasbeenproposed              [lo] ,                 thehot-electroneffects          willalwaysbepotentialproblem
+[15] , computed[16] , orexperimentallydetermined[17]                             sources.
+
+   ManuscriptreceivedMarch21,1983;revised           May 9,1983. This
+                                                                                                      111. EXPERIMENTAL
+                                                                                                                      RESULTS
+work was supported by the DARPA under Contract N00039-81-K-0251.           TO verifywhichone           of thetwoapproximations is more
+   S. Tam. F. C. Hsu, C. Hu, and R. S. Muller are with the Department
+ofElectricalEngineeringandComputerSciencesandtheElectronic              valid, the   characteristics   of thesubstrateandgatecurrents
+Research Laboratory, University of California, Berkeley, CA 94720.
+   P. K. KO was with the Department of Electrical and Computer Sci-        1 More precisely, the maximum potential difference is the external
+ences and the Electronic Research Laboratory, University of California, source-drain bias plus the barrier height between the source and the in-
+Berkeley,CA 94720. Heis now with Bell Laboratories, Holmdel, NJ version layer. This barrier height is small in strong inversion (about 0.1
+07733.                                                                  V when the electron density at the surfaceis 1018 cm-3).
+
+
+                                                  0193-8587/83/0700-0249$01.OO 0 1983 IEEE
+
+
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:04 UTC from IEEE Xplore. Restrictions apply.
+      250                                                                             IEEE ELECTRON DEVICE LETTERS, VOL. EDL-4, NO. 7 , JULY 1983
+
+
+
+
+               Fig. 1.   DrainI-V characteristics of a 0.17-pm device,
+
+
+     are measured on very short channel devices. These test devices
+     havelectricalchannellengthsrangingfrom0.14                  to 0.2
+     pm, a channel width of 25 pm, an oxide thickness of 48 nm,
+     a junction depth of 0.3pm, and a surfacedoping of 1.5 X                               0.6           1           14          1.8
+     10l6 ~ m - ~Fig.  . 1 shows the drain I-V characteristics for a                                           VDS ( v )
+
+     0.17-pmdevice. With alowsubstrate(surface)dopinglevel,               Fig. 2 . The substrate currentas a function of the drain bias at different
+                                                                             gate voltages fora 0.14-pm device.
+     appreciable punchthrough current is present, which enhances
+     the channel current and, therefore, the hot-electron currents.
+         Fig. 2 shows the hot-electron substrate current as a func-                       1000     I   '     " "   '
+
+     tion of the drain voltage for a 0.14-pm device. The substrate
+     current can be detected at a drain voltage as low as 0.9 V,and
+     there is no observable change in the behavior of the substrate
+     current when the drain voltage is reduced near or below 1.1 V.
+     (Thesubstrate is heldatgroundpotentialandthejunction                                  1011
+
+     leakage current is about 0.2 PA.)Thisstronglysuggests          that                               '€3
+     thequasi-thermal-equilibriumassumption is more valid than
+     the ballistic lucky-electron approach in evaluating the energy
+     distribution of the hot-electron gas. Also, the general behavior
+                                                                                                                             i
+     of the substrate current is no different from that oflonger                            1fP
+     channel devices [9] , [19] .
+         Fig. 3 shows the gate-current-drain-voltagerelationship
+     on the same 0.14-pm device at 3-Vgate bias. The gate current                                          1             i
+                                                                                                                         vg = 3v
+
+     can be measured at 2.35-Vdrain bias and its general behavior
+     is similar to that of longer devices. This further supports the
+     quasi-thermal-equilibrium assumption.
+         Fig. 4 shows thecorrelationdatabetweenthesubstrate               Fig. 3. The gate current as a function        of the drain bias at 3-V gate
+     and gate currents for a 0.15-pm device. The theoretical curves           bias for the 0.14-pm device.
+     calculated fromthecorrelationmodelproposedbyTam                   et
+     al, [9] arealsoshownin        the same figure. It is clear that the
+     correlation model still works well even for very short channel
+     devices.
+            IV. RECONCILLATION     BETWEEN THE Two MODELS
+         The formulations of the hot-electron currents using either
+      the lucky-electron approach or the quasi-thermal-equilibrium
+      approximation have been shown to be very similar [ 191 . From
+      the hot-electron model, the general relationship between the
+      hot-electroncurrent     8(Ihot-elec)  andthethresholdenergy
+      ('%hreshold) is
+
+
+
+         Ihot-elec a exp      (-x-)
+                                  Ethreshold
+
+                                                                                       Fig. 4. The correlation data between the substrate and gate currents
+      while therelationshipfromthequasi-thermal-equilibrium                               fora 0.15-pm device.Theoreticalcurvesfrom     [ 91 arealsoshown.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:04 UTC from IEEE Xplore. Restrictions apply.
+TAM e t al.: HOT-ELECTRON CURRENTS                                                                                                                             251
+
+
+model is                                                                        hot-electron-inducedeffects cease to cause problems regard-
+                                                                                less of dimensional scaling. -On the positive side, it will still
+
+   I h o t - e l e c a exp   (- -y)
+                              Ethreshold                                        be possible t o program EPROM cells using channelhot-
+                                                                          ( 2 ) electroninjection
+                                                                                3.2 V.
+                                                                                                   even whenthe      drain bias is lower than
+
+with E being the local electric field, X F=: 7.8 nm being the                                                      REFEREKCES
+ scattering
+          mean-free
+                  path,
+                     and                Te being the effective
+ temperature.                                                                           Y . W’. Sing and B . Sudlow,“Modeling               andVLSIdesigncon-
+     As demonstrated in the previous section, the quasi-thermal-                        straints of substrate current,” in IEDM Tech. Dig.. p. 732, 1980.
+                                                                                        T . H . Ning et a l . , “1 wm MOSFET VLSI technology:Part I\’-
+ equilibrium model seems to be necessary to explain the cur-                            hot-electrondesignconstraints,”            IEEE Tram. Electron Det,ices,
+rents observed at low drain voltages (-0.9 V, 2.35 Vj. There                            vol. ED-26. p. 346.1979.
+ is, however, no known reliable theory or data for the relation-                        S . A . Abbasand           R . C. Dockerty,“X-channelIGFETdesign
+                                                                                        limitations due to hot electron trapping;“ in IEDM Tech. Dig.. p.
+ ship between the effective electron temperature (T,) and the                           35,1975.
+ local electric field        (a,
+                              which furthermore varies very fast                        H. Matsumoto etal..             “Effect of longtermstressonIGFET
+                                                                                        degradation due to hot electron trapping,” IEEE Trans. Electron
+ along the channel near the drain junction.
+                                                                                        Devices. vol. ED-28. p. 923, 1981.
+     The lucky-electron models [9] , [l 11 , [12], [19] , on the                        7. Toyabe et a l . , “ A numerical model of avalanche breakdown in
+other hand? have beensuccessful in explaining and modeling                              MOSFET’s,” IEEE Trans. Electron Detmices. vol. ED-25. p. 825,
+the hot-electron currents. The reason may lie in the fact that                          1978.
+                                                                                        F-C.Hsu,P.K.KO,                S . Tam.C.Hu,      and R . S. Muller, “An
+although a ballistic lucky-electron argument was used in con-                           analytical breakdown model for short-channel MOSFET’s,“ IEEE
+structing these models, the energy cutoff effect due to limited                         Trans. Electron Devices, vol. ED-29. p. 1735, 1982.
+biasing voltage is really not incorporated in the models.                               B. Eitan et a l . , “Holding time degradation in dynamic MOS RAh4
+                                                                                        byinjection-inducedelectron             currents,’’ IEEETrans.Electron
+     From (1) and ( 2 ) , we conclude that the empirical relation-                      Devices, vol. ED-28,p.1515,1981.
+ship of Te = qEXlk = 9.05 X 10-3(cm K / V j E has been                                  S . Tam,F-C. Hsu, P. K . KO,C. Hu. and R. S. Muller,‘.Hot-
+found to predict the hot-electron current in     MOSFET’s with                          electroninducedexcesscarriers              in MOSFET’s,” IEEEElectron
+                                                                                        Devices L e t t . , vol. EDL-3, p. 376. 1982.
+channel lengthranging from 0.14 to 6 ,um accurately.                                    S. Tam. P. K. KO, C.Hu, and R. S. Muller, “Correlation between
+     The likely mechanism responsible for     maintaining
+                                                        the                             substrate and gate currents in MOSFET’s,” IEEE Trans. Electron
+electronpopulationin(atleastpartial)equilibrium             is the                      Det’ices, vol. ED-29, p. 1740,1982.
+                                                                                        W. Shockley,“Problems               related to p-njunctions     in silicon,”
+electron-electronscatteringpointedoutbyStratton[20]               .                     Solid-State Electron, vol. 2, p. 35, 1961.
+The near Boltzmannelectron energy distributionat energies                               T. H. Ning et a l . , “Emissionprobability           of hot electronsfrom
+                                                                                        silicon into silicon dioxide.” J . Appl. Phys., vol. 48. p. 286, 1977.
+higher than the applied bias was also observed in experiments                           C . Hu, “Lucky electron model of channel hot electron emission,”
+on electron emission from shallow p-n junctions [21] .                                  in IEDM Tech. Dig., p. 22. 1979.
+                                                                                        E. Takeda et al.. ”Submicrometer MOSFET structure for minimiz-
+                             V . CONCLUSIONS                                            ing hot-carriergeneration,” IEEETrans.ElectronDevices,                  vol.
+                                                                                        ED-29, p. 611,1982.
+    Although the lucky-electron models have very successfully                           K . Hess and C. T. Sah, “Hot carriers insiliconsurfaceinversion
+modeledthehot-electroncurrentsin              MOSFET‘s, we have                         layers,” J . Appl. Phys., vol. 45, p. 1254, 1974.
+demonstratedthathechannelelectronsactuallymaintain                                      P. A . Wolff,“Theory            of electronmultiplication in siliconand
+                                                                                        germanium,” Phys. Rev., vol. 95>p . 1415, 1954.
+quasi-thermal  equilibrium
+                         withoutsharp
+                                a   cutoff
+                                         in
+                                          the                                           E. 0. Kane, “Electron scattering by pair production in silicon,”
+energy distributionthroughthe          use ofvery shortchannel                          P h y s . R e v . , vol. 159,p.624:1967.
+devices. The behaviorsof thesubstrateandgatecurrentsin                                  J. L. Moll and Van Overstraeten, “Charge multiplication in silicon
+                                                                                        p-n junctions,” Solid-state Electron., vol. 6, p. 147, 1963.
+these devices are similar to those of longer channel devices.                           B . E. Deal e t a l . , “Barrier energies in metal-silicon dioxide-silicon
+These experimental results suggest that the models for these                            structures,“ J . Phys. Chem. Solids? vol. 27, p. 1873,           1971.
+hot-electron currents      developed using longer devices are                           P. K . KO, “Hot electron effects in MOSFET’s,” Ph.D. disserta-
+                                                                                        tion, Dept. of EECS, U.C. Berkeley, June 1981.
+stillapplicable to very shortchannel devices. An empirical                              R. Stratton,“Theinfluence             of interelectroniccollisions on con-
+relationshipbetweenthe        effective electrontemperatureand                          duction andbreakdown in covalentsemi-conductors,” in Proc.
+theelectric field is found to be Te = 9.05 X 10-3E.The                                  R o y . Soc (London), vol. A242, p. 3 5 5 > 1957.
+                                                                                        D . J . Bartelink, J. L. Moll, and N . I. Meyers,“Hot-electron
+scaling implication for future VLSI devices, however, is that                           emission from shallow p-n junctions in silicon,” Phys. R e v . , vol.
+there is no critical power-supply voltage belowwhichthe                                 130, p. 972, 1963.
+
+
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:04 UTC from IEEE Xplore. Restrictions apply.
+

@@ -1,0 +1,1066 @@
+ Negative bias stress of MOS devices at high electric fields and degradation
+ of MNOS devices
+ Kjell O. Jeppson and Christer M. Svensson
+
+
+ Citation: J. Appl. Phys. 48, 2004 (1977); doi: 10.1063/1.323909
+ View online: http://dx.doi.org/10.1063/1.323909
+ View Table of Contents: http://jap.aip.org/resource/1/JAPIAU/v48/i5
+ Published by the AIP Publishing LLC.
+
+
+ Additional information on J. Appl. Phys.
+ Journal Homepage: http://jap.aip.org/
+ Journal Information: http://jap.aip.org/about/about_the_journal
+ Top downloads: http://jap.aip.org/features/most_downloaded
+ Information for Authors: http://jap.aip.org/authors
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+Negative bias stress of MOS devices at high electric
+fields and degradation of MNOS devices
+              Kjell O. Jeppson and Christer M. Svensson
+              Research Laboratory of Electronics. Chalmers University of Technology. Fack. S-402 20 Goteborg. Sweden
+             (Received 16 August 1976; accepted for publication 13 December 1976)
+
+             One of the most important degradation effects observed in MNOS memory transistors is a negative shift
+             of the threshold window. This negative shift is caused by a strong increase of the density of Si-SiO, surface
+             traps. This effect has been proposed to be caused by the same effect that is observed in MOS devices
+             subjected to negative-bias stress (NBS). In this paper, a detailed study of the increase of the number of
+             surface traps in MOS structures after NBS at temperatures (2S-12S'C) and fields (400--700 MV/m)
+             comparable to those used in MNOS devices is presented. Two different behaviors are observed. At low
+             fields the surface-trap density increases as t 114 and at high fields it increases linearly with the stress time t.
+             The low-field behavior is temperature and field dependent and the zero-field activation energy is
+             determined to be 0.3 eV. The high-field behavior is strongly field dependent but independent of
+             temperature. A physical model is proposed to explain the surface-trap growth as being diffusion copt rolled
+             at low fields and tunneling limited at high fields. A comparison with MNOS degradation is made and it
+             was found to be related to the t 1.'4 behavior mentioned above.
+
+             PACS numbers: 73.40.Qv, 73.20.-r, n.20.Ht, 8S.30.De
+
+
+I. INTRODUCTION                                                                                     surface-trap formation at different stress voltages and
+                                                                                                    temperatures. Two mechanisms are observed to create
+   The use of the MNOS nonvolatile memory device as
+                                                                                                    new surface traps during NBS. The first mechanism,
+a read/write memory is limited to a certain number
+                                                                                                    which is believed to be diffusion controlled, is present-
+of write/erase cycles (-10 6 _1012 cycles).l,2 Frequent
+                                                                                                    ed schematically and the time dependence of this type
+write/ erase cycles introduce changes in device proper-
+                                                                                                    of process is shown to agree with experiments. The
+ties due to the high oxide field (700-1600 MV /m). The
+                                                                                                    other mechanism, which is dominant at very high fields,
+two most important degradation effects observed in p-
+channel MNOS transistors are a negative shift of the                                                is a hole tunneling process. After evaluation of the
+                                                                                                    measurements, possible electrochemical reactions
+threshold window (up to 10 V) and a decrease in the
+                                                                                                    which could occur at the Si-SiOa interface are discussed.
+retention time. The negative shift of the threshold win-
+                                                                                                    Finally, the NBS behavior of MOS capacitors is com-
+dow is caused by a large increase in the density of the
+Si-SiOa surface traps. 1-3                                                                          pared to the degradation behavior of MNOS capacitors
+                                                                                                    which is more complex to evaluate.
+   It is well known that surface traps are created at the
+Si-SiOa interface of an MOS capacitor when negative                                                 II. SAMPLE PREPARATION
+bias is applied to the gate at elevated temperatures. 4,5
+This negative-bias stress (NBS) effect has been proposed                                              The NBS measurements were performed on MOS
+to be the same effect that causes the degradation of                                                samples fabricated on (100) 2-3-n cm n-type silicon
+MNOS devices repeatedly operated at high write/erase                                                wafers. A typical high-quality MOS sample was first
+gate voltages. 1                                                                                    cleaned in HaOa-NH3 and HaOa-HCI, and then rinsed in
+                                                                                                    double-distilled water water followed by a 30-s dip in
+  The NBS effect at elevated temperature (250-300°C)
+                                                                                                    48% HF and a final short rinse in double-distilled
+was examined by Deal et al. 4 and by Goetzberger et al. 5
+                                                                                                    water. An oxide layer of about 950 A was grown in
+They found that both the surface-trap density Nat and
+                                                                                                    dry oxygen in a resistance-heated furnace (1200°C, 12
+the surface-charge density Qox increased upon negative-
+                                                                                                    min). The metal gate contacts were e- gun- evaporated
+bias stress. The increases of N. t and Q ox were very
+                                                                                                    aluminum contacts in order to reduce the Na+ ion con-
+similar and were found to be logarithmic in time. Fur-
+                                                                                                    tent. The electrodes are circular dots with a 700- JJ.m
+thermore, the increase was nearly proportional to the                                               diameter (area 3.85 x 10-7 m a). Radiation damage was
+applied field (0-300 MV /m) and was larger at higher                                                annealed in forming gas (10% H a, 90% N a) for 10 min
+temperatures.
+                                                                                                    at 500°C.
+   This work extends the measurements on the NBS ef-
+                                                                                                       For comparison of the NBS effect in MOS samples
+fect in MOS capacitors to temperatures (25-125°C)
+                                                                                                    with the degradation effect in MNOS memory devices,
+and fields (400-700 MV /m) more typical for the opera-
+                                                                                                    MNOS capacitors were fabricated and exposed to high-
+tion of MNOS devices. When an MOS capacitor is sub-
+                                                                                                    field stress. The fabrication process of these MNOS
+j ected to NBS it is not too surprising that charge may
+                                                                                                    samples has been described elsewhere. 6
+be trapped at the Si-SiOa interface. It is much more
+interesting that new surface traps are actually created                                                The MNOS samples were fabricated on (100) 0.8-1. 2-
+during NBS. We believe that this may not happen unless                                               n cm n-type silicon wafers. These were cleaned the
+the atomic structure is changed at the interface. There-                                             same way as above but dipped for 2 min in 48(fc) HF
+fore, our measurements are focused on the surface                                                    before a 30-s rinse in double-distilled water. At this
+traps. The NBS behavior of MOS capacitors is charac-                                                 stage the thickness of the residual oxide was 8-10 A
+terized through studies of the time dependence of the                                                according to ellipsometer measurements. A thin oxide
+
+2004           Journal of Applied Physics, Vol. 48, No.5, May 1977                                  Copyright © 1977 American Institute of Physics                                          2004
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+layer (about 20 A.) was then grown in dry oxygen in a                                               1. Normally, only the relative surface-trap density at
+resistance-heated furnace at a temperature of about                                                 midband was evaluated from such curves. The changes
+600°C for 15 min. The oxide thickness was again mea-                                                in the midband relative surface-trap density during
+sured by ellipsometer, after which the slice was placed                                             negative-bias stress is discussed in more detail in Secs.
+in the nitride reactor The nitride layer was deposited
+                                   0                                                                IV-IX.
+at 725°C and was then annealed in argon at 900°C for
+                                                                                                       Selected measurements were fully evaluated using
+15 min. The metal gates on the MNOS devices were
+                                                                                                    a Wang 600 to calculate the energy distribution of the
+250 x 500-llm (1. 25 x 10-7 m 2 ) Cr-Au dots.
+                                                                                                    surface- state density. The energy range is limited on
+                                                                                                    one side by the flatband condition, and on the other side
+III. MEASUREMENTS AND EVALUATION OF
+                                                                                                    by the onset of inversion. Near flatband, the high-
+NEGATIVE-BIAS STRESS
+                                                                                                    frequency capacitance curve is influenced by the surface
+   Negative-bias stress (NBS) of an MOS capacitor gen-                                              traps since their time constants become too shorL The
+erally means that a negative voltage is applied to the                                              surface potential was calculated through integration of
+metal gate for a certain time at a certain stress tem-                                              the low-frequency curve as described by Berglund. 9
+perature in the range from room temperature (RT                                                     The undetermined additive constant was determined
+=25°C) up to 300"C. In our experiments the tempera-                                                 through calculation of the ideal midband capacitance.
+ture was limited to the range 25-125 °c which is typical                                            This determination agreed very well with the one ob-
+for the operation of MOS devices. The voltage range                                                 tained when the integrated energy range was adjusted
+was 40-66 V corresponding to 400-700 MV1m on our                                                    symmetrically to the middle of the energy band. The
+950-A samples. After stress, the sample is cooled to                                                inversion and flatband points were easily determined
+room temperature with the gate floating. Changes in                                                 since they lie ± O. 3 eV from midband (for a doping con-
+the interface properties are measured with the C- V                                                 centration of 1. 5 x 1015 cm- 3 ).
+technique, which includes recording of a high-frequency
+                                                                                                       The surface potential is most accurately determined
+and a quasistatic low-frequency capacitance curve.
+                                                                                                    from the C- V plots measured before stress. Since the
+  A standard experimental setup for stress and C- V                                                 relationship between the surface potential and the high-
+measurements was used. The MOS capacitor was placed                                                 frequency capacitance is independent of the number of
+on a nickel pedestal which was resistively heated to the                                            surface traps, it is not necessary to integrate the low-
+stress temperature. Good electrical and thermal con-                                                frequency curve after each stress cycle. A full evalua-
+tact to the back side was provided by a thin layer of                                               tion of the stress results shown in Fig. 1, following
+In-Ga which is liquid at RT. The stress voltage was                                                 these guidelines, is presented in Fig. 2. The increase
+applied to the metal gate through a thin gold wire probe.                                           in the surface-trap density as a result of negative-bias
+After stress the sample was cooled to RT and the high-                                              stress is shown in the energy range from flatband to
+frequency (1 MHz) capacitance was measured with a                                                   inversion.
+Boonton 72B Capacitance Bridge. The low-frequency
+quasistatic C- V curve was measured with a Keithley                                                  IV. BEHAVIOR OF SURFACE TRAPS
+610C Electrometer using the slow-ramp technique
+                                                                                                      The time dependence of the surface-trap generation
+(sweep rate -60 mV Is). 7,8
+                                                                                                    during negative-bias stress was studied at different
+   From the measured C- V plots, the surface-trap den-                                              stress voltages and temperatures. As mentioned above,
+sity N. t may be calculated from the following                                                      our attention was focused on the relative surface-trap
+relationship7 :
+
+              CoxN
+       N ot = qA                                                                          (1)         x     1.0
+
+
+where
+                  r,
+                                                                                                    -
+                                                                                                    u
+                                                                                                    u
+                                                                                                    w
+                                                                                                      0
+                                                                                                                                                                       -65V
+                                                                                                                                                                    16.8 MV/em)
+                                                                                                                                                                        60'C
+                                                                                                    u
+                                     CHF/C ox                                                       Z
+                                                                                          (2)       <{
+                                                                                                                                                                                           C FB
+                                    1- CHF/C ox '                                                   I-
+                                                                                                    U       0.5
+Cox is the oxide capacitance, q is the electronic charge,                                           ~
+                                                                                                    <{
+A is the MOS-capacitor area, N r is the relative Sur-                                               u                                                                                      CMID
+face-trap density, CLF is the quasistatic capacitance,                                              Cl
+                                                                                                    w                                                                                      CINV
+and CHF is the I-MHz capacitance.                                                                   N                                       l1Vmid
+                                                                                                    ::::i
+  If the C- V plots are recorded on a normalized scale,                                             <{
+                                                                                                    ~
+the relative surface-trap density N r is easily calculated                                          a::      0
+and the values of N r are sufficient in order to study the                                          0                            -5                          0                         5
+                                                                                                    z
+changes of the surface-trap density. The smallest mea-                                                                             GATE VOLTAGE (volts)
+sureable value of N r is about 0.04. With an oxide thick-
+                                                                                                   FIG. 1. A typical set of C- V curves recorded with increasing
+ness of 950 A, CoxlqA = 2. 2x 1011 cm- 2 eV- 1 , which
+                                                                                                   accumulated stress time as parameter. The right-most curve
+means that surface-trap densities> 1010 cm- z eV-1 may                                             pair is recorded before stress and indicates low surface-trap
+be determined with this method.                                                                    density. As stress time increased (curves are recorded after
+                                                                                                   2, 10, and 30 min of NBS) the quasistatic (C LF) and the 1-MHz
+  A typical set of C- V curves recorded with increasing                                             (C HF) C- V curves diverge and indicate an increasing surface-
+accumulated stress time as parameter is shown in Fig.                                              trap density.
+
+2005          J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                   K.O. Jeppson and C.M. Svensson                      2005
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+             1.5.1012 , - - - - - - - - - - - - - - - - ,                                            2'7;------- - - - - - - - - - - -
+                                                                                                     (5
+                                                                                                    ::::6
+                                                                                                        x
+                                                                                                       o
+     I                                                                                               C
+      >(I>                                                                                           <l       5
+  N
+                                                                                                     J...
+                                                                                                     o
+      'E 1.1012                                                                                      z
+     ~                                                                                               ca 4
+     >
+     I-                                                                                              ~            I
+     iii                                                                                            I-    3 f-
+     zw                                                                                              «      I
+                                                                                                                                                           + -65V, 25'C
+     o                                                                                               t;::
+     Cl.
+                                                                                                     I 2                                                   o - 55V, 125'C
+                                                                                                     lf)
+
+     Ci 5.1011
+     I-
+                                                                                                     w
+                                                                                                     (')
+
+     W
+     u
+                                                                                                     ~
+                                                                                                     -'
+                                                                                                                       .0
+
+                                                                                                                                                                                         I
+                                                                                                                  o~~--~--~--~~~-i---L-------j
+     t1                                                                                             ~
+     0:                                                                                                                  234567
+     ::J
+     (/)                                                                                                              RELATIVE SURFACE TRAP DENSITY AT MIDBAND
+
+                 O~~~~R==C~~~                                                                       FIG. 4. The increase of the oxide charge measured as the shift
+                  Ec    FB      ID    INY    Ev                                                     of the C - V curve at midband, plotted against the relative sur-
+                             05           1n                                                        face-trap density at midband. The same relationship is ob-
+                 ENERGY FROM CONDUCTION BAND (eY)                                                   served after NBS at both 125°C, - 55 V (5.8 MV jcm) and
+                                                                                                    25 'C, - 65 V (6.8 MV jcm) and indicates that there is roughly
+FIG. 2. A full evaluation of the stress results in Fig. 1 show-                                     one surface trap per oxide charge.
+ing the energy distribution of the surface-trap density and its
+increase after NBS with stress time as parameter.
+                                                                                                    of the fixed oxide charge and the surface-trap density
+                                                                                                    independent of the NBS conditions. A typical plot of the
+density at midband, which made data evaluation fast                                                 growth of the fixed oxide charge, measured as the mid-
+and simple.                                                                                         band voltage shift, versus the midband surface-trap
+                                                                                                    density is shown in Fig. 4. This plot shows the same
+   The most extensive stress measurements were per-                                                 relationship independent of NBS fields and temperatures,
+formed on the same high-quality MOS sample. For this
+sample the stress field was in the range 4-7 MV / cm,                                                  The surface traps that are created during NBS can
+where the upper limit was set by destructive breakdown                                              be removed by annealing. If a capacitor which has been
+of the MOS structure. Measurements were made at                                                     exposed to NBS at a certain stress temperature remains
+three different stress temperatures 25, 60, and 125°C.                                              at that temperature with the gate grounded, the number
+Some results are shown in Fig. 3. Each curve was ob-                                                of surface traps slowly decreases to a new level of
+tained from a separate capacitor on the same sample                                                 surface- trap density. If the annealing temperature is
+(oxide thickness 950 A).                                                                            then increased, the number of surface traps further
+                                                                                                    decreases to a new level as depicted in Fig. 5.
+  When the NBS effect was examined by Deal et ai. ,
+they studied the increase of the fixed oxide chargee                                                   After NBS, even with very short stress times, some
+They found that this increase generally was accom-                                                  capacitors showed a strongly increased leakage current
+panied by an equal amount of growth in the number of                                                during recording of the quasistatic C- V curve. This
+surface traps. As mentioned above, our measurements                                                 phenomenon occurred following stress at very high
+are focused on the number of surface traps, but they                                                voltage, particularly at room temperature. However,
+confirm the observation4. 5 that there is an equal growth                                           if such a capacitor was left with the gate voltage sweep-
+
+                   ---------------------------,                                                     o
+o                                                                                                   z
+z                                                                                                   «
+                                                                                                    co
+~                                                                                                   o
+o
+                 -6.7MVlcm                                                                          ~                          Stre-55 and anne-al of MOS capacItor
+ ~
+>-
+«
+                                                          -6_5MV/em
+                                                                                                    ~ 5
+>-                                                                                                  >-
+                                                                                                    I-
+>-                                                                                                  Vi
+Vi                                                                                                  z         4
+z                                                                                                   w
+w                                                                                                   o
+o                                                                                                                     NBS at 125 ·C. 55V
+0.
+«                                                                                                   ~ 3
+'"w
+>-                                                                             -6.1MVlem!
+                                                                                                    '">-
+                                                                                                    w
+u                                                                                        ,          u                             anneal 125 ·c, OV        anneal 200 ·C. OV
+~                                  ~_~~5-8MV/em
+                                                                                                    it
+                     "'!:::::=..:....--_-_--....--- 5. 3 MV lem                                     '"::::>
+'"::::>
+lf)
+                                                                                                    lf)
+
+                                                                                                    w
+w                                                                                                   >
+:::                                                                                                 ;::
+j °0:-------L-----~2~------~3L--~                                                                   «
+                                                                                                    ...J
+                                                                                                                                 50             100                150                200
+                                                                                                    w                                      TIME (hours)
+~                                STRESS TIME (hours)                                                '"
+                                                                                                     FIG. 5. The behavior of an MOS capaCitor that is stressed at
+  FIG. 3. Relative surface-trap density at midband and its in-                                      125°C, - 55 V for a short time and thereafter annealed at 125
+  crease with stress time for different NBS fields at room tem-                                     and 200°C. The relative surface-trap density is shown against
+  perature (25°C) (dox = 950 A).                                                                    time.
+
+
+  2006               J. Appl. Phys., Vol. 48, No.5, May 1977                                                                               K.O. Jeppson and C.M. Svensson                    2006
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+                                                                                                      Our measured values are plotted against t1/4 in Fig.
+                                            sweep direction
+                                                                                                   7 for 25 and 125 DC with the stress field as parameter.
+                                                                                                   It is clearly seen that N. t increases as t1/4 at 125°C
+                                                                                                   which is in agreement with Goetzberger's high-tempera-
+                                                                                                   ture results. At room temperature the t1/4 dependence
+                                                                                                   is valid for low stress voltages. For high stress voltages
+                                                                                                   it is valid only during a limited initial stress time. For
+                                                                                                   stress fields larger than 6.3 MY/cm the tl/4 dependence
+                                                                                                   is no longer valid. Instead the formation of surface
+                                                                                                   traps becomes linear in time.
+
+                                                                                                   VI. MODEL FOR NBS EFFECT
+                                                                                                      In our model we assume that the silicon interface con-
+                                                                                                   tains a large number of defects which are electrically
+                                                                                                   inactive, but may become electrically active upon
+                                                                                                   stress. This activation is assumed to take place through
+                                                                                                   a chemical reaction. The existence of similar electro-
+                                                                                                   chemical reactions has been proved by Nicollian et aZ. 11
+                                                                                                       A scheme which explains the t 1/4 mechanism is
+                                                                                                   (surface defect) ~ (surface trap) + (surface charger
+
+                                                                                                                                  +Xlnterface + e-(to the silicon)                         (3a)
+
+
+   -
+sweep direction
+
+                                                                                                   In this process a diffusing species X is formed at the
+                                                                                                                                                                                           (3b)
+
+FIG. 6. Quasistatic C-V curves recorded after 10 min of NBS                                        interface when the surface defect is electrically acti-
+with - 65 V at 25°C. These recordings are a few of the set of
+curves that were recorded continuously during 1 h after stress.                                    vated. A surface trap and a surface charge are then
+They show a leakage current that is decreasing with time. Is                                       left at the defect site in fixed positions close to each
+this a hydrogen-ion leakage current?                                                               other. The process is field dependent since a transf~r
+                                                                                                   of charge takes place. It agrees with the observations
+                                                                                                   that equal numbers of surface traps and surface charges
+ing back and forth while the quasistatic C- V curve was                                            are produced.
+continuously recorded, the leakage current slowly                                                     The observed t1/4 behavior of the surface-trap den-
+disappeared, as shown in Fig. 6. This leakage current                                              sity N. t suggests that the survival of a created surface
+may be an ion drift current, possibly by hydrogen ions.                                            trap is diffusion controlled. This means that a stable
+                                                                                                   surface trap is only formed if the species X diffuses
+V. DISCUSSION OF MEASUREMENTS                                                                      away from the interface into the oxide (see the Appendix).
+   To our knowledge, no model for surface-trap gen-                                                  If the process is controlled by the rate at which X
+eration has been published. Surface traps are usually                                              diffuses away from the interface into the oxide, it may
+believed to be either induced by charge trapped at the                                             be shown (this is done in the Appendix) that the surface-
+interface, or due to broken chemical bonds. Since the                                              trap density increases as
+charge model is very vague in explaining surface traps
+in the middle of the bandgap, we believe that surface                                                                                                                                      (4a)
+traps cannot be formed unless the atomic structure is
+changed at the interface. Therefore we propose a chem-                                             Here, t is the stress time and R1 is the rate constant
+ical model for formation of surface traps.                                                         of surface-trap formation. For the relative surface-
+   Goetzberger et aZ. 5 found that the surface-trap den-                                           trap density NT we may write
+sity increased as the logarithm of time at 250 and                                                                                                                                         (4b)
+300 DC. Their reason for choosing a logarithmic plot is
+according to Walden's10 theory of charge trapping in                                               where R~ = (qA/ C ox)R 1 is the relative rate constant.
+an insulator. However, Walden is mathematically treat-
+ing electron (or hole) injection to traps located well in-                                            The time dependence of this process thus explains
+side the insulator and this phenomena is not directly                                              our observations at low fields. However, in this
+connected with the generation of surface traps.                                                    schematical process the actual defects have not yet been
+                                                                                                   identified. Since infrared measurements have shown
+   Based on our measurements, we believe this genera-                                              that large numbers of Si-H groups exist in the bulk Si02
+tion to be diffusion controlled, as discussed later. Our                                           and probably also in very large numbers at the inter-
+mathematical treatment gives a t1/4 time dependence.                                               face, 12,13 we believe that the surface defect in scheme
+This is very similar to a logarithmic behavior over a                                              (3) is an =Sis-H group at the silicon interface. (Sis in-
+few decades, so the data of Goetzberger et al. also fit                                            dicates a silicon surface atom bonded to three other
+this time dependence.                                                                              silicon atoms.) For the activation of this defect we
+
+2007         J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                   K.O. Jeppson and C.M. Svensson                     2007
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+                                                 (stress time in minutes)
+ o
+ z                                    5                10 15       30_ _ 60           90 120
+ «
+ CO
+ o
+ ~
+                                  ___         ~_~---L_---"
+
+
+
+
+                                                       •
+                                                                                                           ~--               I
+                                                                                                                              ,
+                                                                                                -6.5MV/cm
+
+
+
+
+ 0..
+ «
+ a::
+ f-
+w                                                                                              • •
+u
+i1
+   r
+a::
+=>
+(j)
+                                                                                                           5.3MV/em
+w
+>                                                                                                                            I
+~
+-.J
+W
+a::    O~~~~=--_--~I_------~
+         0 2 3
+                                                                                           . _ _ _ _ _ _I L -_ _
+
+
+                                                                                                             4
+                                                                                                                          ~
+(a)                                           (STRESS TIME)1/4 (min)1/4                                                           FIG. 7. Relative surface-trap density at
+                                                                                                                                  midband plotted against (stress time)!/4 for
+                                                                                                                                  different NBS fields (d ax , 950 X). (a) at
+                                             (stress time in minutes)                                                             room-temperature (25°C), (b) at 125 °C.
+o
+z                                              5       10 15       30 45 60               120
+il§ 7
+o                                                                             •
+                                                                            ~6.8MV/cm
+~
+~ 6
+>-                                                                  •
+f-                                                          •
+iJi 5                                                  •
+z
+w                                                  •
+o 4
+a.
+«                                                                                         -6.3 MV/em
+a::                                                                                            -5.8 MV/em
+f-  3
+w
+u                                      •
+i1
+a:: 2
+=>
+(j)
+                                                                                                         -t.2MV/em
+
+w
+>
+i=
+«
+g °0~~~::~+----------2~--------~3~--------~4-----~
+(b)                                         (STRESS TlME)1/4 (min)1 /4
+
+
+propose the following reaction which is based on a dis-                                                The credibility of this reaction is supported by many
+cussion by Revesz 14 on possible chemical reactions at                                              facts. The silicon surface trivalent Si; is assumed to
+the interface of a Si-SiOz system. This reaction is equi-                                           form the surface trap, in agreement with many earlier
+valent to process (3):                                                                              suggestions. 14-16 The Si; is a charged trivalent oxide
+                                                                                                    Si atom bonded to three oxygens. Such a defect is a
+                                                                                                    good candidate for the oxide charge defect. 14,17 The
+                                                                                                    silanol group Si-OH finally is known to be a relatively
+       defect                              surface     oxide            X    to Sf                  fast-diffusing group in SiOz and is normally introduced
+                                            trap       charge
+                                                                                                    into the oxide by water decomposition. 11-13 Further-
+                                                                                                    more, the diffusion constant is known for OH in SiOz;
+                                                                                                    using the data given in Ref. 13, D""2.5XI0-18 mZ/s at
+where Sio is a silicon atom in the oxide.
+                                                                                                    125 DC. This may be compared to the limit of validity
+  When the defect is activated, the hydrogen, which is                                              of our theory, DS W Z /4t=10- 18 mZ/s (see the Appendix).
+weakly bonded to the Sis atom, reacts with the SiOz and                                             It is clear that OH is a good candidate for our X. We
+forms an OH group bonded to an oxide Sio atom, leaving                                              may also note that the diffusion constant of hydrogen in
+one trivalent Si; in the oxide and one trivalent Si~ at the                                         SiOz is expected to be considerably larger. A value of
+silicon surface. This chemical reaction is schematically                                            10-13 m Z/s at 125 DC can be deduced from data in Ref,
+represented in a two-dimensional model in Fig. 8.                                                   18 (probably Hz diffusion) and a large value of the dif-
+
+2008            J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                  K.O. Jeppson and C.M. Svensson                     2008
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+Si                                                                                                  diffuses back to the interface. Therefore, the annealing
+                                                                                                    process will also be diffusion limited. According to the
+                                                                                                    Appendix, we expect the surface-trap density after de-
+                                                                                                    gradation to decrease as
+                                   =Sis-H defect
+                                                                                                                                                                                              (7)
+
+                                                                                                    where degradation is assumed to start at t = 0 and stop
+(a)                                                                                                 at t =td'
+                                                                                                       However, this formula assumes that each surface
+                                                                                                    trap is formed when a species X diffuses away from the
+                                                                                                    interface and that each of these can return to their ori-
+                                                                                                    ginal site. Probably it is more reasonable to assume
+                                                                                                    that only a fraction yof the formed surface traps can
+                                                                                                    be annealed by this mechanism. The remaining fraction
+                                                                                                    1 - y either corresponds to species X which have been
+(b)
+                                                                                                    trapped in the oxide (e. g., by chemical bonding to other
+                                                                                                    oxide defects) or to surface traps that were created by
+                                                                                                    other mechanisms (this will be discussed in Secs. VIII
+                                                                                                    and IX). We would therefore expect N st to anneal out as
+                                   diffusing OH-group
+                                        •   Silicon
+                                                                                                                                                                                              (8)
+                                        o Oxygen
+                                         o Hydrogen                                                 where y< 1.
+(c)
+                                                                                                       When annealing for long times (and/or high tempera-
+FIG. 8. Schematic two-dimensional representation of the
+                                                                                                    tures) the surface-trap density N st may also decrease
+Si-Si0 2 interface, showing (a) the == Si-H defect, and (b) how
+this defect may be electrically activated during NBS to form a                                      through other mechanisms, especially by the introduc-
+surface trap, an oxide charge, and a hydroxyl group, that (c)                                       tion of diffusing species X or other species from the
+may diffuse in the oxide and be the reaction-limiting factor.                                       outside (either from the metal or the ambient).
+(Si. means a silicon atom at the surface bonded to other silicon
+atoms, while Si" means a silicon atom in the oxide.)                                                  The stress and anneal data in Fig. 5 was further
+                                                                                                    evaluated and R{ = O. 85 was found during degradation.
+                                                                                                    The surface-trap density Ny during annealing is plotted
+fusion constant of H is necessary to explain why the
+                                                                                                    against [t1 14 _ (t _ td)l 14] in Fig. 10. It is shown that
+electrochemical charging effect observed by Nicollian
+       11                                                                                           only a fraction y= O. 32 of the created surface traps
+et al.    was not diffusion limited.
+                                                                                                    was annealed out as suggested above.
+   According to reaction (5), the surface charge is
+located in the oxide a distance a from the silicon sur-
+face. Therefore we expect the enthalpy of the reaction                                                                         (stress voltage (volts))
+to decrease in an electric field E., since an electron                                                            40                50                SO                 70
+                                                                                                             5
+is transferred from the oxide-charge position into the
+silicon. The energy qaE. gained by the electron is re-
+flected in the expression for the rate constant (see the                                            z
+Appendix)                                                                                           2
+                                                                                                    >-
+                                                                                                    «
+                                                                                                    ::£
+       R{=Rioexp[-(q/kT(¢o-iaE.)],                                                        (6)       0::
+
+
+                                                                                                                                              +~
+                                                                                                    0
+                                                                                                    u..
+where ¢o is the zero-field activation energy and R{o is                                             a..
+a constant. For the NBS conditions in Fig. 7 where the
+t1/4 behavior is valid, the slope of the straight line was
+taken as the rate constant of surface-trap formation.
+                                                                                                    «
+                                                                                                    0::
+                                                                                                    >-
+                                                                                                    UJ
+                                                                                                    U       0.5        ~
+                                                                                                                         .----                0
+
+This rate, R{, is plotted in Fig. 9 as a function of
+                                                                                                    Lt
+                                                                                                    0::
+                                                                                                                  /'
+                                                                                                    ::;)
+stress field with the stress temperature as parameter.                                              <J)
+                                                                                                                        60'
+                                                                                                    u..                             0
+                                                                                                    0
+   The field and temperature dependence found in Fig.
+                                                                                                    UJ
+9 agrees very well with the diffusion theory [Eq. (6)].                                             >-
+                                                                                                    «
+From Fig. 9 we obtain a = 3. 2 A, and by replotting the                                             0::                       25'
+data against 1/T we estimate ¢o = 0.3 eV. These values                                                      0.1
+are compatible with the above model since a is expected
+to be about 3.1 A, which is the Si-O-Si distance in Si02
+(¢o is discussed in the Appendix).                                                                         0.05 4'-------JL - - - - . . - L-----'--7----1
+                                                                                                                          5                S
+                                                                                                                              STRESS FIELD (MV/em)
+VII. ANNEALING OF CREATED SURFACE TRAPS
+                                                                                                    FIG. 9. The relative rate of surface-trap formation R£ «(}-14 re-
+  According to the above model, the created surface                                                 gion) is plotted against the NBS field for the three different
+traps can only be annealed out again if the species X                                               NBS temperatures.
+
+2009          J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                    K.O. Jeppson and C.M. Svensson                    2009
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+>
+f-
+in     4
+z
+w
+0
+Q.     3
+«
+a:
+f-
+w       2
+u
+~               ...-
+a:
+:::l
+lfl
+W
+>                                                                                                                                   h+                        /"
+~           0                    1                       2                       3                                                                       /"
+-l                           t ' /4 _ (t - td) 1/4 (min)'/4                                                                         Xt         /"/"
+W                                                                                                                                        /"
+a:                                                                                                                             /" /'---. trap level
+                                                                                                                          /"
+
+FIG. 10. The relative surface-trap density is plotted against
+ti/4 - (t - fa)!/4, where fa is the stress time (ta = 15 min) and t is
+the time elapsed since start of NBS.
+
+
+
+VIII. DEGRADATION MECHANISMS AT HIGH FIELDS
+                                                                                                           Si             Si02
+   For high stress voltages, particularly at low tem-
+peratures, N r appears to increase linearly with time.                                              FIG. 11. Estimation of the observed hole trap level <l>t during
+This is clearly shown in Fig. 3. A linear rate constant                                             NBS at high fields (t region). <1>1 is the Si-Si0 2 barrier height.
+R2 was defined for the surface-trap growth in this NBS                                              X t is the tUlmeling distance.
+
+region, The rate constant R2 appears to be independent
+of stress temperature but strongly dependent of stress                                              trap depth CPt is estimated to be about 6.2 eV below the
+voltage which suggests that the rate is limited by a tun-                                           oxide conduction band.
+neling process. Such a process may be hole tunneling                                                  We thus suggest that holes are injected and trapped
+from the silicon valence band into silicon dioxide hole                                             in the oxide and that these holes then create surface
+traps (see Fig. 11).                                                                                traps. How the holes create the traps in our case or in
+                                                                                                    the irradiation case is not known.
+       (oxide defect) + h+ = (oxide defect)'.                                            (9)
+                                                                                                     The lowest field at which this effect is observed (600
+The charged oxide defect must then be able to create                                               MV 1m) is considerably higher than the fields used in
+a surface trap. This is certainly possible, since it has                                           the earlier studies. 4,5 This effect has therefore not been
+been observed to happen during irradiation of MOS                                                  observed by these workers. However, Nakagiri 22 has
+structures. Kjar and Nichols 19 have clearly shown that                                            reported a rapid increase of the surface-trap density
+surface traps are created with the same rate as oxide                                              after shortly-applied fields above 700 MV 1m. This in-
+charge during irradiation of MOS structures. Powell                                                crease shows a field dependence as strong as ours and
+and Derbenwick20 have further shown that such irradia-
+tion effects can occur as a result of hole injection only.                                                                      Istress voltagelvolts))
+It is therefore clear that hole trapping close to the Si-                                                                 66I 65 64I                62             60I
+                                                                                                                               I                     I
+Si02 interface creates surface traps, although the mech-                                                        0.05
+anisms is not known.                                                                                ,
+  In this model the trap formation rate would be pro-                                               cf'                    •
+                                                                                                    z
+portional to the tunneling probability, that is,                                                    o           0.01
+                                                                                                    I-
+                                                                                                    «
+                                                                                                    ~       0005
+                                                                                        (10)        0::
+                                                                                                    oLL                                  •
+                                                                                                    a..
+where X is the imaginary wave vector for electrons in                                               «                           o
+                                                                                                    ~        0.001
+the oxide and x t is the tunneling distance. In the actual                                                                               o          o
+                                                                                                    w
+part of the oxide forbidden band, X is relatively inde-                                             U      0.0005
+pendent of energy and equal to about21 4.95 x 109 m-l.                                              ~                                               •
+                                                                                                    0::                                                             o
+                                                                                                    :::>
+                                                                                                    If)
+  According to Eq. (10), we have plotted logR; versus
+liE with data taken at two temperatures in Fig. 12.                                                 ~       0.0001
+
+From the slope of the line in Fig. 12 we obtain Eo
+                                                                                                    w
+                                                                                                    4 0.00005
+                                                                                                                                                                   •
+=2x1010 Vim.                                                                                        0::
+
+
+                                                                                                                   0.14                      0.15                        0.16   0.17
+  From the observed field dependence of the trap
+formation rate we may thus estimate the trap depth. In                                                                         ISTRESS FIELOr l I MV/cm)-1
+Fig. 11 we find X t = (¢t - ¢l)/E, or from Eq. (10) Eo                                             FIG. 12. The relative rate of surface-trap formation R z (linear
+= 2X(¢t - ¢l), which together with our experimental val-                                           region) is plotted against the inverse of the NBS field for two
+ue of Eo gives CPt - CP1 =2.0 eV. Using ¢1 =4. 2 eV, the                                           different NBS temperatures (25 and 60°C).
+
+
+2010               J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                          K.O. Jeppson and C.M. Svensson         2010
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+                                                                                                    very high fields during the write and erase cycles. The
+'~ 2·,d 2 .---_ _ _ _ _ _ _ _ _ _ _-----,                                                           most important form of degradation is a large threshold-
+'i'E                                                                                                voltage shift caused by an increase of the surface-trap
+ ~
+                                                                                                    density, In order to investigate the degradation of MNOS
+ >-
+ f-
+                                                                                                    structures we studied the rate of surface-trap forma-
+ iI)                                                                                                tion in samples operated repeatedly at high alternating
+ Z
+ W                                                                                                  write/erase fields. This degradation was then compared
+ o 1-1012                                                                                           with the NBS effect of MOS devices.
+ n.
+ «
+ 0::                                                                                                   There are two differences between MOS and MNOS
+ f-
+                                                                                                    structures that are of importance when comparing them
+ W
+ U                                                                                                  at high-field stress. First, changes in the "fixed charge'
+ ~                                                                                                  due to stress may not be observed in MNOS devices.
+ 0::
+ ::::>
+ If)      OL-~~~~~~~~~~
+                                                                                                    This is because the flatband voltage is variable, the
+            Ec          FB                            I V            Ev                             effect that makes the MNOS device useful as a memory.
+                                     0.5                       1.0                                  The flatband voltage is determined by the charge in the
+            ENERGY FROM CONDUCTION BAND(eV)
+                                                                                                    insulator and by the surface-charge density. The "fixed
+FIG. 1:1. A full evaluation of the increase of the surface-trap                                     charge" cannot be separated from the "information
+density after NBS at 125°C, - 55 V (5.8 MV fcm). These NBS                                          charge" that is injected to the memory by the erase and
+conditions correspond to the tfl4 region (stress time: 0, 3, 7,
+                                                                                                    write pulses. However, changes in the surface-trap
+12, 20, :35, 50, 80, and 120 min.)
+                                                                                                    density may be observed as before.
+                                                                                                       Second, the stored charge affects the electric field
+was also independent of temperature from 77 to 473 K.                                               in the insulator, particularly in the oxide at the silicon
+Nakagiri observed this effect in both polarities, but                                               surface. This field is determined by the gate voltage
+somewhat higher fields were needed with positive bias.                                              and the stored charge. 23 Therefore, we are not inter-
+The observations of Nakagiri thus support our results.                                              ested in studying dc stress of MNOS structures, since
+                                                                                                    the gate voltage injects charges into the insulator which
+IX. ENERGY DISTRIBUTION OF SURFACE·TRAP                                                             considerably reduces the field at the silicon surface to
+DENSITIES                                                                                           an undetermined value. Instead we stress the MNOS
+  To shorten time-consuming data evaluation, only the                                               device with an alternating write/erase square wave.
+midband surface-trap denSity has been studied so far.                                               Also, in this case the electric field is rather compli-
+However, much more information may be obtained H                                                    cated,l but with a proper pulse length the average field
+the energy distribution of the surface-trap denSity is                                              is apprOXimately determined by the gate voltage.
+calculated. These calculations are particularly perti-
+nent since we have observed two different types of sur-
+                                                                                                            2.10 12 ,--_ _ _ _ _ _ _ _ _ __
+face-trap formation with different time dependences.
+Also, Goetzberger et al. 5 observed that two indepen-
+dent peaks of surface-trap density emerged at different
+rates for different stress voltages.
+  The energy distribution of the surface-trap density is
+shown for two different NBS conditions in Figs. 13 and
+14. In Fig. 13 the sample was stressed with - 55 V at                                                ,
+125 DC, i. e., well inside the region with the t1/4 -related                                         >CI>
+                                                                                                    N
+rate. The number of surface traps are evenly distribut-                                              'E
+ed across the energy range, except for a· moderate peak                                                 u
+
+just below flatband. Also during stress, the number of                                               -: HOl2
+                                                                                                     I-
+surface traps increased evenly at all energy levels.                                                 iii
+                                                                                                     z
+                                                                                                     w
+  In Fig. 14 the sample was stressed at RT with - 64                                                 o
+V, i. e., the growth is linear with time. In this case                                               a..
+uneven surface-trap distribution and growth was ob-
+                                                                                                     iiI-
+served. The moderate flatband peak is still detected                                                 W
+                                                                                                     u
+but it is masked by a fast-growing shoulder that                                                    i1
+                                                                                                    a:
+"spreads" towards flatband from lower energies. It was                                               ~
+                                                                                                    III
+not possible to determine whether the flatband peak
+possibly increased as t1/4 because the fast-growing
+shoulder influenced the growth too much, even at                                                               o     FB     MD     INV
+flatband.                                                                                                                  0.5          1.0
+                                                                                                                ENERGY FROM CONDUCTlON,BAND
+                                                                                                                                    (l'V)
+X. MNOS DEGRADATION
+  As stated in Sec. I, MNOS structures degrade upon                                                FIG. 14. A full evaluation of the increase of the surface-trap
+                                                                                                   density after NBS at 25°C, - 64 V (6.7 MVf cm). NBS condi-
+high-field stress. This is of considerable importance                                              tions correspond to the t region (stress time: 0, 5, 10, 15, 25,
+since an MNOS memory device is normally operated at                                                and 35 min.)
+
+2011          J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                   K.O. Jeppson and C.M. Svensson                     2011
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+0
+                                   (stress time in minutes)                                         structures. We therefore expect the diffusion-controlled
+ z
+<>:
+CO
+                                      5   10 15    30 45 60
+                    ----------+---+-~.-+-_+__+_-__+_-t_---
+                                                                      120
+                                                                    ---+------ -     '--l           model proposed above to be valid also for MNOS de-
+0                                                                                                   gradation. (The model must of course be modified since
+~
+f-      6            {; t 32V
+                                                                                                    part of the diffusion takes place in the silicon nitride. )
+<>:
+>-                   o t 34V
+f-
+        5            o .36 v                                      106 MV/em                          One important conclusion is then that we may use
+<ii
+z                    • • 3BV                            R{o1.22        10.0 MV /em      I          known experimental data from NBS measurements on
+w                    +.40V
+0
+        4                                                                                          MOS devices in order to find methods of minimizing
+"-
+<>:
+a::                                                                                     ,          the degradation effects in MNOS devices.
+f-
+
+w
+        3                                                               -B4,90MV/em     II
+u                                                                                                    We mentioned above that measurements were per-
+if.                                                                                     I          formed at different temperatures. However, we were
+a::                                                                                     I
+::::>
+tf)                                                                                                not able to evaluate the temperature dependence of R1
+w                                                                                                  because of lack of reproducibility of these
+~
+f-
+<>:
+--'
+w
+a::     0                   1       --'------r~---+~-~--+--4
+                                                                                     ,J            measurements.
+                                                                                                     With an oxide field of 1000 MV / m one might expect
+                                (STRESS TIME}1i4 (mln}l/4
+                                                                                                   the degradation of MNOS devices at room temperature
+                                                                                                   to have a linear time dependence. The fact that we do
+FIG. 15. Relative surface-trap density at midband plotted
+against (stress time)1I4 for different write/erase pulse ampli-                                    not observe a linear time dependence is, however, in
+tudes at room temperature for MNOS sample eM-54.                                                   agreement with the proposed tunneling model. In a
+                                                                                                   MNOS device the oxide is very thin and tunneling of holes
+                                                                                                   from silicon into traps located in the oxide requires a
+  These facts complicate the degradation measurements                                              certain oxide thickness as shown in Fig. 11. Tunneling
+                                                                                                   to traps located in the nitride are not supposed to
+on MNOS samples. We see that even different write
+                                                                                                   create surface traps. For an oxide field of 1000 MV /m,
+characteristics between samples will give them differ-
+ent degradation properties since the average oxide field                                           a trap depth of 6 eV would yield a tunneling distance of
+                                                                                                   20 A which is about equal to our oxide thickness. There-
+will be different.
+                                                                                                   fore most holes will tunnel to nitride traps and hence
+   Let us discuss the measurement on one particular                                                not create any surface traps. However, in MNOS struc-
+MNOS sample (CM-54). This sample is very similar to                                                tures with oxide thickness much larger than 20 A we
+one of the samples (CM-55) in Ref. 6. The oxide thick-                                             would expect the tunneling effect to be important, and
+ness is 22 A and the nitride thickness is 640 A. Typical                                           such devices are thus expected to degrade faster than
+write/erase cycles are ± 32 V, 10 ms, giving a thresh-                                             devices with thinner oxide layers.
+old window of 8 V (V T = ± 4 V). Degradation was investi-
+                                                                                                      It may be of interest to estimate the number of al-
+gated by stressing the device with a square wave with
+                                                                                                   lowed write/erase cycles on our MNOS devices for com-
+an amplitude of ± 32 to ± 40 V and a period of 20 ms
+                                                                                                   parison with other results. 1-3 Assume that we allow the
+corresponding to repeated 10-ms write/erase pulses.
+                                                                                                   increase of the surface-trap density to cause a 1- V
+The temperature region 25-125 °c was investigated.
+                                                                                                   threshold-voltage shift. This corresponds to an in-
+Before recording of the C- V curves, a small voltage
+                                                                                                   crease of the surface-trap density of about ANst = 1. 7
+pulse moved the flatband voltage to 0 V in order to
+                                                                                                   xI0 12 cm- 2 eV-1 or ANr =3. At a 32-V stress voltage
+minimize the effect of nitride currents on the quasi-
+                                                                                                   we get ANr = 3 after 55000 sec (Fig. 15) which corre-
+static C- V measurement. As before, changes in the
+                                                                                                   sponds to 3x10 6 write/erase cycles. It should also be
+relative surface-trap density at midband were studied.
+                                                                                                   noted that we expect this number of pulses to be lower
+   The observed time dependence of the surface-trap                                                at higher temperatures.
+formation exhibits a t 1 / 4 time dependence but not a lin-
+ear dependence, as shown in Fig. 15. This indicates                                                XI. CONCLUSIONS
+the same mechanism that causes the t 1 / 4 behavior of
+                                                                                                      The process of surface-trap formation at the Si-Si02
+the MOS devices, and a further comparison may be of
+                                                                                                   interface during negative-bias stress has been studied.
+interest. From Fig. 15 we get a rate constant        = 1. 13                  R;                   This is one of the most important degradation processes
+at a stress voltage of 38 V. This corresponds to an
+                                                                                                   in MNOS memory devices during repeated write/erase
+oxide field of about 1000 MV/m [taking Eox"'(E:N/E: ox )
+                                                                                                   cycling. This process has been characterized through
+x (VS/tN) J. To compare this result with the MOS results
+                                                                                                   studies of the surface-trap formation rate at different
+we extrapolate the curves in Fig. 9 to 1000 MV/m and
+                                                                                                   stress fields and temperatures. However, because of
+obtain      R; '"
+             3 for the MOS device. These two values are
+                                                                                                   the difficulties in accurately determining the oxide field
+of the same order of magnitude (R 1 '" 6.5 X 1015
+m- 2 eV-1 min-1 /4).                                                                               in MNOS devices we have chosen to evaluate this pro-
+                                                                                                   cess through negative-bias-stress measurements on
+  By plotting 10gR{ against the stress voltage we may                                              MOS devices.
+determine the constant a in Eq. (6). Using the data in
+                                                                                                      Two mechanisms were observed to create new sur-
+Fig. 15 we get a = 2.7 A, which again is about equal the
+                                                                                                   face traps during NBS. The first mechanism appears
+value found in MOS structures.
+                                                                                                   at moderate fields and is believed to be diffusion con-
+  We thus conclude that the surface trap formation in                                              trolled. The time dependence of such a process was
+MNOS structures is caused by the same reaction that                                                shown to agree with experiments. The other mechanism
+causes the observed t 1 / 4 part of the NBS effect in MOS                                          is dominant at high fields (> 6. 3 MV /cm) where the
+
+2012           J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                  K.O. Jeppson and C.M. Svensson                     2012
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+formation of surface traps was shown to increase very                                                 The Laplace transform of the flow of X from the
+rapidly with the applied field independent of stress tem-                                           surface is obtained from Eqs. (A4) and (A6) as
+perature. This second mechanism is believed to be con-                                                    -                1/2-                                                            (A7)
+                                                                                                          >Vx=(Ds)           Cx·
+trolled by tunneling injection and trapping of holes but
+requires further clarification regarding the atomic                                                 One solution to this system of equations is
+model.                                                                                                    N. t = Rltl/4.                                                                   (AS)
+  Finally, the NBS behavior of MOS capacitors was                                                   To see that this is true, we use the Laplace transform
+compared with the degradation behavior of MNOS capa-                                                of N w which i s 24 R l r(5/4)s-5/4, together with Eqs. (A3)
+citors and it was shown that the MNOS devices followed                                              and (A 7) and get
+the diffusion-controlled mechanism discussed above.
+                                                                                                          is Xi = R1r (5/ 4)D-1/2S-3/4.                                                    (A9)
+APPENDIX                                                                                            The inverse Laplace transform of this gives
+   Consider a surface at z = 0, at which a chemical re-
+                                                                                                                    R 1 r(5/4) ,-1/4                                                     (A10)
+action takes place. This reaction is schematically shown                                                           (D)112r(3/4)
+in Eq. (3). When the surface defect is electrically ac-
+tivated, a diffusing species leaves the defect site at                                              By finally inserting ex; from Eq. (A10) and N st from
+which a surface trap and a surface charge are left in                                               Eq. (AS) into Eq. (A2) we find that the above solution in
+fixed positions close to each other.                                                                Eq. (AS) is true with
+  The rate of surface-trap formation may then be                                                             _(AND(D)1/2)1/2(r(3/4)) 1/2 '"      (AND(D)1/2)1/2
+written                                                                                                   R1 -    B         r(5/4)          1.16     B          .
+
+                                                                                                                                                                                        (All)
+                                                                                       (A1)
+                                                                                                    A/B is the equilibrium constant for the process (3) and
+where ND is the initial concentration of surface defects,                                           can be written
+C XI is the concentration of the species X at the interface,
+and A and B are field-dependent rate constants. If this                                                   ~=(~) exp (- ~~),
+                                                                                                                       0
+                                                                                                                                                                                         (A12)
+process is diffusion limited rather than reaction-rate
+limited, the surface reaction will be in quasiequili-                                               where t.H is the enthalpy of process (3). Assuming that
+brium, giving                                                                                       the surface charge is located in the oxide at a distance
+                                                                                       (A2)
+                                                                                                    a from the silicon surface, we will expect the enthalpy
+                                                                                                    of the process to decrease with qaEox in an electric
+Here ND may be considered constant if we assume that                                                field Eox. The quantity qaEox is the energy gained by an
+the reaction is always far from saturation (N. t «ND ).                                             electron moving from the oxide charge position into
+                                                                                                    silicon. t.H may thus be written
+   Diffusion control means that the rate of N. t growth
+is controlled by the diffusion of X away from the                                                                                                                                        (A13)
+surface
+                                                                                                    where q¢AB is the zero-field value of t.H.
+       aN. t _ '¥ .                                                                    (A3)
+        at - x,                                                                                       The diffusion coefficient D is expected to have the
+                                                                                                    following form:
+'¥X is the flow by diffusion of the species X from the
+interface into the oxide                                                                                                                                                                 (A14)
+
+                                                                                                    where q¢n is the activation energy for D. The rate
+                                                                                                    constant Rl now becomes
+where D is the diffusion constant of X and ac x/az is
+the concentration gradient of X in the oxide at a distance
+z from the interface.
+                                                                                                                                                                                         (A15)
+   The diffusion rate is given by the diffusion equation
+                                                                                                    This equation predicts the field and temperature depen-
+                                                                                       (A5)
+                                                                                                    dence of Rl and agrees with Eq. (6) with
+where Cx(z, t) is the concentration of X [cx; =C(O, t)].                                                                                                                                 (A16)
+This equation may be solved by Laplace transforms,
+giving the Laplace transform of the concentration of X,                                             Earlier we determined a=3.2 A and ¢0=0.3 eV. ¢n is
+                                                                                                    expected to be about 0.3 eV 19 so ¢o = O. 3 eV is not un-
+      Cx(z, s) = C1 exp[ - (S/D)1/2Z ] + C2 exp[ (S/D)1/2 z ], (A6)                                 reasonable, making ¢AB > 0 in Eq. (A16).
+                       °
+w.ith C x(z, t) = for t < O. Assuming C x(oo, t) = 0, we get
+C 2 =0 and C1 =Cx(O, s) =Cx;(s). Note that this assump-
+                                                                                                      If the production of X at the surface is stopped (by
+                                                                                                    making A = 0) after a certain time ta the species X dif-
+tion is valid only if the oxide may be considered infinite-                                         fuses back to the surface and recombines with the de-
+ly thick, L e., if W2 / 4Dt > 1 where W is the oxide                                                fect site. This process is called annealing. If this an-
+thickness.                                                                                          nealing takes place at the same temperature as the
+
+2013          J. Appl. Phys .. Vol. 48, No.5, May 1977                                                                                   K.O. Jeppson and C.M. Svensson                    2013
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+degradation, we may calculate its time dependence as                                                9C. N. Berglund, IEEE Trans. Electron. Devices ED-13, 701
+a continuation of the above calculation [Eq. (A8)].                                                   (1966).
+                                                                                                   loR.H. Walden, J. Appl. Phys. 43, 117ti (1972).
+  Thus, for 0 < 1< Id' C x ; is given by Eq. (A9), and,                                            l1E.H. Nicollian, C.N. Berglund, P,F. Schmidt, and J,l\1.
+fori fd' Cx;"'OaccordingtoEq. (A2)withA=O ex;                                                        Andrews, J. Appl. Phys. 42, 5654 (1971).
+may therefore be written24 as                                                                      1'K. I!. Beckman and N. J. Harrick, J. Electrochem. Soc.
+                                                                                                     118, G14 (1971).
+      e =R r(5/4)D· /2",.3/4[1_ exp(- st
+        Xi       1
+                                 1
+                                                                 d
+                                                                     )].             (A17)         1:JG.L. Holmberg, A.B. Kuper, and F.D. Miraldi,.J. Flee-
+                                                                                                     trochem. Soc. 117, 677 (UJ70).
+As above, we find, by using Eqs. (A3) and (A7), that                                               14A,G. Revesz, IEEE Trans. Nucl. Sci. NS-18 (No. 1~), 11::
+                                                                                                      (1971).
+                                                                                     (AlB)         If'E. Kooi, Philips Res. Rep. 20, 528 (1965).
+                                                                                                   1°F. Mantilla ,md P. Balk, J. Electrochem. Soc. 118, I·Hi::
+                                                                                                      (1971).
+                                                                                                   1).J.p. Mitchell and D.G. Denure, Solid-State Electron 16,
+lJ.R. Cricchi and W. D. Reed, Jr., Proc. 9th Annual Reli-                                            825 (197:1).
+ ability Physics Symposium, 1971, p. 1 (unpublished).                                              18H.W. Lee, H.C. Frank, andD.E. Swets, .J. Chem. Phys.
+2M.H. Woods and J. W. Tuska, Proc. 10th Annual Reliability                                            36, 10G2 (19G2).
+ Physics Symposium, 1972, p. 120 (unpublished).                                                    lSU.A. Kjar and D.K. Nichols, IEEE Trans. Nucl. Sci.
+:lJ.R. Cricchi, F.C. Blaha, M.D. Fitzpatrick, and F.M.                                               NS-22, 219:3 (1975).
+ Sciulli, IEDM 1975 Tech. Dig. 459.                                                                2oR.J.PowellandG.F. Derbenwick, IEEE Trans. Nue!. Sci.
+4B.E. Deal, M. Sklar, A.S. Grove, and E.H.Snow, J. Elec-                                             NS-18 (No. 12), 99 (1971).
+ trochem. Soc. 114, 266 (1967).                                                                    21,T. Maserjian and G. Petersson, Appl. Phys. Lett. 25, 50
+5A. Goetzberger, A.D. Lopez, and R.J. Strain, J.Electro-                                              (1974).
+ chem. Soc. 120, 90 (197:1).                                                                       22M. Nakagiri, Jpn. J. Appl. Phys. 13, IG10 (1974).
+6L. Lundkvist, C. Svensson, and B. Hansson, Solid-State                                            13K.!. Lundstrom and C. M. Svensson, IEEE Trans. Electron
+ Electron. 19, 221 (1976).                                                                           Devices ED-19, 826 (1972).
+7M. Kuhn, Solid-State Electron. 13, 873 (1970).                                                    2'IM. Abrmnowitz and I.A. Stegun, Handbook of Mathematical
+sA.D. Lopez, Rev. Sci. Instrum. 44, 200 (1972).                                                      Functiolls (Dover, New York, 19(5), Chap. 29.
+
+
+
+
+2014           J. Appl. Phys., Vol. 48, No.5, May 1977                                                                                   K.O. Jeppson and C.M. Svensson                     2014
+
+
+
+
+Downloaded 16 Jun 2013 to 128.226.37.5. This article is copyrighted as indicated in the abstract. Reuse of AIP content is subject to the terms at: http://jap.aip.org/about/rights_and_permissions
+

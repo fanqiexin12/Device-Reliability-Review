@@ -1,0 +1,295 @@
+     Intrinsic Transistor Reliability Improvements from
+                 22nm Tri-Gate Technology
+     S. Ramey, A. Ashutosh*, C. Auth*, J. Clifford*, M. Hattendorf*, J. Hicks, R. James*, A. Rahman, V. Sharma*
+                                             A. St Amour*, C. Wiegand*
+                                              Logic Technology Development Quality and Reliability
+                                                       *Portland Technology Development
+                                                                   Intel Corp.
+                                                           Hillsboro, Oregon, U.S.A.
+                                                          stephen.m.ramey@intel.com
+
+Abstract— This paper highlights the intrinsic reliability
+capabilities of Intel's 22nm process technology, which introduced
+the tri-gate transistor architecture and features a 3rd generation
+high-N/metal-gate process.       Results are detailed from all
+traditional transistor reliability mechanisms, including BTI,
+TDDB, SILC, and HCI. In addition, characteristics unique to
+this transistor architecture and process technology are described.
+
+    Keywords- BTI, TDDB, HCI, reliability, FinFET, tri-gate
+
+                             I.     INTRODUCTION
+    The tri-gate transistor architecture introduced in Intel's
+22nm process technology represents a radical departure from
+traditional planar transistors [1].         Therefore, extensive
+reliability evaluations were conducted to explore all reliability
+mechanisms, both traditional and new influences related to the
+vertical transistor architecture. The tri-gate transistor (Fig. 1) is
+unique in its introduction of both <100> and <110> conduction
+surfaces, corners in the silicon channel, and vertical junctions.                     Fig. 1. Tri-gate transistor architecture with <110> sidewalls and <100> top
+The reliability implications of these features were evaluated                              surface. The active fin height was 34nm, and fin width ~8nm.[1]
+and found to not be technology limiters. In addition, the tri-gate
+transistor operates with a fully depleted channel, which can
+provide significant reliability improvements over planar
+technologies by reducing the gate oxide field required during
+operation.
+                       II.        TRANSISTOR DETAILS
+    As described in [1], the active fin height for the transistors
+in this technology is ~34nm, the fin width, Wsi, is ~8nm, the
+gate length is drawn at 30nm, and gate pitch 90nm. The gate
+stack is Intel's 3rd generation high-N gate dielectric combined
+with a metal gate electrode. The gate oxide is scaled for
+performance improvements, and the processing conditions
+optimized for reliability. The narrow Wsi provides the
+transistors with excellent gate control of the channel, as
+indicated by a near-ideal 70mV/dec sub-threshold slope [1].
+This gate control reduces the channel doping density required                       Fig. 2. NMOS TDDB in the 22nm technology is improved over 32nm [2] and
+                                                                                             indicates the intrinsic robustness of the tri-gate architecture.
+to control short channel effects, which in turn allows a metal
+gate workfunction that is tuned closer to mid-gap for matched
+threshold voltage. This workfunction tuning reduces the gate
+oxide field, which directly translates into improved gate oxide                                                   III.    RESULTS
+reliability. Naturally, the transistor was tuned to co-optimize                         All traditional transistor reliability tests were performed on
+power, performance, and reliability. The optimization for this                      this technology, with generally improved behavior compared to
+technology was achieved by tuning the threshold voltage to                          previous planar technologies. Evaluations included TDDB,
+~100mV lower than planar devices which resulted in                                  BTI, hot carrier, SILC, and body bias stresses. Special
+simultaneous improvement of power, performance and                                  attention was paid to any interactions with the 3-D architecture.
+reliability [1].
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:46:23 UTC from IEEE Xplore. Restrictions apply.
+978-1-4799-0113-5/13/$31.00 ©2013 IEEE                                                                                                                     4C.5.1
+Fig. 3. The operating voltage for PMOS supported by the gate stack decreases
+   much faster with scaling than NMOS due to band alignment influences.              Fig. 6. 22nm BTI is comparable to 32nm. NMOS is significantly improved
+                                                                                               due to gate optimization, oxide scaling, and WF tuning.
+
+                                                                                    effects, as demonstrated by the TDDB data in Fig. 3. In PMOS,
+                                                                                    carriers must direct tunnel through the gate dielectric, while in
+                                                                                    NMOS, electrons are injected into the gate via Fowler–
+                                                                                    Nordheim tunneling, reducing the NMOS TDDB sensitivity to
+                                                                                    oxide thickness. A consistent trend for NMOS and PMOS
+                                                                                    TDDB versus oxide thickness was found for both planar and
+                                                                                    tri-gate transistors, indicating no new physical mechanisms
+                                                                                    governing breakdown were introduced with the tri-gate design.
+                                                                                        The combined benefits of workfunction tuning enabled by
+                                                                                    the tri-gate architecture and continued optimization of the gate
+                                                                                    stack allowed this technology to offset the effects of gate oxide
+                                                                                    scaling on PMOS TDDB. Comparing PMOS TDDB in 22nm
+                                                                                    to a planar 32nm technology reveals that the gate oxide scaling
+ Fig. 4. PMOS TDDB has a slightly higher VAF from oxide scaling, resulting
+            in matched behavior to 32nm at operating voltages.                      effects have been balanced by the tri-gate benefits, enabling
+                                                                                    matched PMOS TDDB performance between the technologies
+                                                                                    (Fig 4). Using an exp(E) model to fit the TDDB data indicates
+                                                                                    a higher VAF in 22nm than 32nm, consistent with expectations
+                                                                                    from gate oxide scaling [3]. These data were well-fit with an
+                                                                                    exp(E) model, and increased data resolution would be needed
+                                                                                    to quantify any potential curvature associated with power law
+                                                                                    or other model formulations.
+                                                                                        The area scaling factor for TDDB (TDDB vs. gate area
+                                                                                    relation) provides a useful metric for oxide quality and
+                                                                                    uniformity, and is related to the inverse of the intrinsic Weibull
+                                                                                    shape factor. A useful feature of the area scaling metric is its
+                                                                                    relative independence from any potential systematic within-
+                                                                                    wafer variation, making it a more direct measure of intrinsic
+Fig. 5. PMOS TDDB trend with area was improved through gate stack and fin
+                                                                                    behavior. A unique feature of tri-gate transistors was the
+          optimization (lower ASF indicates improved reliability).                  sensitivity of this area scaling factor to both gate processing
+                                                                                    and fin formation. As shown in Fig. 5, co-optimizing the gate
+A. Time Dependent Dielectric Breakdown                                              stack and fin simultaneously provided benefits for area scaling
+                                                                                    that independent tuning did not, indicating an inter-relationship
+    The NMOS TDDB results in Fig. 2 show that the tri-gate                          between the fin and gate processing.
+device offers significant improvements over past planar
+technologies. The benefit largely comes from the ability to                         B. Bias Temperature Instability
+tune the metal-gate workfunction to more mid-gap, which                                 The BTI behavior of this technology is a complex interplay
+reduces the field across the oxide. Continued gate stack                            between gate stack optimization, oxide scaling, transistor
+optimization also provides benefit.          The results clearly                    architecture, and MG WF tuning enabled by the tri-gate
+demonstrate that the tri-gate transistor style can offer extremely                  architecture. As in any high-Ngate technology, BTI exists in
+robust gate oxide breakdown reliability characteristics, with no                    both PMOS and NMOS devices. A convenient metric to
+limitations from the new features in this architecture such as                      quantify the net BTI impact to products is a simple sum of the
+the fin corner and <110> surfaces.                                                  degradation from NMOS and PMOS. Figure 6 shows that the
+    This 3rd generation high-N metal-gate technology uses a                         total BTI for this 22nm tri-gate technology is lower than the
+scaled gate oxide for improved transistor performance [1]. It is                    32nm planar technology, indicating that the tri-gate transistor is
+well understood that PMOS TDDB is more strongly influenced                          fully capable of meeting and exceeding BTI requirements for
+by gate oxide scaling than NMOS due to band alignment                               products.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:46:23 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           4C.5.2
+                                                                                                                                      Fin
+
+
+
+
+                                                                                                                              Electron in
+                                                                                                                              channel
+
+                                                                                                        Impact ionization
+                                                                                                        at drain
+      Fig. 7. PMOS BTI on <110> surfaces can match <100> through anneal
+                             optimization.                                               Scattered
+                                                                                          carriers
+
+                                                                                        Fig. 9. Hot carrier mechanism in tri-gate transistors. Energetic carriers
+                                                                                     scattered in channel can intersect the vertical sidewall gates. A narrower fin
+                                                                                                    is more likely to capture these scattered carriers.
+
+                                                                                    compensated through gate optimization. Ideally, the crystal
+                                                                                    orientation impact could be unambiguously evaluated by
+                                                                                    simply processing wafers with different orientations and
+                                                                                    comparing reliability. Unfortunately, the different orientations
+                                                                                    tend to grow different oxide thicknesses for identical
+                                                                                    processing recipes. The thickness affects the reliability [4] so
+                                                                                    special attention must be paid to ensure a direct comparison.
+                                                                                        All BTI acceleration factors behaved as would be expected
+                                                                                    from gate stack scaling alone, with no influence from the tri-
+                                                                                    gate architecture or <110> sidewalls, consistent with literature
+                                                                                    expectations [5,6].       Thermal activation energies and
+Fig. 8. Overall NMOS degradation in 22nm is better than in 32nm. 22nm has           degradation time slopes were matched to 32nm behavior. In
+ a faster increase with drain voltage (hot carrier degradation) due to channel      addition, the recovery behavior in the tri-gate transistor was
+                  length scaling and sidewall carrier capture.                      matched to planar, indicating that <110> is matched to <100>
+                                                                                    for recovery effects, and the narrow fin does not modulate the
+    NMOS BTI is thought to be largely due to bulk traps in the                      recovery. The BTI recovery characteristics will be detailed
+high-Nlayer, so provides a useful measure of high-Nquality                        more in a future paper.
+[2]. Fig. 6 shows that NMOS PBTI was reduced to near-
+                                                                                    C. Hot Electron Degradation
+negligible levels, indicating that the tri-gate architecture can
+have extremely high quality oxide layers with no degradation                            Transistor degradation when operating at non-zero drain
+from processing layers on the vertical sidewalls. The improved                      bias comes from a combination of BTI and hot electron
+NMOS BTI behavior in this technology comes from the                                 mechanisms. Fig. 8 shows that this 22nm technology has much
+combined effects of 3rd generation gate oxide optimization,                         lower degradation than 32nm at low drain biases, related to the
+oxide scaling for bulk-trap volume reduction, and WF tuning                         very low NMOS BTI. At elevated drain biases, an increased
+for reduced oxide fields.                                                           fraction of total degradation from hot carrier is apparent, but
+                                                                                    the total is still lower than in the planar 32nm technology. The
+    The BTI behavior for a gate stack is not a fixed material                       increased fraction of hot electron degradation is related to the
+constant but can be tuned by various processing options. The                        channel length reduction in 22nm versus 32nm, doping profiles
+optimization point for this technology was chosen to provide                        [7], and the tri-gate architecture.
+the best product performance at end of life, which represents a
+balance between time-zero performance and aging from both                                To understand the tri-gate influence further, it is
+NMOS and PMOS. In this technology, the nearly negligible                            informative to look at the fin width dependence. In the
+NMOS BTI allowed this optimization point to have PMOS BTI                           literature, hot electron degradation has been shown to either
+slightly higher than the 32nm planar technology as indicated in                     increase or decrease with fin width according to different
+Fig. 6.                                                                             research [8,9,10]. This discrepancy can be understood since
+                                                                                    the fin width modulates several underlying mechanisms which
+    PMOS BTI is thought to be largely dominated by trap states                      influence hot electron degradation. For example, the electric
+at the oxide-silicon interface [2], so can be sensitive to the                      field profiles change from the altered electrostatics dictated by
+crystal orientation and the resulting bond density. Fig.7 shows                     the fin width. The electric field is further modulated by doping
+PMOS BTI behavior on planar devices grown on different                              levels and junction profiles, which are generally tuned to
+crystal orientations. The results indicate that PMOS BTI can                        different optimization points for different fin widths. Another
+experience a slight increase on <110> surfaces but is easily                        mechanism is a simple geometric effect related to the
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:46:23 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            4C.5.3
+  Fig. 10. NMOS hot carrier degradation increases with decreasing fin width
+                      due to sidewall carrier capture.
+                                                                                             Fig. 11. PMOS BTI is independent of body bias up to ~2V.
+
+efficiency that the gate oxide captures scattered carriers, which
+is modulated by the fin width. Narrower fin widths increase
+the likelihood that a scattered carrier will intersect the gate
+oxide as described in Fig. 9. Finally, the fin width is known to
+modulate the conduction of self-heat out of the channel, so
+narrower fins are expected to be hotter than wide for the same
+power dissipation [11]. The interplay of these effects as well as
+the range of fin widths involved in an experiment can lead to
+different conclusions for hot carrier degradation as a function
+of fin width. Figure 10 shows the behavior observed for the
+technology evaluated in this work. We see increasing
+degradation with decreased fin width, which is likely due to the
+increased probability of the sidewall capturing a scattered
+carrier from the relatively tall aspect ratio of the fins.
+                                                                                     Fig. 12. NMOS Hot Electron degradation is very weakly modulated by body
+D. Body Bias                                                                                        bias up to ~2V (junctions reverse biased).
+    The fully depleted nature of the tri-gate transistor provides
+significant reliability immunity to device operation at elevated                    E. Stress Induced Leakage Current
+body biases. This was evaluated by conducting conventional                              A reliability consideration in any high-N /metal-gate
+CVS measurements at different body biases. For example, to                          technology is the increase in gate leakage with stress (SILC)
+evaluate PMOS BTI, the device was biased into inversion by                          [12]. The SILC current is caused by trap creation in the oxide
+applying a negative voltage to the gate while source and drain                      during stress, especially in the high-N layer. A decrease in
+were grounded. A positive voltage was then applied to the                           SILC current is therefore associated with improved oxide
+body to reverse-bias the S/D-body junctions. Figure 11                              quality, with bonds less prone to breakage and trap formation.
+indicates that no additional PMOS BTI degradation is expected                       In this 22nm technology, careful attention was paid to
+until the body bias increases substantially beyond the normal                       optimizing the high-N film to minimize trap formation. The
+operating voltage. This relative independence of BTI on body                        SILC behavior in Fig. 13 indicates that this optimization
+bias is consistent with expectation that BTI is driven by electric                  improved the oxide quality resulting in improved SILC
+field effects at the gate oxide interface, and so will be relatively                behavior over 32nm. These gate leakage data show that the
+unaffected by any field modulation in the body.                                     end-of-life gate leakage in this 22nm technology matches that
+    The body bias evaluations for hot carrier degradation were                      in 32nm due to a balance between gate stack optimization and
+conducted in a similar fashion as the BTI stress. In this bias                      oxide scaling. This balance results in higher leakage at
+configuration, the depletion field at the drain end of the channel                  beginning of life due to oxide thickness scaling, but gate stack
+could be expected to increase as the junction becomes                               optimization results in less SILC during product life for
+increasingly reverse biased, which could result in more hot                         matched gate leakage at end-of-life.
+carrier degradation due to the higher lateral field. Figure 12                      F. Vertical Junctions and Spacers
+indicates that NMOS hot electron degradation suffers no
+adverse consequences even with very high body bias. This is                             A final consideration for the tri-gate transistor architecture
+consistent with the ability of the gate to maintain strong control                  is the quality of the junctions and gate overlap of source/drain
+over the fully-depleted channel potential profiles.                                 regions. This edge has been a traditional weak point in
+                                                                                    transistors due to increased exposure to various processing
+    TDDB tests were also performed on both PMOS and                                 steps. In the tri-gate transistor, the gate edge overlap of the
+NMOS. Body biases above 2V were applied to reverse bias the                         source/drain has orientations in both the horizontal and vertical
+junctions, with no shift observed in the resulting TTF                              directions and could be expected to experience different
+distributions. Combined with the aging independence to body                         processing effects. In addition, the gate spacer must be formed
+bias, this behavior enables the transistor to be cascoded in                        in such a way as to maintain integrity along the vertical height
+higher-voltage circuit applications with no increased reliability                   of the gate as it wraps around the fin. To further complicate the
+risk.                                                                               picture, the raised epi source/drain used in this technology
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:46:23 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           4C.5.4
+ Fig. 13. NMOS gate leakage increase with stress is less in 22nm than 32nm.
+            EOL leakage is matched between the technologies
+                                                                                        Fig. 14. NMOS TDDB data for 22nm NFETs stressed with drain high
+                                                                                      compared to gate-high stress. Drain-high results in significantly better TTF
+results in epitaxial silicon on the sides of the spacer, providing
+                                                                                        than gate high stress, indicating robust junction and gate-edge quality.
+another possible breakdown path.
+    To evaluate the reliability of this region, transistors were                     [9]  Y. Choi et al. , “Reliability study of CMOS FinFETs,” IEEE IEDM,
+stressed with the drain/source high and gate low to exercise                              2003, pp. 7.6.1-7.6.4.
+both the spacer and the gate overlap regions. Figure 14 shows                        [10] S. Kim and J. Lee, "Hot Carrier-Induced Degradation in Bulk
+a TDDB comparison between stresses performed in this                                      FinFETs," IEEE Electron Device Letters, vol. 26, no. 8, August 2005.
+                                                                                          pp. 566-568.
+fashion to traditional gate high (inversion) stresses. The TTF
+data show significant lifetime gains for the drain high stress,                      [11] C. Prasad, et al, "Self-heat Reliability Considerations on Intel’s 22nm
+                                                                                          Tri-Gate Technology," IRPS 2013.
+which required stressing at significantly higher voltages in
+                                                                                     [12] S. Pae, et al, "Characterization of SILC and its end-of-life reliability
+order to get failures in a reasonable timeframe. This increased                           assessment on 45nm high-K and metal-gate technology," IRPS 2009.
+lifetime indicates that the gate edge and junctions are quite                             pp. 499-904.
+robust and not a reliability limiter for the technology.
+                           IV.    CONCLUSIONS
+    The tri-gate transistor architecture in Intel's 22nm
+technology provides unique opportunities for co-optimizing
+reliability and performance. The architecture allows for
+reduced oxide fields, improving intrinsic reliability. The
+architecture has robust reliability characteristics for all
+transistor fail modes, and this 22nm technology node has
+generally improved reliability over Intel's planar 32nm
+technology.
+                               REFERENCES
+ [1]   C. Auth, et al, "A 22nm High Performance and Low-Power CMOS
+       Technology Featuring Fully-Depleted Tri-Gate Transistors, Self-
+       Aligned Contacts and High Density MIM Capacitors" 2012
+       Symposium On VLSI Technoloy, June 2012.
+ [2]   S. Pae, et al, "Reliability Characterization of 32nm High-K and Metal-
+       Gate Logic Transistor Technology," IRPS 2010. pp. 3D2.1-3D2.6
+ [3]   S. Pae, C. Prasad, S. Ramey, J. Thomas, A. Rahman, R. Lu, J. Hicks, S.
+       Batzer, Q. Zhao, J. Hatfield, M. Liu, C. Parker, and B. Woolery, "Gate
+       Dielectric TDDB Characterizations of Advanced High-K and Metal-
+       Gate CMOS Logic Transistor Technology," IRPS, 2012. pp. 5C1.1-
+       5C1.5.
+ [4]   H. Momose, et al., "1.5nm gate oxide CMOS on 110 surface oriented
+       Si substrate," IEEE TED, Vol. 50, No. 4, Apr. 2005, pp. 1001-1008.
+ [5]   M. Stadele, et al., "A comprehensive study of corner effects in tri-gate
+       transistors," Solid-State Device Research Conference, 2004, pp. 165-
+       168.
+ [6]   S. Maeda et al., “Negative bias temperature instability in triple gate
+       transistors,” IRPS, 2004, pp. 8-12.
+ [7]   A. Rahman, et al, "Reliability Studies of a 22nm SoC Platform
+       Technology Featuring 3-D Tri-Gate, Optimized for Ultra Low Power,
+       High Performance and High Density Application," IRPS 2013.
+ [8]   D. Lee, S. Lee, C. Yu, and J. Park, "A Guideline for the Optimum Fin
+       Width Considering Hot-Carrier and NBTI Degradation in MuGFETs,"
+       IEEE Electron Device Letters, Vol. 32, No. 9, September 2011. pp.
+       1176-1178.
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:46:23 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           4C.5.5
+

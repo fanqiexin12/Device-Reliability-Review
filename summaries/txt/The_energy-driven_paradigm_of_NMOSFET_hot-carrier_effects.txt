@@ -1,0 +1,356 @@
+IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 5, NO. 4, DECEMBER 2005                                                                         701
+
+
+
+
+              The Energy-Driven Paradigm of NMOSFET
+                         Hot-Carrier Effects
+                            Stewart E. Rauch, III, Member, IEEE, and Giuseppe La Rosa, Member, IEEE
+
+
+   Abstract—As negative-MOSFET (NMOSFET) size and voltage
+are scaled down, the electron-energy distribution becomes increas-
+ingly dependent only on the applied bias, because of quasi-ballistic
+transport over the high-field region. A new paradigm, or un-
+derlying concept, of NMOSFET hot-carrier behavior is proposed
+here, in which the fundamental “driving force” is available energy,
+rather than peak lateral electric field, as it is in the lucky electron
+model (LEM). The new prediction of the energy-driven paradigm
+is that the bias dependence of the impact-ionization (II) rate and
+hot-carrier lifetime is, to the first order, given by the energy
+dependences of the II scattering rate SII (E) and an effective
+interface state generation (ISG) cross section SIT (E), whereas,
+under the LEM, these bias dependences are determined by the
+number of electrons with energy above the II and ISG “threshold
+energies.” This approach allows an experimental determination
+of SIT .
+   Index Terms—Accelerated stress, e–e scattering, energy-driven
+hot carrier, hot carrier degradation, lifetime projection, lucky
+electron model, reliability.
+                                                                                  Fig. 1. Graphical representation of the field-driven hot-carrier paradigm
+                                                                                  applied to II.
+                           I. I NTRODUCTION
+                                                                                     The lucky electron model (LEM) of Hu et al. [2] (which is
+I  T IS ASSUMED here that hot-carrier rates [impact-
+   ionization (II) ratio or interface state generation (ISG) rate]
+are approximately determined by an integral of the following
+                                                                                  currently firmly entrenched as the guiding principle of most
+                                                                                  industry standard hot-carrier models and projection method-
+form                                                                              ologies) is based on a field-driven paradigm. That is, the peak
+                                                                                  electric field determines the EEDF. Essentially, this is the large
+                                                                                 (long high-field region) device, and high voltage, limit. How-
+                        Rate =       f (E)S(E)dE                           (1)    ever, as the power-supply voltage is scaled down, the EEDF
+                                                                                  becomes increasingly limited at energies of importance to hot-
+where f = electron-energy distribution function (EEDF), and                       carrier effects. In the LEM (and effective electron temperature
+S = interaction cross section or scattering rate. The integrand                   derivatives, such as that previously proposed by the author and
+of this rate equation will generally peak at one or more points,                  co-workers to include e–e-scattering effects into an LEM-like
+which shall be referred to as “dominant energies.”                                extension [3], [4]), the EEDF has no significant knee, and the
+   This occurs when                                                               dominant energies for II and ISG are determined by knee points
+                                                                                  in the respective cross sections (thought to be very close to
+                            d ln f    d ln S                                      energy thresholds φi and φit in the LEM). Fig. 1 is a conceptual
+                                   =−        .                             (2)
+                             dE        dE                                         schematic of this concept for II. In keeping with the thinking of
+                                                                                  the times, the Keldysh model (∝ (E − EG )2 ) [5] is used
+   Mathematically, the dominant energy can be controlled by
+                                                                                  for SII .
+“knee” points (points of high curvature) of either ln(f ) or
+                                                                                     The II and ISG rates are then “field driven”: 1) The dominant
+ln(S). Both the field- and energy-driven paradigms are limiting
+                                                                                  energies are weak functions of bias conditions. 2) The hot-
+assumptions to allow a simple unified equation of hot-carrier-
+                                                                                  carrier bias dependences are due almost solely to the changes
+induced damage effects. The field-driven paradigm assumes
+                                                                                  in the EEDF with field.
+that the knee points of the ln(S) functions drive the dominant
+                                                                                     However, many authors have shown that the EEDF has a
+energies. The energy-driven paradigm assumes that the knee
+                                                                                  significant knee near the maximum energy available from the
+points of ln(f ) drive the dominant energies [1].
+                                                                                  steep potential drop at the drain [6]–[10]. This is approximately
+                                                                                  the potential from the drain to the channel pinch-off point
+  Manuscript received May 20, 2005.                                               [8] (which will be called “VEFF ” here). As CMOS device
+  The authors are with IBM Microelectronics, Semiconductor R&D Center,
+Hopewell Junction, NY 12533 USA (e-mail: rauchs@us.ibm.com).                      technology progresses, the dimensions are made smaller, and
+  Digital Object Identifier 10.1109/TDMR.2005.860560                              the supply voltage decreases. There are two effects to the
+
+                                                                1530-4388/$20.00 © 2005 IEEE
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:40:25 UTC from IEEE Xplore. Restrictions apply.
+  702                                                             IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 5, NO. 4, DECEMBER 2005
+
+
+
+                                                                                         The e–e-scattering-induced dominant energy (the second
+                                                                                      peak) is approximately a constant multiple mEE (just less
+                                                                                      than 2) of qVEFF . Since it tracks with VEFF , this is also an
+                                                                                      energy-driven situation.
+                                                                                         To illustrate the conditions under which the hot-carrier
+                                                                                      behavior is energy driven, let us assume an idealized EEDF that
+                                                                                      is “LEM-like” for E < qVEFF , but is truncated by a “thermal
+                                                                                      tail” for higher energies. That is
+                                                                                                          
+                                                                                                     −χE
+                                                                                             f ∝ exp         ,    E ≤ qVEFF
+                                                                                                     VEFF
+                                                                                                                    
+                                                                                                  −χ     (qVEFF − E)
+                                                                                               ∝ e exp                 ,  E > qVEFF .                         (3)
+                                                                                                            mkT
+
+                                                                                         Under the LEM assumption, χ = l/λ, where l = scale
+                                                                                      length of the high field, and λ = mean free path [2]. A scat-
+  Fig. 2. Graphical representation of the energy-driven hot-carrier paradigm
+  applied to II.                                                                      tering rate of the following form is used: S = A(E − ETH )p .
+                                                                                      In this case, the energy-driven regime can be defined as when
+                                                                                      the dominant energy = qVEFF . Using (2), this can easily be
+                                                                                      shown to be
+
+                                                                                                                                        ETH
+                                                                                                    ETH + pmkT ≤ qVEFF ≤                      .               (4)
+                                                                                                                                       1 − χp
+
+                                                                                         The field-driven regime is when VEFF is above this region.
+                                                                                      If χ ≤ p, there is no field-driven regime. For VEFF below this
+                                                                                      region, the dominant energy is in the thermal tail. This might
+                                                                                      be referred to as the “thermally driven” regime [14].
+                                                                                         To give some approximate numbers as examples, for
+                                                                                      S = II rate(SII ), ETH = EG = 1.12 eV, p ∼ 4.6 [15], and
+                                                                                      using m = 1.66 [9], T = 300 K, λ(mean free path) = 9 nm [3]
+
+                                                                                                                                  1.12 eV
+                                                                                                    1.317 eV ≤ qVEFF ≤                      .                 (5)
+                                                                                                                                1 − 40 nm/l
+  Fig. 3. Representation of ISG damage rates incorporating an e–e-scattering
+  tail to the EEDF. The first peak of SIT (E)f (E) is the “linear regime” due to         The value of l is always less than LS , the total length of the
+  electrons in the base distribution, and the second peak is the “quadratic regime”   high lateral field region. Typical values of LS for 1–2-V devices
+  due to the e–e-scattering-induced tail.
+                                                                                      with halo are 20–70 nm [16]–[18], implying that, for these de-
+                                                                                      vices, the II will tend to be energy or thermally driven. The case
+  EEDF. First, the EEDF becomes shallower for E < qVEFF .                             for ISG remains to be seen, because SIT is a priori unknown.
+  Second, the knee near E = qVEFF strengthens, and moves
+  down into the energy range of importance.
+                                                                                                              II. E XPERIMENTAL
+     If this knee determines the dominant energies, then the II
+  and ISG rates are “energy driven”: 1) The dominant energies                            Although SII (E), the electron II scattering rate, is at least
+  track with bias condition. 2) The hot-carrier bias dependences                      a relatively known function in the literature [8], [15], [19],
+  are due primarily to the energy dependence of the S functions,                      SIT (E), the ISG cross section, is unknown at the present
+  through the bias dependences of VEFF . The field dependence                         time, but may be determined from experimental hot-carrier
+  of the EEDF is secondary. Fig. 2 is a conceptual schematic of                       data. To experimentally demonstrate the energy-driven con-
+  the energy-driven concept for II. In this figure, the SII used is                   cept and the SIT energy dependence, devices from two
+  the more modern model of Kamakura et al. (∝ (E − EG )4.6 )                          technology nodes from the IBM hot-carrier DC stress data-
+  [15], which is “softer” (less curvature near the threshold) than                    base were chosen. These two device types are: 1) a 1.2-V
+  the older II models.                                                                (90-nm node) device with a nominal LPOLY (gate poly
+     Also, e–e scattering induces a second weaker knee at just                        length) ∼ 60 nm, and a gate dielectric thickness of ∼ 1.3 nm,
+  less than 2 VEFF [6], [7], [11]–[13] (and an even weaker knee                       and 2) a 1.8-V (180-nm node) device with a nominal
+  at somewhat below 3 VEFF , etc., which will be neglected                            LEFF (electrical channel length) = 120 nm, and a gate dielec-
+  here). Adding e–e-scattering effects to the EEDF and a (as yet)                     tric thickness of ∼ 3.5 nm. Our database includes a range of
+  hypothetical ISG cross section, SIT will result in something                        channel lengths, as well as a large number of stress conditions,
+  like that shown in Fig. 3.                                                          varying in both VGS and VDS .
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:40:25 UTC from IEEE Xplore. Restrictions apply.
+RAUCH AND LA ROSA: ENERGY-DRIVEN PARADIGM OF NMOSFET HOT-CARRIER EFFECTS                                                                                    703
+
+
+
+                                TABLE I                                           C. Hot-Carrier Rates
+                            VTSAT PARAMETERS
+                                                                                    Under the energy-driven approximation, hot-carrier rates are
+                                                                                  proportional to the S functions at the available energy. The
+                                                                                  available energy is qVEFF for II and for ISG in the linear
+                                                                                  regime, and is qmEE VEFF for ISG in the quadratic regime.
+
+                                                                                                        rII (VEFF ) ≈ BSII (qVEFF )                      (10a)
+   Whereas the best measure of ISG from I–V characteris-
+tics would seem to be ∆(1/gmlin,max ) [4], [20], the parame-                      (neglecting any e–e-scattering effects)
+ter ∆(1/ION ) (where ION = ID @ VGS = VDS = technology
+power-supply voltage VTECH ) proved to be much more robust                                                 1
+over the entire range of stress conditions and channel lengths in                                                 ≈ CIS SIT (qVEFF )                     (10b)
+                                                                                                      τIT (VEFF )
+the database. However, this damage metric displayed additional
+channel-length (L) and threshold-voltage (VT ) dependences.                       in the linear regime, and
+These were normalized out by using this definition for τIT
+(“ISG lifetime”):                                                                                       1
+                                                                                                               ≈ DI2S SIT (qmEE VEFF )                   (10c)
+                                                                                                   τIT (VEFF )
+τIT ≡ lifetime to 5% ∆ of
+                             b              −1
+                           L                                                      in the bulk e–e-scattering (quadratic) regime, where rII =
+                   ∆ION           (VTECH − VT )    . (6)
+                          Lnom                                                    II ratio(IB /IS ), τIT = ISG hot-carrier lifetime, IS = source
+                                                                                  current per width, mEE = ee-scattering energy multiplication
+  A value of b = 1.2 seemed to work well for both device                          factor, and B, C, and D are technology-dependent constants.
+types. VTECH = technology voltage = 1.2 and 1.8 V for device                      The linear and quadratic regimes are as described in
+types 1 and 2, respectively. The VT value used was the saturated                  [3] and [4].
+VT measured at time 0 (before stress.)
+                                                                                                                IV. R ESULTS
+                               III. M ODEL
+                                                                                  A. VEFF Parameters
+A. Calculation of VEFF
+                                                                                     For the VEFF calculation, the parameter values in Table I
+   VEFF = effective potential drop from channel to drain:                         were used.
+                                                                                     The parameters V0 and LS are treated as constants, even
+                      VEFF = V0 + VDS − VDSAT                              (7)    though, in general, both may be functions of VDS and L [16].
+                                                                                  Additionally, for device 1, LS may contain an extra length due
+where V0 = added potential due to halo [17], [18], and/or
+                                                                                  to the gate poly overlap (LPOLY − LEFF ). For these reasons,
+“source function” (total expected to be on the order of several
+                                                                                  and because of the approximate nature of (8), these LS values
+hundred millivolts), and
+                                                                                  may be somewhat different from the actual lengths of the high-
+                      VDSAT = pinch-off voltage.                                  field regions.
+
+   Using an approximate equation from Taur and Ning [21]                          B. Impact Ionization (II)
+                               2(VGS −VT )
+                                                                                     Fig. 4 shows rII , the II ratio, measured at the T0 (prestress)
+                   VDSAT =     m                                          (8)    readout at stress condition, for both device types, as a function
+                                     2(VGS −VT )
+                           1 + 1 + mF   C (L−Ls )                                 of VEFF . To avoid e–e-scattering effects (observed at lower
+                                                                                  VDS and higher VGS ), the data were restricted to stress con-
+where FC = critical field for velocity saturation, L = LPOLY                      ditions for which VGS < 0.85VDS . Because the data sets for the
+or LEFF , LS = length of velocity-saturated region, and m =                       two device types are almost overlapping, and each contains a
+body effect coefficient. Again, the VT value used was the sat-                    large numbers of points, they are separated on the plot by a
+urated VT measured at time 0.                                                     factor of 2.
+                                                                                     The measured data follow the energy-driven prediction (10a)
+B. SII (E) Function                                                               almost exactly, for VEFF < ∼ 2.7 V. Although the values for
+   There are several similar II models in the recent literature                   V0 here are somewhat arbitrary, and were adjusted to achieve a
+[8], [15], [19]. As in Fig. 2, the simple form for the electron II                good fit, the fact that the expected slope and shape of the SII
+scattering rate given by Kamakura et al. [15]                                     function can be reproduced so well, independently of device
+                                                                                  scaling, and for reasonable parameter values, must be viewed as
+                       SII (E) = A(E − EG )4.6                             (9)    an experimental verification of the energy-driven model. This
+                                                                                  also provides justification for extending this approach to the
+is used here.                                                                     following experimental determination of the SIT function.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:40:25 UTC from IEEE Xplore. Restrictions apply.
+  704                                                           IEEE TRANSACTIONS ON DEVICE AND MATERIALS RELIABILITY, VOL. 5, NO. 4, DECEMBER 2005
+
+
+
+
+                                                                                   Fig. 6. Proposed ISG cross section SIT (solid line), compared to experimental
+  Fig. 4. Points: Measured II ratio rII for device type 1, and 2rII for de-
+                                                                                   data via (10b) and (10c).
+  vice type 2, versus calculated VEFF . Lines: II scattering rate SII calculated
+  from (9).
+                                                                                   C. Interface State Generation (ISG)
+                                                                                      The hot-carrier data for both device types clearly showed the
+                                                                                   three current regimes we reported earlier [3], [4]. Data from
+                                                                                   the first two regimes were only considered here, to correspond
+                                                                                   to (10b) and (10c). The linear-regime data for both device
+                                                                                   types are shown in Fig. 5(a), and the quadratic-regime data in
+                                                                                   Fig. 5(b).
+                                                                                      In Fig. 6, these four experimental data sets from Fig. 5(a) and
+                                                                                   (b) are “stitched” together onto a single energy axis in the fol-
+                                                                                   lowing way: E = available energy = qVEFF for linear-regime
+                                                                                   data, and qmEE VEFF for quadratic-regime data. The parameter
+                                                                                   mEE was given the value 1.8, suggested by simulation (see
+                                                                                   Fig. 3), and not by data fit. The arbitrary constants B and C
+                                                                                   for each technology are then adjusted to overlap the data sets
+                                                                                   onto a single curve. This curve represents an approximation to
+                                                                                   the SIT (E) function, which can be fit to the following empir-
+                                                                                   ical form
+
+                                                                                                                                             p
+                                                                                                  SIT ∝ exp(aE),              E ≤ φIT +
+                                                                                                                                             a
+                                                                                                                                                 p
+                                                                                                        ∝ (E − φIT )p ,          E > φIT +                  (11)
+                                                                                                                                                 a
+
+                                                                                   with the following parameter values
+
+                                                                                                  φIT = 1.6 eV        p = 14      a = 11 eV−1 .
+
+                                                                                     As demonstrated in Fig. 6, this model allows for a nearly
+                                                                                   universal description of hot-carrier behavior for NMOSFET
+                                                                                   devices at or below the 180-nm technology node.
+
+
+                                                                                                                V. D ISCUSSION
+                                                                                      Our SIT function is extremely “soft”—that is, there is no
+                                                                                   sharp “knee” point. In fact, no actual threshold energy is
+                                                                                   observed down to < 1.9 eV, although SIT does fall more sharply
+                                                                                   below ∼ 3 eV. The reason for the soft cross section may be
+  Fig. 5. (a) Experimental data for the linear regime compared to (10b) using
+  the proposed SIT function (11). (b) Experimental data for the quadratic regime   the multiple pathways to H desorption [22]–[24]. However,
+  compared to (10c) using the proposed SIT function (11).                          no structure that would relate to multiple-energy thresholds is
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:40:25 UTC from IEEE Xplore. Restrictions apply.
+RAUCH AND LA ROSA: ENERGY-DRIVEN PARADIGM OF NMOSFET HOT-CARRIER EFFECTS                                                                                      705
+
+
+
+seen. Two possible mechanisms reported in the literature would                         energy distributions,” J. Appl. Phys., vol. 82, no. 6, pp. 2974–2979,
+tend to “smear” out any structure, and may contribute to the                           Sep. 1997.
+                                                                                  [13] D. Ventura, A. Gnudi, and G. Baccarani, “Short-range electron-electron
+observed exponential tail. These are bond energy-dispersion                            scattering in silicon with a non-parabolic band structure,” in Numer.
+due to SiO2 disorder, and multiple vibrational excitation [25].                        Funct. Anal. Optim., vol. 16, 1995, pp. 565–581.
+The major effect of the multiple vibrational excitations may                      [14] P. Su, K. I. Goto, T. Sugii, and C. Hu, “A thermal activation view of
+                                                                                       low voltage impact ionization in MOSFETs,” IEEE Electron Device Lett.,
+be to lower the energy needed for a solitary large-energy                              vol. 23, no. 9, pp. 550–552, Sep. 2002.
+interaction to generate an interface state [25]. This would result                [15] Y. Kamakura, H. Mizuno, M. Yamaji, M. Morifuji, K. Tanaguchi, and
+in a very complex, and perhaps “soft,” cross section, due to                           C. Hamaguchi, “Impact ionization model for full band Monte Carlo sim-
+                                                                                       ulation,” J. Appl. Phys., vol. 75, no. 7, pp. 3500–3506, Mar. 1994.
+the complexity of the defect creation. In this picture, the SIT                   [16] H. Wong and M. C. Poon, “Approximation of the length of velocity
+function proposed here must be considered an effective ISG                             saturation in MOSFETs,” IEEE Trans. Electron Devices, vol. 44, no. 11,
+cross section for hydrogen desorption.                                                 pp. 2033–2036, Nov. 1997.
+                                                                                  [17] S. Zanchetta, A. Todon, A. Abramo, L. Selmi, and E. Sangiorgi, “Analyti-
+                                                                                       cal study of the impact of HALOs on short channel and hot carrier effects
+                                                                                       in MOSFETs,” Solid State Electron., vol. 46, no. 3, pp. 429–434, 2002.
+                            VI. C ONCLUSION                                       [18] Y. S. Pang and J. R. Brews, “Analytical subthreshold surface potential
+                                                                                       model for pocket n-MOSFETs,” IEEE Trans. Electron Devices, vol. 49,
+   We propose a new paradigm for understanding hot-carrier                             no. 12, pp. 2209–2216, Dec. 2002.
+                                                                                  [19] E. Cartier, M. V. Fischetti, E. A. Eklund, and F. R. McFeely, “Impact
+behavior in modern scaled NMOSFETs, which is based on                                  ionization in silicon,” Appl. Phys. Lett., vol. 62, no. 25, pp. 3339–3341,
+available electron energy instead of electric field. This model                        Jun. 1993.
+leads to a universal description of hot-carrier behavior for                      [20] R. Woltjer and G. Paulzen, “Universal description of hot-carrier-induced
+                                                                                       interface states in NMOSFETs,” in IEDM Tech. Dig., San Francisco, CA,
+NMOSFETs at or below the 180-nm technology node.                                       1992, pp. 535–538.
+   This model is verified in 1.2- and 2-V-class devices by                        [21] Y. Taur and T. H. Ning, Fundamentals of Modern VLSI Devices. Cam-
+experimental II ratio measurements. Extending the model to                             bridge, U.K.: Cambridge Univ. Press, 1998, pp. 150–151.
+                                                                                  [22] K. Hess, B. Tuttle, and F. Register, “Magnitude of the threshold energy for
+the ISG requires the introduction of an effective cross section                        hot electron damage in metal-oxide-semiconductor field effect transistors
+for the ISG. A functional form for this effective cross section                        by hydrogen desorption,” Appl. Phys. Lett., vol. 75, no. 20, pp. 3147–
+is developed, which is consistent with experimental hot-carrier                        3149, Nov. 1999.
+                                                                                  [23] C. Van de Walle and B. Tuttle, “Microscopic theory of hydrogen in silicon
+lifetimes for these two device classes over the energy range                           devices,” IEEE Trans. Electron Devices, vol. 47, no. 10, pp. 1779–1786,
+from ∼ 1.8–5.5 eV. This experimental ISG cross section is very                         Oct. 2000.
+“soft,” with no observed energy thresholds.                                       [24] B. Tuttle, W. McMahon, and K. Hess, “Hydrogen and hot electron defect
+                                                                                       creation at the Si(100)-SiO2 interface of metal-oxide-semiconductor field
+                                                                                       effect transistors,” Superlattices Microstruct., vol. 27, no. 2/3, pp. 229–
+                               R EFERENCES                                             233, 2000.
+                                                                                  [25] K. Hess, L. F. Register, W. McMahon, B. Tuttle, O. Aktas, U. Ravaioli,
+ [1] S. E. Rauch, III and G. La Rosa, “The energy driven paradigm of                   J. W. Lyding, and I. C. Kizilyalli, “Theory of channel hot carrier
+     NMOSFET hot carrier effects,” in Proc. Int. Reliability Physics Symp.             degradation in MOSFETs,” Physica B, vol. 272, no. 1–4, pp. 527–531,
+     (IRPS), San Jose, CA, 2005, pp. 708–709.                                          Dec. 1999.
+ [2] C. M. Hu, S. C. Tam, F. C. Hsu, P. K. Ko, T. Y. Chan, and
+     K. W. Terril, “Hot-electron induced MOSFET degradation—model, mon-
+     itor, and improvement,” IEEE Trans. Electron Devices, vol. ED-32, no. 2,
+     pp. 375–385, Feb. 1985.
+ [3] S. E. Rauch, III, F. J. Guarin, and G. La Rosa, “Impact of E-E scattering                              Stewart E. Rauch, III (S’77–M’82) received the
+     to the hot carrier degradation of deep sub-micron NMOSFETs,” IEEE                                      Ph.D. degree in electrical engineering from Lehigh
+     Electron Device Lett., vol. 19, no. 12, pp. 463–465, Dec. 1998.                                        University, Bethlehem, PA, in 1982.
+ [4] S. E. Rauch, III, G. La Rosa, and F. J. Guarin, “Role of E-E scattering in                                Since joining IBM in 1982, he has held posi-
+     the enhancement of channel hot carrier degradation of deep sub-micron                                  tions in reliability and design areas in the U.S. and
+     NMOSFETs at high VGS conditions,” IEEE Trans. Device Mater. Rel.,                                      Germany. He is currently a Senior Technical Staff
+     vol. 1, no. 2, pp. 113–119, Jun. 2001.                                                                 Member at IBM Semiconductor Research and Devel-
+ [5] L. V. Keldysh, “Kinetic theory of impact ionization in semiconductors,”                                opment Center, Hopewell Junction, NY, working on
+     Sov. Phys.—JETP, vol. 10, no. 3, pp. 509–518, 1960.                                                    hot-carrier and negative bias temperature instability
+ [6] J. Jakumeit and U. Ravaioli, “Influence of electron-electron scattering                                (NBTI) reliability of state-of-the-art CMOS devices.
+     on the hot electron distribution in ultra-short Si-MOSFETs,” Physica B,                                   Dr. Rauch is a member of the IEEE Electron
+     vol. 314, no. 1–4, pp. 363–366, Mar. 2002.                                                             Devices Society.
+ [7] M. Y. Chang, D. W. Dyke, C. C. Leung, and P. A. Childs, “Modeling
+     of gate currents in MOSFETs operating at low drain voltages,” in Proc.
+     Eur. Solid State Device Research Conf. (ESSDERC), Bologna, Italy, 1996,
+     pp. 263–265.
+ [8] J. Bude and M. Mastrapasqua, “Impact ionization and distribution func-                                 Giuseppe La Rosa (M’91) received the Laurea de-
+     tions in sub-micron NMOSFET technologies,” IEEE Electron Device                                        gree in physics from the University of Catania, Italy.
+     Lett., vol. 16, no. 10, pp. 439–441, Oct. 1995.                                                        He also received M.S. degrees in electronic materials
+ [9] F. Venturi, E. Sangiorgi, and B. Ricco, “The impact of voltage scaling on                              and physics from Massachusetts Institute of Technol-
+     electron heating and device performance of submicrometer MOSFETs,”                                     ogy (MIT), Cambridge, and Northeastern University,
+     IEEE Trans. Electron Devices, vol. 38, no. 8, pp. 1895–1904, Aug. 1991.                                Boston, MA, respectively.
+[10] P. A. Childs and D. W. Dyke, “Hot carrier quasi-ballistic trans-                                          He is a Senior Development Engineer at IBM
+     port in semiconductor devices,” Solid State Electron., vol. 48, no. 5,                                 Semiconductor Research and Development Center,
+     pp. 765–772, 2004.                                                                                     NY. Since he joined IBM, he has been working in the
+[11] P. A. Childs and C. C. Leung, “A one-dimensional solution of the                                       development of advanced DRAM/logic submicrom-
+     Boltzmann transport equation including electron-electron interactions,”                                eter technologies. His main interests are in the area
+     J. Appl. Phys., vol. 79, no. 1, pp. 222–227, Jan. 1996.                      of advanced submicrometer transistor reliability and device physics, including
+[12] M. Y. Chang, D. W. Dyke, C. C. Leung, and P. A. Childs, “High-energy         negative bias temperature instability (NBTI) and hot-carrier effects.
+     electron-electron interactions in silicon and their effect on hot carrier       Mr. La Rosa is a member of the IEEE Electron Devices Society.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:40:25 UTC from IEEE Xplore. Restrictions apply.
+

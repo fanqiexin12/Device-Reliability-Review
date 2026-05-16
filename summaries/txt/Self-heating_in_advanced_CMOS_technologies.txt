@@ -1,0 +1,561 @@
+          Self-Heating in Advanced CMOS Technologies
+                                                                   C. Prasad, S. Ramey
+                                            Logic Technology Development Quality and Reliability
+                                                                Intel Corporation
+                                             2501 NW 229th Avenue, Hillsboro, OR 97124, U.S.A.
+                                       Primary author contact: 1-503-613-7265, Chetan.prasad@intel.com
+
+
+                                                                           L. Jiang
+                                         Process Technology Modeling, Logic Technology Development
+                                                             Intel Corporation
+                                             2501 NW 229th Avenue, Hillsboro, OR 97124, U.S.A.
+
+  Abstract— On advanced technology nodes, increases in power                       threaded performance, power and frequency over the last 40
+  density, non-planar architectures and different material systems                 years [4]-[5]. From 1970 to the early 1990s, a Dennard-like
+  can exacerbate local self-heating due to active power dissipation,               scaling regime can be seen, leading up to non-conventional
+  which can affect device performance and reliability in various                   scaling, with rising power levels from the mid-1990s to the
+  ways. This paper presents an overview of the research on self-                   early 2000s, and eventually a “wall” for frequency and power
+  heating in transistors and discusses modulators, measurement                     scaling by mid-2000s. The introduction of multi-core
+  schemes, spatio-temporal sensitivities, and impacts on                           architectures provided an easement (2000s – 2010s), allowing
+  performance and reliability. As the industry continues to scale                  performance to scale while keeping power levels relatively
+  dimensions and power densities, the significance of self-heating
+                                                                                   constant. Across the range, single-thread performance, which is
+  effects will continue to grow, and a robust frame-work to fully
+                                                                                   critically important, has not saturated as was predicted, but has
+  assess it, and deal with its impacts to circuits and IP blocks are
+  essential.                                                                       increased consistently due to dynamic power management
+                                                                                   innovations (for example: Intel’s Turbo Boost technology).
+  Index Terms—advanced technology, reliability, self-heat, self-                       Figure 2 focuses on Intel products released over the last 12
+  heating, transistor.                                                             years [6], and scaling with a focus on multi-core architectures
+                                                                                   and power efficient designs can be attributed to why CPU
+                             I.    INTRODUCTION                                    power densities stayed relatively constant from 2004-2012.
+       Active and passive devices across various technologies                      However, innovations in 3D transistor architectures and
+  dissipate power as heat to their surroundings during operation,                  packaging technologies, coupled with a renewed emphasis on
+  and this may cause the temperature in the local vicinity to rise                 single-thread performance improvements, have started pushing
+  above the ambient. Such effects, termed as self-heating (SH) or                  up power densities again. This is further enhanced when true
+  local thermal effects (LTE), have been studied by many in the                    density scaling is achieved at such advanced process nodes.
+  literature, starting as early as 4 to 5 decades ago [1]-[3]. In older            These rising power density levels emphasize the crucial
+  technology nodes and planar architectures, this locally                          importance of accurate self-heat assessments, and modeling, to
+  generated heat has easier access to dissipative pathways in the                  ensure robust performance and reliability on these nodes.
+  surrounding materials through vertical and lateral spreading.
+  However, as devices approach aggressively scaled geometries
+  and employ novel architectures with highly confined
+  topologies, such self-heating behaviors are no longer restricted
+  to extreme usage scenarios, but can be pervasive even at
+  conditions close to nominal usage.
+      This work provides a review of self-heating in transistors on
+  CMOS technologies. In subsequent sections, this paper will
+  explore a history of power density, phonon confinement effects,
+  self-heat impact on transistor performance and reliability,
+  experimental and materials techniques for self-heat
+  measurements, material, geometry and time dependencies of
+  self-heat. This work will also focus on the impact of self-heat
+  on transistor aging degradation and aging lifetime assessments.
+
+                      II.    POWER DENSITY TRENDS                                     Figure 1. A representation of microprocessor trends compiled over the
+                                                                                     last 40 years. The original data was compiled by [4] with inclusion of the
+     Figure 1 is a representation of general trend data for                           2010-2015 period by [5]. The dashed lines are projections of this work.
+  microprocessors, detailing transistor and core counts, single-
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+978-1-5090-6641-4/17/$31.00 ©2017 IEEE                                                                                                                     6A-4.1
+                                                                                       and are seen to be similar to the properties of SOI with sub-100
+                                                                                       nm Si layers. From this information, one can conclude that
+                                                                                       devices built on SOI substrates or III-V (InP, GaAs) substrates
+                                                                                       would exhibit higher self-heating at matched power dissipation
+                                                                                       levels than identical devices built on bulk Si substrates.
+
+                                                                                       B. Additional Confinement with Device Architectures
+                                                                                           Planar devices constructed on SOI or other heterojunction
+                                                                                       substrates allow phonon transport along the plane of carrier
+                                                                                       transport (laterally), but confine phonons along the
+                                                                                       perpendicular (vertical) axis. Recent architectural innovations
+                                                                                       in transistors affects this lateral transport as well – finFET or
+                                                                                       Tri-gate, and nanowire transistors introduce additional phonon
+    Figure 2. Comparing relative power densities for Intel products released           confinement in the lateral plane, and a further reduction in
+        over a period of 2004-2015, a renewed push towards density and                 thermal conductivity can be expected for such topologies.
+            performance scaling is evident over the last few years [6].
+                                                                                       These effects make comparisons across combinations of
+                                                                                       transistor topologies and substrate types important as well as
+                                           III.   PHONON CONFINEMENT EFFECTS           interesting. One way to assess relative self-heating magnitudes
+                                                                                       is to compare the local temperature rise as a function of
+  A. Phonon Confinement Effects and Material Systems
+                                                                                       dissipated power normalized to device width.
+      Thermal conductivity values for bulk semiconductors such
+  as Si are well-established in the literature [7]. At the length                          Figure 4 demonstrates such a normalized comparison with
+  scales of advanced technology generations, classical diffusion-                      data from planar transistors on partially-depleted and fully-
+  based bulk conduction is no longer relevant, and quantum                             depleted SOI substrates [14]-[15], Tri-gate transistors on bulk
+  effects and phonon transport must be considered. In Silicon-on-                      Si substrates [16]-[17], and a gate-all-around (GAA) nanowire
+  Insulator (SOI) systems, thermal conductivity is reduced from                        transistor on a bulk Si substrate [18], and device details are
+  the bulk value due to the confinement of phonons leading to                          shown in Table I.
+  phonon boundary scattering modes at the various interfaces.
+  Multiple reports exist in the literature for thermal conductivity                                    1000
+                                                                                                                             See Table I
+  data across a range of film thicknesses [8]-[12] in SOI systems,                                                           for symbol
+  and Figure 3 shows this data for various SOI layer thicknesses                                                             legend
+
+
+
+                                                                                             Norm. TRISE [au]
+  as compared to bulk Si data at 300 K.
+                                                                                                                100
+                                     180          Bulk Si [7]
+                                                  SOI [8]
+
+
+
+
+     Thermal Conductivity (W/ m.K)
+                                     160          SOI [9], [10]
+                                                  SOI [11]                                                       10
+                                     140
+                                                  SOI [12]
+                                     120
+                                                  Bulk InP [13]
+                                     100          Bulk GaAs [13]
+                                                                                                                  1
+                                      80                                                                                 1            10          100          1000
+                                      60                                                                                      Norm. Power Density per Width [au]
+
+                                      40                                                 Figure 4. A normalized plot of temperature rise (TRISE) as a function of
+                                                                                          power density per transistor width across different device architectures
+                                      20                                                 and substrate types, demonstrating the impact of phonon confinement on
+                                       0                                                  local self-heating effects [14]-[18]. Symbol descriptions are in Table I.
+
+                                           1         10       100      1000    10000
+                                                     Layer Thickness (nm)                                       TABLE I.            DETAILS FOR DATA PLOTTED IN FIGURE 4
+
+                                                                                                                                            Transistor         Drawn Gate   Self-Heat
+                                                                                         Symbols                  Reference     Substrate
+    Figure 3. A summary of thermal conductivity data at 300 K for various                                                                   Topology           Length       Measurement
+         bulk and SOI materials, showing the strong scaling of thermal                   A       A                [14]          PDSOI       Planar             130 nm       Gate/Metal TCR
+                 conductivity with Si layer thickness [7]-[13].                                                                                                             AC conductance &
+                                                                                         B                        [15]          PDSOI       Planar             2 μm
+                                                                                                                                                                            Noise thermometry
+      As expected, thermal conductivity decreases strongly with                          C                        [15]          FDSOI       Planar             3 μm         Gate/Metal TCR
+
+  the thickness of the Si layer, dropping to 1/8th of the bulk Si                        D                        [16]          Bulk Si     Tri-gate/ FinFET   30 nm        Gate/Metal TCR
+  value for ultra-scaled films (20 nm Si). At the other end of the                       E                        [17]          Bulk Si     Tri-gate/ FinFET   28 nm        Gate/Metal TCR
+  scale, Si films thicker than 1 μm exhibit thermal conductivities                       F                        [17]          Bulk Si     Tri-gate/ FinFET   160 nm       Gate/Metal TCR
+  similar to bulk Si. Bulk thermal conductivity for commonly                             G                        [18]          Bulk Si     GAA Nanowire       130 nm       AC conductance
+  used III-V materials such as InP and GaAs are reported in [13]
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                             6A-4.2
+      Temperature rise (TRISE) measurements span a range of                          depends on its Arrhenius activation energy, and is generally
+  techniques such as gate or metal TCR, and AC conductance                           high for PMOS modes as compared to NMOS modes. Thick
+  (please see Table V for general information on such techniques)                    dielectric devices and NMOS devices exhibit mixed results for
+  – and [15] have demonstrated that all these types of assessments                   temperature relationships for hot carrier degradation, but the
+  yield similar local temperature values. At a fixed device width,                   dependency is usually quite weak.
+  channel length modulates the local power density, and is a good
+  metric for scaling efficiency. On the PDSOI samples, scaling                         TABLE II.            THERMAL DEPENDENCE OF TRANSISTOR PARAMETERS
+  from a gate length of 2 μm to 130 nm causes TRISE to increase
+  by a decade. FDSOI at 3 μm is similar to PDSOI at 2 μm,                                   Parameter              Thermal Dependence             Modulation Strength
+                                                                                       Threshold Voltage      • Inverse with magnitude         • Intermediate
+  indicative of slightly worse thermal conductivity on FDSOI.
+                                                                                       Channel Mobility       • Inverse                        • Intermediate to strong
+      The benefits of bulk Si substrates are clearly evident – even                                           • Inverse
+                                                                                                              • Threshold voltage and
+  with additional lateral confinement, 28-30 nm gate length Tri-                       Saturation and
+                                                                                                                mobility may cause opposing    • Weak
+                                                                                       Linear Drives
+  gate devices on bulk Si exhibit a TRISE similar to 130 nm planar                                              impacts, drain and gate
+                                                                                                                overdrive will matter
+  PDSOI devices. Similarly, Tri-gate I/O devices with 160 nm
+                                                                                       Off-state Leakage      • Direct                         • Strong
+  gate lengths are almost matched to 2-3 μm gate length devices                        Junction Leakage       • Direct                         • Strong
+  on SOI substrates. In essence, bulk Si substrates tend to provide                                                                            • Direct tunneling = weak
+  greater thermal headroom for technology scaling than SOI                                                                                     • Trap-assisted tunneling
+                                                                                       Gate Leakage           • Direct                           = intermediate
+  substrates. With very high phonon confinement, GAA                                                                                           • Poole-Frenkel
+  nanowire devices of 130 nm gate length are worse by well over                                                                                  conduction = strong
+  an order of magnitude as compared to Tri-gate devices with                           Subthreshold Slope     • Direct (shallower slope)       • Strong
+  similar gate lengths. Future devices with such high phonon
+  confinement built on III-V bulk substrates would see large TRISE
+                                                                                       TABLE III.           THERMAL DEPENDENCE OF RELIABILITY MECHANISMS
+  elevations that will need to be dealt with [19]-[20].
+                                                                                             Mode                Thermal Dependence             Modulation Strength
+          IV.    SELF-HEAT: IMPACTS AND QUANTIFICATION                                 PMOS Negative
+                                                                                                                                             • Strong (high Arrhenius
+                                                                                       Bias Temperature     • Direct
+                                                                                                                                               activation)
+                                                                                       Instability
+  A. Thermal Impacts on Transistor Performance                                         NMOS Positive
+                                                                                                                                             • Weak (small Arrhenius
+      Any study of self-heating requires a comprehension of the                        Bias Temperature     • Direct
+                                                                                                                                               activation)
+                                                                                       Instability
+  temperature modulation of transistor parameters, and of the                          NMOS Hot Carrier     • Thin and thick oxides =        • Very weak (negligible
+  associated reliability mechanisms. Table II describes the                            Injection              mixed results                    Arrhenius activation)
+  thermal dependencies of prominent transistor parameters for                          PMOS Hot Carrier     • Thin oxides = direct           • Intermediate (medium
+                                                                                       Injection            • Thick oxides = mixed results     Arrhenius activation)
+  standard CMOS technologies. Although most parameters show
+                                                                                                            • Direct                         • Strong (high Arrhenius
+  some level of thermal dependency, leakage currents tend to be                        Gate Integrity       • Local vs. global impacts         activation) for both NMOS
+  the most sensitive to temperature fluctuations. Gate leakage,                                               need to be comprehended          and PMOS
+
+  however, depends on the associated carrier transport mode.
+                                                                                     C. Self Heat Quantification Methods
+  B. Thermal Impacts on Reliability Mechanisms                                           Tables IV and V provide a summary of various analytical,
+      Table III describes the thermal dependencies of common                         and electrical, techniques for the quantification of local self-
+  transistor reliability mechanisms for standard CMOS                                heating, respectively. For each method, the heat sources, sense
+  technologies, Si channels and associated dielectric systems.                       elements, thermal metrics, and advantages/disadvantages are
+  With the exception of hot carrier degradation on NMOS and on                       identified, along with the literature references. The choice of
+  thick dielectrics, all aging degradation mechanisms are                            the “right” measurement technique will depend on the end-user
+  aggravated by increases in temperature, and consequently, are                      requirements, and by providing this information, this work
+  impacted by local temperature increases due to self-heating                        hopes to streamline such decision-making processes.
+  effects. The degree of impact for each given mechanism
+
+                                       TABLE IV.        QUANTIFICATION OF SELF-HEATING BY ANALYTICAL TECHNIQUES
+
+                     Analytical      Heat
+                                                    Sense Element     Thermal Metric       Ref.            Advantages               Disadvantages
+                     Technique       Source
+
+                  Picosecond                     Photon detector      Off-state
+                                                                                                    High temporal              Specialized setup
+                  Imaging Ckt        Transistors and Emission         leakage               21
+                                                                                                    resolution                 Sample prep required
+                  Analysis                       microscope           luminescence
+                  Scanning           Active or     AFM tip with
+                                                                      Differential                  High spatial and           Specialized setup
+                  Thermal            passive       thermocouple or                          22
+                                                                      temperature                   thermal resolution         Sample prep required
+                  Microscopy         devices       bolometer
+                  Thermal IR         Circuit                                                        Broad applicability to     Specialized setup
+                                                   IR image sensor    IR photons          16, 23
+                  emissions          blocks                                                         large IP blocks            Sample prep required
+                                                                                                    Direct measurement
+                  Micro-Raman                      Raman              Phonon                                                   Specialized setup
+                                     Transistors                                       24, 25       of phonon
+                  Spectroscopy                     spectroscope       frequency shifts                                         Sample prep required
+                                                                                                    temperatures
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                        6A-4.3
+                                                                    TABLE V.               QUANTIFICATION OF SELF-HEATING BY ELECTRICAL TECHNIQUES
+
+                                                 Electrical                       Sense
+                                                               Heat Source                         Thermal Metric                    Ref.                               Advantages                 Disadvantages
+                                                 Technique                       Element
+                                                Gate                                                                                                                                       Special structures needed
+                                                               Transistors      4-T Gate        Gate TCR                        3, 26                              Close proximity
+                                                Resistance                                                                                                                                 Limited by material TCRs
+                                                Metal          Transistors or   4-T Metal                                                                          Vertical and lateral    Special structures needed
+                                                                                                Metal Line TCR                               16
+                                                Resistance     Interconnects    Line                                                                               spatial resolution      Limited by material TCRs
+                                                                                                SS, IOFF, IJN (fwd or                                              No special structures   Not SHE regime in many
+                                                Transistor     Transistors      - self -                                                     16
+                                                                                                rev), VTh, IGATE                                                   needed                  cases
+                                                                                Adjacent
+                                                Diode /                                         SS, IOFF, IJN (fwd or                                              Lateral spatial         Sensor placement
+                                                               Transistors      diode /                                      16, 27
+                                                Transistor                                      rev), VTh, IGATE                                                   resolution              limitations in layout
+                                                                                transistor
+                                                               Active/ Passive                                                                                     Wide range of           Special structures and test
+                                                Noise                          - self -         Noise voltage                                28
+                                                               devices                                                                                             applications            setups needed
+                                                gDS Cross-                                                                                                                                 Special test setup needed
+                                                               Transistors      - self -        gDS vs. frequency                            15                    No special structure
+                                                Over                                                                                                                                       Difficulties in scaled nodes
+                                                                                                                            27, 29,                                                        Need ultra-short pulses for
+                                                Pulsed IV      Transistors      - self -        Drive current shifts                Time resolution
+                                                                                                                            30, 31                                                         scaled nodes (< 5 ns)
+                                                AC                                                                                  Effective at high                                      Specialized RF test setups
+                                                               Transistors      - self -        gDD and gDG                 31-33
+                                                Conductance                                                                         frequencies                                            needed
+                                                Small-signal                                                                                                       Effective at high       Specialized RF test setups
+                                                               Transistors      - self -        S and Y-parameters           31-33
+                                                RF                                                                                                                 frequencies             needed
+
+
+
+
+         V.                                    SELF-HEAT: SPATIO-TEMPORAL SENSITIVITIES                                                                       50                                                                1
+
+
+
+
+                                                                                                                             Thermal Resistivity [C.μm/ mW]
+                                                                                                                                                                                                Normalized Temperature [au]
+                                                                                                                                                                                                                              0.9
+  A. Geometry Impacts                                                                                                                                         40                                                              0.8
+      Self-heat scales with fin dimensions and spacing as well as                                                                                                                                                             0.7
+  with local fin density. Figure 5 demonstrates the general                                                                                                   30                                                              0.6
+  sensitivity of thermal resistivity, or local TRISE, as a function of                                                                                                                                                        0.5
+  fin width (wider fins heat less), fin spacing (fins spaced further                                                                                          20                                                              0.4
+  apart heat less), and poly finger counts (more finger density                                                                                                                                                               0.3
+  means more heat) [33]-[34], and these sensitivities are intuitive.                                                                                          10                                                              0.2
+                                                                                                                                                                                                                              0.1
+      Figure 6 shows the lateral [16] and vertical [35] decay                                                                                                  0                                                                0
+  relations for transistor self-heat on advanced FinFET/Tri-gate                                                                                                   0     1     2      3    4                                        0 1 2 3 4 5 6 7 8 9 10
+  processes. The local self-heating TRISE decays strongly in the                                                                                                       Normalized Distance                                               Metal Layer
+  lateral plane as we increase distance from the heat source. A
+  reduction of the local self-heat to < 30% is seen over the                                                                     Figure 6. The left plot shows lateral scaling of thermal resistivity as a
+  distance range assessed, which is consistent with model                                                                        function of distance from the heat source [16], and the right plot shows
+  predictions that the general region of influence of local self-                                                                        the vertical sensitivity of normalized temperature [35].
+  heating is within 1 ȝm radially from the hot spot [16].
+                                                                                                                               Similarly, the temperature due to the local self-heating
+                                          90                                                     600                       diminishes as one moves vertically up the interconnect stack,
+
+
+
+
+         Fin Width [nm] or Poly Fingers
+                                                                      Poly Fingers [34]                                    and a reduction to < 70% is seen even at the first metal layer,
+                                          80
+                                                                      Fin Width [33]             500                       dropping off to < 10% by the topmost layer [35]. Understanding
+                                          70                          Fin Spacing [33]                                     this lateral and vertical decay of locally generated self-heat
+
+
+
+                                                                                                        Fin Spacing [nm]
+                                          60                                                     400                       temperature is critically important, as it enables calibration of
+                                          50                                                                               3D modeling approaches to observed Si behavior, and enhances
+                                                                                                 300
+                                          40                                                                               the accuracy of thermal compact models based on such data.
+                                          30                                                     200
+                                                                                                                           B. Time Domain Behavior
+                                          20
+                                                                                                 100                           Time-dependence of the self-heating is another crucial
+                                          10                                                                               aspect that has received a lot of study in the literature.
+                                           0                                                     0                         Knowledge of the heating and cooling characteristic times is
+                                                0          2           4            6                                      important for model calibration as well as to assess the validity
+                                                 Normalized RTHERMAL or TRISE Ratio                                        of both time-zero and reliability measurements. Time-domain
+                                                                                                                           measurements are, however, quite challenging for ultra-scaled
+     Figure 5. Fin width, fin spacing and poly finger density are shown as a                                               devices due to characteristic times being in the nanoseconds to
+        function of normalized thermal resistivity or TRISE, and the traces                                                low tens of nanoseconds. Though [29] demonstrated self-
+               demonstrate expected scaling behavior [33]-[34].
+                                                                                                                           heating successfully with ultra-short pulse widths (7 ns), many
+                                                                                                                           reports of pulsed IV measurements have faced issues due to
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                                                                                       6A-4.4
+  insufficiently narrow pulse widths [27], [31]. Figure 7 shows a                           this elevation of PMOS degradation as a function of increasing
+  collection of reported thermal time constant data from various                            fin and gate counts, which boost the local power density and
+  sources [20], [21], [31], [33], [36]-[39], as a function of the                           self-heating. Layout density directly affects the local self-
+  thermal volume. Here, the drawn volume is used as a proxy for                             heating, which, in turn, skews the degradation results. As seen,
+  the thermal volume. The observed linear behavior should not be                            degradation can more than double for an 8-fin x 13-poly device
+  a surprise, and signifies that the characteristic thermal times are                       as compared to a 1-fin x 1-poly device, and can be fully
+  tied closely to the dissipative volumes involved. The somewhat                            explained by the local temperature difference between them.
+  universal nature of the relation for FinFETs across different
+  substrate types could be explained by the constant volumetric
+  heat capacity that is observed for bulk Si and SOI films [40].
+  The planar NFETs are shown purely as magnitude references
+  and cannot be compared similarly. Highly confined and non-
+  Si/SOI systems do deviate from this relationship, such as the
+  GAA III-V nanowire MOSFETs reported in [41] that exhibit
+  longer thermal times than expected for their thermal volumes.
+                 1000
+
+
+
+
+      Est. Thermal Time Const. [ns]
+                                100                                 SOI NFET [21]
+                                                                    Bulk NFET [21]
+                                                                    SOI NFET [36]
+                                                                    SOI FinFET [31]
+                                      10                            SOI FinFET [33]
+                                                                    Bulk FinFET [37]           Figure 8. An example of a digital switching waveform on an inverter
+                                                                                              (only NMOS traces are shown, PMOS traces would be complementary).
+                                                                    SOI FinFET [38]
+                                                                                               Sections where BTI, recovery, and hot carrier (HCI) degradation occur
+                                                                    SOI FinFET [20], [39]     are called out. HCI only occurs during switching events in digital logic.
+                                       1
+                                       1.E-05     1.E-04   1.E-03   1.E-02    1.E-01
+                                                    Thermal Volume [cubic microns]                                            2.5
+
+
+
+
+                                                                                               Norm. Drive Degradation [au]
+      Figure 7. Estimated thermal time constants for FinFETs on different
+       substrates are plotted as a function of drawn volume (as a proxy for
+                                                                                                                               2
+        thermal volume) [20], [21], [31], [33], [36]-[39]. The data show a
+             linearity that signifies a close tie to dissipative volumes.
+                                                                                                                              1.5
+
+                  VI.                      SELF-HEATING AND TRANSISTOR DEGRADATION                                                                      POLY = 1
+                                                                                                                               1
+      Local self-heating is a concern for transistor degradation                                                                                        POLY = 2
+  mechanisms such as Bias Temperature Instability (BTI) and
+  Hot Carrier Injection (HCI). Figure 8 shows a simplistic way to                                                             0.5                       POLY = 5
+  separate out the various transistor degradation modes active                                                                                          POLY = 13
+  during the operation of a simple digital inverter [42]. Alternate                                                            0
+  stages experience Negative and Positive BTI degradation in the                                                                    0   2      4        6           8
+  stable states of the inverter (and correspondingly recover in the                                                                         Fin Count
+  adjacent states), and HCI degradation coupled with self-heating
+  due to power dissipation occur during the switching events.
+                                                                                              Figure 9. Normalized drive degradation is plotted for PFETs on Intel’s
+  A. The Challenges of DC HCI Measurements                                                       22nm technology [16] as a function of fin and poly counts, and the
+                                                                                               elevation of degradation due to local self-heating is clearly observed.
+      Accelerated DC stresses are traditionally performed during
+  reliability characterization, and quasi-static assumptions are
+                                                                                            B. De-embedding Self-Heat:Analytical Approaches
+  made to enable time scaling and lifetime projections. As BTI
+  stresses involve no channel current flow, they are unaffected by                              Most approaches to counter DC HCI measurement
+  self-heating. However, under the influence of self-heating                                challenges focus on de-embedding the self-heat driven non-
+  effects, conventional DC HCI stressing schemes are fraught                                HCI contributions. Analytical approaches use data or
+  with issues that directly affect the measurement itself as well as                        measurement calibrated thermal models to calculate and de-
+  the interpretation of results used to make lifetime projections.                          embed the local self-heat, as explained in [16]. Such approaches
+  As reported by [16], local temperatures during aggressive DC                              may, however, be further complicated by empirical calibration
+  HCI stresses (VDS  VGS) can get quite high. This local                                   issues related to the Arrhenius activation. Recent reports from
+  temperature increase leads to enhanced BTI degradation that                               [20] and [43] have raised the concern that self-heating during
+  can introduce errors in HCI lifetime predictions. Figure 9 shows                          aggressive DC stresses drives local temperatures into regimes
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                    6A-4.5
+  far from those seen during normal operation, where temperature                   the fact that they have minimal PBTI and virtually no recovery
+  dependency is observed to deviate from the expected Arrhenius                    for HCI, but PFETs do exhibit recovery trends for both NBTI
+  relation, or may be misinterpreted due to sense/stress                           and HCI. Furthermore, as reported in [44], recovery behavior is
+  interactions. Such effects, if not accounted for accurately, may                 strongly accelerated by temperature, which adds to this
+  lead to inaccurate or even optimistic lifetime projections.                      challenge, especially when coupled with the persistence of self-
+                                                                                   heating.
+  C. De-embedding Self-Heat:Fast Measurement Techniques
+                                                                                       Figure 10 shows an example of the range of conditions
+      Pulsed IV measurements and ring oscillator measurements                      experienced by a transistor during “realistic” circuit operation
+  have also been used as methods to help decouple self-heating                     [42], and understanding the interactions between self-heating
+  impacts from the HCI degradation mode [20]. As shown                             and the degradation mechanisms is essential to be able to
+  previously in Figure 7, since the characteristic thermal times for               perform accurate circuit lifetime projections. The challenges
+  advanced nodes are in the sub-10 ns regime, very narrow pulses                   due to persistent self-heat as also evident from this plot, and
+  are required along with relatively much longer pulse periods                     must be fully investigated.
+  such that enough time is allowed for “cooling” to occur. A pulse
+  width to pulse period ratio of  10% is suggested by [20].
+     Fast measurement schemes, such as those detailed above,
+  mitigate the impact of self-heating, and provide the capability
+  to characterize HCI degradation relatively independently of
+  convolution with local thermal effects. However, the ultra-short
+  nature of the characteristic times for advanced FinFET/Tri-gate
+  devices makes such data collection challenging.
+
+  D. Persistence of Self-Heat: A Cause for Concern?
+      An important self-heating effect for transistor operation in
+  circuits is persistent self-heat, which complicates transistor and
+  circuit behavior modeling. The persistence of self-heat can be                      Figure 10. A schematic demonstrating the range of usage scenarios that
+                                                                                         may be experienced by a “realistic” circuit during operation [42].
+  attributed to differences between the characteristic times for
+  thermal and electrical events in transistors. Figure 7 showed
+  reports of sub-10 ns thermal time constants for FinFETs on                                                 VII. CONCLUSIONS
+  advanced nodes. This value, while short enough to pose a                             Work reported by our organization and in the literature
+  practical challenge for degradation measurements, is still much                  demonstrates that there is clear and robust progress in the
+  longer than switching times and circuit delays on these nodes                    understanding of self-heating in advanced CMOS technologies.
+  that tend to be in tens of picoseconds. In the context of digital                A wealth of characterization techniques exist to assess phonon
+  logic, this implies that the self-heat generated in the transistor               confined device topologies fabricated on various substrate
+  channel during the switching event will persist well beyond the                  systems. The importance of spatio-temporal characterizations
+  completion of the switching event, thereby making the                            of self-heat, and the calibration of thermal compact models to
+  instantaneous device temperature dependent on the history of                     successfully perform large-scale simulations has been
+  the device activity [42]. Such behavior can potentially violate                  emphasized by our team and by others. However, chip-level
+  the assumptions that degradation can be projected in a quasi-                    and device-level power densities are on the rise, and several
+  static manner. For aperiodic stimulus vectors, such history                      self-heat management challenges lie ahead. Though the
+  effects pose challenges and may require explicit evaluations                     comprehension of the impacts of self-heat on transistor
+  over the entire waveform.                                                        degradation modes has advanced significantly, further
+                                                                                   investigations are needed in the areas of self-heat persistence,
+  E. Persistence and Potential Measurement Interactions                            recovery interactions and history effects to be able to project
+      A possible concern with ring oscillators is; even though                     lifetimes accurately over a wide range of usage scenarios.
+  stress pulse times are in the tens of picosecond ranges,
+  conventional duty-cycles ensure that “cooling” times are not                                                    REFERENCES
+  long enough. The persistence of self-heating can cause slow
+                                                                                   [1]   V. C. Negro and L. Pannone, “Self-heating and gate leakage current in a
+  transients to develop and the local temperature to increase to a                       guarded MOSFET,” Proc. of the IEEE, vol. 60, pp. 342-343, 1972.
+  higher steady-state value over long time scales. Such behavior                   [2]   C. A. Lidback, “Scanning infrared microscopy techniques for
+  may not be captured through regular simulations, as the time                           semiconductor thermal analysis,” Proc. of the 17th IEEE International
+  windows are insufficient, but would be reflected in the                                Reliability Phys. Symp., pp. 183-189, 1979.
+  frequency data averaged over time – thereby causing matching                     [3]   P. G. Mautry and J. Trager, “Self-heating and temperature measurement
+  errors. Longer and more involved simulations on the                                    in sub-μm MOSFETs,” Proc. of the 19th European Solid State Devices
+                                                                                         Research Conference, pp. 675-678, 1989.
+  millisecond or second scale can, however, capture such                           [4]   Unpublished. Original data collected and plotted by M. Horowitz, F.
+  behavior.                                                                              Labonte, O. Shacham, K. Olukotun, L. Hammond and C. Batten
+                                                                                   [5]   K. Rupp, “40 years of microprocessor trend data,” unpublished. Raw
+     Another potential issue with pulsed and ring oscillator stress                      data is archived online at https://www.karlrupp.net/2015/06/40-years-of-
+  schemes is the management of recovery effects during the                               microprocessor-trend-data/
+  “cooling” period. Reports that deal with NFETs benefit from
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6A-4.6
+  [6]  J. Hicks, Unpublished, presented as Keynote talk at IEEE Nuclear and            [26] S. E. Liu, et al., “Self-heating effect in FinFETs and its impact on devices
+       Space Radiation Effects Conference, 2016.                                            reliability characterization,” Proc. of IEEE International Reliability
+  [7] M. G. Holland, “Analysis of lattice thermal conductivity,” Phys. Rev.,                Phys. Symp., pp. 4A.4.1-4A.4.4, 2014.
+       vol. 132, no. 6, pp. 2461-71, 1963.                                             [27] E. Bury, et al., “Experimental validation of self-heating simulations and
+  [8] W. Liu, K. Etessam-Yazdani, R. Hussin, M. Asheghi, "Modeling and                      projections for transistors in deeply scaled nodes,” Proc. of IEEE
+       data for thermal conductivity of ultrathin single-crystal SOI layers at              International Reliability Phys. Symp., pp. XT.8.1-XT.8.6, 2014.
+       high temperature", IEEE Trans. Elec. Dev., pp. 1868-76, 2006.                   [28] R. J. T. Bunyan, M. J. Uren, J. C. Alderman, and W. Eccleston, “Use of
+  [9] M. Asheghi, M. N. Touzelbaev, K. E. Goodson, Y. K. Leung, and S. S.                   noise thermometry to study the effects of self-heating in submicrometer
+       Wong, “Temperature dependent thermal conductivity of single crystal                  SOI MOSFETs,” IEEE Elec. Dev. Lett., vol. 13, no. 5, pp. 279-281,
+       silicon layers in SOI substrates,” J. Heat Transfer, vol. 120, no. 1,                1992.
+       pp. 30–36, 1998.                                                                [29] K. A. Jenkins and K. Rim, “Measurement of the effect of self-heating in
+  [10] M. Asheghi, Y. K. Leung, S. S. Wong, and K. E. Goodson, “Phonon–                     strained-silicon MOSFETs,” IEEE Elec. Dev. Lett., vol. 23, no. 6, 2002.
+       boundary scattering in thin silicon layers,” Appl. Phys. Lett., vol. 71, no.    [30] N. Beppu, S. Oda and K. Uchida, “Experimental study of self-heating
+       13, pp. 1798–1800, 1997.                                                             effect (SHE) in SOI MOSFETs: Accurate understanding of temperatures
+  [11] Y. S. Ju and K. E. Goodson, “Phonon scattering in silicon films with                 during AC conductance measurement, proposals of 2Ȧ method and
+       thickness of order 100 nm,” Appl. Phys. Lett., vol. 74, no. 20, pp. 3005–            modified pulsed IV,” Proc. of IEEE International Elec. Dev. Meeting,
+       3007, 1999.                                                                          pp. 28.2.1-28.2.4, 2012.
+  [12] W. Liu and M. Asheghi, “Thermal conductivity of measurements of                 [31] A. J. Scholten, et al., “Experimental assessment of self-heating in SOI
+       ultra-thin single crystal silicon layers,” J. Heat Transfer, vol. 128, no. 1,        FinFETs,” Proc. of IEEE International Elec. Dev. Meeting, pp. 1-4,
+       pp. 75–83, 2006.                                                                     2009.
+  [13] D. J. Walkey, T. J. Smy, T. W. MacElwee, and M. Maliepaard, "Linear             [32] M. A. Karim, et al., “Extraction of Isothermal Condition and Thermal
+       models for temperature and power dependence of thermal resistance in                 Network in UTBB SOI MOSFETs,” IEEE Elec. Dev. Lett., vol. 33, no.
+       Si, InP and GaAs substrate devices", Proc. Of 17th IEEE SEMI-THERM                   9, pp. 1306-1308, 2012.
+       Symp., pp. 228-232, 2001.                                                       [33] S. Makovejev, S. Olsen, and J.-P. Raskin, "RF Extraction of Self-Heating
+  [14] G. Guegan, et al., “Evidence of reduced self-heating with partially                  Effects in FinFETs," IEEE Trans. Elec. Dev., vol. 58, no. 10, pp. 3335-
+       depleted SOI MOSFET scaling,” in Proc. Mater. Res. Soc. Symp., vol.                  3341, 2011.
+       913, pp. 79–84. 0913-D03-02, 2006.                                              [34] S. Lee, et al., “Experimental analysis and modeling of self-heating effect
+  [15] B. M. Tenbroek, G. Whiting, M. S. L. Lee, and C. F. Edwards, “Self-                  in dielectric isolated planar and fin devices,” Tech. Dig. of Symp. on VLSI
+       heating effects in SOI MOSFETs and their measurement by small signal                 Technology, pp. T248-T249, 2013.
+       conductance techniques,” IEEE Trans. Elec. Dev., vol. 43, no. 12, pp.           [35] C. W. Chang, et al., “Thermal behavior of self-heating effect in FinFET
+       2240–2248, 1996.                                                                     devices acting on back-end interconnects,” Proc. of IEEE International
+  [16] C. Prasad, et al., "Self-heat reliability considerations on Intel's 22nm Tri-        Reliability Phys. Symp., pp. 2F.6.1-2F.6.5, 2015.
+       Gate technology", Proc. of IEEE International Reliability Phys. Symp.,          [36] M. B. Ketchen, K. Xiu, and M. Bhushan, "Measurement of thermal time
+       pp. 5D.1.1-5D.1.5, 2013.                                                             constant in 65-nm PD-SOI technology with sub-ns resolution", IEEE
+  [17] C. Prasad, et al., "Transistor reliability characterization and comparisons          International SOI Conf. Proc., pp. 53-54, 2007.
+       for a 14 nm Tri-gate technology optimized for SOC and foundry                   [37] L. Jiang, C. Prasad and A. Schmitz, "Self-heating effects (SHE), impacts
+       platforms", Proc. of IEEE International Reliability Phys. Symp., pp.                 and solutions", unpublished, presented as Tutorial at IEEE International
+       4B.5.1-4B.5.8, 2016.                                                                 Reliability Phys. Symp., 2015.
+  [18] R. Wang, et al., "Investigation on self-heating effect in gate-all-around       [38] C. Xu, S. K. Kolluri, K. Endo, and K. Banerjee, "Analytical thermal
+       silicon nanowire MOSFETs from top-down approach", IEEE Elec. Dev.                    model for self-heating in advanced FinFET devices with implications for
+       Lett., vol. 30, no. 5, pp. 559-561, 2009.                                            design and reliability", IEEE Trans. on Computer Aided Design of
+  [19] T. B. Hook, et al., “SOl FinFET versus bulk FinFET for 10nm and                      Integrated Circuits and Systems, vol. 32, no. 7, pp. 1045-1058, 2013.
+       below,” Proc. of SOI-3D-Subthreshold Microelectronics Technology                [39] F. Stellari, et al., "Self-heating characterization of FinFET SOI devices
+       Unified Conference (S3S), pp. 1-3, 2014.                                             using 2D time resolved emission measurements", Proc. of IEEE
+  [20] S. Mittl and F. Guarin, “Self-heating and its implications on hot carrier            International Reliability Phys. Symp., pp. 2B.1.1-2B.1.6, 2015.
+       reliability evaluations,” Proc. of IEEE International Reliability Phys.         [40] J. Liu, et al., “Simultaneous measurement of thermal conductivity and
+       Symp., pp. 4A.4.1-4A.4.6, 2015.                                                      heat capacity of bulk and thin film materials using frequency-dependent
+  [21] S. Polonsky and K. A. Jenkins, “Time-resolved measurements of self-                  transient thermoreflectance method”, Review of Scientific Instruments,
+       heating in SOI and strained-silicon MOSFETs using photon emission                    vol. 84, pp. 0349021-0349028, 2013.
+       microscopy,” IEEE Elec. Dev. Lett., vol. 25, 2004.                              [41] M. A. Wahab, S.-H. Shih and M. A. Alam, “Spatio-temporal mapping of
+  [22] B. Gotsmann, et al., “Heat dissipation and thermometry in nanosystems:               device temperature due to self-heating in sub-22 nm transistors,” Proc.
+       when interfaces dominate,” Proc. of 71st Device Research Conference,                 of IEEE International Reliability Phys. Symp., pp. XT.5.1-XT.5.6, 2016.
+       pp. 231-232, 2013.                                                              [42] S. Ramey, et al., “Aging Model Challenges in Deeply Scaled Tri-gate
+  [23] N. Sakran, et al., “The implementation of the 65 nm dual-core 64b                    Technologies,” IEEE International Integrated Reliability Workshop
+       Merom processor,” IEEE International Solid-State Ckts. Conf. Dig. Of                 (IIRW), pp. 55-62, 2015.
+       Tech. Papers, pp. 106-590, 2007.                                                [43] X. Federspiel, G. Torrente, W. Arfaoui, F. Cacho, and V. Huard,
+  [24] A. Sarua, et al., “Integrated micro-Raman/infrared thermography probe                “Temperature sense effect in HCI self-heating deconvolution,” Proc. of
+       for monitoring of self-heating in AlGaN/GaN transistor structures,”                  IEEE International Reliability Phys. Symp., pp. XT.9.1-XT.9.4, 2016.
+       IEEE Trans. Elec. Dev., vol. 53, no. 10, pp. 2438-2447, 2006.                   [44] S. Ramey, J. Hicks, L. S. Liyanage and S. Novak, “BTI recovery in 22nm
+  [25] E. Pichonat, et al., “Temperature analysis of AlGaN/GaN high-electron-               Tri-gate technology,” Proc. of IEEE International Reliability Phys.
+       mobility transistors using micro-Raman scattering spectroscopy and                   Symp., pp. XT.2.1-XT.2.6, 2014.
+       transient interferometric mapping,” Proc. of European Microwave
+       Integrated Ckts. Conf., pp. 54-57, 2006.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:17:02 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                 6A-4.7
+

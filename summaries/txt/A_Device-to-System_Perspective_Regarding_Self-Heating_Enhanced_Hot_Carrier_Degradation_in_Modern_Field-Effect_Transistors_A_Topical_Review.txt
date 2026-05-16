@@ -1,0 +1,711 @@
+ 4556                                                        IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 11, NOVEMBER 2019
+
+
+
+
+          A Device-to-System Perspective Regarding
+             Self-Heating Enhanced Hot Carrier
+             Degradation in Modern Field-Effect
+                Transistors: A Topical Review
+                           Muhammad Ashraful Alam , Fellow, IEEE , Bikram Kishore Mahajan ,
+                             Yen-Pu Chen , Woojin Ahn , Hai Jiang, and Sang Hoon Shin
+                                                                      (Invited Paper )
+
+
+    Abstract — As foreseen by Keyes in the late 1960s, the                         time-dependent reduction in the channel current [2], that is,
+ self-heating effect has emerged as an important concern
+ for device performance, output power density, run-time                                    I D /I D (0) = μ/μ0 − Vth /(VG − Vth (0)).                     (1)
+ variability, and reliability of modern field-effect transistors.
+ The self-heating effect is aggravated as the device foot-                         Since the first demonstration of MOSFET in 1960s to this
+ print scales down for higher level of integration (low-power                      day, hot carrier degradation (HCD) has been an intrinsic
+ devices) or as the devices are operated in ultrahigh voltage                      and important degradation mechanism for logic and power
+ regimes (high-power devices). In this article, we focus on
+ the implications of self-heating on hot carrier degrada-                          field-effect transistors, and the voltage and temperature depen-
+ tion (HCD) of modern transistors by integrating within a                          dencies of the HCD have been an important topic of research
+ coherent theoretical framework a broad range of experi-                           for reliability engineers.
+ mental data scattered in the literature. We explain why sys-                         The anomalous ambient (or substrate) temperature depen-
+ tem integration exacerbates transistor self-heating, while                        dence of the HCD of the early MOSFETs received imme-
+ high-frequency digital operation ameliorates it, suggesting
+ an opportunity for co-optimization. We conclude this article                      diate attention. Unlike traditional degradation mechanisms,
+ by discussing the various material–device–system design                           such as bias-temperature instability [3]–[6], gate dielec-
+ strategies to reduce HCD and suggesting open problems                             tric breakdown [7]–[9], or electro-migration (EM) [10]–[12],
+ for further research.                                                             the HCD reduced with T A (as the increased lattice vibrations
+   Index Terms — FinFETs, hot carrier degradation (HCD),                           siphoned off the electron energy to reduce Te ) and the tran-
+ power electronics, self-heating effect, universal scaling.                        sistor had to be qualified at the lowest operating temperature
+                                                                                   (typically T A ∼ −65 ◦ C) [13]. The HCD prediction became
+                            I. I NTRODUCTION                                       increasingly complicated as Dennard scaling [14] reduced the
+                                                                                   supply voltage V D → E g ∼ 1 V and self-heating made
+ I  N a field-effect transistor, the drain voltage accelerates
+    the electrons and eventually collects them as the drain-
+ current, I D . The energy distribution of the accelerated elec-
+                                                                                   the lattice temperature of the channel higher than that of the
+                                                                                   substrate (TL > T A ). One cannot predict the HCD unless TL
+ trons is characterized by an effective electron temperature (Te )                 is known.
+ that is significantly higher than that of the lattice (TL ) or                       The calculation of TL due to self-heating is difficult, but
+ ambient temperature (T A ) (i.e., Te  TL > T A ). A fraction of                  its importance was well-understood even in the 1960s. Self-
+ these hot electrons are sufficiently energetic to dissociate the                  heating has already stemmed the integration potential of two
+ Si-H and Si-O bonds at the oxide–channel interface [1]. The                       previous devices technologies, namely, vacuum tubes and
+ hot carrier degraded interface increases the surface scattering                   bipolar transistors. In fact, within a few years of the publi-
+ to reduce the mobility (μ) and traps the channel electrons to                     cation of the Moore’s law [15], Keyes anticipated its demise
+ increase the threshold voltage (Vth), with the corresponding                      due to self-heating [16]. Briefly, TL = T A + (P × Rth ), where
+                                                                                   P is the power dissipated by a transistor with area A and
+   Manuscript received June 24, 2019; revised August 31, 2019; accepted            thermal resistance Rth . Dennard scaling requires that if P0 is
+ September 8, 2019. Date of publication October 7, 2019; date of current           the power density of an IC, the power dissipation per transistor
+ version October 29, 2019. This work was supported by the Purdue
+ Research Foundation. The review of this article was arranged by Editor            scales with its area, A, i.e., P = P0 A. And Keyes calculated
+ S. M. Ramey. (Corresponding author: Muhammad Ashraful Alam).                      the elementary result that the thermal resistance depends
+   The authors are with the Department of ECE, Purdue University, West             on effective thermal conductivity, κ,
+ Lafayette, IN 47907 USA (e-mail: alam@purdue.edu).                                                                       √ and transistor-substrate
+   Color versions of one or more of the figures in this article are available      shape-factor, β, that is, Rth = β/(κ A ). Taken together
+ online at http://ieeexplore.ieee.org.                                                                                 √
+   Digital Object Identifier 10.1109/TED.2019.2941445                                                   TL = T A + P0 Aβ/κ.                      (2)
+
+                     0018-9383 © 2019 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                          See http://www.ieee.org/publications_standards/publications/rights/index.html for more information.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ ALAM et al.: DEVICE-TO-SYSTEM PERSPECTIVE REGARDING SELF-HEATING ENHANCED HCD                                                                              4557
+
+
+
+
+                                                                                       The rate constants for bond dissociation, k f (E B , I D ),
+                                                                                   depend on: 1) the fraction of the nonequilibrium carrier
+                                                                                   distribution associated with the drain current I D (obtained
+                                                                                   by solving the coupled electron-phonon transport equation)
+                                                                                   and 2) the bond configuration and vibrational states of the
+                                                                                   bonds with binding energy E B defined by first principle
+                                                                                   calculation. The theory of HCD is essentially the theory of
+                                                                                   k f (E B , I D ), where one uses the approximate solutions of
+ Fig. 1.    Schematic of HCD in a MOSFET. (a) At maximum HCD
+                                                                                   the Boltzmann equation and the characteristics of the Si-H
+ conditions, the electrons are “hot” enough to break the interfacial bonds         and Si-O bond excitation to develop an analytical expression
+ and create interface damage. Nit . (b) Si-H and Si-O bonds may dissociate         for the gate/drain voltage and lattice temperature dependence
+ by a single particle (at high VD ), shown by the thick arrow, or by multivi-
+ brational excitations (at lower VD ), shown by thin arrows. The distribution
+                                                                                   of the HCD. Over the years, a variety of models (Lucky
+ of hot electrons (characterized by Te ) and the strength and locations of         electron model [24], [25] [Fig. 1(a)], multivibration excita-
+ the bonds [characterized by EB (x)] collectively determine HCD.                   tion model [26]–[30] [Fig. 1(b)], electron-electron scattering
+                                                                                   model [31]–[33], etc.) have been used to interpret the experi-
+                                                                                   mental data.
+ For the planar transistor technology, β and κ are constants.                          In this article, we will not discuss the relative merits of
+ Between 1985 and 2005, A reduced by three orders of                               various models in explaining the HCD data from modern
+ magnitude, while P0 increased from 1 to 100 W/cm2 [17].                           MOSFET. Instead, we wish to qualitatively explain two fea-
+ The sustained increase in TL was a concern, but the anomalous                     tures of HCD: the origin of its lattice temperature dependence
+ temperature coefficient implied improved HCD [18], [19].                          and the importance of universal scaling in interpreting the
+    Since the introduction of ultra-scaled transistors high-k                      experimental data. The lattice temperature dependence of k f
+ dielectric and bulk FinFET, two things have changed. First, the                   reflects the relative importance of two quantities: cooling of
+ dramatic decrease in κ has increased TL significantly. Second,                    the energetic electrons at high temperature versus the increase
+ the HCD temperature dependence is no longer anomalous,                            in the bond-dissociation probability at higher temperature.
+ rather the HCD increases with increasing TL for scaled transis-                   The first factor prevails for the long-channel high-voltage
+ tors operated at low V D [20]–[22]. The increased self-heating                    transistors, while the second factor prevails in the short-
+ and the positive temperature coefficient have led to a renewed                    channel lower voltage transistors, so that
+ concern for the HCD. In this article, we will summarize the                                                                          E
+ experimental observations regarding the HCD of the self-                                                                          − k TB
+                                                                                                        k f (E B , Te , TL ) ∝ e      B L   .                (4)
+ heated transistors and explore their system-level implications.
+    This article is arranged as follows. In Section II, we briefly                 As stated by (2), TL is a function of effective thermal con-
+ discuss the theory of the HCD for modern field-effect transis-                    ductivity, κ, defined by the local environment. We will begin
+ tors. We will establish in Section III the correlation between                    by focusing on the HCD in short-channel transistors. Toward
+ self-heating and HCD. In Section IV, we discuss the system                        that goal, we first need to quantify the degree of self-heating
+ implications of the HCD. We conclude in Section V by dis-                         in these transistors.
+ cussing a series of open research questions regarding HCD in
+ field-effect transistors. In each section, we will summarize the                  B. Self-Heating in Modern MOSFETs
+ anticipated self-heating for a specific transistor configuration                      Lattice self-heating is intrinsic, but is it significant enough
+ and the corresponding experimental results for self-heating and                   to affect HCD and other degradation mechanisms? A 3-D
+ its effect on HCD.                                                                finite-element-based numerical solution of Fourier equation
+                                                                                   and experiments by a number of groups have shown that bulk
+     II. T HEORY OF S ELF -H EATING -D EPENDENT HCD                                FinFETs have significantly higher thermal resistance com-
+ A. Phenomenological Theory of HCD                                                 pared with planar transistors [34]–[39] [see Fig 2(a) and (b)].
+    As shown in Fig. 1, the HCD involves breaking of the Si-H                      The same is true for self-heating in silicon-on insulator
+ and Si-O bonds [23] at the Si–SiO2 interface of the MOSFETs                       FET (SOI-FET) [40], [41], nanosheet transistors [42], [43],
+ so that                                                                           and surround gate III-V transistors [44], [45]. A number
+  d Nit (E B , x, t)                                                               of electrical (e.g., ac conductance method [46]–[48] and
+                                                                                   pulse method [49]) and optical methods (e.g., thermo-
+         dt
+                                                                                  reflectance [45], [50]–[52] and infra-red emission [54]–[56])
+     =         k f (E B , Te , TL )(N0 (E B , x) − Nit (E B , x, t))]. (3)         have quantified the importance of self-heating in the
+          E B ,x                                                                   surround-gate transistors. The temperature profiles from
+ Here, N0 (E, x) is the initial number of unbroken bonds with                      thermo-reflectance images shown in Fig. 2(c) provide an
+ binding energy, E B , located at a distance x from the source.                    unambiguous confirmation of self-heating in the surround-gate
+ Hot carriers break a fraction of these bonds, Nit (E, x, t),                      transistors.
+ as a function of time t, with a corresponding decrease in                             If the transistors are heated (TL  T A ) and if
+ the mobility and an increase in the threshold voltage, that is,                   k f (E B , Te , TL ) depends on the lattice temperature TL , then
+ μ(Nit ) and V th (Nit ).                                                        experimentally observed characteristic features of the HCD
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ 4558                                                                       IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 11, NOVEMBER 2019
+
+
+
+
+                                                                                   Fig. 3. (a) Thermal resistance of a 14-, 10-, and 7-nm bulk Si FinFET [37].
+                                                                                   (b) Threshold voltage degradation due to fin width variation reported
+                                                                                   in [57], for different voltages. (c) Threshold voltage degradation due to
+                                                                                   fin width variation, taken from [58]. (d) Threshold voltage degradation in
+                                                                                   the ETSOI technology to variation in channel thickness [59].
+ Fig. 2. (a) Thermal resistance of bulk, SOI planar and FinFETs with
+ various configurations [38], [41], and GAA NW FETs [53]. (b) Tem-
+ perature rise as a function of power density of various configurations            degradation does increase with reduced fin-size, possibly due
+ of FETs. (c) Temperature profiles obtained from thermos-reflectance
+ images of the ETSOI, Ge NW, and III-V GAA NW FETs, taken from [53].               to self-heating and sidewall electron capture.
+ Obviously, the increasing electro-thermal confinement of the transistor’s            To correlate self-heating to the HCD, it is important to
+ topology (from bulk planar to GAA NW) increases Rth significantly.                account for other confounding effects. For example, because
+ The corresponding increase in self-heating aggravates HCD of modern
+ transistors.                                                                      each technology node is optimized independently, one cannot
+                                                                                   compare transistors with different fin widths across various
+                                                                                   technology nodes, as emphasized in [61] and [62]. Similarly,
+ must reflect the increase in self-heating of the channel. We will                 because the HCD and negative bias temperature instabil-
+ discuss the experimental results in the following section.                        ity (NBTI) effects are often confounded in pMOS transis-
+                                                                                   tors, it is difficult to compare the self-heating-dependent
+                                                                                   HCD of pMOS transistors [63]. Second, a predictive mod-
+              III. S ELF -H EATING -D EPENDENT HCD
+                                                                                   eling of the HCD requires that one carefully accounts for
+ A. HCD Depends on Degree of Thermal                                               the thermal resistance of the substrate. The length-scale dif-
+ Confinement of Transistors                                                        ferences of the electron and thermal transport make such
+   The need to regulate the short-channel effect through                           an electro-thermal simulation challenging [64]. Finally, it is
+ improved electrostatic control catalyzed the transition from                      clear that Si nanowire (NW) and nanosheet transistors as
+ planar Si transistors to FinFETs and extremely thin-SOI                           well as transistors that use low-thermal conductivity sub-
+ (ET-SOI) FETs. However, the channel is now surrounded                             strates (e.g., SiGe) [65] or channels [e.g., gate all around
+ by low-thermal conductivity oxides, with the corresponding                        (GaAs)] [66] will increase Rth significantly. The correspond-
+ increase in the thermal resistance (Rth ) and self-heating. For                   ing increase in the HCD should be an important design
+ example, a careful modeling in [37] shows that Rth increases                      consideration for these technologies.
+ by more than 40% when the fin width reduces from a
+ 14- to 7-nm technology, as shown in Fig 3(a). A related                           B. HCD Depends on Number of Neighboring Fins, Nfin
+ experimental result [57] shown in Fig. 3(b) confirms that self-                      Apart from the geometry of individual fins, the self-heating
+ heating indeed enhances the threshold-voltage degradation.                        is also determined by the number of fins (Nfin ) per unit area
+ Another experimental result, as shown in Fig. 3(c), further                       in a transistor. An isolated fin can dissipate heat by funneling
+ confirms the statement [58]. Similarly, for the ET-SOI tech-                      the heat-flux to the entire heat-sink. In an array, however,
+ nology, Rth increases by ∼25% when the body thickness                             the funneling out is restricted because each fin has a smaller
+ reduces from 23.5 to 8.6 nm [59]. The corresponding increase                      fraction of the heat-sink to dissipate the energy. The increased
+ in self-heating is shown in Fig. 3(d). The results based                          thermal resistance (associated with smaller cross-sectional area
+ on the commercial transistor technology support the general                       for heat dissipation) is reflected in excess self-heating. Alter-
+ assertion as well: Ramey et al. [60] shows that the normalized                    natively, the mutual self-heating (i.e., thermal cross-talk) from
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ ALAM et al.: DEVICE-TO-SYSTEM PERSPECTIVE REGARDING SELF-HEATING ENHANCED HCD                                                                              4559
+
+
+
+
+ Fig. 4. (a) Equivalent thermal circuit for a Nfin SOI FinFET, taken from          Fig. 5.   (a) Classical threshold voltage degradation increases with
+ [70]. Each thermal resistance represents one of heat dissipation paths in         frequency [70]. (b) For a FinEFT, however, HCD reduces with frequency,
+ multiple-Fin SOI FinFETs. Rc represents the total thermal resistance of           due to suppression of self-heating as reported in [68]. (c) Threshold
+ Rch_s , Rch_d , Rs , Rd , and Rsub . RS and Rd are thermal resistances of         voltage degradation is also lowered in a multi-fin FinFET [70]. (d) TL
+ source and drain, respectively, Rch_s and Rch_d are thermal resistances                 pk
+ of the source and drain extensions, Rg is the thermal resistance of gate          and TL at high and low frequencies [70]. The transistor is biased at
+ oxide and gate. Ri is the coupled thermal resistance between fins through         VG = VD .
+ the gate. Pf is the thermal power per fin, which is equal to (P/Nfin ).
+ This network of thermal resistances is excited by the thermal power P             process complexity against increased reliability of the spatially
+ subject to the boundary condition of the channel temperature Tch and
+ reference temperature Tref . (b) Simulated temperature rise (ΔTL ) based          optimized transistor.
+ on the equivalent thermal circuit model, along with each number of fin
+ and average ΔTL in SOI FinFETs. The average ΔTL tends to saturation
+ with the number of fin increasing (c) Threshold voltage degradation due
+ to fin number variation is reported in [41]. (d) Another report [68] of fin-      C. HCD Depends on the Measurement Frequency
+ dependence of HCD shows comparable results.
+                                                                                      For a planar silicon transistor, the HCD increases with
+                                                                                   frequency [70], as shown in Fig 5(a) because the condition
+ the neighboring fins increases the self-heating of a fin [17].                    of maximum HCD (e.g., VG ∼ V D ) is satisfied only during
+ The mutual heating is maximum at the center of the array                          voltage transition. For an inverter circuit, the time spent at
+ and reduces at the edges [67]. The degree of mutual heating                       VG ∼ V D depends only on the duty cycle, but is independent
+ depends on the distance between the fins and a finite number                      of the frequency [70]. This is not widely appreciated, how-
+ of its neighbors. In a large array, therefore, the fins away                      ever, that these conclusions hold only if the self-heating is
+ from the edges have similar self-heating. These features can be                   negligible.
+ captured in an equivalent thermal network in which the thermal                       In a FinFET with significant self-heating, one expects
+ resistance represents one of the heat dissipation paths as shown                  and finds that the HCD decreases with frequency [70], see
+ in Fig. 4(a). For the specific configuration considered, TL                      Fig. 5(b) and (c). The reason is that although the average
+                                                                                                                           avg
+ increases linearly when the fin-count is low, but is maximized                    channel self-heating temperature (TL ) is the same for all
+                                                                                                                                    pk
+ when the number of fins approach 20 [see Fig. 4(b)].                              frequencies, maximum lattice temperature, (TL ), increases at
+    The increase in the HCD due to excess self-heating in                          lower frequencies as shown in Fig. 5(d). The HCD depends
+                                                                                                                                                pk
+ a fin-array has been demonstrated by several experiments.                         exponentially on transient TL , and therefore, increased TL at
+ Fig. 4(c) and (d) shows that the HCD increases significantly                      lower frequencies translates to increased HCD. At sufficiently
+ as Nfin increases from 6 to 50 [41] or 2 to 24 [68]. The change                   high frequencies (defined by the inverse of the thermal time-
+                                                                                                                                   pk       avg
+ in the power-exponent with the fin-number can be explained                        constant, Rth Cth ), the HCD is defined by TL → TL , and
+ by the scaling theory to be discussed later in this article.                      we anticipate a frequency-independent HCD for individual
+    The fin-number dependence has important implications for                       transistors, or a frequency-dependent HCD in an inverter
+ the HCD reliability of modern transistors. Because the self-                      circuit [72]. This can be understood by recalling the formula,
+ heating increases almost linearly for smaller number of fins,                     TL = P × Rth . At sufficiently high frequencies, Rth of a
+ the choice of the fin-number must balance between the per-                        transistor and a circuit are both frequency-independent. How-
+ formance and reliability. The faster HCD of the central fins                      ever, P increases linearly with the number of transitions
+ may redistribute the current to the edge fins over time. It is                    in an inverter (i.e., the transistor is on only during switch-
+ possible to make the temperature uniform by varying the                           ing), while it remains a constant for an isolated transistor
+ spacing among the fins [69], but one must weigh the additional                    (i.e., the transistor on throughout the on-state). The frequency
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ 4560                                                                       IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 11, NOVEMBER 2019
+
+
+
+
+ Fig. 6. (a) Temperature rise in a two-finger versus four-finger device.
+ The four-finger device has higher temperature rise due to higher thermal
+ coupling. (b) Threshold voltage degradation due to the increase in the
+ number of poly gate fingers, as reported in [76].
+
+ dependence of P explains the difference of the frequency
+ dependence of TL .
+
+ D. Excess Self-Heating and HCD in Power Transistors
+    The designers of power MOSFETs were among the first
+ device physicists to appreciate and grapple with the challenges
+ of self-heating and the importance of managing heat dissi-
+ pation through innovative substrate [73], [74] and ultra-thin
+ thermal shunts [75]. One would expect that the HCD due                            Fig. 7.     (a) Methodology of scaling the HCD data to a univer-
+                                                                                   sal curve, taken from [70]. (b) Universal scaling curve obtained from
+ to self-heating would be prominent in these devices. This is                      various technologies (DMOS, FinFETs), gate lengths, operating volt-
+ indeed the case: Fig. 6(a) shows that a transistor with two                       ages, and temperatures, suggesting that the underlying mechanism of
+ fingers has lower self-heating than the transistors with four                     the HCD is universal. The curve is obtained by combining the data
+                                                                                   from [28], [82], [85], [86].
+ fingers. The corresponding and correlated degradation in the
+ HCD is shown in Fig. 6(b) [76].                                                   shown in Fig. 7. The power of this idea for HCD is demon-
+                                                                                   strated in Fig. 7(a) and (b). Fig. 7(b) was first done in [84] and
+ E. Scaling Theory of HCD                                                          replotted here. Using the scaling function, s(V D , VG , TL , . . .),
+    The discussion above suggests that the HCD depends on                          one can project the HCD to arbitrary combination of
+ self-heating of a transistor involving a complex interplay of the                 stress conditions [28], [82], [85], [86]. Note that the scaling
+ transistor geometry, fin-number, operating frequency, channel                     approach does not presume Arrhenius temperature activation
+ length, and so on. It is important to capture these dependences                   [87], any specific form of voltage/field/time degradation. Fun-
+ in a theoretical model because the HCD must be extrapolated                       damentally, the scaling theory is borrowed from statistical
+ from the accelerated test conditions to the application-specific                  physics of percolation and phase-transition [88], except the
+ operating condition. It is very difficult, if not impossible,                     spatial renormalization is replaced with time renormalization.
+ to solve the Boltzmann equation for carrier transport [77], [78]
+ at ultra-low voltages and complex transistor topologies and                           IV. S YSTEM AND C IRCUIT I MPLICATIONS OF HCD
+ couple self-consistently the first-principle models for the Si-H                     In the discussion above, we have focused on the analysis
+ and Si-O bond-dissociation [79]. The approximate models                           of HCD at the transistor level. Historically, the IC-level HCD
+ (e.g., Lucky electron model, MVE models) have not been                            could be obtained by simply scaling the FET HCD at appropri-
+ generalized to include self-heating.                                              ate voltage (e.g., VG ∼ V D /2), the lowest ambient temperature
+    Instead, one can show that for transistors with comparable                     (e.g. 25 ◦ C), and scaled to relevant switching frequency.
+ distribution of N0 (E B , x), (3) has a scaling solution, that is,                This classical approach does not apply to lattice-temperature
+                                                                                   dependent HCD in modern surround-gate transistors.
+                            Nit (t) ∼ f (s × t)                            (5)
+                                                                                      The FET-to-IC challenge is defined by two issues. First,
+ where the scaling function, s(V D , VG , TL . . .), depends on                    recall the relationship: TL = T A + (P × Rth ). While the power
+ the stress parameters (V D , VG , TL , etc.) [70]. In other words,                dissipation P occurs locally at a nanoscale within the channel,
+ once the HCD data are obtained, one can create a universal                        Rth is defined by the global stack of the thermal resistances
+ degradation function by appropriately scaling the time-axis by                    in the frontend of line (FEOL) and backend (BEOL) until
+ the scale factor s. The parametric dependence of the scale                        the heat is dissipated by natural convection or forced cooling.
+ factor determines the voltage and temperature acceleration                        Moreover, counterintuitively, the frequency-dependent reduc-
+ factors [80]–[83].                                                                tion in the HCD discussed in Section III-C implies that ultra-
+    The scaling theory posits that the signatures of the HCD                       small volume (small Cth ) may counter-balance the larger Rth in
+ suggests the possibility of a new phenomenological self-                          a way to ameliorate the excess HCD at operating frequency,
+ heating-aware HCD theory based on universal scaling [84] as                        f  1/Cth Rth .
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ ALAM et al.: DEVICE-TO-SYSTEM PERSPECTIVE REGARDING SELF-HEATING ENHANCED HCD                                                                              4561
+
+
+
+
+                                                                                   technology, as shown in Fig. 8(a) and (c). Therefore, while
+                                                                                   self-heating will affect the HCD of an isolated, multifin
+                                                                                   FinFET, the excess degradation caused by T L ,diff will be
+                                                                                   relatively small for high-speed circuits. As shown in Fig. 8(d),
+                                                                                   self-heating essentially disappears even for multifin (two fin-
+                                                                                   gers and six fingers) FinFETs when operated as high-speed
+                                                                                   digital circuits (13-stage and 101-stage ring oscillators) [89].
+                                                                                   Therefore, extreme care should be taken while extrapolating
+                                                                                   the results of the self-heating-dependent HCD from low-
+                                                                                   frequency isolated devices to high-speed digital circuits.
+
+                                                                                   B. Self-Heating of Packaged IC
+                                                                                      The importance of global Rth is illustrated by the thermal
+                                                                                   equivalent circuit shown in Fig. 9. The network includes:
+                                                                                   1) the thermal parameters associated with the transistor and
+                                                                                   the substrate (RFEOL , CFEOL ) and the power dissipated with
+                                                                                   the transistor (PT ); 2) the thermal parameters of the multilayer
+                                                                                   interconnects at the backend (RBEOL , CBEOL ) and the Joule
+                                                                                   heating within these lines (PJ ); and 3) the thermal parameters
+                                                                                   associated with interposers, microbumps, and so on. The lattice
+                                                                                   temperature (and the HCD) of the transistor, determined by the
+ Fig. 8.
+                    pk
+            (a) ΔTL (f) of a single multigate FinFET, using the model              thermal response of the entire network, would be substantially
+ described in [6]- [10], as reported in [40]. (b) H (f, ξ, τ ) as a function       larger than that of the transistor alone. An experimental result
+ of input frequency. The transition frequency reduces with decreasing              confirming this assertion is shown in Fig. 9(d) and (e) [90].
+                                   pk
+ power duty-cycle ξ [40]. (c) ΔTL (f) as a function of the oscillation
+ frequency of a five-stage ring oscillator with CLoad = 20 fF [40].
+ (d) 13- and 101-stage ring oscillator circuits with two- and six-finger           C. Archimedes Number Characterizes Critical
+ FinFETs. Almost no self-heating is observed [89].                                 Importance of the Boundary Condition
+                                                                                      Before we conclude this section, we wish to highlight
+ A. Self-Heating in High-Performance Digital Circuits
+                                                                                   the importance of cooling by free and forced convection,
+    We have seen in Section III that many research groups                          denoted by Rconv and Rcool in Fig. 9(a) [91], [92]. Generally,
+ have demonstrated, both theoretically and experimentally,                         a self-heated system can be described by its Archimedes
+ the self-heating-related degradation in isolated transistors.                     number (Ar ) defined by the relative importance of free
+ We have seen that the HCD lifetime depends on peak temper-                        ( Ar  1 for cell phones, Internet of Things) versus forced
+          pk
+ ature (TL ), rather than channel self-heating temperature (TL )                   ( Ar  1, desktops, cloud computing) convection. For free
+ for isolated devices. The average power dissipation increases                     convection, the air-to-IC heat transfer coefficient, given by
+ with frequency in high-speed digital circuits and the HCD                         h ∝ 1/2(TL − T A /L)(1/4), is so low that most of the heat
+                               pk
+ depends exponentially on TL , and it is interesting to see how                    drops across the outer interface and the average TL is defined
+ the self-heating affects the HCD in digital circuits. It has been                 by the heat transfer coefficient. Here, the thermal design is
+                                                            pk
+ reported in [40] that in high-speed digital circuits, TL is a                     still important, because the average temperature is already so
+ complicated function of f , Pavg , Ppk , Rth , Cth . The analytical               high that even minor hot-spots may prevent the system from
+ model is given as                                                                 achieving the nominal performance. On the other hand, for
+                         pk        avg                                             desktop and other systems with low Ar number, the efficient
+    T L ,diff = T L − T L                                               (6)
+    T L ,diff = H ( f, ξ, t) × (Ppk − Pavg (d, f ))                       (7)
+                                                                                   heat transfer by a coolant √ of thermal conductivity κ and
+                                                                                   velocity v (i.e. h ∝ κ v) suggests that one can achieve
+           avg
+      T L = Rth × Pavg                                (8)                         superior HCD-managed performance with improved transistor
+                     
+                              ξ
+                                
+                                         1−ξ
+                                                                               design. Finally, although HCD is one of the most prominent
+                            −          −          − 1
+  H ( f, ξ, t) = Rth   1 − e fο   1 − e fο / 1 − e fο                              degradation mechanisms for the modern MOSFET, the lifetime
+                                                                           (9)     of a transistor is also affected by NBTI [95], time-dependent
+                                                                                   dielectric breakdown (TDDB) [96], and EM as well, shown
+            οc = Rth × Cth .                                              (10)     in Fig. 9(c), and their study and optimization for a given
+ Here, T L ,diff is the difference between peak and average                       technology are equally important.
+ temperature, ξ is the duty cycle, and H ( f, ξ, t) is the differ-
+ ential thermal resistance plotted in Fig. 8(b).                                       V. R ESEARCH O PPORTUNITIES AND C ONCLUSION
+                                                    avg
+   The model above explains that although T L increases                              In the preceding four sections of this topical review, we have
+ with frequency, the difference between peak and average                           explained the origin and relevance of self-heating in modern
+ temperature, T L ,diff, disappears when the circuit is operated                  field-effect transistors. We have also summarized the key the-
+ beyond a transition frequency, ωc , defined by οc of a transistor                 oretical and experimental results that correlate the self-heating
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ 4562                                                                       IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 11, NOVEMBER 2019
+
+
+
+
+                                                                                   shunts between the channel layer and the substrate to reduce
+                                                                                   the temperature rise.
+                                                                                      At the device level, careful optimization by the IC man-
+                                                                                   ufactures have ensured that the HCD is reduced in succes-
+                                                                                   sive technology generation with shorter channels and thinner
+                                                                                   fins, both of which are expected to increase self-heating.
+                                                                                   Finally, innovative transistor designs such as negative capacitor
+                                                                                   field-effect transistors are expected to reduce P0 , which in turn
+                                                                                   is expected to reduce TL and HCD.
+
+
+                                                                                   B. Research Opportunities
+                                                                                      Excess self-heating-induced HCD is a relatively new phe-
+                                                                                   nomenon that requires careful scrutiny and there are a number
+                                                                                   of open research problems one may wish to focus on. We con-
+                                                                                   clude this article with a partial list of such open problems.
+                                                                                      1) The Field Needs More Efficient Theoretical Model
+                                                                                   for HCD: A comprehensive model that can: 1) correlate
+                                                                                   HCD across technology generations, appropriate for nMOS
+                                                                                   and pMOS transistors and 2) account for the disparity of
+                                                                                   length-scales of the electro-thermal transport as well as the
+                                                                                   nonlinear time dependence of the HCD is urgently needed
+                                                                                   and will be an important contribution to the field. In this
+                                                                                   regard, the lucky-electron model (LEM), developed to describe
+                                                                                   HCD in the classical long-channel transistors, still serves as
+ Fig. 9. (a) Given the computational cost of the FEM simulation, one               a model of a useful/efficient reliability theory. It uses an
+ may use a thermal network model to predict self-heating. The network
+ elements (power sources, capacitances, and resistance) reflect the
+                                                                                   approximate, but physically transparent, hydrodynamic solu-
+ thermal properties of the corresponding regions of the IC (see [39]). The         tion of the Boltzmann equation to determine the electron
+ elements in the circuits are thermal interface material (TIM), capacitance,       temperature. It offers highly efficient substrate-current-based
+ and resistance of the silicon substrate (CSi and RSi ), TIM (CTIM and
+ RTIM ), frontend (CFEOL and RFEOL ), and backend (CBEOL and RBEOL ),
+                                                                                   measurement to determine the key parameters of the model.
+ respectively. (b) Some ICs embed microfluidic heat-sinks in the inter-            Moreover, it anticipates a simple and experimental validated
+ poser layer and insert lateral heat spreader on the top surface to remove         extrapolation model to translate the accelerated test-data to the
+ heat more effectively. (c) Key reliability issues such as NBTI, TDDB,
+ HCD, and EM are exacerbated by self-heating of the packaged ICs.
+                                                                                   operating condition. For modern transistors, the scaling theory
+ (d) Linear drain current (Idlin ) degradation in wafer- and package-level         discussed in Section III-E does offer a powerful and efficient
+ LDMOS devices at 2.5 V and (e) 5.5 V. Increased self-heating at higher            approach. The scaling theory has been justified in terms of
+ applied voltages leads to aggravated HCD, as reported in [90].
+                                                                                   bond-dispersion model [80], [81], [94], [97], [98]. However,
+                                                                                   the field awaits an LEM-like efficient and practical theory that
+                                                                                   would capture the essence of the problem without excessive
+ to HCD in high-speed, fully packaged ICs. We conclude the
+                                                                                   or unphysical parameterization.
+ review with a brief discussion of the emerging techniques to
+                                                                                     2) Reliability Models Must Account for Multiscale
+ reduce HCD and research problems that will further quantify
+                                                                                   Electro-Thermal Effects: We have discussed in Section IV
+ the correlation between self-heating and HCD.
+                                                                                   that the thermal impedance can only be calculated once the
+                                                                                   system and the operating frequencies have been specified.
+ A. Role of Heat-Shunts and Device Design                                          The system considerations may dramatically enhance
+ in Reducing HCD                                                                   or reduce the self-heating and the corresponding HCD.
+    We have already highlighted the importance of material,                        In this regard, the existing simulation tools need significant
+ device, and system design on the self-heating-induced degra-                      improvement. The HSPICE models for FinFETs use a single
+ dation of modern ICs. The techniques that reduce self-heating                     time-constant thermal model, which is clearly inadequate to
+ will reduce the excess HCD. In this regard, Keyes’ original                       describe the thermal response [39], [99]. Similarly, the device
+ observation √that the thermal resistance scales with the linear                   simulators may solve for the Boltzmann transport equation
+ dimension, A, deserves a careful consideration. Physically,                       in the micron length-scale, but often do not account for
+ as the heat-flux escapes and funnels out of a small heat                          substrates and micro-bumps that span hundreds of microns of
+ source, the neck of the flux-lines offers the highest resistance.                 the device area [39], [73], [99]. The packaging models often
+ An electrically insulating, but thermally conducting thin layer                   do not account for the transistor-level thermal resistance, even
+ embedded in this region can dramatically reduce self-heating.                     when a significant√ fraction of the total thermal resistance
+ The effectiveness of the heat-shunts have been demonstrated                       occurs within, 2π A ∼ 100 nm of the transistor. The thermal
+ by several groups: Shin et al. [53] have embedded shunts in                       resistance of the multilayer interconnects and the cross-talk
+ the substrate, while Kim et al. [93] have included shunts within                  between the transistors and the interconnect are seldom
+ the channel layers and Mahajan et al. [73]. have included                         accounted for HCD [100].
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ ALAM et al.: DEVICE-TO-SYSTEM PERSPECTIVE REGARDING SELF-HEATING ENHANCED HCD                                                                                4563
+
+
+
+
+   3) Need for Multiprobe Characterization, Circuit-Level                          or Landau switches [111]–[113], etc.) offers a pathway to
+ Test-Structures, and Completeness/Uniformity in Reporting                         extend the Moore’s law into the future.
+ HCD Results: A number of characterization tools have been
+ developed to assess self-heating of a transistor. The AC                                                       ACKNOWLEDGMENT
+ conductance method directly obtains the channel temperature
+ but cannot resolve it spatially or temporally. The calibrated                        The authors would like to thank S. Ramey, S. Mahapatra,
+ resistance model allows comparison of self-heating, but                           D. Varghese, P. Ye, B. Weir, B. Kaczer, T. Grasser, and
+ cannot determine the absolute temperature unless the thermal                      A. Shakouri for their discussion. They would also like to thank
+ environment between the source and the sensor must be                             the laboratory staff of Birck Nanotechnology Center where
+ specified [100], [101]. The infra-red emission determines the                     many of the characterization experiments were conducted.
+ hot-spots in an operating IC, and it averages the temperature                     In particular, the thermo-reflectance measurements were done
+ over several microns but does not have the resolution to                          at Prof. Shakouri’s laboratory.
+ identify transistor-level self-heating [102]. Thermo-reflectance
+ measurements provide spatiotemporal mapping, but it is                                                             R EFERENCES
+ based on the temperature-dependent metal reflectance, and                           [1] H. Kufluoglu and M. A. Alam, “A geometrical unification of the
+ therefore cannot probe the semiconductor channel [45].                                  theories of NBTI and HCI time-exponents and its implications for
+ It will be important to integrate these techniques to obtain a                          ultra-scaled planar and surround-gate MOSFETs,” in IEDM Tech. Dig.,
+                                                                                         Dec. 2004, pp. 113–116.
+ temperature-map of an IC.                                                           [2] A. Acovic, G. La Rosa, and Y.-C. Sun, “A review of hot-carrier
+    For the long-channel traditional transistors, the HCD results                        degradation mechanisms in MOSFETs,” Microelectron. Rel., vol. 36,
+ could be easily translated to system-level predictions by relat-                        no. 7, pp. 845–869, Jul. 1996.
+                                                                                     [3] M. A. Alam and S. Mahapatra, “A comprehensive model of PMOS
+ ing it to the transition time (to account for the transition time,                      NBTI degradation,” Microelectron. Rel., vol. 45, no. 1, pp. 71–81, 2005.
+ when VG ∼ V D /2) and scaling it up by the frequency. The test                      [4] V. Huard, M. Denais, and C. Parthasarathy, “NBTI degradation: From
+ results from simple circuits, such as ring oscillators, should                          physical mechanisms to modelling,” Microelectron. Rel., vol. 46, no. 1,
+                                                                                         pp. 1–23, Jan. 2006.
+ be reported [86], [103], [104]. Our discussion in this article
+                                                                                     [5] Y. Miura and Y. Matukura, “Investigation of silicon-silicon dioxide
+ has shown that duty cycle, frequency, and layout-dependent                              interface using MOS structure,” Jpn. J. Appl. Phys., vol. 5, no. 2, p. 180,
+ cross-talk play important roles in determining the ultimate                             1966.
+ HCD of modern transistors. It will be important to create                           [6] D. K. Schroder and J. A. Babcock, “Negative bias temperature
+                                                                                         instability: Road to cross in deep submicron silicon semiconductor
+ a variety of test circuits and test-strategies to improve the                           manufacturing,” J. Appl. Phys., vol. 94, no. 1, pp. 1–18, Jul. 2003.
+ system-level characterization of HCDs.                                              [7] C. H. Tung et al., “Percolation path and dielectric-breakdown-induced-
+    Finally, given the importance of the thermal resistance,                             epitaxy evolution during ultrathin gate dielectric breakdown transient,”
+                                                                                         Appl. Phys. Lett., vol. 83, no. 11, pp. 2223–2225, Sep. 2003.
+ the reliability papers must fully report the geometry and                           [8] X. Li, C. H. Tung, K. L. Pey, and V. L. Lo, “The chemistry of gate
+ composition of not only the transistors but also the substrate,                         dielectric breakdown,” in IEDM Tech. Dig., Dec. 2008, pp. 1–4.
+ heat-sinks, backend interconnects, and the test-setup. Only                         [9] S. Lombardo, J. H. Stathis, B. P. Linder, K. L. Pey, F. Palumbo,
+                                                                                         and C. H. Tung, “Dielectric breakdown mechanisms in gate oxides,”
+ with careful comparison of the thermal resistances and                                  J. Appl. Phys., vol. 98, no. 12, p. 121301, 2005.
+ heat-dissipation pathways, we can develop a predictive model                       [10] K. Roy and S. Prasad, “Logic synthesis for reliability: An early start to
+ for HCD.                                                                                controlling electromigration and hot-carrier effects,” IEEE Trans. Rel.,
+                                                                                         vol. 44, no. 2, pp. 251–255, Jun. 1995.
+   4) Logic Transistor Design can Benefit From the Lessons of                       [11] J. W. McPherson, “Reliability challenges for 45 nm and beyond,” in
+ Thermal Design of Power Transistors: Dennard scaling focused                            Proc. 43rd ACM/IEEE Design Autom. Conf., Jul. 2006, pp. 176–181.
+ on logic-transistor scaling, just as the Baliga figure-of-merit                    [12] D. S. Gardner, J. D. Meindl, and K. C. Saraswat, “Interconnection
+                                                                                         and electromigration scaling theory,” IEEE Trans. Electron Devices,
+ (FOM) [105], focused on the ON–OFF performance of power                                 vol. ED-34, no. 3, pp. 633–643, Mar. 1987.
+ transistors. Both approaches neglect the implications of self-                     [13] Military Specification Transistors Suppliers. Accessed: Jun. 22, 2019.
+ heating in transistor design. However, the power transistor                             [Online]. Available: https://www.thomasnet.com/products/military-
+                                                                                         specification-transistors-87352308-1.html
+ needed to develop additional FOMs (e.g., Huang FOM [106])                          [14] R. H. Dennard, F. H. Gaensslen, V. L. Rideout, E. Bassous, and
+ to account for the thermal design. In addition to electrostatic                         A. R. LeBlanc, “Design of ion-implanted MOSFET’s with very small
+ integrity associated with field-plate design [107], thermal                             physical dimensions,” IEEE J. Solid-State Circuits, vol. JSSC-9, no. 5,
+                                                                                         pp. 256–268, Oct. 1974.
+ design innovations involving the geometry of the number                            [15] G. E. Moore, “Cramming more components onto integrated circuits,
+ of fingers [90], package-level thermal isolation strategies of                          reprinted from electronics, volume 38, number 8, April 19, 1965,
+ inductors and transistors in boost-converters [73], and so on                           pp.114 ff.” IEEE Solid-State Circuits Soc. Newslett., vol. 11, no. 3,
+                                                                                         pp. 33–35, Sep. 2006.
+ play important roles in power transistor design. The future                        [16] R. W. Keyes, “Figure of merit for semiconductors for high-speed
+ scaling of logic-transistors will benefit from a thermally aware                        switches,” Proc. IEEE, vol. 60, no. 2, p. 225, Feb. 1972.
+ generalization of the scaling principles. New transistor designs                   [17] E. Pop, S. Sinha, and K. E. Goodson, “Heat generation and trans-
+                                                                                         port in nanometer-scale transistors,” Proc. IEEE, vol. 94, no. 8,
+ involving heat-shunts and negative capacitor transistors [108]                          pp. 1587–1601, Aug. 2006.
+ may perform well in these redefined metrics.                                       [18] S. Tyaginov and T. Grasser, “Modeling of hot-carrier degradation:
+    We conclude this article with the following thought.                                 Physics and controversial issues,” in Proc. IEEE Int. Integr. Rel.
+                                                                                         Workshop Final Rep., Oct. 2012, pp. 206–215.
+ In (2), Keyes foresaw the end of the Moore’s law due                               [19] W. McMahon, A. Haggag, and K. Hess, “Reliability scaling issues for
+ to self-heating for a specified P0 and κ. Because the                                   nanoscale devices,” IEEE Trans. Nanotechnol., vol. 2, no. 1, pp. 33–38,
+ self-heating-induced HCD is intrinsic to the operation of an                            Mar. 2003.
+                                                                                    [20] B. Ricco, E. Sangiorgi, and D. Cantarelli, “Low voltage hot-electron
+ MOSFET integrated circuits, reducing self-heating by innova-                            effects in short channel MOSFETs,” in IEDM Tech. Dig., Dec. 1984,
+ tion in κ (e.g., heat shunts) and P0 (e.g., NC-FET [108]–[110]                          pp. 92–95.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ 4564                                                                        IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. 66, NO. 11, NOVEMBER 2019
+
+
+
+
+  [21] T. Mizuno et al., “Hot-carrier effects in 0.1 μ m gate length CMOS           [45] S. H. Shin et al., “Direct observation of self-heating in III–V gate-
+       devices,” in IEDM Tech. Dig., Dec. 1992, pp. 695–698.                             all-around nanowire MOSFETs,” in IEDM Tech. Dig., Dec. 2014,
+  [22] J. D. Bude, “Gate current by impact ionization feedback in sub-micron             pp. 20.3.1–20.3.4.
+       MOSFET technologies,” in Symp. VLSI Technology. Dig. Tech. Papers,           [46] R. H. Tu, C. Wann, J. C. King, P. K. Ko, and C. Hu, “An AC
+       1995, pp. 101–102.                                                                conductance technique for measuring self-heating in SOI MOSFET’s,”
+  [23] D. Saha, D. Varghese, and S. Mahapatra, “Role of anode hole injection             IEEE Electron Device Lett., vol. 16, no. 2, pp. 67–69, Feb. 1995.
+       and valence band hole tunneling on interface trap generation during          [47] U. S. Kumar and V. R. Rao, “A thermal-aware device design consid-
+       hot carrier injection stress,” IEEE Electron Device Lett., vol. 27, no. 7,        erations for nanoscale SOI and bulk FinFETs,” IEEE Trans. Electron
+       pp. 585–587, Jul. 2006.                                                           Devices, vol. 63, no. 1, pp. 280–287, Jan. 2016.
+  [24] C. Hu, “Lucky-electron model of channel hot electron emission,” in           [48] S. Lee et al., “Experimental analysis and modeling of self heating
+       IEDM Tech. Dig., Dec. 1979, pp. 22–25.                                            effect in dielectric isolated planar and fin devices,” in Proc. Symp.
+  [25] C. Hu, S. C. Tam, F.-C. Hsu, P.-K. Ko, T.-Y. Chan, and                            VLSI Technol., 2013, pp. T248–T249.
+       K. W. Terrill, “Hot-electron-induced MOSFET degradation—Model,               [49] K. A. Jenkins, J. Y.-C. Sun, and J. Gautier, “Characteristics of SOI
+       monitor, and improvement,” IEEE J. Solid-State Circuits, vol. 20, no. 1,          FET’s under pulsed conditions,” IEEE Trans. Electron Devices, vol. 44,
+       pp. 295–305, Feb. 1985.                                                           no. 11, pp. 1923–1930, Nov. 1997.
+  [26] C. Guerin, V. Huard, and A. Bravaix, “General framework about defect         [50] M. A. Wahab, S. Shin, and M. A. Alam, “3D modeling of spatio-
+       creation at the Si/SiO2 interface,” J. Appl. Phys., vol. 105, no. 11,             temporal heat-transport in III-V gate-all-around transistors allows accu-
+       p. 114513, Jun. 2009.                                                             rate estimation and optimization of nanowire temperature,” IEEE Trans.
+  [27] C. Guerin, V. Huard, and A. Bravaix, “The energy-driven hot-carrier               Electron Devices, vol. 62, no. 11, pp. 3595–3604, Nov. 2015.
+       degradation modes of nMOSFETs,” IEEE Trans. Device Mater. Rel.,              [51] K. Maize, A. Ziabari, W. D. French, P. Lindorfer, B. O’Connell, and
+       vol. 7, no. 2, pp. 225–235, Jun. 2007.                                            A. Shakouri, “Thermoreflectance CCD imaging of self-heating in
+  [28] A. Bravaix, C. Guerin, V. Huard, D. Roy, J. M. Roux, and                          power MOSFET arrays,” IEEE Trans. Electron Devices, vol. 61, no. 9,
+       E. Vincent, “Hot-Carrier acceleration factors for low power manage-               pp. 3047–3053, Sep. 2014.
+       ment in DC-AC stressed 40 nm NMOS node at high temperature,” in              [52] X. Wang, Y. Ezzahri, J. Christofferson, and A. Shakouri, “Bias-
+       Proc. IEEE Int. Rel. Phys. Symp., Apr. 2009, pp. 531–548.                         dependent MOS transistor thermal resistance and non-uniform self-
+  [29] S. E. Rauch and G. La Rosa, “The energy driven paradigm of                        heating temperature,” J. Phys. D. Appl. Phys., vol. 42, no. 7, p. 75101,
+       NMOSFET hot carrier effects,” in Proc. 43rd Annu. IEEE Int. Rel.                  2009.
+       Phys. Symp., Apr. 2005, pp. 708–709.                                         [53] S. H. Shin, S.-H. Kim, S. Kim, H. Wu, P. D. Ye, and M. A. Alam,
+  [30] S. E. Rauch and G. La Rosa, “The energy-driven paradigm of NMOS-                  “Substrate and layout engineering to suppress self-heating in floating
+       FET hot-carrier effects,” IEEE Trans. Device Mat. Rel., vol. 5, no. 4,            body transistors,” in IEDM Tech. Dig., Dec. 2016, pp. 15.7.1–15.7.4.
+       pp. 701–705, Dec. 2005.                                                      [54] F. Stellari, K. A. Jenkins, A. J. Weger, B. Linder, and P. Song,
+  [31] Y. M. Randriamihaja et al., “Hot carrier degradation: From defect                 “Self-heating characterization of FinFET SOI devices using 2D time
+       creation modeling to their impact on NMOS parameters,” in Proc. IEEE              resolved emission measurements,” in Proc. IEEE Int. Rel. Phys. Symp.,
+       Int. Rel. Phys. Symp. (IRPS), Apr. 2012, pp. XT.15.1–XT.15.4.                     Apr. 2015, pp. 2B.1.1–2B.1.6.
+  [32] S. E. Rauch, F. J. Guarin, and G. LaRosa, “Impact of E-E scattering          [55] F. Stellari, A. J. Weger, K. A. Jenkins, G. L. Rosa, B.
+       to the hot carrier degradation of deep submicron NMOSFETs,” IEEE                  Linder, and P. Song, “Estimating transistor channel temper-
+       Electron Device Lett., vol. 19, no. 12, pp. 463–465, Dec. 1998.                   ature using time-resolved and time-integrated NIR emission,”
+  [33] S. E. Rauch, G. La Rosa, and F. J. Guarin, “Role of E-E scattering in             in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Dec. 2018,
+       the enhancement of channel hot carrier degradation of deep-submicron              pp. 6B.4-1–6B.4-6.
+       NMOSFETs at high VGS conditions,” IEEE Trans. Device Mater. Rel.,            [56] F. Stellari, K. A. Jenkins, A. J. Weger, B. P. Linder, and P. Song,
+       vol. 1, no. 2, pp. 113–119, Jun. 2001.                                            “Self-Heating Measurement of 14-nm FinFET SOI Transistors Using
+  [34] E. Bury et al., “Experimental validation of self-heating simulations and          2-D Time-Resolved Emission,” IEEE Trans. Electron Devices, vol. 63,
+       projections for transistors in deeply scaled nodes,” in Proc. IEEE Int.           no. 5, pp. 2016–2022, May 2016.
+       Rel. Phys. Symp., Jun. 2014, pp. XT.8.1–XT.8.6.
+                                                                                    [57] W. T. Chang, L. G. Cin, and W. K. Yeh, “Impact of fin width and back
+  [35] T. Takahashi, T. Matsuki, T. Shinada, Y. Inoue, and K. Uchida,                    bias under hot carrier injection on double-gate FinFETs,” IEEE Trans.
+       “Direct evaluation of self-heating effects in bulk and ultra-thin BOX             Device Mater. Rel., vol. 15, no. 1, pp. 86–89, Mar. 2015.
+       SOI MOSFETs using four-terminal gate resistance technique,” IEEE
+                                                                                    [58] S. Chabukswar et al., “Implications of fin width scaling on variability
+       J. Electron Devices Soc., vol. 4, no. 5, pp. 365–373, Sep. 2016.
+                                                                                         and reliability of high-k metal gate FinFETs,” Microelectron. Eng.,
+  [36] A. J. Scholten et al., “Experimental assessment of self-heating in SOI            vol. 87, no. 10, pp. 1963–1967, 2010.
+       FinFETs,” in IEDM Tech. Dig., Dec. 2009, pp. 1–4.
+                                                                                    [59] S. H. Shin et al., “Fundamental trade-off between short-
+  [37] D. Jang et al., “Self-heating on bulk FinFET from 14nm down to 7nm
+                                                                                         channel control and hot carrier degradation in an extremely-thin
+       node,” in IEDM Tech. Dig., Dec. 2015, pp. 11.6.1–11.6.4.
+                                                                                         silicon-on-insulator (ETSOI) technology,” in IEDM Tech. Dig.,
+  [38] M. Cho, E. Bury, B. Kaczer, and G. Groeseneken, “Channel hot carrier              Dec. 2015, pp. 20.3.1–20.3.4.
+       degradation and self-heating effects in FinFETs,” in Hot Carrier Degra-
+                                                                                    [60] S. Ramey et al., “Intrinsic transistor reliability improvements from
+       dation in Semiconductor Devices, T. Grasser, Ed. Cham, Switzerland:
+                                                                                         22 nm tri-gate technology,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS),
+       Springer, 2015, pp. 287–307.
+                                                                                         Apr. 2013, pp. 4C.5.1–4C.5.5.
+  [39] W. Ahn, S. H. Shin, C. Jiang, H. Jiang, M. A. Wahab, and M. A. Alam,
+       “Integrated modeling of Self-heating of confined geometry (FinFET,           [61] C. Prasad et al., “Self-heat reliability considerations on Intel’s 22 nm
+       NWFET, and NSHFET) transistors and its implications for the relia-                Tri-gate technology,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS),
+       bility of sub-20 nm modern integrated circuits,” Microelectron. Rel.,             Apr. 2013, pp. 5D.1.1–5D.1.5.
+       vol. 81, pp. 262–273, Feb. 2018.                                             [62] C. Prasad, S. Ramey, and L. Jiang, “Self-heating in advanced CMOS
+  [40] H. Jiang, S. Shin, X. Liu, X. Zhang, and M. A. Alam, “The impact                  technologies,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Apr. 2017,
+       of self-heating on HCI reliability in high-performance digital circuits,”         pp. 6A-4.1–6A-4.7.
+       IEEE Electron Device Lett., vol. 38, no. 4, pp. 430–433, Apr. 2017.          [63] D. H. Lee, S. M. Lee, C. G. Yu, and J. T. Park, “A guideline
+  [41] H. Jiang, X. Liu, N. Xu, Y. He, G. Du, and X. Zhang, “Investigation               for the optimum fin width considering hot-carrier and NBTI degra-
+       of self-heating effect on hot carrier degradation in multiple-fin SOI             dation in MuGFETs,” IEEE Electron Device Lett., vol. 32, no. 9,
+       FinFETs,” IEEE Electron Device Lett., vol. 36, no. 12, pp. 1258–1260,             pp. 1176–1178, Sep. 2011.
+       Dec. 2015.                                                                   [64] A. Makarov et al., “Hot-carrier degradation in FinFETs: Modeling,
+  [42] M. J. Kang, I. Myeong, M. Kang, and H. Shin, “Analysis of DC self                 peculiarities, and impact of device topology,” in IEDM Tech. Dig.,
+       heating effect in stacked nanosheet gate-all-around transistor,” in Proc.         Dec. 2017, pp. 13.1.1–13.1.4.
+       IEEE 2nd Electron Devices Technol. Manuf. Conf. (EDTM), Mar. 2018,           [65] S. T. Huxtable et al., “Thermal conductivity of Si/SiGe and SiGe/SiGe
+       pp. 343–345.                                                                      superlattices,” Appl. Phys. Lett., vol. 80, no. 10, pp. 1737–1739,
+  [43] L. Cai, W. Chen, G. Du, X. Zhang, and X. Liu, “Layout design                      Mar. 2002.
+       correlated with self-heating effect in stacked nanosheet transistors,”       [66] T. Luo, J. Garg, J. Shiomi, K. Esfarjani, and G. Chen, “Gallium
+       IEEE Trans. Electron Devices, vol. 65, no. 6, pp. 2647–2653, Jun. 2018.           arsenide thermal conductivity and optical phonon relaxation times from
+  [44] E. Bury et al., “Self-heating in FinFET and GAA-NW using Si, Ge                   first-principles calculations,” Europhys. Lett., vol. 101, no. 1, p. 16001,
+       and III/V channels,” in IEDM Tech. Dig., Dec. 2016, pp. 15.6.1–15.6.4.            2013.
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+ ALAM et al.: DEVICE-TO-SYSTEM PERSPECTIVE REGARDING SELF-HEATING ENHANCED HCD                                                                               4565
+
+
+
+
+  [67] S. E. Liu et al., “Self-heating effect in FinFETs and its impact on          [89] P. Paliwoda et al., “Self-heating effects on hot carrier degradation and
+       devices reliability characterization,” in Proc. IEEE Int. Rel. Phys.              its impact on logic circuit reliability,” IEEE Trans. Device Mater. Rel.,
+       Symp., Jun. 2014, pp. 4A.4.1–4A.4.4.                                              vol. 19, no. 2, pp. 249–254, Jun. 2019.
+  [68] A. Gupta, C. Gupta, R. A. Vega, T. B. Hook, and A. Dixit, “Reliability       [90] H. J. Huang et al., “Investigation of the self-heating effect on hot-
+       modeling and analysis of hot-carrier degradation in multiple-Fin SOI              carrier characteristics for packaged high voltage devices,” in Symp.
+       n-Channel FinFETs with self-heating,” IEEE Trans. Electron Devices,               VLSI Technol. Dig. Tech. Papers, 2011, pp. 154–155.
+       vol. 66, no. 5, pp. 2075–2080, May 2019.                                     [91] R. Mahalingam, N. Rumigny, and A. Glezer, “Thermal management
+  [69] S. Makovejev, S. Olsen, and J. Raskin, “RF extraction of self-heating             using synthetic jet ejectors,” IEEE Trans. Compon. Packag. Technol.,
+       effects in FinFETs,” IEEE Trans. Electron Devices, vol. 58, no. 10,               vol. 27, no. 3, pp. 439–444, Sep. 2004.
+       pp. 3335–3341, Oct. 2011.                                                    [92] Y. J. Kim, Y. K. Joshi, A. G. Fedorov, Y.-J. Lee, and S.-K. Lim,
+  [70] H. Jiang, S. Shin, X. Liu, X. Zhang, and M. A. Alam, “Characterization            “Thermal characterization of interlayer microfluidic cooling of three-
+       of self-heating leads to universal scaling of HCI degradation of multi-           dimensional integrated circuits with nonuniform heat flux,” J. Heat
+       fin SOI FinFETs,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS),                     Transf., vol. 132, no. 4, p. 041009, Feb. 2010.
+       Apr. 2016, pp. 2A-2–2A-3A-3-7.                                               [93] S. Kim et al., “Heat shunting by innovative source/drain contact to
+  [71] K. R. Mistry and B. Doyle, “AC versus DC hot-carrier degradation in               enable monolithic 3D integration of InGaAs MOSFETs,” in Proc. IEEE
+       n-channel MOSFETs,” IEEE Trans. Electron Devices, vol. 40, no. 1,                 SOI-3D-Subthreshold Microelectron. Technol. Unified Conf. (S3S),
+       pp. 96–104, Jan. 1993.                                                            2018, pp. 1–2.
+  [72] P. Zhang, W. Chen, J. Hu, and W.-Y. Yin, “Electrothermal effects             [94] K. Hess, A. Haggag, W. McMahon, K. Cheng, J. Lee, and J. Lyding,
+       on hot carrier injection in n-type SOI FinFET under circuit-speed                 “The physics of determining chip reliability,” IEEE Circuits Devices
+       bias,” IEEE Trans. Electron Devices, vol. 64, no. 9, pp. 3802–3807,               Mag., vol. 17, no. 3, pp. 33–38, May 2001.
+       Sep. 2017.                                                                   [95] M. A. Alam, H. Kufluoglu, D. Varghese, and S. Mahapatra, “A
+  [73] B. K. Mahajan, Y. Chen, W. Ahn, N. Zagni, and M. A. Alam, “Design                 comprehensive model for PMOS NBTI degradation: Recent progress,”
+       and optimization of β-Ga2 O3 on (h-BN layered) sapphire for high                  Microelectron. Rel., vol. 47, no. 6, pp. 385–862, 2007.
+       efficiency power transistors: A device-circuit-package perspective,” in      [96] M. A. Alam, R. K. Smith, B. E. Weir, and P. J. Silverman, “Thin
+       IEDM Tech. Dig., Dec. 2018, pp. 24.6.1–24.6.4.                                    dielectric films: Uncorrelated breakdown of integrated circuits,” Nature,
+  [74] J. Noh, M. Si, H. Zhou, M. J. Tadjer, and P. D. Ye, “The                          vol. 420, p. 378, 2002.
+       impact of substrates on the performance of top-gate β-Ga2 O3 field-          [97] K. Hess et al., “Simulation of Si-SiO2 defect generation in CMOS
+       effect transistors: Record high drain current of 980 mA/mm on                     chips: From atomistic structure to chip failure rates,” in IEDM Tech.
+       diamond,” in Proc. 76th Device Res. Conf. (DRC), Jun. 2018,                       Dig., Dec. 2000, pp. 93–96.
+       pp. 1–2.                                                                     [98] D. Varghese, P. Moens, and M. A. Alam, “On-state hot carrier degra-
+  [75] G. Jessen et al., “Toward realization of Ga2 O3 for power electronics             dation in drain-extended NMOS transistors,” IEEE Trans. Electron
+       applications,” in Proc. 75th Annu. Device Res. Conf. (DRC), 2017,                 Devices, vol. 57, no. 10, pp. 2704–2710, Oct. 2010.
+       pp. 1–2.                                                                     [99] W. Ahn, C. Jiang, J. Xu, and M. A. Alam, “A new framework of
+  [76] Y.-H. Huang et al., “Investigation of self-heating induced hot-carrier-           physics-based compact model predicts reliability of self-heated modern
+       injection stress behavior in high-voltage power devices,” in Proc. IEEE           ICs: FinFET, NWFET, NSHFET comparison,” in IEDM Tech. Dig.,
+       Int. Rel. Phys. Symp. (IRPS), Apr. 2013, pp. 5D.3.1–5D.3.5.                       Dec. 2017, pp. 13.6.1–13.6.4.
+  [77] M. A. Alam, M. A. Stettler, and M. S. Lundstrom, “A spectral flux           [100] W. Ahn et al., “A predictive model for IC self-heating based on
+       method for solving the Boltzmann equation,” J. Appl. Phys., vol. 73,              effective medium and image charge theories and its implications for
+       no. 10, pp. 4998–5003, May 1993.                                                  interconnect and transistor reliability,” IEEE Trans. Electron. Devices,
+  [78] M. A. Alam, M. A. Stettler, and M. S. Lundstrom, “Formulation of                  vol. 64, no. 9, pp. 3555–3562, Sep. 2017.
+       the Boltzmann equation in terms of scattering matrices,” Solid. State.      [101] C. W. Chang, S. E. Liu, B. L. Lin, C. C. Chiu, Y.-H. Lee, and
+       Electron., vol. 36, no. 2, pp. 263–271, 1993.                                     K. Wu, “Thermal behavior of self-heating effect in FinFET devices
+  [79] R. P. Vedula, S. Palit, M. A. Alam, and A. Strachan, “Role of atomic              acting on back-end interconnects,” in Proc. IEEE Int. Rel. Phys. Symp.,
+       variability in dielectric charging: A first-principles-based multiscale           Apr. 2015, pp. 2F.6.1–2F.6.5.
+       modeling study,” Phys. Rev. B, Condens. Matter, vol. 88, no. 20,            [102] M. A. Wahab, S. Shin, and M. A. Alam, “Spatio-temporal map-
+       p. 205204, 2013.                                                                  ping of device temperature due to self-heating in sub-22 nm tran-
+  [80] D. Varghese, H. Kufluoglu, V. Reddy, H. Shichijo, S. Krishnan, and                sistors,” in Proc. IEEE Int. Rel. Phys. Symp. (IRPS), Apr. 2016,
+       M. A. Alam, “Universality of Off-State Degradation in Drain Extended              pp. XT-05-1–XT-05-6.
+       NMOS Transistors,” in IEDM Tech. Dig., Dec. 2006, pp. 1–4.                  [103] M. Jin et al., “Hot carrier reliability characterization in consideration
+  [81] D. Varghese, V. Reddy, S. Krishnan, and M. A. Alam, “OFF-state                    of self-heating in FinFET technology,” in Proc. IEEE Int. Rel. Phys.
+       degradation and correlated gate dielectric breakdown in high voltage              Symp. (IRPS), Apr. 2016, pp. 2A-2–2A-2A-2-5.
+       drain extended transistors: A review,” Microelectron. Rel., vol. 54,        [104] H. Mertens et al., “Vertically stacked gate-all-around Si nanowire tran-
+       pp. 1477–1488, Aug. 2014.                                                         sistors: Key process optimizations and ring oscillator demonstration,”
+  [82] D. Varghese, M. A. Alam, and B. Weir, “A generalized, IB-independent,             in IEDM Tech. Dig., Dec. 2017, pp. 37.4.1–37.4.4.
+       physical HCI lifetime projection methodology based on universality          [105] B. J. Baliga, “Semiconductors for high-voltage, vertical channel field-
+       of hot-carrier degradation,” in Proc. IEEE Int. Rel. Phys. Symp.,                 effect transistors,” J. Appl. Phys., vol. 53, no. 3, pp. 1759–1764, 1982.
+       May 2010, pp. 1091–1094.                                                    [106] A. Q. Huang, “New unipolar switching power device figures of merit,”
+  [83] P. Moens, D. Varghese, and M. Alam, “Towards a universal                          IEEE Electron Device Lett., vol. 25, no. 5, pp. 298–301, May 2004.
+       model for hot carrier degradation in DMOS transistors,” in Proc.            [107] R. Coffie, “Analytical field plate model for field effect transistors,”
+       22nd Int. Symp. Power Semiconductor Devices IC’s (ISPSD), 2010,                   IEEE Trans. Electron Devices, vol. 61, no. 3, pp. 878–883, Mar. 2014.
+       pp. 61–64.                                                                  [108] M. A. Alam, M. Si, and P. D. Ye, “A critical review of recent
+  [84] S. Mahapatra and R. Saikia, “On the universality of hot carrier                   progress on negative capacitance field-effect transistors,” Appl. Phys.
+       degradation: Multiple probes, various operating regimes, and different            Lett., vol. 114, no. 9, p. 90401, Mar. 2019.
+       MOSFET architectures,” IEEE Trans. Electron Devices., vol. 65, no. 8,       [109] M. Si et al., “Steep-slope hysteresis-free negative capacitance MoS2
+       pp. 3088–3094, Aug. 2018.                                                         transistors,” Nat. Nanotechnol., vol. 13, no. 1, pp. 24–28, 2018.
+  [85] A. Bravaix et al., “Off state incorporation into the 3 energy mode          [110] A. M. Ionescu, “Negative capacitance gives a positive boost,” Nature
+       device lifetime modeling for advanced 40 nm CMOS node,” in Proc.                  Nanotechnol., vol. 13, no. 1, pp. 7–8, 2018.
+       IEEE Int. Rel. Phys. Symp., May 2010, pp. 55–64.                            [111] A. Jain and M. A. Alam, “Prospects of hysteresis-free abrupt
+  [86] A. Kerber, S. Cimino, F. Guarin, and T. Nigam, “Assessing device                  switching (0 mV/decade) in Landau switches,” IEEE Trans. Electron
+       reliability margin in scaled CMOS technologies using ring oscillator              Devices, vol. 60, no. 12, pp. 4269–4276, Dec. 2013.
+       circuits,” in Proc. IEEE Electron Devices Technol. Manuf. Conf.             [112] A. Jain and M. A. Alam, “Proposal of a hysteresis-free zero subthresh-
+       (EDTM), Feb. 2017, pp. 28–30.                                                     old swing field-effect transistor,” IEEE Trans. Electron Devices, vol. 61,
+  [87] S. Mittl and F. Guarín, “Self-heating and its implications on hot carrier         no. 10, pp. 3546–3552, Oct. 2014.
+       reliability evaluations,” in Proc. IEEE Int. Rel. Phys. Symp., Apr. 2015,   [113] K. Karda, A. Jain, C. Mouli, and M. A. Alam, “An anti-ferroelectric
+       pp. 4A.4.1–4A.4.6.                                                                gated Landau transistor to achieve sub-60 mV/dec switching at low
+  [88] D. Stauffer and A. Aharony, Introduction to Percolation Theory.                   voltage and high speed,” Appl. Phys. Lett., vol. 106, no. 16, p. 163501,
+       New York, NY, USA: Taylor & Francis, 2014.                                        Apr. 2015.
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:42:14 UTC from IEEE Xplore. Restrictions apply.
+

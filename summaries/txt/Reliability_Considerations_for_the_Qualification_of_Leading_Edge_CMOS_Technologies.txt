@@ -1,0 +1,160 @@
+        Reliability Considerations for the Qualification of Leading
+                        Edge CMOS Technologies
+                                                                 F. Guarin, IEEE Fellow
+                                            GlobalFoundries, 2070 Route 52, Hopewell Jct., NY 12533
+                                                     Fernando.guarin@globalfoundries.com
+
+                                 1. Abstract                                         millimeter-wave (mmWave) beam forming applications
+      CMOS device reliability is a key ingredient for the                            for 5G base stations and smartphones. To this date the
+      market introduction of leading edge semiconductor                              CMOS device reliability has been evaluated and
+      technologies. Performance enhancement and reliability                          characterized during the technology qualification phase
+      balance is critical for the optimization of competitive                        prior to the introduction of each new technology node for
+      CMOS solutions for advanced technology nodes. To                               digital applications. However, RF applications drive a
+      fully leverage performance enhancement elements the                            new set of reliability requirements. While many of the
+      device reliability impact needs to fully characterized on                      Silicon digital CMOS device reliability characterization
+      the CMOS circuits like SRAM, ring-oscillators and RF                           methods can be utilized for the qualification of RF
+      Power Amplifiers.                                                              circuits, there are several differences that must be clearly
+      A critical review of the reliability methods used for RF                       understood in order to achieve reliable operation during
+      device characterization as well as the development of                          the application’s life time. Figure 1 illustrates the
+      guidelines and qualification methodologies necessary for                       challenges for extracting the reliability of digital signals
+      the introduction of Silicon based RF technologies to                           in comparison to their RF counterparts. To fully leverage
+      market is presented here. The implications and                                 the performance enhancement elements necessary for RF
+      requirements to the reliability of RF applications will be                     circuits, the device reliability impact needs to be clearly
+      considered and validated at the discrete device as well as                     comprehended under real RF circuit operation. While for
+      for typical circuit applications. The selection of suitable                    logic circuits ring-oscillators can be used for the
+      stress/test methodologies as well as the selection of                          application’s characterization and validation under
+      meaningful targets will be discussed.                                          switching conditions, the RF circuit dynamic validation
+                                                                                     requires the evaluation of more complex waveforms as
+      Keywords- ring oscillator, CMOS Reliability, RF                                well as the characterization of S-Parameters and their
+      Reliability, BTI, HCI, TDDB, self-heating                                      degradation. The impact of self-heating (SH) is
+                                                                                     paramount for applications such as PA’s and the
+                 2. Introduction                                                     separation of SH effects from the leading FEOL
+      As device scaling and material systems improve for                             mechanisms; Hot Carriers and Bias Temperature
+      leading edge Silicon CMOS digital technologies, as the                         Instability are necessary for the generation of accurate
+      performance is enhanced they must be evaluated to make                         reliability models..
+      sure that they will be able to support the lifetime required                            3. Key Degradation Mechanisms
+      for field operation. The introduction and choice of new                        The reliability characterization of the major mechanisms;
+      materials will have reliability implications that must be                      Hot Carrier, TDDB, BTI, EM will be necessary for the
+      understood during the technology qualification phase.                          technology qualification phase. This work will center
+      The transition to Nitridated oxides had implications for                       primarily on Hot Carrier degradation [1][2][3], as we
+      NBTI and the subsequent transition to HiK introduced                           believe that it will be the limiting RF reliability
+      PBTI. As we continued to decrease supply voltage with                          mechanism. The typical target set for a digital
+      scaling, the Hot Carrier issues were thought be all but                        qualification is shown in Table1. It should be noted that
+      eliminated. However they have resurfaced with the fact                         this will not be a meaningful target for RF applications
+      that Silicon technologies have become competitive for                          and new targets and methodologies will have to be
+      RF applications, at this point Silicon based RF                                adopted.
+      technologies are credible contenders for 5G applications                                  4. Reliability results under HC stress
+      such as; Power Amplifiers, Low Noise Amplifiers and                            Figure 3 shows the results for DC stressing of discrete
+      RF Switches. Another important aspect that must be                             transistors comparing to the stressing results for
+      considered is that of Self Heating, as it is directly linked                   sinusoidal waveforms superimposed to a DC level
+      to reliability, particularly in the case of SOI technologies.                  applied to the Drain and Gate terminals reaching the
+      In this work we have conducted reliability experiments                         same voltage with 0° and 180° phases. These results
+      for the characterization of a leading edge Silicon based                       can be extrapolated to 10 years of operation. In a
+      SOI technology. These technologies now offer a Silicon                         separate experiment the circuit shown in Figure 3 was
+      RF solution capable of supporting the next generation                          characterized as follows:
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:15:51 UTC from IEEE Xplore. Restrictions apply.
+       1/ Perform power sweep in 50ohm environment
+      2/ Determine P1dB
+      3/ Perform load and source pull @ P1dB to determine
+      optimum impedances, set tuners to those impedances.
+      4/ Perform stress and control measurements: - stress
+      induced by increasing Vd (only), Pin = P1dB-10dB
+      - Control measurements: Power sweep at nominal
+      bias conditions. The circuit stress results are
+      presented in figures 3, 4 and 5. Additional data for
+      reliability models under RF operation will be
+      presented as well as the model to hardware
+      correlation.
+                            5. Conclusion
+      The reliability characterization for HC in RF circuits will
+      require new methodologies and new targets for the
+      qualification of RF technologies. Advanced models that
+      capture the Vg dependence will also be required to enable
+      designers to make suitable decisions during the design
+      stage.
+
+      References
+       [1] C.M. Hu, S.C. Tam, F.C. Hsu, P.K. Ko, T.Y. Chan, and
+      K.W. Terril, “Hot-Electron Induced MOSFET Degradation –
+      Model, Monitor, and Improvement,” IEEE Transactions on
+      Electron Devices Vol. 32, No. 2, pp. 375-385 (1985).
+      [2] S E. Rauch III and G. La Rosa, “The Energy Driven
+      Paradigm of NMOSFET Hot Carrier Effects,” Proceedings of
+      IRPS 2005, pp. 708-709 (2005).
+       [3] S.E. Rauch, F.J. Guarin, G. La Rosa, “Impact of E-E
+      Scattering to the Hot Carrier Degradation of Deep Sub-Micron
+      NMOSFETs,” IEEE Electron Device Letters Vol. 19, No. 12,
+      pp. 463-465 (1998).
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:15:51 UTC from IEEE Xplore. Restrictions apply.
+                                           BTI
+           VG                                         nc-HCI
+
+           VD
+                           c-HCI
+
+
+
+
+                                                                                                                   Fig.3.
+                                                                                      Degradation for PAE at f0 vs Pin (dBm) delivered at f0 for up
+                                                                                      to 3Ksec of stress at elevated voltage
+
+
+                                    Fig.1.
+           Top: Digital circuits have well defined waveforms where
+           reliability regimes can be clearly separated and modelled.
+           Bottom; RF waveforms, are complex, with reflections and
+           not easily partitioned for modelling.
+
+           Mechanism                       Maximum              time
+            H.C ΔIon.                       > 10%            10 yr 1%D.C
+          Table 1.Typical lifetime target for digital applications
+
+                                                                       analo
+                                                                        (10y
+                           100
+
+                                            0.5181*x^0.392                                                         Fig.4.
+                            10                                                        Degradation for Iout at f0 vs Pin (dBm) delivered at f0 for up
+                                                                                      to 3Ksec of stress at elevated voltage
+
+
+              ΔIdsat (%)
+                             1
+
+
+                            0.1
+
+
+                           0.01
+                              1E-3   0.1     10      1000 100000 1E7
+                                            Stresstime (s)
+                                   Figure 2
+         H.C. Stress results for discrete transistor stress under DC
+       (black), DC+sinusoidal waveform on Drain and Gate (dark
+            blue for 0° phase, light blue for 180° out of phase)
+
+
+                                                                                                                   Fig.5.
+                                                                                      Degradation for Pout at f0 vs Pin (dBm) delivered at f0 for up
+                                                                                      to 3Ksec of stress at elevated voltage
+
+
+
+
+                                   Fig.3.
+      Circuit used for H.C reliability stress
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:15:51 UTC from IEEE Xplore. Restrictions apply.
+

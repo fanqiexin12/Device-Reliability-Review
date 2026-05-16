@@ -1,0 +1,327 @@
+   Reliability Studies of a 10nm High-performance and
+      Low-power CMOS Technology Featuring 3rd
+    Generation FinFET and 5th Generation HK/MG
+                   Anisur Rahman, Javier Dacuna, Pinakpani Nayak, Gerald Leatherman and Stephen Ramey
+                                              Logic Technology Development Quality and Reliability
+                                                                      Intel Corporation
+                                               2501 NW 229th Avenue, Hillsboro, OR 97124, U.S.A.
+                                                      1-503-840-2647, anisur.rahman@intel.com
+
+  Abstract— Development of an industry leading 10nm CMOS                           by switching the lowest three contact materials from tungsten
+  process technology with the highest reported drive currents and                  to cobalt. Also, enablement of the new density enhancement
+  cell densities involved numerous enabling innovations, judicious                 features, Contact Over Active Gate (COAG) and single gate
+  choice of design rules, novel features, and most importantly a                   isolation at cell boundary, also required developments of new
+  relentless pursuit of performance-reliability co-optimization.                   thin film, etch, and lithographic innovations.
+  This paper reports that Intel’s 10nm technology achieved scaling
+  benefit over its preceding 14nm generation at matched or better                      Successful development of a manufacturable 10nm CMOS
+  transistor reliability. An elaborate study of the challenges to                  technology required overcoming major reliability challenges.
+  scaling is presented, which once addressed, enabled meeting                      Examples include: hot carrier aging emerging as a major
+  aggressive technology reliability targets.                                       reliability concern due to channel length scaling; rapidly
+                                                                                   diminishing source/drain volume makes SiGe less effective as
+  Index Terms—10nm, High-k metal gate, Bulk FinFET, Hot                            stress source requiring higher Ge concentration thus worsening
+  carrier injection, Oxide breakdown.                                              defect risk; gate spacer thickness scaling made it vulnerable to
+                                                                                   contact-to-gate breakdown; layout dependent local variability
+                             I.    INTRODUCTION                                    for various wear-out and aging mechanisms, etc. Some are
+       In order to achieve the industry leading transistor                         already addressed in publications by leading semiconductor
+  performance and layout density, Intel’s 10nm technology                          manufacturers [4, 5].
+  leveraged both scaling of critical transistor features sizes from                    It has been reported in [1] that Intel’s 10nm technology
+  its preceding 14nm process generation, and introduction of new                   achieved 2.7X transistor density and 1.7X /1.35X N/P IDSat
+  density enhancement features to reduce unused spaces within                      enhancements over its preceding 14nm generation. This paper
+  the standard cells [1, 2]. Such aggressive geometric scaling,                    reports a comprehensive transistor reliability study focusing on
+  however, lead not only to a formidable number of process                         process integration challenges taking into account performance
+  integration challenges, but the process options also started to                  reliability tradeoff. The paper is organized as follows: Section
+  demonstrate complex multi-dimensional interactions among                         II describes key technology features. Then, reliability results
+  various transistor reliability mechanisms, requiring a careful                   presented and reviewed in section III. Finally conclusions are
+  consideration of their overall reliability impact [3, 4, 5].                     drawn in section IV.
+      Intel’s 10nm technology introduced a number of enabling                       TABLE I.      KEY FEATURES OF INTEL’S 10NM HK/MG FINFET CMOS
+                                                                                        TECHNOLOGY THAT REPORTED HIGHEST TRANSISTOR DENSITY AND
+  process technologies that helped it to achieve the record                                     PERFORMANCE IN PUBLISHED LITERATURE. [1]
+  performance and density. First, adoption of Self-Aligned Quad
+  Patterning (SAQP) for fin, and Self-Aligning Double Patterning                                    Feature                              Value
+  (SADP) for gate enabled aggressive fin and gate pitch/width                                       Fin Pitch                            34nm
+                                                                                                   Gate Pitch                            54nm
+  scaling using standard 193nm immersion lithography. Then, to
+                                                                                                   Fin Height                            46nm
+  address exacerbated variations due to discrete dopants, all                                      Fin Width                              7nm
+  threshold voltage, VT, targeting process involved use of work-                                   VT Tuning                            WF only
+  function only—completely eliminating intentional channel                                Density Enhancement Features        COAG, Single gate isolation
+  dropping channel doping. Finally, the performance bottleneck                                 Cobalt interconnect             Diffusion contact, M0, M1
+  from increasing line resistance caused by scaling was addressed
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                     6F.4-1
+                                                                                   rest by scaling contact width. A trade-off between performance
+                                                                                   and reliability drives the target dimensions of each component.
+                                                                                   Shorter channel length worsen hot carrier aging risk due to
+                                                                                   increased channel electric field. On the other hand, narrower
+                                                                                   gate spacer increased both intrinsic dielectric breakdown risk
+                                                                                   due to higher electric field, and made it more vulnerable to
+                                                                                   defects leading to contact-to-gate (CTG) shorts [3]. Finally, a
+             (a)                                                                   narrower contact width hurts performance through increased
+                                               (b)                                 resistance. A successful process optimization involves striking
+                                                                                   the right balance between these opposing concerns.
+      Figure 1. TEM cross sections perpendicular to (a) fin and to (b) gate
+   presented. Intel’s 3rd generation FinFET technology features 7nm wide fins
+          at 34nm pitch, and 20nm gate at 54nm pitch, respectively.[1].
+
+
+       II.    TECHNOLOGY FEATURES AFFECTING RELIABILITY
+      Table 1 summarizes the salient features of Intel’s 10nm
+  technology. The 3rd generation FinFET technology introduced
+  novel Self-Aligned Quad Patterning (SAQP) that enabled
+  patterning narrow 7nm wide fins at 34nm pitch. This tighter fin
+  pitch, combined with 54nm gate pitch using Self-Aligned
+  Double Patterning (SADP), helped to scale minimum transistor
+  footprint by 0.62X from its 14nm predecessor. Both SAQP and
+  SADP used standard 193nm immersion lithography. The
+  transmission electron microscopy (TEM) image presented in
+  Fig. 1 shows the fin and gate profiles, respectively.
+      An unavoidable consequence of aggressive transistor
+  scaling is the concurrent increase of interconnect resistance due
+  to their shrinking cross section, which becomes a major                             Figure 2. Two new architectural features helped to maximize density
+  performance bottleneck. To address this, in 10nm technology                        scaling at 10nm. (a) Gate contact over active area—eliminating need to
+  lowest three interconnect metals, including diffusion contact,                   extend it over isolation. (b) Minimum isolation at cell boundary, eliminating
+                                                                                                                need for dummy gate.
+  are switched from tungsten to cobalt thus improving the line
+  resistance by ~60%. This improvement, combined with a                                The 5th generation HK/MG technology developed for Intel’s
+  shorter channel length, and the benefits from 7th generation                     10nm technology allows for continued improvements for BTI
+  strained silicon helped transistors to achieve record                            and gate oxide TDDB, but at the same time, complete
+  performance within published literature [1, 6, 7, 8]. On the flip                elimination of channel doping required four to six different
+  side, serving an example of performance vs. reliability                          work-functions for independent VT tuning of all device types.
+  interactions, hot carrier aging, which is a function of channel                  This work-function tuning modulates gate electric field, leading
+  electric field, also worsen from all these changes. As a result,                 to reliability metrics correlation to VT. The transistor reliability
+  10nm technology developments required careful process                            results will elaborated and discussed in next section.
+  optimization considering performance-reliability tradeoff.
+      As presented in Fig. 2, 10nm technology introduced two
+  novel density enhancement architectural features: 1) self-
+  aligned contact-over-active-gate (COAG) and 2) new isolation
+  eliminating the need for a dummy gate at cell boundary. Both
+  features helped to maximize density scaling from previous
+  14nm generations by eliminating dead spaces within layout.
+  But at the same time, they require additional process steps
+  which aggravated certain reliability failure modes, notably
+  contact-to-gate (CTG) breakdown risk. Thus one key objective
+  of process optimization was to ensure robust gate spacer, both
+  mechanically and electrically, that, at worst case process
+  variation, brought down the CTG fail rates to insignificant level
+  compared to gate oxide.
+      The impact of gate pitch scaling on transistor reliability is
+  further elaborated in Fig. 3. Note that gate pitch equals the gate
+                                                                                    Figure 3. Technology scaling affects multiple fail modes simultaneously,
+  length, LG, plus contact width, WC, and two times spacer                         requiring their co-optimization. Gate pitch scaling mandates shorter drawn L
+  thickness, WSP. Thus when from 14nm to 10nm technology                            (worse HC), narrower contact (poor Rext), and thinner spacer (breakdown
+  scaling reduced gate pitch by 16nm, part of this is absorbed by                    risk) [3]. Striking the right balance is the key to a successful technology
+  a shorter channel length, part by a narrower gate spacer, and the                                                  development.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.4-2
+     Figure 4. Contact resistance, RExt, improvement by gate spacer scaling          Figure 5. Intrinsic improvement of HK quality demonstrated. Intel’s 5th
+   alone not viable due to degrading spacer VBD; offset from a fixed reference        generation HK/MG process delivered substantial PMOS gate reliability
+    shown in X axis. Optimized contact process moved RExt vs. spacer scaling,      upside at matched capacitance—proxy for EOT—over 4th generation. NMOS
+           simultaneously improving RExt and spacer dielectric quality.                        too shows matched or better GOX reliability (Fig. 9).
+
+                                                                                       Fig. 5 compares intrinsic gate oxide reliability of Intel’s 5th
+      III.    TRANSISTOR RELIABILITY DATA AND DISCUSSION                           generation high-K, developed for 10nm technology, with that
+     In this section we will elaborate the complex interactions                    of 4th generation used in 14nm. Here, the normalized gate
+  between various process options and transistor reliability                       capacitance in Y axis serves as the proxy for electrical oxide
+  mechanisms in Intel’s 10nm process technology.                                   thickness (EOT) thereby the horizontal offset between the two
+                                                                                   groups represents the intrinsic oxide reliability improvement at
+  A. Need for novel conact engineering:                                            matched dielectric thickness. This plot unambiguously shows
+      Fig. 4 illustrates the need for development of a new                         substantial intrinsic dielectric reliability improvement for 10nm
+  diffusion contact process flow to simultaneously optimize                        technology over its 14nm counterpart ensuring constant product
+  contact resistance and gate spacer dielectric reliability. Here,                 voltage at matched gate dielectric reliability.
+  contact resistance vs. spacer breakdown voltage shift from a
+  fixed reference, Delta VBD, are compared for two different                       C. Process co-optimization for performance vs. reliability
+  process conditions: initial un-optimized, and final optimized,                       Another scenario highlighting the complex process-
+  respectively. VBD is measured by ramping gate voltage until it                   reliability interactions is presented in Fig. 6. In this plot, NBTI,
+  breaks. As shown in Fig. 3, from simple geometric                                PMOS Hot Carrier (PHC) aging, and PMOS gate oxide
+  considerations, at fixed gate pitch and channel length we expect                 intrinsic reliability (Vmax) are plotted against gate anneal
+  a wider spacer will improve its breakdown voltage, but the                       condition. Increasing anneal temperature grows higher quality
+  ensuing narrower diffusion contact area will result in degraded                  interfacial layer that explains the monotonic NBTI
+  resistance. Therefore, simultaneous improvement of both series                   improvement. This makes gate anneal an important process
+  resistance, RExt, and spacer VBD is challenging as one improves                  option over successive HK/MG technology generations to
+  at the expense of the other. In Intel’s 10nm process this                        lower PMOS NBTI. However, this is true neither for hot carrier
+  constraint was addressed by focusing on novel contact                            aging nor for gate oxide reliability. Clearly, beyond a point
+  engineering that substantially reduced contact resistance,                       these two reliability concerns worsen with increasing thermal
+  thereby, the final process resulted in simultaneous improvement                  budget.
+  of both spacer dielectric reliability and RExt [3].
+                                                                                       For deeply scaled technologies junction movement
+  B. Intrinsic TDDB improvement                                                    associated with higher anneal condition is undesirable as it
+                                                                                   leads to a shorter channel length, therefore, hot carrier aging
+      CMOS technology scaling invariably leads to shorter                          becomes worse. The same mechanism, along with potential
+  dimensions, so ideally we expect supply voltage would follow                     high-K phase change is believed to be responsible for the
+  the same trend in order to maintain a flat trend of the critical                 precipitous drop in gate dielectric quality, quantified as Vmax.
+  electric field inside the transistors. However, across the
+  semiconductor industry in recent technology nodes the scaling                        This example highlights an emerging challenge to process
+  of product operating voltage has come to a halt as products push                 development where the rapidly shrinking process window is the
+  voltage to increase performance [9]. As products are required                    manifestation of underlying divergent reliability trends for
+  to meet a de facto static end-of-life (EOL) reliability                          different mechanisms. Thus a successful technology
+  specification, such adoption of scaling at constant voltage                      development involves striking the right balance among many
+  paradigm implicitly demands intrinsic reliability to improve                     competing responses in a multi-dimensional space.
+  from one technology to the next.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.4-3
+                                                                                       Fig. 7 presents some interesting novel trends. Prior HK-MG
+                                                                                   technologies using doping to set multiple transistor VTs caused
+                                                                                   NBTI aging to show anti-correlation with VT, i.e., targeting
+                                                                                   higher VT led to worse NBTI [10]. However, as Fig. 7 shows,
+                                                                                   switching to a work-function only process for VT control
+                                                                                   resulted in the opposite trend for NBTI than what was observed
+                                                                                   for doping dependence. The plot also shows that NMOS Vmax
+                                                                                   improves with VT in 10nm technology using gate work-
+                                                                                   function to control VT. This can be explained as follows: when
+                                                                                   work-function alone is adjusted to achieve higher VT, it
+                                                                                   naturally leads to a lower electric field across gate dielectric at
+                                                                                   a given gate voltage. In effect, the gate work-function acts as a
+                                                                                   voltage source connected in series with gate whose value sets
+                                                                                   the VT. This explains the improvements in NMOS Vmax and
+                                                                                   PMOS NBTI with VTs in 10nm technology.
+
+                                                                                   E. Overall transistor aging and its impact on EOL drive
+                                                                                       As mentioned in section II, aggressive scaling of channel
+    Figure 6. Need for multi-dimensional optimization to address complex           length, fin width, and improved contact/interconnect resistance
+    process-reliability interactions highlighted. Gate anneal helps NBTI by        aggravated the hot carrier aging risk from 14 to 10nm
+  improving interface quality, but higher thermal budged adversely affects HC      technology. This has been especially pronounced for PMOS hot
+      and Vmax. Striking the right balance crucial for successful process          carrier aging, which was considered to be relatively lower risk
+                                  development.
+                                                                                   compared to NMOS hot electron injection in 14nm technology.
+  D. Impact of multiple workfunctions on reliability                                  In order to quantify the end-of-life (EOL) product impact
+                                                                                   comprehending all aging mechanisms, a representative
+      Channel doping is deemed both ineffective and detrimental
+                                                                                   benchmark circuit was simulated using models calibrated to
+  to control threshold voltage, VT, in 10nm technology.
+                                                                                   wafer-level aging of respective technologies and resulting EOL
+  Ineffective, since the channel volume of transistors featuring
+                                                                                   %IDs are compared in Fig. 8. Silicon-calibrated self-heating
+  narrow fin and short channel has shrunk to a level that cannot
+                                                                                   models for respective technologies helped to de-embed the
+  be effectively doped with available process options. Doing so
+                                                                                   unavoidable internal temperature increase in FinFETs during
+  also has unintended consequence as the statistical fluctuations
+                                                                                   DC hot carrier stress. As Fig. 8(a) shows, 14 to 10nm NBTI
+  of finite count of ionized dopants leads to very large on-chip VT
+                                                                                   improvement practically nullified the concurrent HC
+  variations, unacceptable for circuit design. As a result, channel
+                                                                                   degradation, ensuring a de facto matched total aging under
+  doping is completely dropped in favor of work-function only
+                                                                                   product like usage. This implies that fresh drive current upside
+  VT tuning. In 10nm threshold voltages of various transistors is
+                                                                                   10nm delivered over 14nm is actually retained at EOL—
+  set using four to six distinct work functions metals.
+                                                                                   confirmed in Fig. 8(b) with ~1.65X EOL N+P drive.
+
+
+
+
+  Figure 7. Complete elimination channel doping in 10nm required four to six
+                                                                                      Figure 8. 14nm vs. 10nm (a) aging contributions and (b) EOL drives.
+   work-function adjustment layers to independently target all transistor VT‘s.
+     Ensuing gate field reduction with increasing VT directly translates into        Device stress data used for %ID projection on a benchmark circuit. Better
+     improved NMOS GOX VBD and PMOS NBTI (inset), as shown here.                     NBTI mostly nullifies degraded HC in 10nm, ensuring de facto matching.
+   Changes in VBD and VT measures offset from arbitrary reference VBD and               Thus, fresh drive upside 10nm offered over 14nm retained at EOL.
+                         from nominal VT, respectively.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.4-4
+        Figure 9. TDDB time-to-fail (TTF) compared between 14nm (4th                  Figure 10. Matched GOX reliability demonstrated between 10nm test-
+    generation) and 10nm (5th generation) HK at matched stress condition and       structures with and without newly introduced transistor density enhancement
+  test-structure area. 5th generation PMOS HK shows substantial intrinsic GOX           features a) COAG b) 1X Gate Isolation at cell boundary. Respective
+    reliability improvements. NMOS TDDB is matched or better. Each point               structures are strictly matched to control except for the feature under
+                      represents 63.2% TTF of a single wafer.                                                         scrutiny.
+
+  F. TDDB comparison for 4th vs. 5th generation HK/MG                              erosion of dielectric integrity isolating the COAG from contact
+                                                                                   lines.
+      Fig. 9 re-confirms the intrinsic gate oxide reliability upsides
+  from 5th generation HK/MG in Intel 10nm technology over that                         For each type of device in Fig. 10, PMOS or NMOS, and
+  observed for 4th generation dielectric in 14nm. Identical test                   for each new feature types, COAG or new 1X gate isolation, the
+  structures on wafers fabricated using respective process                         test structure is identical to a control structure, except for the
+  technologies were stressed at matched conditions. Both PMOS                      addition new feature. As a result, the matched reliability
+  and NMOS were stressed using constant-voltage-stress (CVS)                       demonstrated here between the control (gate oxide only) and
+  TDDB and the fail-times distributions are compared in this plot.                 the relevant test-structures (GOX + new feature) serves as a
+                                                                                   confirmation that the new features are successfully integrated
+      Substantial benefit from 5th generation HK/MG is observed                    into the process flow without compromising the intrinsic gate
+  for PMOS transistors with more than 10X time-to-fail (TTF)                       oxide reliability.
+  upside compared to 4th generation HK/MG. NMOS devices also
+  show intrinsic gate oxide reliability improvements, but the                                                 IV.     CONCLUSIONS
+  upside is less compared to PMOS, which is expected to be due
+  to how the gate optimization balances the high-K and transition                      Driven by many enabling innovations and a constant focus
+  layer contributions to gate oxide breakdown.                                     on performance-reliability co-optimization, Intel’s industry
+                                                                                   leading 10nm process technology achieved not only the highest
+      A direct consequence of substantially higher PMOS gate                       transistor performance and density within published literature,
+  oxide reliability over NMOS is that product gate oxide fail                      but delivers this without sacrificing transistor reliability relative
+  probability is dominated by NMOS, while PMOS fail rate is                        to its preceding 14nm technology generation [11]. New layout
+  relatively negligible. For a fixed EOL N+P oxide fail                            and scaling features are shown to have benign impact to
+  probability target, thus 5th generation HK/MG technology                         reliability after this co-optimization process.
+  enables higher product voltage leading to additional
+  performance upside.
+                                                                                                              ACKNOWLEDGMENT
+  G. Impact of new density enhancement features on tranisistor                        The authors gratefully acknowledge the technical guidance,
+      reliability                                                                  thoughtful discussion and managerial support extended by
+      Finally, Fig. 10 presents the impact of new density                          Jason Jopling, Jeff Hicks and Kaizad Mistry.
+  enhancement features in 10nm on intrinsic gate oxide
+  reliability. As mentioned in section II, both COAG and the new                                                    REFERENCES
+  tight isolation process flows involve challenging etch steps with                [1]   C. Auth et al., “A 10nm high performance and low-power CMOS
+  stringent selectivity requirements over tight spaces that                              technology featuring 3rd generation FinFET transistors, self-aligned
+  occasionally features aggressive aspect ratios. It is therefore                        quad patterning, contact over active gate and cobalt local interconnects,”
+  imperative to demonstrate that such features do not degraded                           in proceedings of IEEE International Electron Devices Meeting,
+                                                                                         (IEDM), 2017, pp. 29.1.1- 29.1.4.
+  intrinsic gate oxide reliability due to process reliability
+  interaction, such as patterning interaction with the gate stack or
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                             6F.4-5
+  [2]  S. Natarajan et al., “A 14nm logic technology featuring 2nd-generation
+       FinFET, air-gapped interconnects, self-aligned double patterning and a
+       0.0588 μm2 SRAM cell size,” in proceedings of IEEE International
+       Electron Devices Meeting (IEDM), 2014, pp. 71-73.
+  [3] J. Stathis et al., “Reliability challenges for the 10nm node and beyond,”
+       in proceedings of International Electron Devices Meeting (IEDM), 2014,
+       pp. 20.6.1- 20.6.4.
+  [4] M. Jin et al., “Reliability characterization of 10nm FinFET technology
+       with multi-VT gate stack for low power and high performance,” in
+       proceedings of IEEE Electron Devices Meeting (IEDM), 2016, pp.
+       15.1.1- 15.1.4.
+  [5] E. Chung et al., “Investigation of hot carrier degradation in bulk
+       FinFET,” in proceedings of IEEE International Reliability Physics
+       Symposium, 2017, pp. XT-6.1- XT-6.4.
+  [6] K. –I. Seo et al., “A 10nm platform technology for low power and high
+       performance application featuring FINFET devices with multi
+       workfunction gate stack on bulk and SOI,” in Symposium on VLSI
+       Technology Digest of Technical Papers, 2014, pp. 1-2.
+  [7] D. Guo et al., “10nm FINFET technology for low power and high
+       performance applications,” in proceedings of 12th IEEE International
+       Conference on Solid-State and Integrated Circuit Technology (ICSICT),
+       2014, pp. 1-4.
+  [8] H. –J. Cho et al., “Si FinFET based 10nm technology with multi Vt gate
+       stack for low power and high performance applications,” in IEEE
+       Symposium on VLSI Technology, 2016, pp. 1-2.
+  [9] R. Dreslinski et al., “Near-Threshold Computing: Reclaiming Moore's
+       Law Through Energy Efficient Integrated Circuits,” in Proceedings of
+       the IEEE, 98 (2), 2010, pp. 253-266.
+  [10] S. Ramey; M. Chahal; P. Nayak; S. Novak; C. Prasad; J. Hicks,
+       “Transistor reliability variation correlation to threshold voltage,” 2015
+       IEEE International Reliability Physics Symposium, pp. 3B.2.1 - 3B.2.6.
+  [11] S. Novak et al., “Transistor aging and reliability in 14nm tri-gate
+       technology,” in proceedings of IEEE Interntional Reliability Physics
+       Symposium (IRPS), 2015, pp. 2F.2.1-5.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:50:05 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.4-6
+

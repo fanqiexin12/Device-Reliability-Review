@@ -1,0 +1,488 @@
+   12.1
+                        Reliability Challenges for 45nm and Beyond
+                                                 J.W. McPherson, Ph.D., TI Senior Fellow
+                                                          Texas Instruments, Inc.
+                                       13560 North Central Expressway, MS 366, Dallas, Texas 75243
+                                                                    j-mcpherson@ti.com
+
+   ABSTRACT                                                                           "revolutionary". Silicide was added to lower the sheet resistance of
+   Scaling, for enhanced performance and cost reduction, has pushed                   the poly electrode and source/drain regions but the silicide process
+   existing CMOS materials much closer to their intrinsic reliability                 had to be developed under the boundary condition of little/no
+   limits. This will require that designers will have to be very careful              adverse impact on existing gate oxide orjunction quality.
+   with: high current densities, voltage overshoots, localized hot spots
+   on the chip, high duty-cycle applications, and high thermal-                       Sidewall spacers were also added to help create lightly-doped drain
+   resistance packaging. In addition to the reliability issues,                       (LDD) regions to improve transistor robustness to hot-carrier
+   interconnect RC time-delay will worsen with scaling because Cu                     injection (HCI) but, again, the LDD had to be developed
+   resistivity is expected to increase due to surface and grain boundary              under the boundary condition ofno adverse impact to transistor.
+   scattering in very narrow interconnects. Also, the low-k
+   interconnect-dielectric introduction rate has been much slower than                  MOSFET Scaling: More Evolutionary than Revolutionary
+   ITRS roadmap forecasts.
+                                                                                                                             |Gate Oxide
+   Categories and Subject Descriptors                                                                                                   Bcon Gate
+   B.8.1 [Performance and Reliability]: Reliability, Testing, and                          Salicide
+                                                                                           C
+                                                                                                                                               Sidewall Spacer
+   Fault-Tolerance.                                                                                   g
+                                                                                                                                                               Source/Drain
+   General Terms: Design, Perfonnance, Reliability                              Siicon
+                                                                                           Substrate
+   Keywords: CMOS, reliability, scaling, design, materials
+                                                                                                                          ILighly Doped Drain (LDD)
+                                                                                                                              L        D
+
+
+
+
+   1. Introduction                                                                                                     Channel Region
+   The dominance of CMOS technology over the last three decades has                                         IFOM - .dni
+   permitted the industry to focus its efforts primarily on scaling and                                            (c-tiO + CGa, + Cnter.O.,,~C,) Vdd,
+   this has led to remarkable CMOS success in terms of performance,
+   functionality, and cost per function. During this same time period,                Fig. 1 -- Standard MOSFET scaling structure. An expression for
+   tremendous improvements in chip reliability have also been                         relative transistor performance figure-of-merit (FOM) is also
+   accomplished through extensive reliability-physics learning and                    shown.
+   proactive reliability-engineering efforts.[1-3] With nearly 30+ years                   1.00E-02
+   of continual CMOS scaling, existing CMOS materials have now                                                   res     s        rema ns
+   been pushed to their physical and reliability limits. Presently, at                                      nearty constantfrom
+   the 65nm node, gate oxide thickness is 1.2nm [4] and with a
+                                                    -                                      1.00E-04         technology node to node:                      --          _
+   leakage of 100 a/cm2 at L.0V [5]. Interconnect low-k dielectric
+                -
+
+
+
+
+   minimum spacing can be 70-80nm, similar to gate oxide thicknesses                        1.OOE-06 -_=-
+   -
+      20 years ago; however, these low-k dielectrics are far from the               I
+                                                                                   _.                                                                Vt must be reduced to
+   quality of gate oxides in terms of electrical [6] and mechanical                         1.00E-08maini- ___g
+                                                                                                             _-i .
+                                                                                                                 -l owerV dd
+   strength [7]. This paper proceeds with a look at the design                         O
+   challenges as one continues to scale CMOS, from the front-end to                                                                         loffincreases with lowerVt dueto
+   the back-end, with the primary focus on reliability issues.
+                                                                                            1.O
+                                                                                                                   '--0                     constant subthreshold slope
+
+   2. Impact of Scaling on Transistor Performance                                           1.            -_ __ _f                                                             l
+   The fundamental MOSFET structure is shown in Fig.l. One will
+   note that changes to the structure and materials over the last 20 years                  1.00E-14 -_I_l
+   could be described          as more "evolutionary" rather than                                   -0.2 0 0.2             0.4      0.6      0.8       1      1.2
+                                                                                                                            Vgs (V)
+    Permission to make digital or hard copies of all or part of this work for         Fig. 2 -- Transistor 'drive versus 10ff tradeoffs.
+    personal or classroom use is granted without fee provided that copies             In order to gain higher levels of circuit performance, scaling the
+    are not made or distributed for profit or commercial advantage and that           transistor to smaller gate lengths (in order to reduce gate-delay) is
+    copies bear this notice and the full citation on the first page. To copy          required from technology node to node. Since the power supply
+    otherwise, or republish, to post on servers or to redistribute to lists,          voltage (Vdd) has also tended to reduce from node to node,
+    requires prior specific permiission and/or a fee,
+    DAC 2006, July 24-28, 2006, San Francisco, Califomia, USA.
+                                                                                      improvements in transistor drive-current
+                                                                                            newenogn ode.nsist ha been ac
+                                                                                                                                        (Ihive) are erequired
+                                                                                                                                                         ririly
+                                                                                                                                                               with
+    Copyright 2006 ACM 1-59593-381-6/06/0007 ... $5.00.                               each new technology node. This has been accomplished primarily
+
+                                                                                176
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+  by using thinner gate oxides and lower Vt MOSFETs. Since the                       dielectrics may be needed. Shown in Fig. 5 is the reduced leakage
+  sub-threshold current for the typical MOSFET has remained roughly                  that can be achieved with high-k gate dielectrics while
+  constant (-100 mV/decade-of-current) from node to node [see Fig.                   keeping a very low electrical-equivalent oxide thickness (EOT). [5]
+  2], this generally translates to higher transistor off-state leakage               The EOT for a high-k film is given by:
+  (Iff). Iff increases serve to reduce IO,,IOff operating margin, increases             k
+  circuit-level standby power, and reduces the margin for Idd, -type                          EOT = ( SiO2 ) * (thickness)highk (2)
+  defect detection.                                                                                     khigh-k
+                                                                                     One ofthe leading high-k gate dielectrics is HfSiON [5], and the
+  Strained silicon is presently touted as a process enhancement for                  reduced leakage is clearly shown in Fig. 5.
+  increasing the Lon of the transistor, with little/no increase in Iff.[2]
+  By stressing n-channel devices in a tensile mode and p-channel                              104
+  devices in a compressive mode, Ion improvements of - 40% can be                    N        10                      -              -"lHigh Performance
+  achieved, as is shown in Fig. 3.                                                       E 102                                             Low Power
+
+                        -6I
+                                                                                              I.0.1 _        Nitrided oxide
+                        35 % improvement W 100                                                       _---w -- .
+               -7
+                -
+                40 nA/,m         J10.2                                                                ._
+                   4OnAim                                                                     10~ ~-3-L- -L
+         g.o-8-k
+            8             Jto                W                                       <!)10.5___t_l__F___
+                                                                                                     0       5         10     15 20             25         30
+          _g            gr *U Reference                                                                                     EOT (A)
+                                                                                     Fig. 4 -- Silica gate-dielectric leakage with dielectric scaling.
+                                680 ,uAI/m
+          -10-                   l                l
+             300                500              700                                          103                                G     Leakage
+                          Ion    (pA/Iirnm)                      E                            1 Q-
+                                                                                          ,$10o2 r                           \
+                                                                                                                                 Gate Leakage
+                                                                                                                                            SiO2 Trendline
+                                                                                           lo1'i *                A                                    -        -
+   Fig. 3 -- Strain can improve the Io. without a degradation in Ioff        100                                                       -             -
+                                                                                         +
+                                                                                          a 10-145
+   The fact that the basic MOSFET structure has not changed                                   10-O
+   dramatically during the last 20 years has thus facilitated scaling and                -H                      MOSCAP HfSiON
+   allowed for continuous improvements in both device and reliability                     ) 10               pMOSCAP HfSiON
+   performance. Scaling has been primarily limited only by the                                           -
+                                                                                                             nMOSCAP HfON
+                                                                                                             n
+                                                                                                                                                 Ornl
+   industry's ability to pattern and etch as opposed to having to develop                     10-5                           iE
+   radically different materials with radically different properties and             5                                10       15              20                   25
+   interfaces which could impact MOSFET reliability.                                                                         EOT (A)
+
+   3. Impact of Scaling on Gate-Oxide                                                Fig. 5 -- Reduced leakage with HfSiON gate dielectric.
+   Today, at the 65nm technology node, gate oxide thickness is -
+   1.2nm. [4] Without nitridation of the gate oxide, the leakage
+   current at 1-volt can be - 1000 a/cm2 [5]. With nitridation, the                  4. Impact of Scaling on NBTI
+   leakage can be reduced by about an order of magnitude (see Fig. 4).               The electrical impact of negative-bias temperature instability
+   At 1.2nm physical thickness (only a few monolayers of Si-O bonds),                (NBTI) on p-MOSFETs is well established. [8] NBTI causes a shift
+   defect density can be a concern. From the processing side,                        in the p-channel thresholdvoltage and a decrease in the mobility of
+   extensive TDDB testing is required with hard breakdown, soft-                     the inversion channel. Apparently, the Si-H bonds (which are
+   breakdown and stress-induced leakage current precisely recorded.                  needed for interface-state passivation) can become broken under use
+   From the design side, over-voltage conditions in designs and use                  conditions (field, current, temperature). The key features of NBTI-
+   conditions must be avoided, or their impact on reliability fully                  inducedp-MOSdegradationare illustratedinFig.6.
+   comprehended. Assuming that the high gate leakage can be
+   tolerated, scaling the electrical-equivalent gate oxide thickness                 Even though NBTI is an old mechanism, it is more important today
+   below 1.2nm, will likely require higher levels of nitrogen in the fihm            because: electric fields in the gate oxide are higher, devices are
+   so as to keep a reasonable physical thickness for acceptable defect               operating at higher temperatures due to higher power dissipation,
+   density.                                                                          and voltage headroom (difference between VG and VT ) is much
+                                                                                     smaller than in the past. As is shown in Fig. 7, the NBTI impact
+   If the high gate leakage cannot be tolerated, e.g., portable designs              on the ring oscillators is most easily observed at the lower operating
+   where battery lifetime is a design priority, then high-k gate                     voltages.[8] Thus, the NBTI impact on Vniin circuit operation can
+                                                                                     be quite significant and an important reliability concern.
+
+                                                                               177
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+                              E~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 1.2,D,-0                                    1.6
+                                                                                                 1.4 -
+
+
+
+
+                                                                                                 0.8
+                                                                                                 0.6
+                                                                                                             0
+                                                                                                                     Vdd reduced |
+                                                                                                                     with scaling
+                                                                                                                                  Vdd Trends
+
+
+
+                                                                                                                                       El' El
+
+
+                                                                                                                     Vdd held - constant|
+
+                                                                                                                              50                100            150
+   Fig. 6 -- Key Features ofNBTI-Induced Degradation                                                                                   L (nm)
+         0 T
+
+         -2:                 /         _                                                Fig. 8 -- As the gate length (L) was reduced, generally there was a
+               T                                  /                                     corresponding reduction in operating voltage (Vdd). However,
+         -4                                                                             little/no reduction in gate voltage is expected for continued scaling
+        8-6                   <                                                         below 50nm.
+        Y]-8             /                  _                                              -80
+     <.-lo10        X1
+                             -9Stressl: VDD=2.8V/30mins/105°C                                70
+       -12 t                 + Stress2: VDD=2.8V/60mins/105'C                                    5                                         CoSi2
+                                                                      ~   ~   ~   ~ ~ ~ C.50                                       *2
+       -14          ,-- -vt--4-                                                            E
+              0.8   0.9       1.0    1.1   1.2   1.3   1.4      1.5                         A0                                     *
+                         Characterization VDD (V)
+                                                                                           0r 30 -iNiSi
+                                                                                           Q 20
+                                                                                           0
+  Fig. 7-- Impact of NBTI on ring oscillator is very evident at lower              10      *
+  voltages and thus tends to impact Vmin circuit operation                                 e         0
+  significantly.                                                                                         0       1      2     3        4    5      6   7   8
+                                                                                                                      Sheet resistance (ohms/sq)
+   5. Impact of Scaling on HCI
+   Hot-carrier injection into the gate oxide (like NBTI) is certainly not               Fig. 9 -- A monosilicide such as NiSi consumes less of the silicon
+   a new issue.[9] Carriers, as they are accelerated along the channel                  junctions (versus CoSi2) and generally translates to less junction
+   can become energetic enough that, through scattering and/or impact                   leakage.
+   ionization, can be injected into the gate oxide causing interface-state
+   generation. Strong factors helping to reduce HCI effects include:                    As we continue to scale further, the choice of silicides is rather
+   LDD implants and voltage reduction with scaling, as is shown in                      limited. While silicides such as Pd2Si do consume less silicon than
+   Fig. 8. However, one will also note that for gate lengths less than                  NiSi, there is little/no evidence of a resistivity advantage as is shown
+   50nm, no significant reduction in gate voltage is planned for                        in Table 1.
+   additional scaling. This will certainly drive an increased emphasis
+   on HCI effects as one continues to scale.                                                   Table 1: Selected siuicide resistivities
+
+   6. Impact of Scaling on Silicided Junctions                                                  Silicide               NiSi   PtSi Pd2Si
+   Scaling has forced many changes in the silicides used for                                    (>ohm-cm)
+   simultaneous silicidation of poly and shallow n+ and p+
+   source/drain diffusions: TiSi2 was used at the 250nm technology
+  node, COSi2 at the 180 and 130nm technology nodes, and NiSi has                       7. Impact of scaling on ESD
+  been the favorite for 90nm and below. A monosilicide such as NiSi                     The electrostatic discharge (ESD) protection for CMOS devices
+  consumes less of the silicon in the sallow junctions (see Fig. 9) and                 seems to never get easier with scaling.      Generally scaling has
+  generally translates to less junction leakage. [10]                                   introduced either new materials or weaknesses in the old materials.
+                                                                                        Fig. 10 indicates a general downward trend in ESD robustness with
+                                                                                        scaling.
+
+
+
+
+                                                                                  178
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                    ITRS Roadmap for Low-k Interconnect ielectric
+
+
+
+
+                                                                                               1.
+                                                                                                    1995 1997 19992001 200320052007200920112013
+                                                                                                                Year of Production
+  Fig. 10 - Technology advancements can have an adverse impact on
+  ESD design for CMOS circuits.                                                     Fig. 12 -- According to 1997 ITRS Roadmap, 90 and 65nm
+                                                                                    technology in 2006 should be using low-k = 1.8. In reality, the
+                                                                                    industry is generally using low-k - 2.9 in 2006. Obviously, the
+  8. Impact of Scaling on RC Time Delay                                             introduction rate for new low-k materials has been slipping.
+  Interconnect RC time delay is becoming increasingly important with
+  scaling. Shown in Fig. 11 is a fully embedded Cu lead (with a low-                                                                Weakest
+  k, intra-level dielectric and a low-k2 inter-level dielectric). The               |Jx Is a big scaling issue                 interface
+  estimated RC time-delay for this fully embedded Cu lead is given by                    Design Improve
+                                                                                                     ents      may
+                                                                                         not be able to overcome                              Mea C
+                                                                                    RFlxlngEMcoulddrle                                        MetalCap |
+                RC    =   2pj~keV I                ____           (1)                    now materials:   Id(COWP)
+                                                                                             ALD barrier                                      Cu alloying
+  As for continued scaling, the Cu resistivity Pcu is expected to
+  increase due to interfacial and grain boundary scattering. While                      Ultralow- dielectrics
+  lower-k dielectrics hold some promise for further RC reduction,                       degradeEM due tolow                               Microstructure
+  their introduction rate into CMOS technologies has been much                          modulus and low              .                    control
+  slower than the ITRS roadmap predictions (see Fig 12) due to both                     thermal conductlvity
+  mechanical and electrical weaknesses. [6,7]                                       |
+                                                                                    Fig. 13 -- Cu surface-cladding with CoWP can have a very positive
+                                                                                    impact on Cu electromigration performance.
+
+                                                                                    10. Impact of Scaling on Stress Migration
+                                                                      Stress Migration (SM), in fully constrained damascene Cu, can
+  t2                                                                  result in void formation under and in vias for advanced interconnect
+                                                                      systems and can be accelerated by high temperature baking (150-
+                                                                      2000C). [12] Generally, this has primarily been an issue when a
+                                                                      single minimum-size via is contacted to a wide Cu lead. However,
+                                                                      more recently, SM has also been reported for narrow metal
+                                                                      leads.[13] With continued scaling, the via-voiding with narrow
+                                                                      metal leads could become an issue simply because fewer vacancies
+                                                                      will be required to cause an unacceptable via resistance rise. The
+  Fig. 11 Fully
+  Fig.            embedded Cu lead with low-kl intra-level dielectric
+       low-k2 inter-metal dielectric. dielectric.Cu-cladding,
+          --
+
+  and                                                                 SM.            as is shown in Fig. 13, might also be beneficial for
+                                                                      SM.
+  9. Impact of Scaling on Electromigration                                          11. Impact of Scaling on Low-k Dielectrics
+  Cu electromigration(EM) transport generally occurs along interfaces               Presently, at 1the 65nm technology node, nominal minimum metal-
+  with the Cu / capping-layer interface generally being the expressway              widths are OOnm with similar adjacent intra-metal spacing. With
+                                                                                                     -
+  for greatest mass transport.[l 1] For the same current density, the                rocess ariationm
+                                                                                    proces                      spacing can easilyal be
+                                                                                                           th spacing
+                                                                                              variations, the                         be --7870-80nm,h
+                                                                                                                                             However,
+                                                                                                                                   e
+  EM performance is expected to degrade with scaling due to the                     approximately gate   oxide thickness some 20 years  ago.
+  relative increase in Cu-interface area versus volume. Furthermore,                the mechanical strength [7] (as shown in           Fig.
+                                                                                                                                    14) and            electrical
+  the lower-modulus low-k dielectrics will serve to create less back-               breakdown strength [6] (as shown in Fig. 15) are much lower than
+  flow stress (reduced Blech effect) when the Cu tries to accumulate                for silica gate-dielectric. For silica-based low-k interconnect
+  toward the anode. Some type of Cu surface-cladding (as illustrated                dielectrics, the dielectric constant k is normally reduced by replacing
+  in Fig. 13) will likely be required.[l 1]                                         normal Si-O network bonding with terminated Si-CH3 bonds. This
+                                                                                    replacement has a two fold impact on reducing k: the electronic
+                                                                                    polarizability contribution of the oxygen-ion is reduced as well as
+                                                                                    the Si-O dipolar contribution. However, this Si-CH3 terminated
+
+
+
+                                                                              179
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+       bond reduces the mechanical strength of the amorphous network is             Table 2: Low-k Thermal Conductivities
+       shown   in Fig.
+                  Fig. 14.
+       shown impact on silica
+       The impact                                     tregth (Ebd)
+                                 elecricl-beakdwn strength
+                          silica electrical-breakdown                  onDielectric
+                                                                   and on
+                                                               Ebd an                                           Thermal
+                                                                                         Material Constant Conductivity
+       time-dependent dielectric breakdown (TDDB) due to the                                        _           (mw/oc-cm)
+       replacement of Si-O bonds with Si-CH3 bonds is also shown in Fig.
+       15. We see that both the Ebd and TDDB tend to reduce in low-k
+                                                                                         PE_EOS__2_1
+                                                                                         PE-TEOS         4.2       - 12
+       silica-based materials as the dielectric constant decreases. The                  FSG            3.6       - 8
+       reduction in both the mechanical strength and electrical strength
+       raises obvious concems about the reliability of low-k film                        OSG            2.8       -5
+       scalability.
+                  ______________                                           eIn Fig. 16 is shown the Joule heating impact in metal leads due to the
+           CDe                                 CH3 bond reduces k but           use of low-k interconnect dielectrics. The temperature rise is most
+                                               does not contrbuce                            tob
+                                                                                severe for higher levels ofmetal.
+                                                                  borkding between Si
+                                                                                                                      50                                                                        j- M4,
+                                        a->i- ?
+                                                                                                                                                                                                         OSG
+
+
+
+
+                                     (CH)25
+                                                                                                                                                                                           A:
+                                                                                                                      40
+                 5             Is
+                 Si-CH3 /Sin (xl103) (~Nl
+                                     0
+                                              I
+                                                   34
+
+                                                                              Si         8
+                                                                                                                                                                                   A
+                                                                                                                                                                                       A
+                                                                                                                                                                                                 * M3, OSG
+                                                                               0 ..Slo                          in2
+                0. U~~~~~~~~~~~                                           -                                           Q
+                                              .                         °
+                                                                                               0A'A                                                                      ;                         M2, 05G
+
+                                                                          **             SI~~~~~~~~ 20                              M21.OSG
+                                                                                                                                                                      *M 2. FSG
+                fi2 8                                               Y. Zhou et al., ULSI                        Q
+                     _____. __.___. __.                             Metrology Conf. 2003                        E 10
+            1                  S    10        1S        20   2S
+           8         Film Modulus: E(GPa)                                                                              0       --
+
+       Fig. 14 -- For silica-based low-k dielectrics, modulus and cohesive                                                 0                  1       2         3             4                    5           6
+       strength tend to decrease with higher concentration of Si-CH3                                                                              Current Density [MA/cm2]
+       bonding.                                                                                                 Fig. 16 -- Impact of low-k on Joule heating versus metal level.
+
+
+~9               C1 1010                                                           51s2
+                                                                                     \                          TDDB13.Impact of Scaling on Defectivity
+                                                                   S\02                                                                                                                    industry has been
+                                                                                                                As illustrated in Fig.              17, for   many   years,       the
+                                                                 \                                 \\1printing feature sizes smaller than the wavelength of light used for
+                 1                                      PETEOS(k=4.2)                                     pattern exposure. This was accomplished by significant "tricks"
+                           6
+          '   10                                        FSG(k=3.5)                                        used to make this happen: attenuated phase shift, model-based
+              10                          OSG(k=2.9)                                                            optical proximity correction (OPC), restricted design rules, etc. [2]
+          <    0
+            d 10
+                 4                         \G729
+                                    P-MSQ (k=2.4)
+                                                                                                                However, with the tricks, the feature size may not be exactly as
+                                                                                                                drawn (see Fig. 18 ). Immersion lithography is expected to be the
+                 1 0X
+                           3
+
+                                                                                                                next significant photolithography trick. Here the index of refraction
+              i102                                                                                              of air is replaced with higher index such as water or oil.
+           .9 10                                                                                                                                          _
+           *- 100
+          *E 10o-                               Ebd
+            -                  0 1 2 3 4 5 6 7 8 9 101112
+          I Ogawa, IEEE4PRPS, 166(2003)j E (MV/cm)
+       Fig. 15 -- Trends in silica-based low-k dielectric-breakdown strength
+       (Ebd) and time-dependent dielectric breakdown (TDDB).
+
+
+        12. Impact of Scaling on Joule Heating
+       With scaling, the impact of Joule-heating in metal leads will become                                     Fig. 17 -- Beginning -mid 90's, the industry started printing sub
+       even more of an issue because the low-k dielectric films, generally                                      wavelength feature sizes.
+       with higher degree of porosity, will have poorer thermal
+       conductivity characteristics as is shown in Table 2.                                                     With continued scaling, killing defects will become even smaller in
+                                                                                                                size. In Fig. 19, we show a "killing" metal-defect (historically
+                                                                                                                taken as one-half the metal space).[2] We also show this killing
+                                                                                                                metal-defect both at the 130nm node and at the 32nm node. One
+                                                                                                                can see that the killing defect is becoming vanishingly small. In
+                                                                                                                fact, shown in Fig. 20 is the impact of increasing the time-window
+                                                                                                                between Cu CMP-clean and dielectric capping-layer deposition on
+
+                                                                                                          180
+     Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+   the Cu. One can easily see that the dielectric strength of the low-k                                       the many years of scaling. This has facilitated continual scaling and
+   material degrades, even though no visible defects can be observed.                                         a lowering of chip failure rates even though device complexity has
+                                                                                                              increased dramatically. However, the industry is now undergoing a
+                                                                                                              shift in the basic CMOS materials used (e.g., high-k gate dielectrics,
+                     AsDrawn                     As Printed                  I                         I i IImetal gates, ultra-low interconnect dielectrics, etc.) and will no
+                                                                          l l___                          l   ,longer
+                                                                                                              l l. enjoy the more than two decades of scaling and reliability
+                                                                                                              experience with the older materials. Whether the introduction of
+                                                                                                                     these new materials will produce a discontinuity in the downward
+                                                                                                                     trend for chip failure rates will depend largely upon our ability to
+                                                                                                                     accelerate our reliability physics understanding for these new
+                                                                                                                     materials and to quickly develop high confidence-level design rules
+                                                                                                                     for them. This will mean that all legacy-related reliability design
+                                                                                               0OM..                 rules (based on the older materials) must be thoroughly reviewed,
+                                                                                                                     questioned and reevaluated when using the newer materials.
+                                                   Some Detail is Lost
+   Fig. ma notobehexaphywhat youscaling. What you
+     Fi.18 -- Photolithography issues with continued
+                                                              ___J
+                                                                                                                     15.  Acknowledgments
+                                                                                                                     15Acnweg
+                                                                                                                     Many                   nt Ennis Ogawa, Ajit Shanware, Vijay
+                                                                                                                          thanks to many people:
+   draw may not be exactly what you get.
+                                                                                                                     Reddy, Charvaka Duvvury, Honglin Guo, Homi Mogul, Gaddi
+            100                                                                                                      Haase, Jinyoung Kim, Anand Krishnan, Srikanth Krishnan, Randy
+             90                                                                                                      McKee, and Nagaraj Sarvithri.
+             80                                                                  \
+     c 70                                                                                                            16. References
+     ,! 60                                                                                                           [1] J. McPherson, "Scaling-induced reductions in CMOS reliability
+                                                                                                                         margins" IEEE-ISQED Proceedings, 123 (2001).
+            * 40 -t            \                                                          \                          [2] J. McPherson, "Yield and reliability challenges for 32nm and
+            \30 -1lEi\ 4                                     \                            XI                             beyond", IEEE-IEDM Shortcourse (2005).
+                20                                                                                                   [3] J. McPherson, "Reliability challenges associated with
+                10                                                                                                       interconnect scaling, MRS Tutorial (2006).
+                 0                                                                                                   [4] Y-H Lee "Prediction of logic product failure due to thin gate
+                     180           130        90       65      45                             32                         oxide breakdown", IEEE-IRPS Proceedings, 18 (2006).
+                                         technology nodes (nm)                                                       [5] A. Rotondaro, et al., "Advanced CMOS transistors with novel
+                                                                                                                         HfSiON gate dielectric", VLSI Technology Digest of Technical
+   Fig 19 -- Killing metal-defect (taken as one-half the metal space)                                                    Papers, 148 (2002).
+   shown at both the 130nm and 32nm technology nodes.                                                                [6] E. Ogawa, et al., "Leakage, breakdown and TDDB
+                                                                                                                         characteristics of porous low-k silica", IEEE-IRPS Proceedings,
+                                                                                                                          166 (2003)
+      99                                 .O                                                   ,o                     |[7]|Y. Zhou, et al., "Correlation of surface and film chemistry with
+                                                 |S i|wo°'                           |                                   mechanical properties". ULSI Metrology Conf., (2003).
+                                                                                                                     [8] V. Reddy, et al., " Impact of NBTI instability on digital circuit
+      70m                                                          o tm                                                  reliability", IEEE-IRPS Proceedings, 248 (2002).
+                                                     wIndowt ontime-
+                                                 ffi So l #2|                        ll
+                                                                                                                     [9] E. Takeda, et al., "AC hot-carrier effects in scaled MOS
+     310 1g 77h1hr Ft 00°o. Ibreakdown                                   strength
+                                                                                     I
+                                                                                                                         devices", IEEE-IRPS Proceedings, 118 (1991).
+                                                                                                                     [10] A. Lauwers, et al., "Formation ofNiSi-silicide pn shallow
+                                   h                                 I                    ,               .         l ljunctions" J. Vac. Sci. & Tech. B, 2026 (2001).
+      0.1                                     r M--m
+                                                  MI             250C|                                               [11] C-K Hu, "Effects of overlayers on electromigration reliability
+            3              4              6      7           8       9                                                   improvement for Cu/Low-k", IEEE-IRPS Proceedings, 222
+                               breakdown field (MV/cm)                                                                   (2004)
+   Fig. 20-- Simply Fig.
+                    increasingSimplytime-window between Cu CMP
+                          20 the
+                                                     increasing.thetime-indowbete
+   clean and capping-layer deposition can decrease the low-k
+                                                                                                                         (2004)
+                                                                                                                     [12] E. Ogawa, et al., "Sress-induced voiding under vias connected
+                                                                                                                         to wide Cu leads", EEEE-IRPS Proceedings, 312 (2002).
+   breakdown strength with no visible defects observed.'
+                                                                                                                     [13] T. Kouno, et al., "Stress-induce voiding under vias connected to
+                                                                                                                         narrow Cu lines", IEEE-IEDM Tech. Digest, 195 (2005).
+   14. Conclusions
+   Moore's law has benefited greatly from the fact that the basic
+   CMOS materials have not undergone revolutionary changes during
+
+
+
+
+                                                                                                              181
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:14:48 UTC from IEEE Xplore. Restrictions apply.
+

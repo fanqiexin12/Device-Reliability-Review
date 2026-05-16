@@ -1,0 +1,448 @@
+        Self-heating characterization and its applications
+                   in technology development
+             P. Paliwoda, M. Toledano-Luque, T. Nigam, F. Guarin, M. Nour, S. Cimino, L. Pantisano, A. Gupta,
+            O. H. Gonzalez, M. Hauser, W. Liu, A. Vayshenker, D. Ioannou, D. Lee, L. Jiang, P. Yee, S. Rauch and
+                                                         B. Min
+                                               Quality Reliability Assurance
+                                               GLOBALFOUNDRIES Inc.,
+                                                     Malta, NY, USA,
+                            phone: 518-305-1181, *email: peter.paliwoda@globalfoundries.com
+
+
+
+                                                                                   voltage (VT), however in logic circuits these effects are much
+    Abstract— This work presents various device self-heating                       lower, due to channel ON current only being present at the
+temperature sensing techniques and discusses their application in                  transitions of the clock signal [8]. Hot spots can modulate the
+device reliability projection. Details of sensor design, technology                threshold voltage, channel mobility, off-state/junction/gate
+choice, layout and ambient temperature impact on measurement
+results are discussed. The sensors produce excellent results which                 leakage and subthreshold slope. These effects can be
+were confirmed through TCAD thermal simulation. Self-heating                       minimized with proper circuit optimization tools which rely
+was studied by varying the number of fins per active region and                    on accurate temperature estimation from measurement and
+proximity of sensor to heater was investigated. While most data                    TCAD modeling.
+presented here is on FinFET technology the learning and                                Standard degradation mechanisms are projected from
+measurement techniques are applicable to planar technologies.                      constant voltages stress (CVS) tests where DC self-heating
+Front-end-of-line (FEOL) reliability mechanism, hot carrier
+injection (HCI) was studied to show that self-heating effects can                  correction can be applied. This work also considers AC mode,
+impact measurement results and recommendations are given on                        as this is a realistic operation for product-like logic circuits.
+how to mitigate them. Self-heating is also studied for logic                       Self-heating (SH) has been studied extensively in the
+circuits by utilizing ring oscillators with several densities and                  semiconductor literature with many advancements being made
+stage counts to show that self-heating is considerably lower                       in its understanding, measurement capabilities and TCAD
+compared to constant voltage stress conditions conducted on                        thermal modeling [9-13]. However, due to advantages and
+discrete structures.
+                                                                                   disadvantages of each thermometry technique [14] it is
+   Index Terms— Self-heating, ring oscillator, hot carrier                         important to recognize that multiple techniques are needed for
+injection, reliability, heat sensor.                                               confidence in the results. The measurements should also be
+                                                                                   further reinforced through TCAD modeling to resolve the
+                            I. INTRODUCTION                                        details measurement cannot obtain.
+    In bulk planar transistors, heat due to ON current dissipates                      While the effects of SH represent an active field of
+mostly from the channel into the bulk material and laterally to                    research [14-16] in the semiconductor community, the
+source and drain contacts. In bulk FinFETs, the same heatsink                      techniques of precise SH measurement, its challenges,
+pathways are more confined due to its vertical geometry and                        modeling and impact on product reliability are rarely
+thermally low conductive gate oxide which wraps the fin,                           discussed in detail, which this work aims to do. Several self-
+making its narrow bulk connection the preferred heatsink                           heating thermometry techniques are presented and compared.
+pathway. Similar confinement is also observed in SOI planar                        Local temperature estimation uncertainty is discussed and
+devices where the buried oxide (BOX) greatly reduces the heat                      recommendations are given for proper measurement
+conductivity to the bulk substrate. These lead to increased                        considerations. Different effects, such as layout density and
+self-heating effects (SHE), which has gained much interest,                        impact of ambient temperature on measurements are
+especially in three-dimensional structures such as bulk/SOI                        discussed. Finally the learning is applied to correction of CVS
+FinFETs [1-4]. The purpose of self-heating temperature                             HCI degradation for technology qualification. Product usage
+measurements is valuable for reliability lifetime correction in                    profile is also investigated to estimate temperature on logic
+mechanisms which are highly activated by temperature such                          circuit operation in AC conditions via ring-oscillator
+as hot carrier injection (HCI) in logic PFETs of advanced                          structures.
+technology nodes [5-6] or non-uniform time dependent
+dielectric breakdown (TDDB) [7]. Local self-heating can also
+affect device performance due to inconsistency in threshold
+
+
+978-1-7281-9699-2/20/$31.00 ©2020 IEEE
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                  2
+
+         II. TEMPERATURE SENSORS AND MEASUREMENT
+A.  Temperature Sensors
+    Three different types of heat sensing elements were
+integrated in a close proximity to measure the temperature
+change due to self-heating in the channel of a discrete FinFET
+device. It constitutes of VT sensor where the device threshold
+voltage is monitored as a function of temperature change; a
+PN junction sensor where the forward bias voltage of an
+adjacent pn-junction diode tracks the temperature change; and
+a gate resistance, 4-terminal Kelvin contact sensor to measure                        4-T Kelvin Contact            Heater or
+the thermal coefficient of resistance (TCR) of the gate as                                                          Ω Sensor               RX (active region)
+depicted in single structure for simplicity in Fig. 1a. For the                                                     VT Sensor             Fin
+case of VT and PN junction sensors, a grounded isolation gate                                                       FET                   PN Junction
+that separates the sensor from the heating gate was used to                                                         Isolation             Sensor
+minimize any parasitic heater leakage into the sensor. Both                                                         Gate
+sensors are thermal coupling type rather than self-heating due
+                                                                                                                    (a)    FinFET sensors
+to the fact that they don’t measure the temperature of its
+channel. The VT and PN-junction sensing devices operate at a
+low conduction mode (~1-2μA) to eliminate any heat
+generation by itself and due to the fact that they are most
+sensitive in this operation regime. After sensor calibration at
+different chuck temperatures, heaters then dissipate several
+different powers conditions (V =V ) at which, the thermally
+                                        GS   DS
+
+sensitive parameter is measured. Since the sensors are actually
+in adjacent position to the self-heating device, it is necessary
+to account for heat loss if actual temperature of heating
+devices is required. The gate resistance sensor (Fig. 1a and 1b)
+alternatively, can measure the local self-heating i.e. the device
+itself, heat generated at a close proximity and a combination of
+both. The detailed principle of the measurement process was
+reported earlier in [17]. Temperature sensors can also be
+placed in the metal lines above heat source under
+measurement, as shown in Fig. 1c. This can be of interest for
+studying the impact of self-heating on electromigration which
+is a highly activated by temperature increase. Fig. 2 shows the                                           Heaters /                        Source/
+                                                                                                                                 RX        Drain
+self-heating measurements of all Fig. 1a sensors for adjacent                                             Sensor Gate
+sensing and local sensing on NFET logic transistor. For the                                                Metal1                Metalx
+heater density tested, the adjacent sensing (VT, PN junction                                                       (b)    Planar SOI sensors
+sensors) underestimates the actual heating by 35% as
+compared to local heating (gate Kelvin sensor) due to lateral                                          SMU Force                                      SMU Force
+
+distance between the heating device and the sensing element.                                                                M5
+
+To determine channel temperature, a correction factor can be                               SMU Sense                                      SMU Sense
+                                                                                                       SMU Force                                      SMU Force
+used which can vary from 1.3x to 2.5x for 40Fins/RX and
+                                                                                                                            M4
+2Fins/RX respectively and can be determined from TCAD                                      SMU Sense                                      SMU Sense
+simulation. Other measurement techniques, such as s-                                                   SMU Force                                      SMU Force
+parameter measurement can extract channel temperature                                                                       M3
+
+directly, however special RF test structures and measurement                               SMU Sense                                      SMU Sense
+
+instrumentation is needed.                                                                             SMU Force                                      SMU Force
+                                                                                                                            M1
+B. Measurement                                                                             SMU Sense                                      SMU Sense
+
+    The accuracy of temperature measurement using any                                                    (c)   FinFET or planar Mx sensor option
+temperature sensor is dependent on the process variation,
+                                                                                    Fig. 1. Illustrative figure showing the different heat sensing schemes (a) VT,
+sensor sensitivity and measurement instrumentation accuracy.                        PN junction and gate Kelvin for FinFETs, (b) gate Kelvin and Mx sensors for
+The error bar can be established by measuring the statistical                       planar and (c) Mx Kelvin sensors at different layers for both planar and
+variation of a given sensor parameter (VT, VD or RG) and                            FinFETs.
+converting it into temperature error via the temperature                           samples across a wafer giving the upper and lower confidence
+coefficient of given sensor. This work studied the temperature                     bounds. Self-heating measurements determine temperature
+error on the PN junction forward voltage. An error bar was                         change due to power in a transistor, thus the same variability
+established for the VD through a variability reading of up to 64                   reading was also established from the differential forward bias
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                3
+
+                                                                                         III. LAYOUT AND AMBIENT TEMPERATURE EFFECTS
+                                                                                   A. Layout Effects
+                                                                                       Among many layout parameters, self-heating is directly
+                                                                                   dependent on fin and finger count per active area for FinFET
+                                                                                   technology or finger count and active area width for planar
+                                                                                   technology. Denser device pitches also increase the thermal
+                                                                                   resistance, however eventually saturate as heat can be
+                                                                                   dissipated into the surrounding. This is because the rate of heat
+                                                                                   dissipation is as fast as heat generation. Similarly a given
+                                                                                   temperature source point, can only affect certain radius in a
+                                                                                   given technology. This radius is clearly shown in Fig. 4 for
+                                                                                   FinFET technology for a given density of 20Fins/RX.
+
+
+ Fig. 2. Self-heating characterization and simulation comparing three
+ different methodologies. Local sensing using gate metal sensor clearly shows
+ higher temperature reading compared VT and PN junction sensors.
+
+voltage ΔVD, calculated between heater device ON and OFF.
+Compared to VD, the standard deviation of the ΔVD is greatly
+improved as across-wafer-variation is removed. This is clearly
+evident from Fig. 3 where PN junction forward voltage and
+the differential forward voltage, ΔVD are compared. Lower
+and upper 95% confidence limits (LCL, UCL) were translated
+to temperature error resulting in an error as low as ±~0.5°C for
+20Fin/RX confirming the established benefits of differential
+measurements. Fig. 3 also shows that by increasing the sample
+size for VD and ΔVD from 16 to 64, reduces the temperature                         Fig. 4. Sensing of self-heating as a function of distance from the heating
+measurement error by half.                                                         device.
+
+                                                                                   For bulk FinFET technology studied here, thermal resistance
+                                                                                   shows saturation effect at 20Fin/RX and the radial distance
+                                                                                   impacted by the heat source is within ~1µm as shown in Fig. 4
+                                                                                   for a dense circuit whereas the effect for SOI FinFET is
+                                                                                   1.5µm. For typical consumer and industrial electronic
+                                                                                   temperature range, copper has a better thermal conductivity
+                                                                                   [18], therefore, intentional or dummy fill copper metallization
+                                                                                   will help dissipate heat faster from the FEOL circuit level.
+                                                                                   B. Ambient Temperature Effects
+                                                                                       It is known that thermal conductivity of silicon decreases
+                                                                                   as the temperature increases. In addition, thermal conductivity
+                                                                                   of silicon fins and nanowires is much smaller than that in bulk
+                                                                                   silicon [18-19] due to phonon confinement effects. If self-
+                                                                                   heating is studied in a narrow range of operating powers, the
+                                                                                   measured thermal resistance can be approximately constant.
+                                                                                   However, if the ambient temperature TA or power generated is
+                                                                                   significantly higher, the thermal resistance will increase
+ Fig. 3. Temperature error based on pn junction forward bias voltage VD and
+ differential ΔVD between heater ON and heater OFF for 20Fin/RX density.           respectively for devices where silicon is the main heat
+                                                                                   dissipation pathway. Fig. 5 shows the observed thermal
+Self-heating measurements are improved by proper test setup;                       conductivity of some of our measured FinFET devices. It
+adequate temperature soak time of the tested wafer, selection                      clearly shows a decrease in thermal conductivity and devices
+of measurement instrumentation and measurement range                               with 20 fins per active area (RX) show further reduction due
+which gives most accurate readings. In the case of DC self-                        to local heat. The thermal conductivity of the FEOL and
+heating measurements high resolution source measurement                            BEOL layer system will be dependent on the volume of
+units (SMUs) are recommended with a slow measurement                               silicon, metals, oxide and the ambient temperature and power
+range, thus producing most accurate readings.                                      levels at which the product is operating under, therefore it is
+                                                                                   crucial to have a complete understanding of self-heating
+                                                                                   measurements to provide an accurate model.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                4
+
+
+
+
+  Fig. 10. M1 Kelvin temperature sensor calibration versus chuck temperature
+  for various RO layout densities.
+
+
+
+
+                                                                                   Figure 6. Self-heating measurements (symbols) and simulations (lines) of a VT
+ Fig. 5. Measured thermal resistance of several FinFET devices versus              sensor with 2Fins/RX in SOI and bulk FinFET technology.
+ ambient temperature confirming its impact on measurement. Thermal
+ resistance change calculated with respect to 2Fins/RX case.
+                                                                                   through a wider more thermally conductive sub-fin. SOI
+                                                                                   FinFET on the other hand, suffers from a higher in-plane
+                      IV. THERMAL SIMULATION                                       spreading and shows a bigger “thermal footprint”. Fig. 8(b)
+    To support the experimental findings in self-heating                           shows more device heat being forced upward in SOI FinFET,
+measurements, TCAD simulations were carried out for                                posing a higher reliability concern for electromigration related
+confirmation and further learning. Methods described here                          degradation in the back-end-of-line metal stack which may
+were performed for bulk and SOI FinFETs, but can also be                           require more extensive design optimization for qualification.
+applied across other device architectures. In SOI FinFET
+technology, the limited thermally conductive area through                                     V. DEVICE AND LOGIC CIRCUIT RELIABILITY
+silicon fins, forces a significant portion of heat flow through
+the contacts and lower back-end metals, a mechanism well
+documented in SOI technologies [4, 20]. In Bulk FinFET
+technology, large portion of the heat dissipates down into the
+bulk material. For meaningful thermal simulations it is
+required to accurately model the thermal properties of the
+front-end device and back-end interconnect stack since
+thermal properties are very sensitive to materials, interconnect
+dimensions and the physical material interfaces. The
+predictive simulation methodology starts with a mixture of
+process specific electrical properties, ab-initio phonon
+scattering and electron transmission computations to obtain
+thermal conductivity of various materials used in device under
+study [21-23]. The impact of phonon boundary scattering on                          Fig. 7. TCAD thermal simulation of heat spreading in bulk FinFET (a) and
+silicon thermal conductivity is taken into account by                               SOI FinFET (b).
+considering an additional term in the effective relaxation time
+using Matthiessen’s rule. A Fuchs-Sondheimer model for thin
+films was used to obtain the boundary scattering rate. The                         A. Device reliability
+parameters are then fed into large scale finite element                                Self-heating learning can be used for reliability correction
+simulations with high fidelity structural resolution developed                     where temperature has a large contribution in the degradation
+directly from design layouts. Fig. 6 plots the measurement of                      mechanisms. Hot carrier injection (HCI) is the main reliability
+self-heating against power using VT sensor for 14nm bulk                           mechanism in FEOL where devices are stressed with high
+FinFET process against measurements for a 2Fins/RX                                 currents in a constant voltage test. HCI tests are typically
+structure from SOI FinFET technology. For comparison, self-                        conducted at an elevated temperature and reliability is
+heating response (RTH) of the same sensor in a 2 fin SOI                           projected based on test voltage, time and temperature.
+FinFET (with similar gate/fin pitch) technology is ~5x higher.                     However if the extra temperature from devices itself is not
+The magnitude of self-heating in CMOS circuits is strongly                         accounted for, this could lead to pessimistic FEOL reliability
+dependent on technology topology. Higher temperature rise in                       projection. In FinFET technology, input output (IO) devices
+SOI FinFET technology is intuitively expected because the                          have low activation energies compared to logic devices as
+buried oxide has poor thermal conductivity, which cuts off the                     shown in Fig. 8. Logic PFET, has the highest activation
+heat sink pathway to the bulk silicon. This is well modeled                        energy and is most susceptible to self-heating effects. The
+and illustrated in the TCAD thermal contour images (Fig. 7)                        impact of self-heating temperature on HCI degradation is seen
+for both bulk FinFET and SOI FinFET devices where it                               directly from experimental stress plots, where different device
+clearly shown the ease of heat dissipation in the bulk FinFET                      densities (#Fins per active region), but identical total channel
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                5
+
+                                                                                   degradation levels. The detailed benefits of these methods are
+                                                                                   described in [6].
+                                                                                   B. Logic circuit reliability
+                                                                                       The magnitude of self-heating during DC HCI testing can
+                                                                                   be significant due to amount of power being dissipated,
+                                                                                   however in logic circuits, power is only dissipated in the
+                                                                                   transitions of the clock signal as shown in Fig. 10 of a typical
+                                                                                   building block of a ring oscillator (RO), the inverter. To
+                                                                                   measure temperature in an inverter in an RO circuit, M1
+                                                                                   sensors was placed directly above the active region of the
+                                                                                   PFET devices in several different design density cases as
+                                                                                   shown in Fig. 11. To check the impact of circuit speed on
+                                                                                   temperature, different RO lengths were implemented, where
+
+
+Fig. 8. HC degradation as function of temperature showing the Arrhenius
+temperature acceleration for different device types. The activation energy is
+extremely small except for logic PFET.
+
+length and width are compared in Fig. 9. The results clearly
+show that only logic PFET experiences higher difference in
+degradation due to higher density, which is directly related to
+self-heating. To correct self-heating from the measured
+
+
+
+
+                                                                                   Fig. 10. Circuit and waveform representation of power dissipation in a
+                                                                                   typical inverter logic circuit.
+
+                                                                                   13 stage RO gives a faster operation compared to 101 stage
+                                                                                   due shorter signal propagation in the former. A frequency
+                                                                                   divider circuit was added to make signal capturing possible by
+                                                                                   an oscilloscope in between stress test. The typical temperature
+                                                                                   response of different RO densities is depicted in Fig. 12. The
+                                                                                   higher RO density has a direct impact on increased
+                                                                                   temperatures as do shorter ROs which generate greater power
+Fig. 9. Hot carrier degradation for different device types/densities. Logic        due to increased signal frequency. However, the level of
+PFET hot-carrier degradation is modulated by SH (increasing with higher            temperatures observed in a logic circuit is much lower than
+Fins/RX count).                                                                    temperatures measured in constant voltage stress as in HCI.
+saturation current degradation (%IdSat), equation 1 is applied.                    Thus the extra heat generated in DC level testing needs to be
+
+%                         %                                                1                                                       divider output
+where:
+
+         %                             uncorrected HCI degradation
+            q                             elementary charge (C)
+           Ea                             Activation energy (eV)
+           kB                           Boltzmann constant (J/K)                                                                                  divider
+          TSpec                        qualification temperature (K)
+          TChuck                           test temperature (K)
+           TSH                         Self-heating temperature (K)
+                                                                                                                                               Metal1st
+In addition to self-heating HCI correction, another method to                                    RO Gate                    Metal1st           Kelvin
+minimize the self-heating effect is by designing structures                                                                                    Sensor
+with relaxed circuit density to begin with, where less fins or                                   Gate Contact                RX
+fingers are placed over multiple active regions which are well
+separated (1-2µm apart) to minimize thermal cross talk.                                          Drain Contact              Fins
+Finally, reduction of the drain voltage can also be used as                        Fig. 11. Ring oscillator layout design (2Fins/active region, 2 Fingers shown
+means to minimize self-heating during stress, however                              here among others measured) with metal Kelvin (M1) temperature sensor.
+typically stress time will need to increase to get meaningful
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                   6
+
+                                                                                   [3]  S. Mittl and F. Guarín, “Self-heating and its implications on hot carrier
+                                                                                        reliability evaluations,” 2015 IEEE International Reliability Physics
+                                                                                        Symposium, Monterey, CA, pp. 4A.4.1-4A.4.6, April 2015. DOI:
+                                                                                        10.1109/IRPS.2015.7112726.
+                                                                                   [4] A. J. Scholten, G. D. J. Smit, R. M. T. Pijper, L. F. Tiemeijer, H. P.
+                                                                                        Tuinhout, J. -L. P. J. van der Steen, A. Mercha, M. Braccioli and D. B.
+                                                                                        M. Klaassen, “Experimental assessment of self-heating in SOI
+                                                                                        FinFETs,” 2009 IEEE International Electron Devices Meeting (IEDM),
+                                                                                        Baltimore,        MD,       pp.      1-4,      March        2010.      DOI:
+                                                                                        10.1109/IEDM.2009.5424362.
+                                                                                   [5] M. Jin, C. Liu, J. Kim, J. Kim, S. Choo, Y. Kim, H. Shim, L. Zhang,
+                                                                                        K.J. Nam, J. Park, S. Pae, H. Lee, “Hot carrier reliability
+                                                                                        characterization in consideration of self-heating in FinFET
+                                                                                        technology,” 2016 IEEE International Reliability Physics Symposium
+                                                                                        (IRPS),      Pasadena,    CA,      2016,    pp.     2A-2-1-2A-2-5.       doi:
+                                                                                        10.1109/IRPS.2016.7574505.
+                                                                                   [6] P. Paliwoda, Z. Chbili, A. Kerber, T. Nigam, K. Nagahiro, S. Cimino.
+                                                                                        M. Toledano-Luque, L. Pantisano, B. Min and D. Misra., “Self-Heating
+                                                                                        Effects on Hot Carrier Degradation and Its Impact on Logic Circuit
+                                                                                        Reliability,” in IEEE Transactions on Device and Materials Reliability,
+                                                                                        vol.      19,    no.    2,     pp.     249-254,      June      2019.     doi:
+                                                                                        10.1109/TDMR.2019.2916230
+                                                                                   [7] Z. Chbili and A. Kerber, “Self-heating impact on TDDB in bulk FinFET
+                                                                                        devices: Uniform vs Non-uniform Stress,” 2016 IEEE International
+Fig. 12. Ring oscillator layout design (2Fins/active region, 2 Fingers shown
+                                                                                        Integrated Reliability Workshop (IIRW), South Lake Tahoe, CA, 2016,
+here among others measured) with metal (M1) temperature sensor with
+                                                                                        pp. 45-48, April 2017. DOI: 10.1109/IIRW.2016.7904898.
+Kelvin contacts.
+                                                                                   [8] Y. Qu, X. Lin, J. Li, R. Cheng, X. Yu, Z. Zheng, J. Lu, B. Chen and Y.
+                                                                                        Zhao., ‘Ultra fast (<1 ns) electrical characterization of self-heating effect
+                                                                                        and its impact on hot carrier injection in 14nm FinFETs,” 2017 IEEE
+                                                                                        International Electron Devices Meeting (IEDM), San Francisco, CA,
+                                                                                        pp.39.2.1-39.2.4, 2017. doi: 10.1109/IEDM.2017.8268520.
+accounted to avoid pessimistic reliability results, but the                        [9] E. Bury, B. Kaczer, J. Mitard, N. Collaert, N. S. Khatami, Z.
+magnitude of heat dissipated at logic conditions does not                               Aksamija, D. Vasileska, K. Raleva, L. Witters, G. Hellings, D.
+                                                                                        Linten, G. Groeseneken and A. Thean, “Characterization of self-heating
+present any reliability concerns for FinFET technology                                  in high-mobility Ge FinFET pMOS devices,” 2015 Symposium on VLSI
+considered in this work.                                                                Technology (VLSI Technology), Kyoto, 2015, pp. T60-T61, August
+                                                                                        2015. DOI: 10.1109/VLSIT.2015.7223703.
+                           VI. CONCLUSIONS                                         [10] K. A. Jenkins and K. Rim, “Measurement of the effect of self-heating in
+                                                                                        strained-silicon MOSFETs,” in IEEE Electron Device Letters, vol. 23,
+    Correction of self-heating in HCI logic devices with high                           no. 6, pp. 360-362, June 2002. DOI: 10.1109/LED.2002.1004235.
+activation energies is becoming crucial in the advanced nodes.                     [11] M. A. Karim, Y. S. Chauhan, S. Venugopalan, A. B. Sachid, D. D.
+Proper techniques and understanding of self-heating                                     Lu, B. Y. Nguyen, O. Faynot, A. M. Niknejad and C. Hu, “Extraction of
+measurements in addition to TCAD modeling provide                                       Isothermal Condition and Thermal Network in UTBB SOI MOSFETs,”
+                                                                                        in IEEE Electron Device Letters, vol. 33, no. 9, pp. 1306-1308, Sept.
+confidence in the amount of correction to apply. Furthermore,                           2012. DOI: 10.1109/LED.2012.2205659.
+by studying the impact of self-heating in logic circuits we                        [12] S. Makovejev, S. Olsen and J. P. Raskin, “RF Extraction of Self-Heating
+learn that the temperature levels are of no threat to their                             Effects in FinFETs,” in IEEE Transactions on Electron Devices, vol. 58,
+reliable operation.                                                                     no. 10, pp. 3335-3341, Oct. 2011. DOI: 10.1109/TED.2011.2162333.
+                                                                                   [13] I. M. Filanovsky and A. Allam, “Mutual compensation of mobility and
+                                                                                        threshold voltage temperature effects with applications in CMOS
+                                                                                        circuits,” in IEEE Transactions on Circuits and Systems I: Fundamental
+                       VII. ACKNOWLEDGMENT                                              Theory and Applications, vol. 48, no. 7, pp. 876-884, Jul 2001. DOI:
+  The author would like to acknowledge Andreas Kerber and                               10.1109/81.933328.
+Zakariae Chbili, former GLOBALFOUNDRIES colleagues,                                [14] C. Prasad, S. Ramey and L. Jiang, “Self-heating in advanced CMOS
+                                                                                        technologies,” 2017 IEEE International Reliability Physics Symposium
+with whom this work was accomplished with.                                              (IRPS),      Monterey,     CA,     2017,     pp.     6A-4.1-6A-4.7.      doi:
+                                                                                        10.1109/IRPS.2017.7936336
+                                REFERENCES                                         [15] P. Paliwoda, M.A. Rabie, O.D. Restrepo, E.C. Silva, E. Kaltalioglu, F.
+[1]   C. Prasad, L. Jiang, D. Singh, M. Agostinelli, C. Auth, P. Bai, T. Eiles,         Guarin, K. Barnett, J. Johnson, W. Taylor, M. Boenke and B. Min,
+      J. Hicks, C. H. Jan, K. Mistry, S. Natarajan, B. Niu, P. Packan, D.               “Thermal Characterization and TCAD Modeling of a Power Amplifier
+      Pantuso, I. Post, S. Ramey, A. Schmitz, B. Sell, S. Suthram, J. Thomas,           in 45RFSOI for 5G mmWave Applications,” 2020 IEEE International
+      C. Tsai and P. Vandervoorn, “Self-heat reliability considerations on              Reliability Physics Symposium (IRPS), Dallas, TX, 2020 (in press).
+      Intel's 22nm Tri-Gate technology,” Reliability Physics Symposium             [16] E. Bury, B. Kaczer, P. Roussel, R. Ritzenthaler, K. Raleva, D. Vasileska
+      (IRPS), 2013 IEEE International, Anaheim, CA, pp. 5D.1.1-5D.1.5, June             and G. Groeseneken, “Experimental validation of self-heating
+      2013. DOI: 10.1109/IRPS.2013.6532036.                                             simulations and projections for transistors in deeply scaled nodes,” 2014
+[2]   S. E. Liu, J. S. Wang, Y. R. Lu, D. S. Huang, C. F. Huang, W. H. Hsieh,           IEEE International Reliability Physics Symposium, Waikoloa, HI, pp.
+      J. H. Lee, Y. S. Tsai, J. R. Shih, Y. -H. Lee and K. Wu, “Self-heating            XT.8.1-XT.8.6, July 2014. DOI: 10.1109/IRPS.2014.6861186.
+      effect in FinFETs and its impact on devices reliability
+      characterization,” 2014 IEEE International Reliability Physics
+      Symposium, Waikoloa, HI, pp. 4A.4.1-4A.4.4, July 2014. DOI:
+      10.1109/IRPS.2014.6860642.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                7
+
+[17] P. Paliwoda, Z. Chbili, A. Kerber, A. Gondal, D. Misra, "Self-heating
+     measurement methodologies and their assessment on bulk FinFET
+     devices," IEEE International Integrated Reliability Workshop (IIRW),
+     South Lake Tahoe, CA, 2017. doi: 10.1109/IIRW.2017.8361226
+[18] G. Chen, Nanoscale energy transport and conversion. New York, NY:
+     Oxford University Press, 2005.
+
+[19] P. Paliwoda, Z. Chbili, A. Kerber, D. Singh and D. Misra, "Ambient
+     temperature and layout impact on self-heating characterization in
+     FinFET devices," 2018 IEEE International Reliability Physics
+     Symposium (IRPS), Burlingame, CA, 2018, pp. 6E.2-1-6E.2-5.
+     doi: 10.1109/IRPS.2018.8353640.
+[20] A. Kerber, P. Srinivasan, S. Cimino, P. Paliwoda, S. Chandrashekhar, Z.
+     Chbili, S. Uppal, R. Ranjan, M. I. Mahmud, D. Singh, P. P. Manik, J.
+     Johnson, F. Guarin, T. Nigam and B. Parameshwaran, “Device
+     reliability metric for end-of-life performance optimization based on
+     circuit level assessment,” 2017 IEEE International Reliability Physics
+     Symposium (IRPS), Monterey, CA, 2017, pp. 2D-3.1-2D-3.5, June 2017.
+     DOI: 10.1109/IRPS.2017.7936263.
+[21] D. G. Cahill, P. V. Braun, G. Chen, D. R. Clarke, S. Fan, K. E. Goodson,
+     P. Keblinski, W. P. King, G. D. Mahan, A. Majumdar, H. J. Maris, S. R.
+     Phillpot, E. Pop, and L. Shi, “Nanoscale Thermal Transport. II. 2003–
+     2012,” Appl. Phys. Rev. 1, 011305 (2014). DOI: 10.1063/1.4832615.
+[22] D. G. Cahill, W. K. Ford, K. E. Goodson, G. D. Mahan, A. Majumdar,
+     H. J. Maris, R. Merlin, and S. R. Phillpot, “Nanoscale thermal
+     transport,” J. Appl. Phys. 93, 793–818 (2003). DOI: 10.1063/1.1524305.
+[23] D. Singh, O. D. Restrepo, P. P. Manik, N. Rao Mavilla, H. Zhang, P.
+     Paliwoda, S. Pinkett, Y. Deng, E. Cruz Silva, J. B. Johnson, M. Bajaj, S.
+     Furkay, Z. Chbili, A. Kerber, C. Christiansen, S. Narasimha, E.
+     Maciejewski, S. Samavedam and C.-H. Lin, “Bottom-up methodology
+     for predictive simulations of self-heating in aggressively scaled process
+     technologies,” 2018 IEEE International Reliability Physics Symposium
+     (IRPS), Burlingame, CA, 2018, pp. 6F.6-1-6F.6-7. doi:
+     10.1109/IRPS.2018.8353650.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:14 UTC from IEEE Xplore. Restrictions apply.
+

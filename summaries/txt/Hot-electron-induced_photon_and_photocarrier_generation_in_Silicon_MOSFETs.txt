@@ -1,0 +1,797 @@
+     1264                                                   IEEE TRANSACTIONS ON
+                                                                           ELECTRON                        DEVICES, VOL. NO.
+                                                                                                                         ED-31,              9 , SEPTEMBER 1984
+
+
+
+                Hot-Electron-Induced Photon and Photocarrier
+                      Generation in Silicon MOSFET‘s
+
+
+      Abstract-The phenomenon of and the physical mechanisms fol the
+    generation of minority carriers in the substrateof NMOS and CMOli are
+    studied. Secondary impact ionizationisnotresponsible. Theresponlible
+    mechanisms are hot-electron-induced photocarrier generation and, under
+    extreme conditions, forward biasing of the source-substrate junction.
+    The photon generation is believed to be due to the bremsstrah1ur:g of                                  1    +SEPARATION,        X +---..i
+    the channel hot electrons. A theoretical modelbased on the lucky elec-
+    tron concept and the bremsstrahlung mechanism is proposed. Tho cal-                                                  -
+                                                                                                                       P SUBSTRATE
+    culated characteristicsof photon generationagree well with experim~:ntal
+    results. About 2 X 1O-’ photogenerated minority carriers aregene] ated
+    for every (primary) impact-ionization event inNMOSFET. Photoca ;Tier-
+    induced leakage current can be fitted with either an inverse squme de-
+    pendence on distance or an exponential dependence with an effective                     Fig. 1. Experimental configuration used in the NMOS wafer.
+    decay length of about 780 Mm.
+
+                                I. INTRODUCTION                                         Using experimental results from NMOS and CMOS test struc-
+                                                                                      tures,thetwo      mechanisms of minority-carrier generation
+
+    T     HE PRESENCE of and the circuit performance degrada-
+          tion due to minority carriers in MOS IC substrates have
+    been widely recognized [ l ] -[3] . Excess minority Carrie‘s in
+                                                                                      (photocarrier generation and source minority-carrier injection)
+                                                                                      are illustrated. A theoretical modelbased on the lucky electron
+                                                                                      concept will be presented to model the hot-electron-induced
+    the substrate are believed to degrade the holding time in dy-                     photonandphotocarrier generationmechanism. This model
+    namic RAM’S and to induce errors in digital logic circuit:. It
+                                                                                      will be subsequentlycomparedtotheexperimental           results.
+    has been verified experimentally that the minority carriers in                    The suppression of the injection of minority carriers from the
+     the substrate originate from the peripheral MOSFET’s which                       source junction will be demonstrated.
+    are operating in the saturation regime. Two mechanisms have
+    been proposed for the generation of the minority carriers in                                        11. EXPERIMENTAL
+                                                                                                                      TECHNIQUES
+    the substrate. They are, i) the secondary impact ionization by
+    holes (in NMOS) that constitute the substrate current [ 11 , [2]         The presence of minority carriers in the substrate can be de-
+    and ii) the injection of minority carriers from the source, unc-       tected using the experimental configuration shownin Fig. l on
+    tion caused by the forward biasing due to the flow of the sub-         NMOS wafers. A reverse-biased p-n junctionis shown at afixed
+    strate current [3] ,                                                   separationfroma MOSFET biased in thesaturation region.
+       It hasbeenshown that secondary impact ionization i; not             Since this p-n junctionis reverse biased, it acts as a collector of
+    justified theoretically [3] while the injection of minoritJr car-      minority carriers in thesubstrate. In the following, we shall
+    riers from the source junction into the substrateis not the only       call this junction the collecting junction. The above structure
+    mechanism, A newmechanism which attributesthe genera-                  is placed inside a light-shielded metal enclosure. The current
+     tion of minority carriers by photons[4] -[6] hasrecmtly               ICOLL    through the collecting junction is monitored by anelec-
+    been proposed. This photocarrier generation mechani ;an is             tromgter.The drain-source current I D S (essentially equal to
+    fundamentally related to the presence of hot electrons s t the         the source current Is) and the substrate currentJsuB of the
+     drain end of the scaled MOSFET. Only when thesub*;trate               MOSFET are also measured.
+    current becomes excessively high, will the ohmic drop i n the            In Fig. 2 , the experimental configuration used on a p-well
+    substrate forward bias the source-substrate junctionsufficiently       CMOS wafer is illustrated. The collecting junction (p’-n junc-
+    and make the injectionof minority carriers possible [7] .              tion) is located outside the p-well and is a collector of holes
+                                                                           (minority carrier) in the n-substrate. The well-substrate junc-
+     ManuscriptreceivedOctober 17, 1984; revisedApril 14, 1984 This tion is reverse biased and hence it can collect minority carrier
+    work was sponsored in part by DARPAunder Grant N00039-81-K      0251. (electrons)generated     inside the p-well. The reverse bias be-
+      S . Tam was with the Department of Electrical Engineering ant1 Com-
+    puter Sciences and the Electronic Research Laboratory,    Universityof tween   the  well and the substrate also inhibits the flow of holes
+    California,Berkeley, CA 94720. He is nowwithIntelCorporation,          from inside the well to the n-substrate. An n-channel MOSFET
+    Santa Clara, CA 95051.                                                 located inside the p-well is biased in the saturation region and
+      C. Hu is with the Department of Electrical Engineering and Colnputer
+    Sciences and the Electronic Research Laboratory, University c f Cali- the currents IHcOLL, I,, Is, and ISUB shown in Fig. 2 are
+    fornia, Berkeley, CA 94720.                                            simultaneously monitored.
+
+                                                       0018-9383/84/0900-1264$01.OO 0 1984 IEEE
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+TAMA'ND HU: PHOTON AND PHOTOCARRIER GENERATION IN SILICON MOSFET's                                                                                           1265
+
+
+
+
+                                                                                                                                         1(j5
+                                                                                                                    3      5     7      9
+Fig. 2. Experimental configuration employed in thep-wellCMOS wafer.
+
+                                                                                  Fig. 3 . Measured ,I      I s m , and ICOLL
+                                                                                                                           versus 1             7 for
+                                                                                                                                                   ~ a ~ 1.2-llmn-
+                   111. EXPERIMENTAL        REsuL*rs                         channel MOSFET. The channel width is 100 Mm, the substrate doping
+                                                                             is 6.6 X 1015 cm-3 and the oxide thicknessis 82,A nm.
+   Typical experimental results of the MOSFET-collector pair
+for the NMOS wafer are shown in Figs. 3 and 4. In Fig. 3, the
+measured currents are plotted against the gate-source voltage
+( V G S )whereas in Fig. 4 the currents are plotted against the
+drain-sourcevoltage (Vas). It is apparent that a correlation
+between the current collected by the collecting junction and
+the substrate current exists. This is demonstrated in Fig. 5 by
+the log-log plot of the data from         Fig. 4. Referring to Fig. 5
+we canidentifytwo         regimes. When thesubstratecurrent            is
+not high, the collected minority-carrier current       increases almost
+(but less than) linearly with the substrate current.
+   When the substrate current        is high, the collected minority-
+carrier current increasesnearlyexponentiallywith               thesub-
+strate current (Fig. 5). This indicates that when the substrate
+current is very high, the ohmic drop caused by the flow of the
+substrate current can forward      bias the source-substrate junction                   1-0 7 U   8 .       '3.      I IO       I    II 6 I;! 7      13
+and cause minority carriers to beinjectedfromthesource
+                                                                                                                   VDS ( V O L T S )
+into the substrate. An important parameter in this situation is
+                                                                          Fig. 4 . Measured Z S ~ Ba n d I a L L versus V m for an nchannelMOSFET.
+the effective substrate resistance R s U B . Theoretical considera-
+tions showed thatR s U B is a function of channel width, channel
+length,andsubstratedoping           level [7] . Thenear-exponential
+regimernay begin onlywhen I s u B R s u B > 0.6 V. By incor-
+                                                                                                         SEPARATION=22Wm
+poratingexternalresistances (REXT) orbyapplyingaslight
+                                                                                                IO"
+positive voltage to the substrate, the injection of minority car-
+riers from the source junction can be enhanced. Fig. 6(a) and
+(b) illustrates the enhancement. Fig. 6(b) confirms          that injec-
+tion of minority carriers from the source junction begins             to
+occur when the substrate potential reaches about
+the source potential.
+                                                           0.6 V above
+                           Reverse substrate bias can suppress this
+minority-carrier injection mechanism as shown in Fig. 7. One
+can conclude that by proper scaling of the substrate doping or
+                                                                                                16'~
+                                                                                                            1
+                                                                                                        , P ' ; L U , ' ; , , L j
+
+
+                                                                                                      16' 1 8 8 8 8 l b
+using an epitaxial substrate to reduce RsuB and by the use of                                                      /SUB ( * )
+reverse substrate bias, the injection of minority carriers from           Fig. 5. Log-log plot of the data shown in Fig. 4 . 'The correlation be-
+the source into the substrate can be significantly or effectively           tween I ~ Land    L ZSUB is apparent. The two regimes of Z ~ L L                 versus
+suppressed.                                                                 ISUB   are clear. The   effective   substrate      resistance    is  about 1 kn.
+   In contrast, the relationship between the collected minority-
+carrier current and the substrate current         in the low substrate    by Eitan et al. [3] showed the secondary impact ionization to
+current regime is unaffected by the addition of R E X T or varia- be lo9 times too weak to explain the observed IcOLL. We had
+tion in VsUB as shown in Figs. 6 and 7. This indicates that the independently arrived at the same conclusion following a more
+injection of minority carriers from the sourceis not responsible rigorous analysis which found the effect t o be lo" times too
+for the minority carriers in the bulk when           Is,, is moderate weak.
+or low. It has been suggested that secondary impact ionization              Thecorrelationbetween IsuB and IC,,                                i s essentiallyin-
+due to holes(i.e., ISUB)         in NMOS introducestheminority            dependent of the bias voltages, channel current, channel length,
+carriers in the substrate [ l ] , [ 2 ] . A simplified analysis made gate oxide thickness, and all other device parameters. The in-
+
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+     1266                                                   IEEE TRANSA1::TIONS ON ELECTRON DEVICES, VOL. ED-31, NO. 9, SEPTEMBER 1 9 8 4
+
+
+                                                                                                         l0'O
+                                                                                                                      Nsue~6~6~10'~~rn~~
+                                                                                                                                     W'z100Pm
+                                                                                                                      %x =853nm     LEwDPP~~
+                                                                                                       'COLL
+                                                                                                                         .0,35pm
+                                                                                                        (A)
+
+                                                                                                         16" - sep :223m
+
+                        Id"
+
+                                                                                                         16"                 Pj                                             -
+                        lbY
+                                                                                                                  -
+                                                                                                                  0
+                                                                                                                       81"              0
+                                                                                                                                                VGS-VTH I ~ s ( L k s . 6 V )
+                                                                                                                                                 lV1
+                                                                                                                                                  4
+                                                                                                                                                  a
+                                                                                                                                                           (mA1
+                                                                                                                                                                  11
+                                                                                                                                                                  22
+
+                                                                                                         WIJIOb                ,
+                                                                                                                              id5
+                                                                                                                                        0        12       ,
+                                                                                                                                                          1 2
+                                                                                                                                                                  33
+                                                                                                                                                                            16
+                                                                                                                                   Isue(A1
+
+                                                                                       Fig. 8. Correlationbetween Z ~ L Land ZSUB at three differentgate
+                                                                                         biases. The drain-to-source currents for the three  casesvaryby the
+                                                                                         ratio 1 : 2 : 3 . Thecorrelation is unaffected by thedrain-to-source
+                                                                                         current level.
+
+
+
+
+                                                                                                                                     DECAY L E N G T H e 3 l P m -
+
+
+                                                                                                                          .Xo==223Pm
+                                                                                                                      1 005 2- 14 6 E D 1 2 1 4 L s I 8
+                                                                                                                               1    1       I         I       I    I   I
+
+
+                                                                                                                               SEPARATIONS
+                                                                                                                                    1 x;1ooPm)
+                                                                                      Fig. 9. Spatial dependence of normalized ZWLL for the two regimes in
+                                                                                        the NMOS wafer. A effective de'cay length of 7 8 0 pm is obtained for
+                                       (b)                                              the case of photocarrier generation.
+    Fig. 6 . Enhancement of the minority-carrier injection from the wurce-
+      to-substrate junction. (a) Positive substrate-to-source bias is wed to
+      enhance the injection. (b) External substrate resistance can ah o en-     dependence of this correlation on VGs, VDs,and ZDs is dem-
+      hance the injection of minority carriers from the source-to-subgtrate     onstrated in Fig. 8. Here, we have included the relationship
+      junction.Significantinjectionoccurswhenthesubstratepotential              between ZCoLL and ZsUB at three effective gate voltage levels.
+      reaches about 0.6 V above the source potential       (i.e., Z s & l : , ~ ~
+                                                                                2
+      -0.6 V).                                                                  The gate voltages are varied so that the drain currents in the
+                                                                                three cases vary by the ratio1 : 2: 3. Yet, we see that theICOLL-
+                                                                                ZsuB relationship is essentially unchanged.
+                                                                                  The dependence of the collection of minority carriers on the
+                                                                                spatial separation between the collecting junction and the
+                                                                                MOSFET gives someinsight into the transport properties of
+                                                                                the minority carriers. In Fig. 9, two cases of interest are com-
+                                                                                pared. In one case, an external resistance (1 MQ) was used to
+                                                                                enhancethe injection ofminority carriers from the source-
+                                                                                substrate junction. In anothercase, the MOSFET was operated
+                                                                                in the low substrate current regime (Le., before the turn-on of
+                                                                                the source-substrate junction). The spatial dependence of the
+                                                                                two cases are quite different. A simple exponential decay is
+                                                                                observed for minority-carrier injection from the source where
+                                                                                a decay length of about 31 pm is obtained. Using the diode-
+                                         ISUB ( A )                             reverse-recovery technique,the minority-carrier lifetime was
+     Fig. 7 . Effect of reverse substrate bias on the collection current. 'When determined to be about 0.23 ps. Therefore, the decay length
+       reverse substrate bias is used, injection of minority carriers frcm the  of 3 1 pm we obtained corresponds very well with the expected
+       source-to-substrate junction occursat a much higher substrate current
+       level. Z ~ L Lat lowZSUB regime is unaffected by the reverse su1)strate  minority-carrier diffusion length. The low ZSUB regime curve
+       bias.                                                                    appears to have two decay lengths. When theseparation is
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+TAM AND HU: PHOTON AND PHOTOCARRIER GENERATION IN SILICON MOSFET’s                                                                                         1267
+
+
+small, the decay length is similar to theprevious case. However,
+when the separation becomes large, the effective decay length
+becomes much longer and a value of 780 pm is arrived. The
+long decay length part of the curve can also be fitted to the
+form 1/xz e m X l Lwith a decay length    L of about 1mm. This dif-
+ference in the spatial dependence suggests thatdiffusionof
+minority carriers cannot explain the transport mechanismin
+the low substrate current regime. Therefore, neither the injec-
+tion of minority carriers from the source nor secondary impact
+ionization can explain the experimental results.
+   A newmechanism          has been proposed in which photons
+emittedfromthe          high-fieldregionsnear      the drain ofthe
+MOSFET generate electron-hole pairs in the substrate [4]-[6] .
+Photons with energy more than a few tenths of an electronvolt
+above the silicon bandgap are absorbed very near the MOSFET
+and the minority carriers generated then spread by diffusion.
+Photons with energy very close to the bandgap have relatively
+low absorption coefficient and hencecan travel a long distance Fig. 10. Photograph of the light emission from an nchannelMOSFET.
+before they are absorbed. The combination of the above two
+transport mechanismscanqualitativelyexplain               our experi-
+mental results in Fig. 9.
+   Directobservation of light emission from the drain end of
+the MOSFET confirms this proposal [ 8 ]. In Fig. 10, we have
+shown a time-exposure photograph of a MOSFET operating in
+the saturation regime. A double exposure is taken to illustrate
+the background structure of the MOSFET. The device shown
+in Fig. 10 has a channel width of 100 pm, channel length of
+ 1.1 prn, and oxide thickness of 37 nm. Under the microscope,
+a yellowish-white filament of lightalong the widthof the drain
+can be observed fairly easily even at lower V ~ S .      The intensity
+ of the light appears to be fairly uniform along the width when
+  VDs is not very high. At higher VDs,spots with higher inten-
+ sities emerge which indicatesthe presence of localized “hot
+ spots.” The direct observation of light emitted from the drain
+ end of the MOSFET provides good confirmation of the por-                                             t
+posed photocarrier generation model.
+   Experimental results from the p-well CMOS wafer are even
+ more convincing than that of the NMOS wafer. Figs. 11 and
+  12 are typical results plotted against VGS and V D S ,respectively.
+ The presence of I H c o L L cannot be explained by either the
+ secondary impactionization or source injection since these
+ mechanisms cannot give rise to holes outsidethe well. The
+ holes a:re generated by photons as illustrated in Fig. 2. A cor-
+ relation between the currentsIN andIH,-OLL with the substrate
+ current IsvB of the MOSFET is illustrated in Fig. 13. The re-
+ lationship between IN and IsUB        is almost linear while the re-
+ lationship between I H c o L L and I S U B is slightly sublinear. In
+ Fig. 14, the spatial dependence of the I H c o L L is presented.
+ An effective decay length of about 702 pm is observed. This
+ is in good agreement with the effective decay length obtained
+ from the NMOS wafer.
+   The current IN deserves some explanation. Since the p-well
+ to the n-substrate junction is reverse biased, minority carriers                        3 1 2 3 4 5 6 7 8 ’ -
+inside t:he well (i.e., electrons) and just outside thewell (holes)                                   vGS-vT    (v)
+ will be collected by this junction andgive rise tOIN. The depth                                         (b)
+ of the :p-well in this wafer is about 4 pm. Since most of the
+                                                                       Fig. 11. (a) Measured 1s and I s m versus V m of an n-channel MOSFET
+ photons willbe absorbednot too faraway fromthe p-well                   fabricated on a p-well CMOS wafer. (b) The corresponding ZHCOLL
+ junction, I N / 4 therefore can be interpretedas the total minority and IN versus V m . The p-well depth is about 4 pm.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+   i268                                                               IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-31, NO. 9, SEPTEMBER 1984
+
+
+
+
+                         15
+                        IO
+                              1 1",                  ,   ,    ,   j167
+                                                                                                      II.,'.,
+                                                                                                      0 .
+                                                                                                        io5     1 8
+                                                                                                                      ,   , , , /
+
+
+                                                                                                                               la3
+                                                                                                                                     ,    , ,,,
+
+
+                                                                                                                                             16'
+                                                                                                                                                   ,   ( , , ,- ,
+
+
+                                                                                                                                                           16'
+                                                                                                                                                                    ,,j
+                                                                                                                                                                     I
+                              5       6         7        8        9
+                                          VD,       (VOLTS)                                                                         -
+                                                                                                                                    ISUB
+                                                                                                                                    IDS
+   Fig. 12. Measured ZSUB and ZHCOLL versus V m performed on th: p-                                                 versus Z~rnlI~s
+                                                                                        Fig. 15. Measured Z N I I S ~              for the CMOS wafer. IN
+                           well CMOS wafer.                                               may be interpreted to be approximately the total photon generated
+                                                                                          minorityearrier current.
+
+
+
+                                                                                       ZN/ZsUB may be interpreted as the ratio of the rate of photo-
+                                                                          carrier generation to the rate of impact ionization. (The sub-
+                                                                          strate current ZsUB is a measure of the population of hot elec-
+                                                                          trons in the MOSFET.) This ratio is plotted against the normal-
+                                                                          ized substrate current in Fig. 15. A ratio of about 2 X 1 0-' is
+                                                                          obtained which agrees with the value of -3 X lo-' obtained
+                                                                          by Matsunaga et al. [ 21 and 5 X lo-' obtained by Childs et al.
+                                                                           [9] considering the potentialinaccuracies of the measurements.
+                                                                          This ratio varies. only be a factor of 4 when the normalized
+                                                                          substrate current varied by about five decades with changing
+                                                                          VDs and Vcs combinations.Fromourexperimentalresults,
+                                                                          it appears thatheratio         is about 4 X        at low I ~ u B / I D ~
+                                                                          and decreases with increasing ZSUB/IDS. Childs et al. [9],
+                                                                          however, found this ratio to be relatively constant with VDS
+   Fig. 13. Log-log plot of thedatashowninFig.12.Thecorrelation
+     between IHCOLL   and Ism is apparent. Included also is the cor.,ela- and V ~ S .    The cause of the difference between our observation
+     tion betweenIN and Ism.                                              and Childs et al. [ 91 may be that they only measured this ratio
+                                                                          for I S U B / I D ~ranging from -1 o-' to 1o - ~ .
+
+                                                                                     IV. PHYSICALMECHANISM AND MODEL
+                       IHCOLL                                                Thephenomenon of light emission from avalanche silicon
+                                                                          p-n junctions (diodes) has been studied extensively [ 101 -[ 151 .
+                                                                          This light emission process was attributed to theradiative inter-
+                                                                          band or intraband transitions. The specific process considered
+                         10
+                                                                          likely were: 1) radiative transition of holes between the light-
+                                                                          hole band and the heavy-hole band [ 121 , 2 ) radiative recom-
+                                                                          bination between a hot electron and a free hole [ l o ] , and 3)
+                                                                          the bremsstrahlung radiation due to the scattering of the hot
+                                                                          electrons by charged Coulombic centers [ 131 - [ 1-51 .
+                          3 fA
+                               4   8    12        16    20                   Theexperimental results of Matsunaga et al. [ 2 ] showed
+                                      SEP ~ " 1 0 0 ~ 1
+                                                                          thatthe generation of minority carriersin thesubstrate is
+   Fig. 14. Spatial dependence of ZHCOLL on the CMOS wafer. An erfec- proportional to the substrate currentin both NMOS andPMOS
+               tive decay length of about 702pm is obtained.
+                                                                          and they found the ratio of     minority-carriergenerationrate
+                                                                          to ZsUB to be 3 X lo-' and 1 X            in NMOS and PMOS,
+   carrier generated per second by photons originated from the respectively. The similarity between NMOS andPMOS suggests
+   MOSFET. The presence of IHcoLL              in the n-substrate, on the that the radiative transitions of holes between the light-hole
+   other hand, is due to photons with near bandgap energies. If band and the heavy-hole band is not the mechanism since this
+   we assume that the near bandgap-photon component is m a l l mechanism would strongly favor PMOS over NMOS due to the
+   compared to the total number of photons generated and one much larger hot-holepopulationandthemuch                          higher hole
+   photon can only generate one electron-hole pair, then the ratio temperature in PMOS than in NMOS.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+TAM ARID HU: PHOTON AND PHOTOCARRIER GENERATION IN SILICON                                MOSFET's                                                         1269
+
+
+   It is moredifficult tochoosebetweenthe          remaining two
+mechanisms. From the experimental results presented in Sec-
+tion III., however, we know that ZcoLL and hence the photon
+generationrate is proportional to IzuB where y is between
+                                                                                            IO
+0.7 and 0.9 and independent of IDS (Fig. 8). The rate of re-
+combination between electrons and    holes wouldbe proportional
+                                                                                        [%]
+to the product of electron density ("IDS) and the hole density                              lo4
+
+( - I S & ) ortotheproductofhot-electron        density ("ISuB,
+which is; the creation of the hot electrons) and the hole density                           lo3
+(-ISUBj, both in disagreement withdata. Thisstrongly dis-
+favors the directradiative recombinationmechanism.Also,
+the observation of thepolarization of lights from avalanche
+breakdown in p-n junctions [ 131 , [ 151 tends to support the
+bremsstrahlung mechanism.
+   Using the bremsstrahlung radiation as the principle photon-
+generation mechanism, we can formulate the following model. Fig. 16. Comparison between the measured photon spectrum      [9] and
+The lucky electron model first proposed by Shockley [ 161 to the calculated photon spectrum. A value of qEmA of 0.35 eV is used.
+model the hot-electron effects insilicon p-n junctionsis found
+to describe the impact ionization and the channel hot-electron
+injectioln effects in MOSFET's very well [ 171 - [ 191 . Using the From (4), we can evaluate the total energy radiated in the fre-
+same formulation, the probability for thechannel hot electrons quency range u to Y t du per unit time due toall hot electrons
+to attain kinetic energy in excess of Ucan be written as           with initial kinetic energy above hu as
+
+
+
+where q is the electronic charge, Uis the kineticenergy of the
+                                                                                     W, du=hvdu        1 4,LEFF        duNcID,
+                                                                                                                         D
+                                                                                                                           rn*q2ExX
+                                                                                                                                           e-'lqEXh
+                                                                                                                                              huU
+                                                                                                                                                        d Udx
+
+hot electron, Ex is the channel electric field, andX is the mean
+free path of'the channel hot electrons mainly due to optical-
+phonon scattering. The probability Q,du of the emission of a
+photon with the energy in the interval hu to h(u t du) due to
+oneelectron passing through dx (thickness) containing Nc
+singly charged Coulombic centers per volume can be written
+as [20, appendix 11
+                                                                where E l is theexponential integral. Inobtaining(5a), we
+                                                                have assumed thatthemaximum            channelelectric field is a
+                                                                fewtimes lo5 V cm-l and the hot-electron          scattering mean
+                                                                free path is on the order of 10 nm [ 181 , [ 191 . Therefore, the
+where ZJ is the kinetic energy of the electron, m" is the elec- product qExX is at most a few times 0.1 eV. Since we are only
+tron conductivity effective mass and D = 2.8 X lo6 q6 is a interested in photons with energygreater than 1.12 eV, the
+numerical constant (Appendix I). Based on (l), the number of argument in El in ( 5 ) is usually greater than 5 and we have
+hot electrons passing through the channel with kinetic energy El (z) * e-'/z [21] . By a change of variable and assuming that
+from U to U t dU can be written as                              d E x / d x approximately constant at the drain end, we have
+
+
+
+
+where I D S is the channel current of the MOSFET. The total
+number of photons generated at the frequency interval from u
+to u + d'u due to the hot electrons having the kinetic energy
+from U t o U t dUis
+                                                                                 where E,,., is the maximum channel electric field (i.e., at the
+        13FF                                                                     drain end). To obtain (6a), we have assumed IdE,/dxlL is
+               Q, duR(U) dUdx                                                    constant and hence can be takenout of t:he integral.The
+                                                                                 quantity qXEm2/huldEx/dxILhas a dimension of length and
+                                                                                 can be interpreted as the length of the channel near the drain
+               L E F F DduNcIDs e-'lqEXh          dU
+                                                        dx .                     where the hot electrons possess enough kin'etic energy to in-
+                             rn*Uhuq2Exh                                         duce bremsstrahlung. In Fig. 16, wehave plotted the theoret-
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+    1270                                                    IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-31, NO. 9 , SEPTEMBER 1984
+
+
+    ical photon spectrum (i.e., W,/hv) based on (6a) and com1;Iared Since Eg t b = 1.28 eV and qBih % 1.24 eV [ 191 , we have
+    it with that measured by Chynoweth et al. [ 101 . Reasotlable (Eg t b)/qBiX 1. Then (1 0) is reduced to
+    agreement is achieved when qE,his       chosen to be 0.32 eV.
+    Using a hot-electron mean free path h of 9.2 nm [ 191 ,the field        rue,- = 7.4 x 10-37 p B iEgm*Ai
+                                                                                                         hlSUB]     (s-l).
+                                                   -
+    is calculated to be about 4 X .lo5 V cm-' which is of rellson-
+    able magnitude since this is the approximate field in a p-n, unc- The total minority-carrier currentgenerated is
+    tion at avalanche breakdown.
+      Thenumber of photons generatedper unit frequencl,per
+    unit time I, is W,/hv. In orderforthephotons           to gemrate
+    minority carriers in the substrate, the energy of the phc tons
+                                                                            qru0,- = 7.4 x 10-37q
+                                                                                                         NCqBihrSUB
+                                                                                                           E,m*Ai                 [       1
+    must be greater than Eg where E, = 1.12 eV is the banigap
+    energy of silicon. Denoting Eg/h as v o , we have the nurnber          It is seen from (1 1) that the total photon generation rate is
+    of photons in thefrequency interval v o to vo t Av ( i x - , in      proportional  to the substrate current    IsUB andindependent
+    the energy range Eg to Eg + AE) to be                                of the  channel  current IDS in agreement with the data presented
+                                                                         in Section 111. In obtaining (1 2a), we have used qBiX = 1.24 eV
+                                                                          [19],Eg=1.12eV,Aj=1.6X 107m-' [19],m*=0.26mo=
+                      - DNCIDS
+       r u ~ , u ~ + A-u
+                         q#m* h3
+                                  qhEh
+                                         rs]Io
+                                         L
+                                              uo + AU
+                                                      e
+                                                        -hv/qE, h
+                                                                   Y3
+                                                                         0.26  X 9.11 X          kg [24]and     Nc is equal to the drain
+                                                                         doping concentration -5 X 10'' cm-3 = 5 X 1OZ6 m-3, The
+                                                                                 a
+
+
+
+
+                                                                         ratio, qIu0,,/ISUB, of 1.8 X lo-'obtained         is in excellent
+                                                                         agreement with our experimental results and those reported in
+                                                                    (7) the literature [2] , [9] , [25] . There is some evidence that Ai
+    The exact solution to (7) is shown in Appendix 11. The :otal is proportional to E, (i.e., ISUB/ID,) [ 161 , [23] . That and
+    number of photons can be evaluated simply by integratin; (7) (12) may explain the decrease of the ratio at high I s U B such
+    from vo to 00. The exact solution is also shownin Append x 11. as evident in Fig. 15 inwhich E,,, varied from -1 X 10' to
+    To a very good approximation, the quantity I,o,m        can bl; ex- -3 X i o 5 V cm-' .           -
+    pressed as                                                             In the above estimation, we have assumed that Nc is equal
+                                                                        to the drain doping density. That is, we have assumed that the
+                                                                        ionized donors at the drain are causing the scattering of the
+                                                                        hot electron. This is similar to the mobility degradation phe-
+                                                                        nomenon found in heavily doped semiconductors.
+                                                                           The photons that can travel a long distance to generate mi-
+                                                                        nority carriers are those thathave energy very close to Eg = hvo.
+                                                                        For (7a) the rateof generation of photons withenergy between
+                                                                        vo and v,, t Av is (i.e., Wuo/hvoAv)
+
+                  . -a e -CEg+ b)lqEmh                                         (8)
+                                                                                                      -
+                                                                                         I U O , U O + A Ue
+                                                                                                              -E
+                                                                                                                   g'q
+                                                                                                                         E    h
+                                                                                                                                  Av.                         (1 3)
+                    YO                                                               Eliminating E, from (1 3) using (9), one obtains
+                                                                                                                             E    Bh
+    'where a = 0.30 andb = 0.16 eV.                                                      I U O , U O + A U -ESUB]             glq
+       In the MOSFET, the impact-ionization substrate curren' can
+     be formulated as [ 181 , [ 191 , [ 221
+                                                                 This is in excellent agreement with the slopes in Figs. 5 , 6 , and
+                                                                 13 (IHCOLL).    Equations (12) and (14) can explain the twodif-
+                                                                 ferent slopes in Fig. 13. In Fig. 17, we have plotted Iuo,uo+Au
+                                                                 as a function ofIs,, using Av/vo as the parameter ((7) and (9)
+    where Ai and Bi are the pre-exponential and exponential con- and Appendix 11). The parameters used are same as those used
+    stants in theionizationcoefficient,  respectively [23]. By in evaluating (12a). Themaximumchannelelectric              field is
+    eliminating the maximum channel field E,,, between (8) and calculated from a quasi-2D MOSFET model formulated by KO
+    (9), we obtain                                               e t al. [22]. When the ratio Av/vo decreases, the relationship
+                                                                 between the photocarrier generation rate (in the range vo to
+              - a 6.7 X
+       Illo,- - -
+                      VO
+                               NCIDs
+                                 m* E
+                                        qhE&
+
+                                         dx
+                                                  I%[            vo t Av) and I ~ U B  becomes more sublinear. This also agrees
+                                                                 with our experimental results shown in Section I11 (e.g., Fig.
+                                                                 13).
+                                                                    In order to calculate the number of minority carriers gener-
+                                                                 ated per unit time as a function of location in the wafer, we
+                                                                 have to solve the three-dimensional current continuity equation
+                                                                 subjected to the photon generation rate described above, and
+                                                                 the geometries of the MOSFET and the collector pair, and also
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+TAM AND H U : AND
+              PHOTON                PHOTOCARRIER GENERATION IN SILICON MOSFET’S                                                                            1271
+
+
+                                                                                emission process, which is just another hot-carrier effect, to
+                                                                                be present in MOSFET’s. It shouldbe noted that the light-
+                                                                                emission process is not a direct consequence ‘ofimpact ioniza-
+                                                                                tion: rather, it is merely due to the presence of hot carriers.
+                                                                                Since hot carriers will also cause impact ionization and lead to
+                                                                                substrate current, we would expect a correlation between the
+                                                                                substratecurrent and thephoton-generatedminority-carrier
+                                                                                current to exist.
+                                                                                  Previous studies on light emission from silicon p-n junctions
+
+                                                                                                                                   -
+                                                                                under avalanche breakdown showed that the spectrum of radia-
+                                                                                tionmay be approximated as [ 131 W,
+                                                                                theelectrontemperature           of thehotelectronsand
+                                                                                                                                            where T, is
+                                                                                                                                               k is the
+                                    ~uB(A)
+                                                                                Boltzmann’s constant. To apply this to the M.OSFET, we need
+Fig. 17. Calculated I~HOTO     (Le., q Z v o . ~ o + ~ , ) versus thecalculated
+  ISUB for a typical n-channel MOSFET.          Z~HOTO is related to ZCOLL      toknowthe          relationshipbetween theelectrontemperature
+  by theabsorptioncoefficientandthegeometries                   of the MOSFET T, and the channel electric field aswell as the electric field
+  collector pair. The MOSFET model from [ 211 is used. When AV/VO (this relationship is unfortunately not accurately known).                      Using
+  decreases, thelog-log relationship betweenZ P H O ~and Ism becomes
+  more sublinear.                                                               the lucky  electron  concept,      we   have  derived W  ,  e-hvlqEmh,
+                                                                                where h is the hot-electron mean free path and E, is the peak
+                                                                                channelelectricfield.         In essence, we have shownthat T, =
+we have to know the accurate dependence of the absorption                       (q/k)Emh [29] . Furthermore, a correlation between the pho-
+coefficient on photon energy. Due to the complexity of this                     ton-generation rate, and hence the minority-’carrier generation
+part of the problem, itwill not be treated here,                                rate, and the substrate current      is heoretically ‘obtainedas stated
+                                                                                above.
+                           V. CONCLUSION                                           From this model, we concluded that apossible way to reduce
+  The phenomenon of minority-carrier generation in the sub- the photocarrier generation is the use of lightly doped source-
+strate o f VLSI chips is studied. Based on experimental results drain structure [30] or other improved structures in the design
+on NMOS and CMOS wafers, we concluded that the minority- of VLSI MOSFET’s. On the other hand, the common technique
+carrier generation mechanisms are: i) injection ofminority- of employing guard rings or dummy collectors is less effective
+carriers from the source to substrate junction              when the substrate in combating the long-range substrate leakage current described
+current is excessively high,and            ii) photocarriergeneration           here as may be expected.Thephotocarrier-induced                 leakage
+where the photons originate from the drain high-field region                    current   decays    with  distance  roughly  according  to thediffusion
+of the MOSFET. Specifically, secondary impact ionization is length at close range. At long range, it can ‘be fitted to either
+found to play no part in thecreation of substrateminority                       an inverse squaredependence on distance or an exponential
+carriers.                                                                       dependence with an effective decay length of about 780 pm.
+  New evidence rules outthehot-holeinterbandtransitions                                                        APPENDIXI
+and tends to contradict the electron-hole recombinationas the                               FORMULATION         O F THE BASIC EQUATIONS
+mechanism of light generation.Nocontradiction                          is found
+with the bremsstrahlung explanation. A theoreticalformula-                         We   shall in  this appendix    formulate the basic equation used
+tion of the hot-electron-induced photon-generation phenom-                      in  the  model    of bremsstrahlung     that is presented in Section IV
+enon is presented. The theory is based on the bremsstrahlung                    (i.e., (3) and   (4)).
+of the hot electrons. Using this approach and the lucky elec-                      Based on the classical electromagnetic theiory, when an elec-
+tronconcept,thetheoreticalquantum                     efficiency ofphoton       tron    collides witha       singly chargedCoulombic center,the
+generatnon is obtained. Assuming that one photon withenergy                     electron    will   move    on  ahyperbolicorbit ;subjected to pure
+above the Si bandgap can generate only one electron-hole pair,                  Coulombic      interaction    and will give off energy according to the
+we obtainedthetheoreticalminority-carriergenerationrate.                        following    equation    [34]
+A theoretical value for the minority-carrier generation rate of
+1.8 X IO-’ foreach impact-ionization event in NMOS is in
+good agreement withtheexperimentallyobtained                           value of
+x2 X lo-’.       Therequireddensity             of Coulombic scattering where c is the speed of light in vacuum, eo is the permittivity
+centers was found to be equal to the density of the ionized of free space, +,i is the relative dielectric constant of Si, E& is
+drain impurity dopant. The generation rate of nearbandgap                       the effective dielectric constant of silicon in ]relation to the hot
+photons increases with IsUB          sublinearly as -(ISUB)0*85 for electrons, q is the electronic charge, and Y is the distance be-
+NMOS.                                                                           tween the electron and the         Coulombic center. Kramer [20],
+   The presence of hotcarriers in n-channel MOSFET’s is widely starting with the rate expression, formulated a theory to ex-
+recoginzed [26] -[28] . The observation of the substrate cur-                   plain the phenomenon of continuous X-ray spectrum which is
+rent and the gate current are two examples of hot-electron ef- commonly known as the bremsstrahlung radiation.
+fects in MOSFET’s. Therefore, we should expectthelight                             By following Kramer’s analysis, we obtained for this problem
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+    1272                                                   IEEE TRANS.LCTIONS ON
+                                                                           ELECTRON
+                                                                              DEVICES,
+                                                                              ED-31,
+                                                                                VOL.                                                   NO. 9 , SEPTEMBER 1984
+
+
+                                                                                      ments from Prof. R. S . Muller is greatly appreciated. The in-
+                                                                                      terest in the subjectand the valuable comments from Dr. S.
+                                                                                      Wong and Dr. P. Li is also appreciated.
+    where i, is the energy radiated for the entire passing pet unit
+    frequency (v) for one electron passing through d x (thickness),                                                  REFERENCES
+    N c is the volume density of the Coulombic centers, anti U is
+    the initialkinetic energy of theelectron.Equation         (112) is
+                                                                     P. K. Chatterjee, “VLSI dynamic nMOS design constraints due to
+    obtained by averaging over all impact parameter (distance be-     draininducedprimaryandsecondaryimpactionization,”in
+                                                                     IEDM Tech. Dig., p. 14,1979.
+    tween the Coulombic center and the projection of the electron     J. Matsunaga, H. Momose, H. Iizuka,and S. Kohyama, “Char-
+    orbit at infinity) of the electron collision. It was pointed out  acterization of two step impact ionization and its influence in
+                                                                      NMOS and PMOS’s VLSI’s,” in IEDM Tech. Dig., p. 736,1980.
+    by Figielski et al. [ 121 that the effectivedielectric co~!~stantB. Eitan, D. Frohman-Bentchkowsky, and J . Shappir, “Holding
+    used should be very close tounity.In         this paper, wel have timedegradationindynamic          MOSRAM by injection-induced
+    therefore assumed egi = 1. Implicit in (A2) is thequantity        electron currents,” IEEE Trans. Electron Devices, vol. ED-28, p.
+                                                                      1515,1981.
+    Qv= i,/hv, which has the meaning of the probability that a       P. A. Childs, W. Eccleston, and R. A. Stuart, “Alternative mech-
+    photon at energy hv is emitted due to a single electron collision anism forsubstrateminoritycarrierinjectionin            MOS devices
+    with the Coulombic centers. By inserting (A2) to the meaning      operatinginlow level avalanche,” Electron. Lett., vol. 17, pp.
+                                                                      281-282,1981.
+    of Q,, we obtain (2).                                             S. Tam, F.-C. Hsu, P. K. KO, C. Hu, and R. S. Muller, “Hotelec-
+                                                                      tron induced excess carriers in MOSFET’s,”IEEEElectron Device
+                             APPENDIXI1                               Lett., vol. EDL-3, pp. 376-378, Dec. 1982.
+                    INTEGRATING     EQUATION      (8)                G. Gerosa, S. Stern, B. Bastani, and R. Chwang,” Quantification
+                                                                      of photon generation in CMOS VLSI structures,” presented at
+      The exact solution to theintegral in (7) is                     the IEEE Device Res. Conf., Vermont, 1983.
+                                                                     F.-C. Hsu, P. K. KO, S. Tam, C. Hu, and R. S. Muller, “An analy-
+                                                                      ticalbreakdownmodelforshort-channel             MOSFET’s,” IEEE
+                                                                      Trans. Electron Devices, vol. ED-29, pp. 1735-1740, Nov. 1982.
+                                                                     S. Tam, F.-C Hsu, P. K. KO, C. Hu, and R. S. Muller, “Spatially-
+                                                                      resolved observation of visible-light emission from Si MOSFET’s,”
+                                                                     IEEE Electron Device Lett., Oct. 1983.
+                                                                     P. A. Childs, R. A. Stuart, andW. Eccleston, “Evidence of optical
+                                                                      generation of minority carriers from saturated MOS transistors,”
+                                                                      Solid-state Electron.,vol. 26,p. 685, 1983.
+                                                                     A. G. Chynoweth and K. G . McKay, “Photon emission from ava-
+                                                                      lanche breakdown in silicon,” Phys. Rev., vol. 102, no. 2, p. 369,
+                                                                      1956.
+                                                                     P. A. Wolff, “Theory of optical radiation from breakdown ava-
+                                                                      lanches in germanium,” J. Phys. Chem. Solids, vol. 16,pp. 184-
+                                                                      190, 1960.
+                                                                     W. Haecker,“Infaredradiationfrombreakdownplasmasin                  Si,
+                                                                      GaSb’, and Ge: Evidence for direct free hole radiation,”        Phys.
+                                                                     Status Solidi (a),vol. 25, p. 301,1974.
+                                                                     T. Figielski and A. Torun, “On the origin of light emitted from
+                                                                     reverse biased p-n junctions,” in Proc. Int. Conf. Phys. Semicon-
+                                                                     ductors, (Exeter),~. 853, 1962.
+                                                                     J. Shewchun and L. Y. Wei, “Mechanism for reverse-biased break-
+                                                                      down radiation in p-n junctions,” Solid-state Electron., vol. 8,
+                                                                     pp. 485-493,1964.
+                                                                     E. Kamieniecki, “Hot carriers in microplasmas and their radiation
+                                                                      ingermanium and silicon,” Phys. Status Solidi, vol. 6, p. 887,
+    The
+     solution   for       is                                          1964.
+                                                                     W. Shockley,“Problemsrelatedto           p-n junctions in silicon,”
+                                                                     Solid-state Electron., vol. 2, pp. 35-67, 1961.
+                                                                     C. Hu,“Lucky-electronmodel           of hotelectronemission,”in
+                                                                     IEDM Tech. Dig., p. 22, 1979.
+                                                                     S. Tam P. KO,C. Hu, and R. S. Muller, “Correlation between sub-
+                                                                     strateandgatecurrentsin        MOSFET’s,” IEEE Trans. Electron
+                                                                     Devices, vol. ED-29, pp. 1740-1744, Nov. 1982.
+                                                                     S. Tam et al., “Luckyelectron model of channel hot electron in-
+                                                                     jection in MOSFET’s,” to bepublished.
+                                                                     H. A. Kramers, “On the theory of X-ray absorption and of the
+                                                                     continuous X-ray spectrum,” Phil. Mag, vol. 46, p. 836,1923.
+                                                                     M. Abramowitzand I. A. Stefun, Eds., Handbook of Mathe-
+                                                                     matical Functions. New York: Dovers, 1972.
+    The quantity inside the [ ] in ( B 2 ) can be approximatec by    P. KO, R.S. Muller, and C. Hu, “A unified model for hotelectron
+    a e-’/qEmh where a = 0.3 and b = 0.16 eV.                        currents in MOSFET’s,”inIEDM Tech. Dig.,p. 600,1981.
+                                                                     S. M. Sze, Physics of Semiconductor Devices. New York: Wiley,
+                                                                     1969.
+                        ACKNOWLEDGMENT                               R. S. Muller and T. I. Kamins, Device Electronics For Integrated
+      The many valuable discussions with Dr. P. KO and Dr. E; C.     arcuits. New York: Wiley, 1979.
+                                                                               ~
+
+
+
+
+                                                                     R.H. Haitz,“Studies onopticalcouplingbetween               silicon p-n
+    Hsu concerning the subject is greatly- appreciated.
+                                            ..          The autjlors junctions,” Solid-State Electron., vol. 8, p. 417,1965.
+    aregreatly indebtedto theircritical comments. Encouriyge- [26] H.N. Yu, A. Reisman, C. M. Osburn,andD.                   L. Critchlow,
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL. ED-31, NO. 9, SEPTEMBER 1984                                                                                  1273
+
+
+      “1 pm MOSFET VLSI technolofy: Part I-An overview,” IEEE                   [29] S . Tam, F.-C. Hsu, C. Hu, R. S . Muller, and P. K. KO, “Hotelec-
+      J. Solid-state Circuits, vol. SC-14, pp. 240-246,1979.                         tron currents in very short-channel MOSFET‘a,” IEEE Electron
+[27] T. H. Ning, P. W. Cook, R. H. Dennard, C. M. Osburn, S . E.                     Device Lett., vol. EDL-4, p. 249,1983.
+       Schu.ster, and H.N. Yu, “1 pm MOSFET VLSI technology: Part               [30] S . Ogura,P. J. Tsang, W. Walker,D. L. Critchlow,and J. F.
+      V-Wotelectron design constraints,” IEEE Trans. ElectronDe-                     Shepard, “Design and characteristics of the lightly doped drain-
+      vices, vol. ED-26, p. 346, 1979.                                               source (LDD) insulated gate field-effect transiator,”ZEEE Trans.
+[28] E. Takeda, H. Kume, T. Toyabe,and A,Asai,“Submicrometer                         Electron Devices, vol. ED-27, p. 1359, 1980.
+      M09FET structure for minimizing hot-carrier generation,”IEEE              [31] W. K.H. Panofsky and M. Philips, Classical Electricity and Mag-
+       Dans. Electron Devices, vol. ED-29, pp. 611-618,1982.                         netism. Reading, MA: Addision-Wesley, 1964.
+
+
+
+
+           Comparison of Theoretical and Experimental
+                  Results for Millimeter-Wave
+                        GaAs IMPATT‘s
+
+
+  Abstract-Simulationsareperformed      of GaAsIMPATTdiodes         for simulation [ 5 ] employing thedrift-diffusionapproximation
+whichexperimentalresultsare    available at 20, 33,and44 GHz. At for the particle current was used to simulate these structures.
+each frequency, simulations are performed using both thedrift-diffusion
+                                                                        Also, a simulation including energy and momentum relaxation
+approximation and the energy-momentum transport model. It is found
+that inclusion of energy and momentum relaxation effects yields better effects [6], [7] was employed. The material parameters used
+agreemen.t with experiment.                                             in both simulations aregiven in [7]. These silmulations predict
+                                                                       a rapid fall-off in negative conductance due to effects not in-
+                                                                        cluded in the simplified analytic model. Clomparison of the
+                          INTRODUCTION                                 results with experiment indicates that energy and momentum
+
+E    XPERIMENTAL results for GaAs IMPATT diodes operat- relaxation effects becomevery important above 20 GHz.
+     ing at20 GHz [ l ] , 33 GHz [2], [3], and 44 GHz [4]
+were reported. At 20 GHz, 4-W CW power at an efficiency of                                     RESULTSAT 20 GHz
+20 perc,entwas obtained; at 33 GHz, 3-WCW power at 22-
+percent efficiency was obtained; and at44 GHz, 2-W CW power               Fig. l(a) shows the double-Read doping p.rofile used in the
+at15-percent efficiencywas obtained.Forthe20-and33-                    simulations.     Forthe 20-GHz diode, NA = 9.5 X lo1’ cm-3,
+GHz cases, an analytic IMPATT diode model was used [ l ] -             No    =  5.5  X   10’’ ~ m - ~   Qp , = 1.813 X 10l2cm-2, Qn =
+ [3] to calculate the device performance. This model employs           2.142   X  10”  cm-2,   lp  = 0.8 pm, In = 0.8 pm, and w = 1.9 pm.
+the Read equation and assumes that carriers always travel at           Fig.   l(b)  shows   thedc solution  at       500 Ki and Jdc = 1236
+the high-field saturated velocity. Good agreement between              A/cm2    obtained   using  the drift-diffusion   approximation. The
+calculated and experimental results was obtained at low RF             dc  voltage  for this case  was  43.6   V,  the  maximum      electricfield
+voltage levels. At a critical R F voltage level, however, a rapid      was   approximately     5  X  lo5   V/cm,   and the     avalanche  width
+fall-off of device negative conductance was observedexperi-            was   0.28  pm  (the  edges   of the  avalanche   reg,ion  are defined   as
+mentally and this behavior was not predicted by the proposed           the  points where   the electron   and     hole  part:icle currents drop
+diode model.                                                           to 5 percent of theirmaximum value). The20-GHzprofile
+  In this paper, a finite-difference large-signal IMPATT diode was obtained asfollows:Driftlengths                        of 0.8 pm andan
+                                                                       avalanchezone width of 0.3 pm werespecifiedin [ l ] , The
+                                                                       doping levels and the electricfieldin the drift regionswere
+  Manuscript received November 16, 1983;revised March 9, 1984. This
+workwassupportedbythe         Air ForceSystemsCommand,       Avionics provided by Raytheon [8]. The doping               spikes, Q, and Qp in
+Laboratory,Wright-Patterson   Air Force Base, OH, underContract        Fig. 1 (a), were adjusted so that the electric field in Fig. 1 (b)
+F33615,.81-K-1429.                                                     obtained from the simulation agrees with the provided electric
+  The authors are with the Solid-state Electronics Laboratory, Depart-
+ment of Electrical and Computer Engineering, University of Michigan, field profile.
+Ann Arbor, MI 48109.                                                      Fig. 2 is a plot of negative conductance and efficiency versus
+
+                                                0018-9383/84/0900-1273$01.00 0 1984 IEEE
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:34 UTC from IEEE Xplore. Restrictions apply.
+

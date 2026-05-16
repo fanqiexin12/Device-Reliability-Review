@@ -1,0 +1,475 @@
+  Impact of discrete trapping in high pressure deuterium
+ annealed and doped poly-Si channel 3D NAND macaroni
+              A. Subirats, A. Arreghini, L. Breuil, R. Degraeve, G. Van den bosch, D. Linten and A. Furnemont
+                                         IMEC, Kapeldreef 75, B3001 Leuven, Belgium
+
+
+
+                               Abstract
+                                                                                             Macaroni
+In this paper, the influence of different processes on                                 POR                                                             M1
+electron trapping in vertical 3D NAND macaroni has been
+                                                                                       Doped – 8x1018cm-3
+investigated. Through slow Id-Vg measurements and RTN
+                                                                                       D2 anneal
+analysis, it is shown that doping can cure poly-Si channel
+defects while deuterium (D2) anneal can passivate both                                 Doped 1018cm-3
+
+traps present in the channel and in the ONO gate stack.
+                                                                                       + D2 anneal
+                                                                                                                                                  Drain
+Finally, it is shown that the D2 anneal can also help to
+improve the retention after cycling.                                                                                                                         O
+                                                                                                                                  Top Gate (TG)              N
+                                                                                                                                                              O
+                            Introduction                                                                                   Control Gate (CG)
+                                                                                                                                                                SiO2
+Nowadays, cylindrical vertical 3D NAND is one of the most                                                                   Bottom Gate (BG)
+effective solution for high density storage [1]. More
+recently, the macaroni structure has been introduced to                                                                                       Source
+improve even more the control of the gate over the
+                                                                                    Figure 1. Schematic of 3D NAND macaroni devices (poly-Silicon
+channel [2]. In this structure, the inner part of the device is                     channel with inner oxide filler). Three gates are present (Top
+made of an oxide filler while only a thin poly-silicon                              Gate, Contol Gate & Bottom Gate). Table: Different macaroni
+channel remains. However, the macaroni architecture, as                             technology processes: Process Of Reference (POR), doped
+the full channel one, is also relying on poly-silicon channel.                      macaroni (8.1018 at.cm-3), macaroni with D2 anneal (20
+Poly-Si is made of grains and more precisely grain                                  atmosphere at 450°C) and doped macaroni with D2 anneal
+boundaries, which are known to be highly defective areas
+[3]-[4]. These defects can be the source of important                              for 30min) performed by Poonsgan Corp which can be used
+current fluctuations and need to be better controlled in                           as a passivation solution [9].
+order to improve the device performance [5]. In this paper,
+the influence of different macaroni processes on the traps                                   Electrical characterization technique
+present in the channel and in the tunnel oxide will be
+evaluated.                                                                         In order to evaluate the impact of the defects in the different
+                                                                                   macaroni processes, a slow Id-Vg measurement
+      Details of the process integration and                                       methodology has been used. The technique is described in
+                channel treatments                                                 Figure 2 and consists in a typical Id-Vg with ultra-small ΔVg
+                                                                                   steps (0.5mV). The technique allows to perform RTN-like
+A schematic of our 3D NAND macaroni test vehicle is                                (Random Telegraph Noise) analysis directly on the Id-Vg
+presented in Figure 1. The memory consists of three                                curves and extract the trap properties such as emission times
+vertical gates: Bottom Gate (BG), Control Gate (CG) and                            and capture times of the traps, their impact over the
+Top Gate (TG). The devices are fabricated using a BiCS                             threshold voltage VT with one single measurement [10].
+(Bit-Cost Scalable) like flow [1], [6] on 300mm wafers. The                        The extracted parameters will then be used to determine the
+ONO layer consist of ~6/5/4 nm (blocking oxide/trapping                            position of the traps: the traps presenting high values for
+layer/tunnel oxide) and is deposited after the etch of the                         emission and capture coupling factor, ae & ac, correspond to
+memory hole of ~80nm diameter. A thin a-Si layer is                                a first population of defect: Band #1. This population is
+deposited using ASM Silcore® precursor [7]. Finally, the                           located at the interface between the tunnel oxide and the
+remaining of the memory hole is filled with PEALD                                  channel and thus corresponds to defect in the tunnel oxide or
+(Plasma Enhanced Atomic layer Deposition) SiO2 to create                           close to the interface. On the other hand, defects presenting
+the macaroni. More details about the process can be found                          small value for emission and capture coupling factor are the
+in [8]. Two Processes of References (POR) will be                                  signature of second population of traps: Band #2. These are
+compared: an in-situ channel doping process using                                  traps present in the highly defective channel [11].
+Phosphorous dopants (8x1018 at.cm-3) and a high pressure
+D2 anneal process (performed at 20 atmosphere, 450°C
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+  978-1-5090-6641-4/17/$31.00 ©2017 IEEE                                                                                                                    5A-2.1
+                                                                                                                                        Vg<VT
+                          150.0n
+                                                          Slow IdVg meas              RTN analysis
+                                      Macaroni
+                                      D2 anneal                                                                                                                 B
+                                                                                                                                                                a
+
+
+
+
+      Drain Current (A)
+                                                                                                                                                          EF    n
+                                      Temperature:                                                                                                              d
+                          100.0n          T=25°C                                                                                                                #
+                                          T=50°C                                                                                                                1
+
+                                          T=75°C                                                                                       SiO2 p-Si   SiO2   p-Si SiO2
+                                                                                    1.6                     1.7               1.8
+                                       Vgstep=0.5mV                                                                        Correct     Vg>VT
+                           50.0n                                                                                             Gm
+                                       Vd=0.1V                                      Slow                 RTN               Single
+                                       VTG
+                                        TS
+                                           =VBG
+                                             BS
+                                                =5V                                  I-V               analysis             Trap                               B
+                                                                                                                           impact                              a
+                                           VgSwitching                              meas.               on I-V
+                                                                                                                                            EF                 n
+                                                                                                                            Trap
+                                                                                                                                                               d
+                                                                                                                          Spectros
+                               0.0                                                                                          copy
+                                                                                                                                                               #
+                                  0                1            2             3                                                                                2
+
+                                                 Gate Voltage (V)                                                                      SiO2 p-Si   SiO2
+                                                                                                                                                          p-Si SiO
+                                                                                                                                                                     2
+
+Figure 2. Slow Id-Vg measurement on Macaroni with D2 anneal process. The measurement allows RTN analysis directly on the Id-Vg
+and the transconductance Gm unaffected by the trapping occurring during the Id-Vg. It also allow to perform the analysis of the
+impact of single trap and to draw trap spectroscopy. The technique allows also to identify two populations of defects: Band #1 which
+presents a high emission and capture coupling factor (ae and ac respectively) and Band #2 which presents a small value of coupling
+factor of emission and capture.
+
+
+Electrical parameters of the four different macaroni                                      However, the best performance are obtained when both
+processes have been measured though automatic                                             process (D2 and doping) are combined, giving the lowest VT
+measurement and are presented in Figure 3. It can be                                      and STS values, and highest Id.
+seen that POR devices exhibit the poorest performance                                     Gm is then extracted using the slow Id-Vg measurements,
+overall with the highest VT, lowest Id and worst Sub                                      the results for the 4 process are shown in Figure 4.left. It can
+Threshold Slope (STS). In addition they also show the                                     be seen that the doping does not affect the Gm performance,
+highest variability on those electrical parameter. Finally,                               while this one is improved by D2 anneal. In Figure 4.right,
+the D2 anneal and the doping process both show better                                     notice that Gm is increasing at higher temperature, which is a
+performance compared to POR.                                                              confirmation of the presence of grains in the poly-silicon
+                                                                                          channel of the macaroni. This comes from the grain
+                                                                                          boundaries activation energy which have an opposite sign
+                                                                                          compared to the grain activation energy [12].
+
+                                                                                                       3 Process:
+                                 POR         Doping      D2     Doping+D2                                                                Process: D2 anneal
+               3                                                                                                  POR                    Temperature:
+                               Macaroni
+                                                                                                       2          Doping
+                                                                                                                  D2 anneal
+                                                                                                                                              25°C
+               2                                                                                                  Doping+
+                                                                                                                                              50°C
+                                                                                                                                              75°C
+                                                                                                       1          D2 anneal
+
+               1
+
+ Probit                                                                                       Probit
+                                                                                                       0
+               0
+                                                                                                       -1
+           -1
+                                                                                                       -2
+           -2                  LCh=200nm
+
+           -3
+                               WCh=80nm                                                                -3
+                                                                                                        1n           10n        100n    10n                        100n
+                           0    2     4     6     10-7    10-6 0.0    0.5     1.0
+                               VT (V)              Id (A)          STS (V/dec)                                    Gm (A/V)                     Gm (A/V)
+Figure 3. Distributions of the different macaroni process                                  Figure 4. (Left) Gm Distributions measured on the different
+electrical characteristics: VT (Left), IdON at Vov=2V (Middle) and                         process: (Black) POR, (Red) Doping, (Green) D2 anneal, (Blue)
+Sub Threshold Slope (Right) for the four processes                                         Doping and D2 annealed devices. (Right) Gm measured at three
+                                                                                           temperatures on D2 annealed macaroni devices: (Balck) 25°C,
+                                                                                           (Red) 50°C and (Green) 75°C.
+
+
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                         5A-2.2
+Finally, the median Gm, measured at 25°C, with respect to                                                      100                   Macaroni
+its activation energy, Ea, is reported in Figure 5.                                                                                      POR
+
+
+
+
+                                                                                           Complementary CDF
+Interestingly, one can notice that the four macaroni                                                                                     Doping
+processes are following the “poly-silicon trend” measured                                                                                D2 anneal
+on previous single gate devices [12]. Notice also that the                                                     10-1                      D2 anneal + Doping
+activation energy is reduced only when using D2 anneal
+and remains unchanged with the doping process.
+
+
+                  10-5                                                                                         10-2
+                            Poly Silicon (1 Gate devices)
+                                    Macaroni - 3 Gates devices
+                                        POR                                                                               Exp. law
+
+
+
+
+Gm @ 25°C (A/V)
+                  10   -6               Doping                                                                 10-3
+                                        D2 anneal                                                                0.0           0.2           0.4                 0.6
+                                        Doping + D2 anneal
+                                                                                                                           Single Trap ΔVT (V)
+                                                                                        Figure 6. (Symbols) Impact of single traps on the VT for the
+                  10-7                                                                  different macaroni processes: (Black) POR, (Red) Doped
+                                                                                        channel, (Green) D2 annealed, (Blue) Doped channel and D2
+                                                                                        annealed. The impact of the individual trap is exctracted directly
+                                                                                        on the slow Id-Vg as illustrated on Figure 1. (Lines) Exponential
+                                                                                        law
+                  10-8
+                      0       25              50             75            100         The effect of the temperature on the impact of individual
+                                       Ea (meV)                                        traps has also been investigated. In the case of Macaroni
+                                                                                       devices which received D2 anneal, the impact of individual
+Figure 5. Correlation between median Gm extracted from with                            traps has been measured at three different temperatures
+slow Id-Vg measurement at 25°C and Ea. The black symbols
+                                                                                       (25°C, 50°C and 75°C). The results are presented in Figure
+represent devices that have been measured on various single
+gate technlogy [12] with poly-silicon channel. The colored open                        7. It is interesting to see that the impact of single traps
+symbol represent the different three gate macaroni processes.                          extracted at the different temperatures is independent of the
+                                                                                       temperature change.
+                                                                                       This is understandable as the impact of individual traps, it is
+   Discrete charge trapping in Poly-Si channel                                         the results of both the position of the traps and the grain
+               macaroni devices                                                        configuration in the channel. These parameters should not
+                                                                                       change with such small temperature variations, which results
+The RTN analysis performed directly on the slow Id-Vg                                  in no temperature impact.
+measurement allows to extract the impact of single traps
+on the VT. The results are shown in Figure 6 as                                                                100
+                                                                                                                                        Macaroni D2 anneal
+complementary CDF function. One can notice that the
+                                                                                                                                                Temperature
+
+
+
+
+                                                                                          Complementary CDF
+impact of single traps on ΔVT is exponentially distributed.
+                                                                                                                                                    T=25°C
+The mean value η of the distribution represent the average
+                                                                                                                                                    T=50°C
+impact of the trap over the threshold voltage.                                                                 10-1                                 T=75°C
+Single traps have the biggest impact over VT in the case of
+POR macaroni process. In this case, the average value of
+the impact of the trap is ηPOR~83mV. It is reduced when
+the channel receives dopants (ηDop~61mV) and reduced
+again when the devices received the D2 anneal step
+                                                                                                               10-2
+(ηDop+D2~53mV). However, the lowest impact of individual
+traps is achieved when only the D2 anneal step is used
+(ηD2~36mV).                                                                                                               Exp. law
+                                                                                                                    -3
+                                                                                                               10
+                                                                                                                    0.0                0.2                       0.4
+                                                                                                                           Single Trap ΔVT (V)
+                                                                                         Figure 7. (Symbols) Impact of individual traps measured at three
+                                                                                         different temperatures on macaroni devices that received D2
+                                                                                         anneal: (Black) 25°C, (Red) 50°C and (Green) 75°C. (Lines)
+                                                                                         Exponential law
+
+
+      Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                5A-2.3
+                  0.8                                                      0.8                                                       0.8                                                          0.8
+                        Macaroni                                                   Macaroni              POR                                 Macaroni         POR                                         Macaroni        D2 anneal
+                        T=25°C   Band #1                                           T=25°C                D2 anneal                           T=25°C           D2 anneal + Doping
+                                                                                                                                                                                                          T=25°C
+                                                                                                                                                                                                                          D2 anneal + Doping
+
+
+
+
+                                                                                                                      Trap/Devices
+                                                                           0.6                Band #1
+
+
+
+
+   Trap/Devices                                             Trap/Devices                                                                                                           Trap/Devices
+                  0.6                                                                                                                0.6                    Band #1                               0.6
+                                                                                                                                                                                                                Band #1
+
+                  0.4                                                      0.4                                                       0.4                                                          0.4
+                                              Band #2                                               Band #2
+                                                                                                                                                                  Band #2
+                  0.2                                                      0.2                                                       0.2                                                          0.2                      Band #2
+                                     POR
+                                     Doping
+                  0.0                                                      0.0                                                       0.0                                                          0.0
+                     -2          0             2        4                     -2          0          2           4                      -2              0          2           4                     -2          0            2                4
+                             VG,Switching - VT (V)                                    VG,Switching - VT (V)                                      VG,Switching - VT (V)                                       VG,Switching - VT (V)
+                                              POR
+
+
+
+
+                          Grain boundaries traps
+                          Interface/TuOx traps
+                          Dopants                                                             Doping                                                D2 anneal                                                 Doping + D2
+  Figure 8. (Top) Defect spectroscopy extracted from the slow Id-Vg measurement technique. The number of traps, normalized by the
+  the number of measured devices, is shown as a function on the first time the switching traps is detected in the slow Id-Vg
+  (VG,Switching) and the Threshold voltage of the devices. (Bottom) Schematic of how the macaroni devices are affected by the two
+  different processes: POR present traps present in both the channel and close to the interface. The different processes, doping, D2
+  anneal and a combination of doping and D2 anneal, are reducing the number of trpas in the different area of the macaroni devices
+
+The RTN analysis performed on the high resolution Id-Vg                                                              This difference comes from the presence of dopants in the
+allow to perform a trap spectroscopy, monitoring the                                                                 grains and grain boundaries. The dopants change the
+activity of the traps with the gate voltage sweep. The trap                                                          percolation path in the channel and increase slightly the
+density is extracted with respect to the devices VgSwitching –                                                       impact of single traps in this case [13].
+VT, with VgSwitching corresponding to the first observed
+switch of the trap in the slow Id-Vg curves. The results are                                                              Post Program Discharge after D2 anneal on
+reported in Figure 8. Analysis performed on the four                                                                                   cycled devices
+different processes are presented on the Top part of the
+Figure and schematics on how the different process affect                                                            In the previous part, it has been shown that defects present
+the traps in the different region in the Bottom part.                                                                in the channel but also close to the interface can be cured
+First, one can observes that the defect spectroscopy                                                                 using the D2 anneal process.
+graphs present two peaks, one close to the VgSwitching – VT                                                          This part shows the impact of D2 anneal on electrically
+~ 0 corresponding to traps close to the interface (Band#1                                                            stress-generated defects. In order to investigate this, the
+of defects represented in Figure 2), and a second peak for                                                           experiment presented in the Top part of Figure 9 has been
+VgSwitching – VT > 0 corresponding to defect Band#2 and is                                                           performed. A population of fresh devices have been selected
+related to traps in the poly-silicon channel.                                                                        to evaluate the charge loss after program from Fresh. The
+It is worth noting as a first result that doping does not                                                            Post Program Discharge (PPD) measurements, described in
+affect the Band#1 of defects. It only decreases the number                                                           a schematic in the Bottom part of Figure 9, is a technique
+of defects present in Band#2. As it is shown in the                                                                  that has been used to evaluate the fast retention loss after
+schematic, it means that the dopants introduced in the                                                               program [14]. The fast retention loss is measured from
+channel are “curing” only the traps present in the poly-                                                             ~10ms up to 200s. The Sense voltage used to evaluate the
+silicon channel whereas the number of trap present close                                                             VT shift is VSENSE~8V.
+to the interface remain unchanged.                                                                                   The tested devices have been separated in three populations
+Now considering the D2 anneal process, the                                                                           which received three different cycling counts: 10, 100 or 1000
+measurements are suggesting that, contrary to doping                                                                 cycles. The cycling consists in a Program pulse of 100μs at
+process, both the number of traps present in both Band#1                                                             +16V and an Erase pulse of 1ms at -16V to achieve a cycling
+& Band#2 are reduced. As it is shown in the corresponding                                                            window of approximately 3V. Each population consist at least
+schematic in Figure 8, this implies traps both the traps                                                             of 10 devices.
+close to the interface and the one present in the channel                                                            Once the cycling has been performed, a second PPD
+are passivated by the D2 anneal process.                                                                             measured is done in order to evaluate the generation of
+Finally, note that the number of traps is similar whether                                                            defect generated by this stage.
+only D2 or D2 + Doping processes is used. However, the
+impact of the traps is different (as it has already been
+shown in Figure 6).
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                                                               5A-2.4
+Finally, the three stressed populations received a D2
+anneal and a last PPD experiment was used to evaluate                                                            0.0
+how the fast retention loss has been affected by the                                                                                 Lines: PPD on Fresh
+
+
+
+
+                                                                                        Normalized ΔVT (V)
+process.                                                                                                     -0.1                    Symbols: PPD after Cycling
+
+
+      Fresh                                            D2                                                    -0.2
+                              Cycled
+     Devices                                         anneal
+                     PPD                   PPD                        PPD                                    -0.3
+                                                                                                                       Cycling Window :3V
+                                                                                                             -0.4           10 cycles
+                                                                                                                            100 cycles
+                                                                                                                            1000 cycles
+                                                                                                             -0.5 -2
+                                                                                                                10          10-1       100     101     102
+                                                                                                                                        tPPD (s)
+                                                                                   Figure 10. Average PPD results measured (Lines) before cycling
+                                                                                   and after (Symbols). Three different cycling count are shown: 10
+Figure 9. (Top) Experiment performed to evaluate the impact of
+                                                                                   (Black), 100 (Red) or 1000 cycles (Blue)
+D2 anneal process on cycled devices. Post Program Discharge
+(PPD) was is measured on Fresh devices, then on devices that
+have seen 3 different cycling count: 10, 100 and 1000 cycles                       Finally, Figure 11 is showing the impact of D2 anneal on the
+and finally, on the cycled devices after the D2 anneal process.                    devices that received 1000 cycles of Program and Erase.
+(Bottom) PPD measurement technique used to characterize                            One can see that, the distribution of D2 annealed devices is
+fast charge loss evaluation after a program pulse                                  back to a “quasi fresh” state where most of the devices
+                                                                                   present almost no ΔVT loss.
+The results after the first two steps, PPD on the fresh                            However, it is also worth noting that after the D2 anneal step
+devices and PPD after cycling on the three populations,                            on the cycled population, some devices are showing a bad
+are shown in Figure 10.                                                            retention. It shows that if the D2 anneal has cured a large
+One can see that there is no fast charge loss observable                           part of the defects generated through cycling on most of the
+on fresh devices: note that, at this point, the three                              devices but it has also created a new source of leakage,
+population are identical (not cycled yet). However, when                           leading to bad retention on few devices. Interestingly, the
+the devices are cycled, charge loss is increasing as the                           variability on the population that received the anneal is also
+number of cycle increases.                                                         higher compared to the degraded and fresh distribution,
+The results are showing a fast “initial jump” between the                          which is also the results of the D2 process cleaning most of
+two first measurement points and a more “progressive”                              the devices but “damaging” some others.
+loss occurring during the rest of the measurement. This
+behavior is the signature of tunnel oxide degradation
+occurring during the cycling phase [14]. Note that the initial                                               2
+loss and the progressive loss are more important on the
+1000 cycles compared to 10 & 100 cycles meaning that
+the tunnel oxide is getting more and more degraded as the                                                    1
+cycle count increase.
+
+
+
+
+                                                                                      Probit
+                                                                                                             0
+
+
+                                                                                                      -1                           Cycling Window :3V
+                                                                                                                                        Fresh
+                                                                                                                                        1000 cyc
+                                                                                                                                        1000 cyc post D2 anneal
+                                                                                                      -2
+                                                                                                                  0.0       0.2      0.4     0.6     0.8       1.0
+                                                                                                                   Total ΔVT loss after 200s (V)
+                                                                                    Figure 11. Distributions of ΔVT loss measured from the PPD after
+                                                                                    after 200s on (Black) Fresh, (Red) Devices which received 1000
+                                                                                    P/E cycles and (Blue) Devices which received D2 anneal after the
+                                                                                    1000 P/E cycles
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                             5A-2.5
+                             Conclusion                                                       Electron Device Letters (EDL), vol. 32, no. 11, pp. 1501-
+                                                                                              1503, Nov. 2011
+                                                                                   [7]        Silcore is a trademark of ASM International N.V.
+Statistical slow Id-Vg measurements have been performed                            [8]        G. Congedo, A. Arreghini, L. Liu, E. Capogreco, J. G.
+to evaluate the impact of traps in different macaroni                                         Lisoni, K. Huet, I. Toque-Tresonne, S. Van Aerde, M.
+processes. Two main processes have been compared to                                           Toledano-Luque, C. -L. Tan et al.              "Analysis   of
+the POR: doping and High pressure D2 anneal process                                           performance/variability trade-off in Macaroni-type 3-D
+and finally and combination of the two.                                                       NAND memory," in International Memory Workshop (IMW),
+It has been shown that D2 anneal is the most effective                                        pp. 1-4, May 2014
+process in order to reduce the impact of single traps over                         [9]        L. Breuil, J. G. Lisoni, R. Delhougne, C. L. Tan, J. Van
+                                                                                              Houdt, G. Van den bosch and A. Furnemont "Improvement
+the VT. Indeed, contrary to doping which only affects the                                     of Poly-Si Channel Vertical Charge Trapping NAND
+defect present in the channel of the devices, the anneal                                      Devices Characteristics by High Pressure D2/H2
+allows to reduce the trap number both in the channel and                                      Annealing.," in International Memory Workshop (IMW), pp.
+at the interface. Also, it is the process where the impact of                                 1-4, May 2016
+single traps is the lowest possible.                                               [10]       M. Toledano-Luque, R. Degraeve, B. Kaczer, B. Tang, P.
+Finally, it has been shown that D2 anneal can also cure                                       J. Roussel, P. Weckx, J. Franco, A. Arreghini, A. Suhane,
+defects generated through Program/Erase cycling and                                           G.S. Kar et al. "Quantitative and predictive model of
+improve the retention after cycling. However, the anneal                                      reading current variability in deeply scaled vertical poly-Si
+does not allow to completely recover the degradation as                                       channel for 3D memories," in International Electron
+                                                                                              Devices Meeting (IEDM), pp.9.2.1-9.2.4, Dec. 2012
+few devices are damaged by the anneal and present poor                             [11]       M. Toledano-Luque, R. Degraeve, P. J. Roussel, Van-Su
+retention.                                                                                    Luong, Bo-Hui Tang, J. G. Lisoni, C.-L Tan, A. Arreghini,
+                       Acknowledgement                                                        G. Van den bosch, Guido Groeseneken et al. "Statistical
+                                                                                              spectroscopy of switching traps in deeply scaled vertical
+ASM Belgium is aknowlegded for the development of                                             poly-Si channel for 3D memories," in International Electron
+                                                                                              Devices Meeting (IEDM), pp. 21.3.1-21.3.4, Dec 2013
+doped Silcore® and Poongsan Corp is aknowlegded for the                            [12]       R. Degraeve, S. Clima, V. Putcha, B. Kaczer, P. J.
+development of the high pressure D2 anneal process                                            Roussel, D. Linten, G. Groeseneken, A. Arreghini, M.
+respectively.                                                                                 Karner, C. Kernstock et al. “Statistical Poly-Si grain
+                                                                                              boundary model with discrete charging defects and its 2D
+                             References                                                       and 3D implementation for vertical 3D NAND channels”
+                                                                                              in International Electron Devices Meeting (IEDM), pp.
+[1]       H. Aochi, "BiCS Flash as a Future 3D Non-Volatile                                   5.6.1-5.6.4, Dec 2015
+          Memory Technology for Ultra High Density Storage                         [13]       L. Gerrer, S. M. Amoroso, S. Markov, F. Adamu-Lema and
+          Devices," in International Memory Workshop (IMW), pp.                               A. Asenov, "3-D Statistical Simulation Comparison of Oxide
+          1-2, May 2009                                                                       Reliability    of   Planar     MOSFETs       and    FinFET,"
+[2]       M. Ishiduki, Y. Fukuzumi, R. Katsumata, M. Kito, M.                                 in Transactions on Electron Devices (TED), vol. 60, no. 12,
+          Kido, H. Tanaka, Y. Komori, Y. Nagata, T. Fujiwara, T.                              pp. 4008-4013, Dec. 2013
+          Maeda et al. "Optimal device structure for Pipe-shaped                   [14]       A. Subirats, A. Arreghini, R. Degraeve, D. Linten, G. Van
+          BiCS Flash memory for ultra-high density storage device                             den bosch and A. Furnemont, "In Depth Analysis of Post-
+          with     excellent     performance      and     reliability,"                       Program VT Instability after Electrical Stress in 3D SONOS
+          in International Electron Devices Meeting (IEDM), pp.1-                             Memories," in International Memory Workshop (IMW), pp.
+          4, Dec. 2009                                                                        1-4, May 2016
+[3]       E. Nowak, K. Jae-Ho, K. HyeYoung, K. Young-Gu, S.
+          Jae Sung, L. Seung-Hyun, K. Dae Sin, L. Keun-Ho, P.
+          Young-Kwan, C. Jeong-Hyuk et al. "Intrinsic fluctuations
+          in Vertical NAND flash memories," in VLSI Technology
+          Symposium, pp.21-22, June 2012
+[4]       M. K. Jeong, S. M. Joe, C. S. Seo, K. R. Han, E. Choi,
+          S. K. Park and J. H. Lee "Analysis of Random Telegraph
+          Noise and low frequency noise properties in 3-d stacked
+          NAND flash memory with tube-type poly-Si channel
+          structure," in VLSI Technology Symposium, pp.55-56,
+          June 2012
+[5]       R. Degraeve, M. Toledano-Luque, A. Suhane, G. Van
+          den bosch, A. Arreghini, B. Tang, B. Kaczer, P. Roussel,
+          G.S. Kar, J. Van Houdt et al. "Statistical characterization
+          of current paths in narrow poly-Si channels,"
+          in International Electron Devices Meeting (IEDM),
+          pp.12.4.1-12.4.4, Dec. 2011
+[6]       G. Van den bosch, G. S. Kar, P. Blomme, A.
+          Arreghini, A. Cacciato, L. Breuil, A. De Keersgieter, V.
+          Paraschiv, C. Vrancken, B. Douhard et al. "Highly
+          Scaled Vertical Cylindrical SONOS Cell With Bilayer
+          Polysilicon Channel for 3-D nand Flash Memory," in
+
+
+
+  Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:12:33 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                            5A-2.6
+

@@ -1,0 +1,1135 @@
+                                      Microelectronics Reliability 46 (2006) 270–286
+                                                                                               www.elsevier.com/locate/microrel
+                                             Introductory Invited Paper
+
+    The negative bias temperature instability in MOS devices:
+                           A review
+                                               J.H. Stathis *, S. Zafar
+                        IBM Semiconductor Research and Development Center (SRDC), Research Division,
+                          TJ Watson Research Center, P.O. Box 218, Yorktown Heights, NY 10598, USA
+
+                                                      Received 27 July 2005
+                                                Available online 23 September 2005
+
+
+
+
+Abstract
+
+   Negative bias temperature instability (NBTI), in which interface traps and positive oxide charge are generated in
+metal–oxide–silicon (MOS) structures under negative gate bias, in particular at elevated temperature, has come to
+the forefront of critical reliability phenomena in advanced CMOS technology. The purpose of this review is to bring
+together much of the latest experimental information and recent developments in theoretical understanding of NBTI.
+The review includes comprehensive summaries of the basic phenomenology, including time- and frequency-dependent
+eﬀects (relaxation), and process dependences; theory, including drift–diﬀusion models and microscopic models for inter-
+face states and ﬁxed charge, and the role of nitrogen; and the practical implications for circuit performance and new
+gate-stack materials. Some open questions are highlighted.
+ 2005 Elsevier Ltd. All rights reserved.
+
+
+
+
+1. Introduction                                                      tried to present an objective and unbiased review of
+                                                                     the work of many groups, in spite of the fact that one
+   The purpose of this review is to bring together much              of us (SZ) is the author of a particular NBTI model. It
+of the latest information and recent developments in                 is hoped that this review may help to stimulate addi-
+understanding of NBTI. There has recently been an                    tional work by highlighting some areas of disagreement
+explosion of publications on this subject (see, for exam-            and unresolved issues.
+ple, [1,2]). We aim to be as up-to-date as possible and to               This review is organized as follows: Section 2 de-
+have this review represent the state of the ﬁeld, but the            scribes the experimental observations which characterize
+rapid pace of development in this topic means that by                NBTI. This section includes sub-sections on basic and
+the time this review appears in print it may easily miss             novel observations and methods, and on process depen-
+some important new development. Recent experimental                  dencies. Section 3 deals with models, comparing and
+work, especially in the area of AC stress and the associ-            contrasting the various theories describing NBTI. This
+ated recovery phenomena, will almost certainly lead to               section covers macroscopic drift/diﬀusion models and
+improved understanding in the near future. We have                   microscopic models, including the role of nitrogen. Sec-
+                                                                     tion 4 treats the practical implications of NBTI, includ-
+ *
+   Corresponding author. Tel.: +1 914 945 2559; fax: +1 914          ing the performance degradation of circuits and the
+945 2141.                                                            implications for new gate-stack materials. Finally, Sec-
+   E-mail address: stathis@us.ibm.com (J.H. Stathis).                tion 5 summarizes some of the many open questions.
+
+0026-2714/$ - see front matter  2005 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.microrel.2005.08.001
+                                J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                                 271
+
+2. The phenomenon of NBTI                                                                                    Vdd
+2.1. Basic observations and methods
+
+    We begin with a description of the more rudimentary
+aspects of the NBTI phenomenon. These have already                                         GND,                     Vdd,
+been extensively reviewed by others [3,4], so we give here                                  Vdd                     GND
+only a brief overview.
+    The name, negative bias temperature instability
+(NBTI), refers to the generation of positive oxide charge
+and interface traps in metal–oxide–silicon (MOS) struc-
+                                                                                                       GND
+tures under negative gate bias, in particular at elevated
+temperature. First reported by Miura and Matukura                        Fig. 2. Bias conditions during circuit operation of a CMOS
+[5], and further characterized by researchers at Bell Lab-               inverter. With input at ground, output is high and the p-MOS
+oratories [6,7], Fairchild Semiconductor [8], and RCA                    device (top) is under uniform negative gate bias with respect to
+Laboratories [9], the eﬀect was remarkable because an                    its substrate. With input high, output is at ground and the
+increase in positive charge under negative gate bias                     n-MOS device (bottom) is under uniform positive bias.
+implicated a mechanism distinct from the migration of
+mobile ions which were of much concern in these early                    substrates [8,10], however since the charge in the inter-
+MOS studies. (Fig. 1). In terms of practical impact on                   face states depends on bias the net eﬀect on threshold
+ﬁeld-eﬀect transistors (FETs), the greatest impact of                    voltage, DVt, is greater for p-FETs, because in this case
+NBTI occurs on p-FET devices since only those experi-                    the positive oxide charge and positive interface charge
+ence a uniform negative bias condition during typical                    are additive [13]. This is another reason why NBTI is
+CMOS circuit operation (Fig. 2).                                         of greater practical concern for p-FET devices compared
+    The early studies outlined the following basic fea-                  to n-FET. In any case, the net contribution to threshold
+tures of NBTI-induced degradation: A broad interface                     voltage shift will be
+state density peak near mid-gap or in the lower half of
+                                                                         DV t ¼ qðDN it þ DN f Þ=C ox                                   ð1Þ
+the gap [7,10], approximately equal amounts of positive
+oxide charge and charge in interface states [8], de-trap-                where q is the electron charge, Cox is the oxide capaci-
+ping or relaxation after removal of bias, [10,11] power-                 tance, Nit is the density of charged interface states and
+law dependence on time with exponent 0.2–0.3                            Nf is the density of ﬁxed charge or slow oxide traps,
+[12,13] and on voltage or oxide ﬁeld with exponent                       i.e., those whose occupancy cannot follow rapid changes
+2–3 [13], and thermally activated behavior [13] with                    in the Fermi level Ef.
+activation energies from 0.06 to 0.2 eV reported                             The characterization of NBTI typically entails stan-
+[10,14–16]. Similar amounts of positive charge and inter-                dard MOS techniques, such as capacitance–voltage,
+face state generation occur for both n- and p-type silicon               charge pumping, FET parameter extraction, etc. A
+
+
+
+
+Fig. 1. Eﬀect of negative gate bias on MOS capacitor. (a) Positive ion drift causes a reduction in the net amount of positive charge near
+the Si/SiO2 interface. The resulting ﬂat band shift is positive. (b) Charge exchange with the Si substrate, either hole trapping or electron
+de-trapping, causes an increase in the net positive charge at the Si/SiO2 interface. The resulting ﬂat band shift is negative.
+272                                            J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+negative bias is applied to the gate of the sample under                             enhance the NBTI [4]; second, device threshold voltage
+test (either a capacitor or transistor structure), with                              scaling has not kept pace with operating voltage, which
+interruptions at desired intervals for device characteriza-                          results in larger percentage degradation of drive current
+tion. During the stress all other terminals (substrate,                              for the same DVt [19]; and third, the addition of nitrogen
+source, and drain) are held at ground potential. In this                             into the gate dielectric for gate leakage reduction and
+way, the bias condition represents the situation experi-                             control of boron penetration has had the side eﬀect of
+enced by the p-FET in a CMOS inverter or logic gate                                  increasing NBTI [20].
+with input low (see Fig. 2). Typical results for DVt as a
+function of stress time are shown in Fig. 3. Long-chan-                              2.2. Novel and advanced observations and methods
+nel and wide devices (0.5 lm or larger in each dimen-
+sion) may be used in order to increase the statistical                                   The recovery, or relaxation, of NBTI [11] has re-
+certainty [17] and to focus on the characterization of                               ceived increased attention recently as NBTI has come
+the oxide itself without potential complications from                                to the forefront of critical reliability phenomena in ad-
+process eﬀects near the device edges. However, a detailed                            vanced CMOS technology. Under actual AC operation
+study of channel length and width dependence can be                                  conditions this recovery phenomenon, sometimes re-
+important for actual technology qualiﬁcation [18].                                   ferred to as Dynamic NBTI, may result in a less severe
+    The criterion for device failure is circuit-dependent,                           net shift in device parameters over the long term, com-
+but is often benchmarked at 50 mV shift [4] or DIds/                                 pared to the expected DC result [16,21,22]. This is illus-
+Ids  10%. The generation of 1011 cm2 positively                                    trated in Fig. 4 showing the threshold voltage shift as a
+charged defects results in a threshold voltage shift of                              function of time, with intervals of stress (gate negative,
+DVt = 5 mV · tox (nm) where tox is the oxide thickness.                              i.e., p-FET in inversion) and recovery (gate positive,
+With technology scaling, the thickness of the gate dielec-                           i.e., p-FET oﬀ). Large recovery of Vt occurs during the
+tric has continually decreased, and therefore DVt is pro-                            oﬀ stage. At each stress interval the Vt degradation at
+portionally reduced. However, several eﬀects conspire to                             ﬁrst returns quickly, then continues to degrade more
+bring NBTI to the attention of device and circuit design-                            slowly. Over the long term, the net degradation is less
+ers: ﬁrst, the operating voltage has not scaled as rapidly                           than for same DC equivalent stress time without the
+as gate oxide thickness, resulting in higher ﬁelds which                             relaxation intervals. The ratio of AC to DC degradation
+                                                                                     is aﬀected by the duty cycle. At 50% duty cycle, the net
+                                                                                     DVt is less than one-half of its DC value, with little or no
+                    0.02                                                             frequency dependence up to 500 kHz according to some
+                              (a)                                                    reports [23–26] but then decreasing further above 2 MHz
+                                                                                     [27]. Since NBTI follows a shallow power-law depen-
+
+       -∆ Vt (V)
+                                                                                     dence on time, i.e., tn (n = 0.2–0.3), a 2· decrease in deg-
+                    0.01
+                                                          nitrided oxide             radation results in better than 10· longer lifetime. At
+                                                          SiO2                       lower duty cycle, the improvement can be as much as
+                                                                                     100· [25].
+
+
+                    0.00                         4                   4
+                        0                 4x10                  8x10
+                                          time (sec)
+
+
+
+
+                                                                                               threshold voltage shift (a.u.)
+                                                                                                                                    continuous stress
+                         -1                                                                                                         interrupted stress
+                    10
+                               (b)
+
+                         -2
+                    10
+        -∆ Vt (V)
+                         -3
+                    10
+                                                            nitrided oxide
+                                                            SiO2
+                         -4                                                                                                     0   1000    2000     3000   4000
+                    10               1     2          3          4            5
+                               10        10    10    10                  10                                                            stress time (s)
+                                          time (sec)
+                                                                                     Fig. 4. Threshold voltage shifts in a 2 nm nitrided oxide for
+Fig. 3. Typical result for threshold voltage shift resulting from                    a continuous stress (open squares) at Vg = 2.5 V and for
+p-MOS negative bias stress, (a) linear plot; (b) same data on                        interrupted stress with an positive bias interval (Vg = +1.5 V)
+log–log plot showing power-law behavior.                                             (ﬁlled circles). After [16].
+                                                J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                                                        273
+
+    Even for a DC stress, accurate quantitative assess-
+                                                                                                                                 1.0
+ment needs to correctly take relaxation into account, lest
+it distort the measurement results, for correct extrapola-
+tion of NBTI lifetime. The usual interrupted stress tech-
+
+                                                                                                                normalized ∆Vt
+niques can result in uncharacterized delays between                                                                              0.9
+stress and measurement, leading to errors and uncer-                                                                                          stress
+tainty in the degradation rate. It has been shown that                                                                                        time (s)
+the apparent power-law exponent for the time depen-                                                                              0.8           5110
+dence increases if the delay increases between the re-                                                                                         310
+moval of stress voltage and the measurement of device                                                                                          10
+parametric degradation, as shown in Fig. 5 [21,28,29].
+                                                                                                                                 0.7
+    These results indicate that even a nominally ÔDCÕ                                                                              10
+                                                                                                                                     -1
+                                                                                                                                                    10
+                                                                                                                                                         0
+                                                                                                                                                                      10
+                                                                                                                                                                           1
+
+experiment such as Fig. 3, or the upper curve in                                                                                                 recovery time (s)
+Fig. 4, may be distorted by relaxation eﬀects since each
+                                                                                                     Fig. 6. Recovery of threshold voltage shift (DV(t)/DVt(0.2 s)) as
+measurement point involves removing the stress, how-
+                                                                                                     a function of recovery time after stress. After [29].
+ever brieﬂy [30]. One suspects that many results in the
+literature may be inﬂuenced by hitherto uncharacterized
+relaxation eﬀects. To avoid this, the measurement inter-                                             ously at stress condition [32,33]. This relation can be
+val should be kept as short as possible, but since DVt                                               numerically integrated to deduce DVt = dIds/gm. An-
+recovers very quickly at short relaxation times this                                                 other possible technique is to monitor the frequency deg-
+may be diﬃcult in practice. Measurement times below                                                  radation of a ring oscillator during stress [34]. The
+1 s may be fairly easily achieved [29,31] by doing a sin-                                            transistors in the ring should be designed with long
+gle-point measurement of the drain current near thresh-                                              channel length to avoid additional degradation from
+old in the linear region ðI lin
+                            d Þ, rather than a full Id–Vg                                            hot carrier eﬀects. Circuit simulation is then required
+sweep, and using the known initial Id–Vg characteristics                                             to relate the observed frequency shift to a threshold volt-
+to estimate DVt from DI lind at ﬁxed Vg. The threshold                                               age shift.
+voltage recovery time dependence is shown in Fig. 6.                                                     As stated in Eq. (1), two components separately con-
+The recovery follows a log(t) dependence down to at                                                  tribute to DVt, the interface states (Nit) and oxide ÔﬁxedÕ
+least 1 ms [31], so extrapolating to zero delay is not                                               charge (Nf). It is possible to distinguish these compo-
+possible.                                                                                            nents, e.g., by using charge pumping (CP) to measure
+    To avoid recovery eﬀects altogether, it is possible to                                           the Nit contribution separately. The time dependences
+measure degradation in real-time by monitoring the                                                   of DNit and DVt may diﬀer [14,35], with the power-law
+drain current (Ids) with a small (50 mV) drain voltage                                              exponent for DNit remaining close to 1/4 while DVt or
+during stress [29,31]. By applying a small gate voltage                                              DNf have a more shallow time dependence, and the acti-
+modulation dVg (100 mV) it is likewise possible to                                                  vation energies for DNit is higher than for DVt or DVf
+measure the transconductance gm(t) = dIds/dVg continu-                                               (0.2–0.16 eV vs. 0.15–0.06 eV) [14,16,30]. The activation
+
+
+
+
+                                                                                                         0.25
+
+                                      (a)                                                                              (b)
+                                                                                                         0.24
+                                 10
+
+
+
+
+            Id degradation (%)
+                                                                                    power law exponent
+                                                                                                         0.23
+
+
+                                                                                                         0.22
+                                                        measurement    power law
+                                                        delay          exponent
+           sat                                          0.4s           0.20                              0.21
+                                                        3s             0.21
+                                                        10 s           0.22                              0.20
+                                                        100 s          0.24
+                                  1
+                                            1              2               3                                0.1                           1              10          100
+                                      10              10              10
+                                                 stress time (s)                                            delay between stress and measurement (s)
+
+Fig. 5. (a) NBTI degradation vs. stress time for various delays between stress interruption and measurement, (b) power-law slope vs.
+delay time. After [28].
+274                                                              J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+energy for interface state creation is consistent with                                                         the shallower time dependence for shorter delay times
+older data on trap creation in SiO2 [36], and the lower                                                        where Nf has not yet relaxed. Other researchers, how-
+temperature dependence for the net threshold voltage                                                           ever, have observed a diﬀerent behavior, e.g., Nit recov-
+shift is consistent with hole trapping [16]. In the future,                                                    ery comparable to that of Vt [25,41–43] or I lin d [31]. Some
+it may become more important to try to distinguish                                                             studies found recovery to be independent of the magni-
+defect generation from hole trapping at existing defects.                                                      tude or sign of the applied bias during recovery, suggest-
+   Some researchers also found that as a function of fre-                                                      ing a neutral species is involved, e.g., re-passivation of
+quency, DNit remains constant but DVt decreases (Fig. 7)                                                       Nit by atomic hydrogen [31], while others report that
+[37]. This implies that the Nf component (presumably,                                                          the passivation is enhanced with positive bias, suggest-
+hole trapping) becomes less important at higher fre-                                                           ing either a positive species such as H+ being pushed
+quency. Consistent with this, they also reported that                                                          back toward the Si/SiO2 interface, or electrons from
+the recovery of DNit under positive bias is much less than                                                     the substrate neutralizing the trapped holes [25,42,43].
+that of DVt, as shown in Fig. 8 [15,16,30,35,37–40].                                                               Temperature-dependent stress and recovery experi-
+From this it may be concluded that re-passivation of                                                           ments indicate that the recovery is slower at higher tem-
+interface states is a negligible part of the relaxation                                                        perature [31,43]. At room temperature and below, nearly
+mechanism, and that hole de-trapping dominates this                                                            100% recovery of I lin d degradation can be obtained [31],
+process.                                                                                                       which suggests that hole trapping dominates in this
+   Taken together, the above results tend to a consistent                                                      regime, whereas permanent interface trap creation re-
+picture: the shallower time dependence of DNf explains                                                         quires higher temperature. For a thinner oxide, where
+                                                                                                               suﬃcient tunneling current may ﬂow to cause the gener-
+                                                                                                               ation of additional traps and interface states, the room
+                                                                                         11                    temperature recovery is less than 100% [44].
+                                                                                     3x10
+                                                                            ∆ Vt                                   The power-law time dependence used in most NBTI
+                                                                            ∆ Nit
+                                                                                                               descriptions may not be strictly valid, especially for
+                                                                                                               long-time stress where saturation is sometimes observed
+
+
+                                                                                              ∆ Nit (cm eV )
+                                                                                         11   -1
+
+
+
+
+      ∆ Vt (arb. units)
+                                                                                     2x10
+                                                                                                               [45–48]. An example of this is shown in Fig. 9. In these
+                                                                                              -2
+                                                                                                               data the power-law exponent changes from 0.25 ini-
+                                                                                         11
+                                                                                                               tially (stress time 100 s) to 0.16 at 106 s stress time,
+                                                                                     1x10                      and the saturation level is voltage dependent.
+                          stress time = 1250 sec
+                          stress voltage = -2.5V                                                                   Saturation such as shown in Fig. 9 may have impor-
+                          duty cycle = 50%                                                                     tant implications for lifetime assessment [45,48,49]. The
+                                                                                     0
+                             2                        3      4          5           6                          end-of-life degradation will be determined by the satura-
+                          10                        10    10       10           10
+                                                                                                               tion level, if the saturation time is shorter than the product
+                                                    Frequency (Hz)
+                                                                                                               life time (e.g., 10 years), rather than the extrapolation
+Fig. 7. Vt shift (ﬁlled squares) and interface trap density change                                             from short time stress data. This is illustrated schemati-
+(empty circles) for Vg = 2.5 V stress for 1250 s at diﬀerent                                                  cally in Fig. 10, which shows lifetime increasing more
+frequencies (duty cycle 50%). After [37].                                                                      rapidly at low voltage because of the saturation and
+                                                                                                               decreasing power-law slope.
+
+
+                                                1
+                                                                                                                                        3
+                                                                                                                                   10
+
+
+
+
+                            normalized shifts
+                                                                                                                                            Temp = 200˚C
+
+                                                                                                                                        2
+
+
+
+                                                                                                                       ∆Vt (-mV)
+                                                                                                                                   10
+                                                                                                                                                                        -6.5V
+                                                                                                                                        1                               -6.0V
+                                                                                                                                   10                                   -5.3V
+                                                                                                                                                                        -4.4V
+                                                          interface traps                                                                                               -4.0V
+                                                                                                                                        0
+                                                          threshold voltage                                                        10 1          2         3   4   5        6    7
+                                                0                                                                                    10        10    10    10    10    10       10
+                                                      0     200    400          600                                                                  stress time (s)
+                                                             time (s)
+                                                                                                               Fig. 9. DVt vs. stress time for various stress voltages on a
+Fig. 8. Relative shifts for the interface trap density and the                                                 6.7 nm oxide. Degradation saturates as stress time increases.
+threshold voltage vs. relaxation time following 2500 s NBTI                                                    Similar saturation also reported for thin (1.75 nm) oxide. After
+stress. After [37].                                                                                            [45].
+                                      J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                       275
+
+                                                                            established that the NBTI phenomenon is not dependent
+       end-of-life                                                          on current ﬂow through the oxide, in contrast to oxide
+       criterion
+                                                                            breakdown, although as oxides have become thinner
+
+
+                                  log life time
+                                                                            the increasing tunneling current can lead to additional
+                                                                            defect generation which may have characteristics similar
+-∆Vt                                                                        to NBTI.
+                 decreasing                                                     Leaving the microscopic details of the electrochemi-
+                 electric field
+                                                                            cal reaction for later, the time dependence of NBTI
+                                                                            has been treated as a reaction–diﬀusion (R–D) process,
+                                                                            schematically expressed as [12,60,61]
+               log time                           electric field                                       
+                                                                               electrically inactive
+Fig. 10. Schematic illustration to explain the dependence of                                              þ hole
+                                                                               Si=SiO2 interface defect
+lifetime on Eox. After [45].
+                                                                               $ ðoxide positive chargeÞ þ ðinterface trapÞ þ Xinterface
+                                                                                                                                    ð2Þ
+2.3. Process dependencies
+                                                                            and
+    The eﬀect of process conditions on NBTI has been                                 diffusion
+                                                                            Xinterface $ Xbulk                                      ð3Þ
+the subject of extensive but largely empirical study. Of
+most interest lately is the eﬀect of nitrogen, which will                   where X represents a mobile species which diﬀuses away
+be the subject of a separate section.                                       from the interface.
+    It was established early on that hydrogen and/or                           The following two equations then describe the gener-
+water play a large role in NBTI [9,50] and that water                       ation of interface traps through reaction and diﬀusion
+released from intermetal dielectrics in the upper layers                    terms [12,60]:
+of an integrated circuit can increase NBTI. A silicon                        dN it
+nitride barrier (Si3N4) layer above the transistors and                            ¼ k F ðN 0  N it Þ  k R N it ½X                ð4Þ
+                                                                              dt                                                   
+other barrier materials can be used to control this eﬀect
+                                                                             dN it          d½X                       d½X qEox
+[51,52]. Excess hydrogen annealing will also increase                              ¼ DX         þ lEox ½X ¼ DX               ½X
+                                                                              dt              dx                        dx   kT
+NBTI [53,54]. Another impurity which has been shown
+to increase NBTI is chlorine [55], while ﬂuorine has a                                                                              ð5Þ
+beneﬁcial eﬀect [46,53,56]. Replacing hydrogen by its
+                                                                            where N0 is the initial concentration of interface defects,
+heavier isotope deuterium has been shown to reduce
+                                                                            [X] is the concentration of the mobile species at the
+NBTI [20,46,57] consistent with a diﬀusion process,
+                                                                            interface, and DX is the diﬀusion constant, and we have
+but this eﬀect has not been consistently reproduced
+                                                                            used the Einstein relation l = qD/kT where q is the mag-
+[58]. The possible eﬀect of boron is not clear: one report
+                                                                            nitude of the electron charge and k is BoltzmannÕs con-
+shows an increase in NBTI due to boron penetration
+                                                                            stant. The magnitude of the oxide ﬁeld is Eox and the
+from the gate [18], while another shows the opposite
+                                                                            ﬁeld is assumed to be in the direction to cause X to drift
+trend [59].
+                                                                            toward the gate. The right side of Eq. (5) expresses the
+                                                                            drift and diﬀusion of the species X; the second (drift)
+                                                                            term is not present if X is uncharged. It is generally
+3. Theories and models
+                                                                            assumed that drift/diﬀusion is the rate-limiting process,
+                                                                            so that Reaction (4) may be considered to be in quasi-
+   Theoretical treatments of NBTI may be divided
+                                                                            equilibrium, giving, for Nit  N0,
+along two lines of investigation: models to explain the
+dependence on time, temperature, and voltage/ﬁeld;                                               kF
+                                                                            N it ½Xð0; tÞ         N 0.                            ð6Þ
+and microscopic models of the defects responsible for                                            kR
+charge, e.g., to identify the charged defects or to under-                     The Nit growth is then controlled by the diﬀusion and
+stand the origin of nitrogen-enhanced NBTI.                                 drift of X, following the usual diﬀerential equation
+
+3.1. Reaction–diﬀusion and drift models                                     o½X      o2 ½X        o½X
+                                                                                 ¼ DX         lEox      .                          ð7Þ
+                                                                             ot        ox2           ox
+   From the earliest reports [5] an electrochemical reac-                        Another useful relation sometimes invoked in treat-
+tion (between holes and defects) at the Si/SiO2 interface                   ments of NBTI is the conservation rule [29,61,62]
+was put forward as the mechanism for NBTI, although                                   Z
+trapping of holes in near-interface states by thermally-                    N it ðtÞ ¼ ½Xdx                                     ð8Þ
+assisted tunneling was also considered [9,11]. It is well
+276                           J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+in which the integral extends over the oxide thickness.             cies, Eq. (5). If X is neutral, then the ﬁeld dependence
+This expresses the fact that each released species X                must be contained in the details of the electrochemical
+leaves behind one interface state.                                  reaction, Eq. (2). If the positive charge in the oxide is
+    These equations become diﬃcult to solve when the                located a distance d from the Si/SiO2 interface, the
+boundary conditions for a thin oxide are considered.                enthalpy of reaction will be DH = q(DH0  dEox), giving
+For an inﬁnitely thick oxide (i.e., oxide thickness                 an exponential ﬁeld dependence /exp(qdEox/kT) [12]. A
+tox > (4Dt)1/2 where t is the time), a solution has been            related idea is that in the presence of an electric ﬁeld the
+given after a lengthy derivation [12] for the case of a             dissociation activation energy of the Si–H dipole is
+neutral diﬀusing species as                                         reduced, again giving an exponential voltage dependence
+N it ¼ Rt1=4                                          ð9Þ           [66]. This form is used by some groups [63], while an
+                               1=2                                empirical power-law form form such as E3=2     ox [14,64] or
+                         kF N 0       1=4
+where R ¼ 1:16 kR                    D .                            E4ox [41] (Fig. 11) is often used by others.
+     A simple but instructive derivation of this time                   A correct treatment of the drift/diﬀusion of X should
+dependence has been given [61]. From classical diﬀusion             include the dispersive nature of this process in an amor-
+the mean distance traveled by [X] is x ¼ ðDtÞ1=2 . Using           phous material [29,48,49,62,67]. Dispersive transport
+Eq. (8) and taking a triangular proﬁle for simplicity               arises when the mobile species experiences a broad dis-
+gives Nit = 1/2[X(0,t)](Dt)1/2. Substituting into Eq. (6)           tribution of barrier heights, leading in turn to an expo-
+we obtain                                                           nentially broad distribution of hopping times.
+       sﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ                                                 For dispersive transport, the diﬀusion ÔconstantÕ may
+         1 kF
+N it ¼            N 0 ðDtÞ1=4                                       be replaced by the time-dependent expression DX(mt)b1,
+         2 kR                                                       where b ¼ kT =E0 is the dispersion parameter (0 6 b 6
+as well as the relation                                             1), E0 is a characteristic energy scale, and m is a charac-
+            rﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ                                        teristic frequency, and Eq. (7) can be replaced by [29,62]
+                kF                                                                    2                         
+½Xð0; tÞ ¼ 2 N 0 ðDtÞ1=4                                                  1         o ½X                 o½X
+                kR                                                  ½X ¼ DX ðmtÞb            ðqE    =kT Þ                 ð11Þ
+                                                                                                   ox
+                                                                            m           ox2                  ox
+   The derivation of the 1/4 power-law exponent is
+based on several simplifying analytical assumptions.                which can be solved straightforwardly [29,62] and
+Numerical simulations have given values that are both               together with Eqs. (5) and (6) leads to expressions for
+somewhat larger [61] and smaller [63].                              the time dependence of Nit,
+   For ﬁnite oxide thickness, if it is assumed that the
+gate electrode is an absorber for the diﬀusing species,                     (a) for a neutral species,
+the rate of Nit generation depends inversely on tox but             N it ¼ RðmtÞb=4                                                         ð12Þ
+with the same t1/4 time dependence, if X is neutral                              1=2 
+                                                                                         D 1=4
+[60,64]. (A reﬂecting interface would cause the time                where R ¼ kkRF       m
+                                                                                               and
+dependence to slow down and saturate.) Experimentally,                     (b) for a charged species, in the limit of high ﬁeld or
+this thickness dependence was veriﬁed for Nit, but Nf                          long time where the drift term dominates,
+was found to be independent of tox [14,64]. Another
+description of the eﬀect of oxide thickness has claimed             N it ¼ RðmtÞb=2                                                         ð13Þ
+that the time dependence changes to t1/2 when the diﬀu-
+sion front of X reaches the gate electrode [61]. Experi-                                       -6
+                                                                                          10
+mentally, a slightly steeper time dependence (not as                                                  1.5 nm
+steep as t1/2) has been reported for thin oxides at longer                                            1.85 nm
+times and attributed to the ﬁnite-thickness eﬀect [65].                                               2.1 nm
+The break point in this case occurred at fairly low values                                            2.3 nm
+
+
+
+                                                                      ∆Vt × Cox (C/cm )
+                                                                                               -7
+                                                                      2
+                                                                                          10
+of degradation (DVt < 10 mV). Most data have not
+shown this eﬀect.                                                                                      (Estress) 4.2
+   For charged species, but again assuming inﬁnite
+thickness, the solution at large t is asymptotically [60]                                      -8
+                                                                                          10
+N it ¼ cRt1=2                                            ð10Þ
+where c ¼ 2lE ﬃﬃﬃﬃ
+            p ox
+              DX
+                   . The diﬀerent time exponent (1/2 vs. 1/4,                                                                           3
+which is closer to experimental observation) has led                                                                    stress time = 10 sec
+                                                                                               -9
+most researchers up to now to reject the notion of a                                      10
+                                                                                                5                          10                  15
+charged diﬀuser [60,61].
+                                                                                                           Stress Field (MV/cm)
+    The electric ﬁeld dependence of NBTI arises explic-
+itly in these treatments only for charged diﬀusing spe-                                    Fig. 11. Field dependence of NBTI. After [41].
+                                      J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                      277
+                1=2          1=2
+                    lEox
+where R ¼ kkRF        m
+                            . In the classical limit b = 1                  (17), and (19) below), with the implicit assumption that
+and the time dependences in Eq. (12) and Eq. (13) revert                    the ﬁxed charge component Nf is uninteresting or trivi-
+to 1/4 and 1/2, respectively, as found earlier for neutral                  ally related to Nit as a proportionality, but experiments
+vs. charged species. However, for dispersive transport                      (e.g., Figs. 7 and 8) tell us that Nf should be considered
+the value of b may be typically 0.3–0.5, so that it is                     more rigorously. One approach [48] is to assume that
+not necessary to rule out the possibility of charged spe-                   bulk traps are generated in proportion to Nit but that
+cies as previously believed based on classical (Gaussian)                   the occupancy of these traps depends on the Fermi level
+diﬀusion results.                                                           during stress. The result is an expression for the total Vt
+   An alternative approach [48] bypasses solving the dif-                   shift with the same stretched exponential form as Eq.
+fusion problem, and uses statistical mechanics to write                     (17), with a saturation value DVmax which depends on
+Eq. (6) as                                                                  the stressing ﬁeld as indicated in Figs. 9 and 10.
+                                                                                The dispersive transport picture predicts a tempera-
+½Xinterface  ¼ N i eEi =kT ððN 0 =N it Þ  1Þ                  ð14Þ
+                                                                            ture-dependent exponent for the time dependence, via
+where Ei is the energy required to generate interstitial                    the dispersion parameter b = kT/E0. This further leads
+species X at the interface and Ni is the density of avail-                  to a non-Arrhenius temperature dependence, [62] since
+able interstitial sites. Adopting the view that X is posi-                  according to Eq. (12), (13) or (17) at ﬁxed time DNit / mn
+tively charged so that the drift term dominates and                         where n is proportional to kT/E0. Taking the log of this
+assuming the dispersive transport expression for the                        expression yields ln(DNit) / (kT/E0)ln(m). Fitting data to
+mobility, Eq. (5) becomes                                                   this relationship gives a value of m = 500 s1. This seems
+dN it             qE                                                        rather low, i.e., much less than a typical phonon fre-
+      ¼ DX ðmtÞb1 ox N i eEi =kT ððN 0 =N it Þ  1Þ            ð15Þ       quency (1012 s1). However, it is consistent with the
+ dt                kT
+                                                                            empirical relation known as the Meyer–Neldel rule com-
+which can be integrated to yield                                            monly observed for dispersive transport in amorphous
+                     N0                                                     materials [69,70].
+DN it  N 0 ln               ¼ RðmtÞb                           ð16Þ           A diﬀerent approach, again invoking the concept of
+                 N 0  DN it
+                                                                            disorder, starts from the observation that the Si–H bond
+where R ¼ bm1 DX qEkTox N i eEi =kT .
+                                                                            breaking energy has a broad distribution [37,71]. This
+   This gives DNit = R(mt)b at early times, and at long                     results in the following relation:
+times becomes a stretched exponential,
+                                                                            DN it ¼ N 0 =ð1 þ ðt=sÞb Þ                           ð19Þ
+DN it ¼ N 0 ð1  expðRðmtÞb =N 0 ÞÞ.                            ð17Þ
+   In addition this allows some model parameters to be                      where b = kT/r is again a dispersion parameter, r being
+given physical signiﬁcance, e.g., the saturation time is                    the width of the energy distribution. The saturation
+[48]                                                                        onset time is s = s0exp(Ed/kT) where Ed is the Si–H dis-
+                            Ei =kT           1=b                         sociation energy, which may be voltage dependent. At
+                            N ie      DX qEox                               early times Eq. (19) reduces to the power-law form
+s ¼ m1 ðR=N 0 Þ1=b ¼ m1                          ð18Þ
+                                 N 0 kT b                                   DNit = N0(t/s)b.
+                                                                               Several models have been published explaining the
+   These various models diﬀer signiﬁcantly in their pre-
+                                                                            recovery phenomenon in terms of diﬀusion of a hydrog-
+dictions, e.g., of the dependence on the mass of the dif-
+                                                                            enous species back to the Si/SiO2 interface when the gen-
+fusing species through the dependence on the diﬀusion
+                  pﬃﬃﬃ                                                      eration term is turned oﬀ. If the recovery follows the
+constant D / 1= m. The diﬀusion models, both Gauss-
+                                                                            same tb time dependence as the generation, then a phe-
+ian (Eq. (9)) and dispersive (Eq. (12)), depend on the dif-
+                                                                            nomenological model [72] writes the recovery phase as
+fusion constant as D1/4, whereas the dispersive drift
+models depend on either D1/2 (Eq. (13)) or linearly in                      DV rt ¼ DV t;i1 ð1  aðDtÞb Þ                        ð20Þ
+D (Eq. (17)). Experimentally, a reduction of NBTI by
+a factor of at most 1.5 has been observed in deuterated                     where DVt,i1 is the shift at the end of the prior stress
+samples, [20] consistent with Eq. (17). Other experiments                   phase and a is a parameter indicating the fraction which
+[58] showed smaller eﬀects.                                                 does not recover during a recovery time equal to the pre-
+   The stretched exponential form (Eq. (17)) was previ-                     vious stress time. The net shift during the next stress
+ously suggested empirically to ﬁt both NBTI and hot-                        phase is then written as
+carrier degradation [68]. This form gives a saturation
+at long times, as a natural outcome, as might be ex-                        DV t;i ¼ Rðteff þ DtÞb                                ð21Þ
+pected for a process which involves the depassivation
+of interface defects.                                                       where teﬀ is the time at which a DC stress would have
+   Many NBTI models give expressions only for the                           reached the same starting degradation level DV rt . The
+interface state density Nit (e.g., Eqs. (9), (12), (13),                    net degradation under AC stress can be estimated by
+278                                     J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+repeating this sequence. Numerical calculations based                         in these models all of the positive charge is in the form of
+on the classical diﬀusion models have been published                          charged interface dangling bonds. According to some
+with similar results [63,73].                                                 viewpoints, therefore, bulk positive charge generation
+     An analytic form for recovery, after a stress time                       is a separate process involving trapping of holes, not
+tstress, has been given for classical (Gaussian) diﬀusion                     defect generation via a low-ﬁeld reaction [61,65,79].
+[73] as                                                                           The last reaction in Table 1 requires interstitial
+                                                                              atomic hydrogen. This reaction is known from radiation
+N it ðt0 Þ ¼ N 0it ½1  ðt0 =2Þ1=2 =ð1 þ t0 Þ1=2                  ð22Þ
+                                                                              damage [80], plasma processing [81], and hot electron
+where t 0 = t/tstress and N 0it is the interface state density at             injection experiments [36,82]; its possible role in NBTI
+the beginning of relaxation. According to the dispersive                      has only recently been proposed based on ﬁrst-principles
+diﬀusion model [29] the asymptotic solution for zero                          calculations of the properties of H at the Si/SiO2 inter-
+ﬁeld is                                                                       face [78].
+                                                                                  All the listed reactions, except the last, require a hole.
+N it ðt0 Þ ¼ N 0it ½1 þ t0ðb=2Þ 1 .                              ð23Þ       However, attempts to prove this component by varying
+This expression behaves approximately logarithmically                         the hole density at the interface at ﬁxed oxide ﬁeld (this
+around t 0 = 1, in agreement with data [29,31,33,43,                          can be done, for example, by applying a positive sub-
+44,74].                                                                       strate bias to the n-type substrate of a p-FET) have seen
+   Unfortunately, none of these models correctly ad-                          no variation in the rate of defect generation, unless the
+dress the fact that many researchers (but not all) agree                      substrate bias is greater than 2 V in which case hot-
+that the recovery of Vt is dominated by the reduction                         hole injection may cause additional oxide damage
+in the Nf component, with very little or no recovery of                       [79,83–85]. This supports the idea that the rate-limiting
+Nit. This argues against any recovery mechanism being                         step is the drift/diﬀusion of the mobile species away
+described simply as the passivation of Si dangling bonds                      from the interface, rather than the reaction.
+by hydrogen, and suggests a possible role for hole                                It does not appear possible to decide among the pos-
+detrapping by tunneling or thermal emission. This is                          sibilities listed in Table 1 purely on the basis of the
+an area ripe for investigation.                                               kinetic behavior alone [60,64]. Therefore we must rely
+                                                                              on other criteria, e.g., independent measurements of
+3.2. Microscopic models for Nit and Nf                                        the species X. However, such criteria have net yielded
+                                                                              any deﬁnitive answer.
+    It is generally believed that the initially electrically                      The identiﬁcation of the interface trap as Si (named
+inactive surface defect in Eq. (2) comprises a hydrogen                       the ‘‘Pb center’’) is based on an extensive history of elec-
+passivated Si dangling bond, here denoted Si–H, and                           tron paramagnetic resonance (EPR; also called electron
+that X is hydrogen (atom or proton) or some water-                            spin resonance, ESR) studies [75]. The Pb center is an
+related species, (e.g., OH or H3O+) [12,50,75]. The inter-                    amphoteric defect with electronic levels in the upper
+face trap is then supposed to be a silicon dangling bond                      and lower portions of the Si band gap, and its reactions
+denoted Si which results when H is removed from Si–H.                        with hydrogen, e.g.,
+A detailed critical analysis of the proposed reactions has
+                                                                               Si–H+H$Si +H2                                          ð24Þ
+been given [60,64]. Here we simply list the various pro-
+posals for the reactants in Eq. (2) (Table 1).                                have been veriﬁed [86–88] Two versions of Pb centers,
+    Since in all cases the interface trap is assumed to be                    denoted Pb0 and Pb1, are present at the (1 0 0)Si/SiO2
+Si, we have not listed this component in the table. Note                     interface, whose physical and electronic structures are
+that the last three models do not posit two separate enti-                    still debated [89]. The EPR studies of NBTI are very
+ties for the interface states and the oxide positive charge;                  few [57,76,77].
+
+
+
+
+Table 1
+Microscopic reaction models
+Interface defect                         Oxide positive charge      X           Refs.         Reaction
+                                           +
+Si–H + Si–O–Si                           Si                         Si–OH       [12]          Si–H + Si–O–Si + h+ M Si + Si+ + Si–OH
+Si–H + H2O                               Same as X                  H3O+        [76,77,50]    Si–H + H2O + h+ M Si + H3O+
+Si–H                                     Same as X                  H+          [50,63]       Si–H + h+ M Si + H+
+Si–H                                     Si+                        H2          [61,63]       Si–H þ hþ $ Siþ þ 12 H2
+Si–H                                     Si+                        H           [63]          Si–H + h+MSi++H
+Si–H + H+ (from substrate)               Si+                        H2          [63,78]       Si–H + H+ M Si+ + H2
+                             J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                      279
+
+   Although these defects may be responsible for a por-            defect structures. Analogous to the ﬁrst reaction in Ta-
+tion of the electrically active interface states, the energy       ble 1, the reaction in the ﬁrst row of Table 2 considers
+spectrum of Pb centers is diﬀerent from the dominant               the reaction of holes and hydrogen with the silicon oxy-
+hydrogen-induced defects [90], and quantitative studies            nitride structure. Calculations indicate that the reaction
+demonstrate that in some cases less than half of Nit               barrier decreases with the interfacial nitrogen concentra-
+can be ascribed to Pb centers. The remaining interface             tion x [22]. Considered diﬀerently as proton trapping on
+state density is apparently not EPR-active, and its                bonded nitrogen (second reaction in Table 1), the trap
+microscopic structure remains unknown.                             depth increases with x [96]. Another reaction involving
+                                                                   water and a nitrogen vacancy (Table 2, second row)
+3.3. The role of nitrogen                                          has a lower reaction barrier [97]. A problem with all of
+                                                                   these results, in our opinion, is that the focus on the
+   Beginning in the 1980s, many groups began adding                reaction step ignores the fact that NBTI is diﬀusion lim-
+nitrogen to gate oxides as a way of reducing boron dif-            ited. The results may be relevant to enhanced hole trap-
+fusion from the pMOS gate into the channel, and to im-             ping in nitrided oxides, however, the calculated reaction
+prove low-ﬁeld breakdown problems. For ultra-thin                  barriers are very high, 6–9 eV, so that none of the reac-
+oxides (3 nm or less) nitrogen also is commonly used              tions would seem likely based on these results.
+to increase the dielectric constant and reduce the                     The focus of most work both theoretical (e.g., the
+direct-tunneling leakage current. Silicon oxynitride can           reactions in Table 2) and experimental concerns nitrogen
+improve reliability by acting as a blocking barrier to             at the Si/SiO2 interface, since it is widely accepted that
+impurities such as B, Na+, H2O, OH, H, and H+, similar             this is the main contributor to NBTI [98]. Various pro-
+to silicon nitride. However, it also has increased trap-           cesses are used to try to control the nitrogen proﬁle in
+ping compared to SiO2 [91]. Earlier studies on relatively          the oxide, to reduce the amount of N at the interface
+thick nitrided oxides (350 Å) found promising results            and incorporate more at the top, near the gate
+for negative bias stress [92] but for thinner oxides               [41,72,94,99]. Fig. 12 shows the threshold voltage shift
+(<100 Å) used in current technology the addition of N             dependence on nitrogen concentration, measured by sec-
+to the gate oxide has a serious adverse eﬀect on NBTI              ondary ion mass spectroscopy in a l.8 nm oxide
+[20,46,58,83], as illustrated in Fig. 3.                           [22,93,96]. For thicker oxides (5.2 nm) NBTI depends
+   The nitrogen-enhanced NBTI has a lower activation               not only interfacial nitrogen, but also on the amount
+energy (0.1 eV) compared to SiO2 (0.2 eV) [20,83,93]             of nitrogen incorporated throughout the bulk [58].
+and also a shallower time dependence [83]. One possible            Along this line, it has been proposed that nitrogen in
+explanation for the enhancement is that nitrided oxides            the gate oxide may change the NBTI kinetics by inhibit-
+contain more water [41].                                           ing the transport of hydrogen away from the Si/SiO2
+   Comparing pure SiO2 vs. oxynitride ﬁlms (SiON), the             interface [100].
+recovery of Vt during positive bias stress is also greater             EPR studies have shown that the density of Pb cen-
+for oxynitride [15,25,40]. If recovery is associated pri-          ters is greatly reduced in nitrided oxides, and that these
+marily with detrapping of holes, this suggests that en-            Si dangling bond centers can be completely eliminated
+hanced hole trapping is a signiﬁcant contributor to the            with high enough nitrogen treatment (Fig. 13) [101].
+nitrogen-enhanced NBTI [15,30,40].                                 This result goes opposite to the trend of increasing
+   Impurity eﬀects reported for SiO2 (i.e., the inﬂuence           NBTI in nitrided oxides, strongly contradicting the
+of boron or ﬂuorine) are absent in nitrided oxide                  assumption that Pb centers are the origin of Nit. How-
+[15,94] suggesting that perhaps diﬀerent mechanisms                ever, as shown in Fig. 14, negative bias stress on a
+are involved. Similar to the case of pure oxide, approxi-          1.7 nm oxynitride ﬁlm caused depassivation of the Pb
+mately equal numbers of interface states and ÔﬁxedÕ                centers, whose density in this case appeared nearly equal
+charge are seen in nitrided oxides [95].                           to the NBTI-induced interface states [57]. At intermedi-
+   Several theoretical attempts have been made to ex-              ate nitrogen dose, the ratio of Pb1 to Pb0 centers varies
+plain the microscopic role of nitrogen in NBTI, e.g.,              and the spectrum changes slightly, suggesting that nitro-
+by calculating the energies for hole trapping at various           gen causes structural changes at the interface [101,102].
+
+Table 2
+Nitrogen-related reactions
+Interface defect                   Reaction                                                                     Refs.
+                                                        +          +
+Si–H + Si2–N–Si–(NxO3x)           Si–H + Si2–N–Si + h M Si + Si + Si–NH–Si                                     [22,96]
+                                   alternatively, H+ + Si2–N–Si M Si2–NH+–Si
+H2O + Si–Si–N3                     Si–Si–N3 +H2O + h+ M Si–O–Si–NH+–N2 + H                                      [97]
+                                   (free H then reacts with Si–H to leave dangling bond and molecular H2)
+280                                                                         J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+
+                                             ×10
+                                                       11                                                         the Si conduction band edge, whereas pure SiO2 exhibits
+
+
+
+
+               ∆Nf (cm ) and ∆Dit (cm eV )
+              -1
+                                                           6 Vg=-2.2V, T=125˚C, 1000s                             more states at mid-gap and close to the Si valence band
+              -2                                                                                                  edge.
+                                                                         ∆N f
+                                                           4             ∆Dit
+                                                                                                                  4. Applications
+
+              -2
+                                                           2
+                                                                                                                  4.1. Circuit performance degradation
+
+                                                           0                                                         The negative threshold voltage (Vt) shift caused by
+                                                                   4         8       12       16
+                                                           interfacial nitrogen concentration (at%)
+                                                                                                                  NBTI results in lowered drive current for p-FETs, since
+                                                                                                                  the maximum drain current, for gate voltage equal to
+Fig. 12. Positive ﬁxed charge (DNf) and interface state gener-                                                    source–drain voltage (Vg = Vds) is given approximately
+ation (DDit) after 1000 s of NBTI stress at the gate voltage of                                                   by [19,105]
+2.2 V at 125 C, as a function of interfacial nitrogen concen-
+                                                                                                                                      W
+tration measured by secondary ion mass spectroscopy. After                                                        I sat ¼ leff C ox     ðV g  V t Þh                    ð25Þ
+[96].                                                                                                                                 L
+                                                                                                                  for a transistor of width W, length L, and capacitance
+                                                                                                                  Cox per unit area. (We consider only long-channel de-
+                                                           6                                                      vices in this discussion.) Typically h ranges from 2 for
+
+                                     Si dangling bond
+                                                                                                 Pb0              long-channel devices to close to unity for short channels
+                                                                                                 Pb1
+                                                                                                                  (<1 lm). Diﬀerentiating Eq. (25),
+                                                           4
+                                                                                                                  DI sat      DV t
+                                                                                                                         ¼h                                              ð26Þ
+                                                   11 -2
+                                                                                                                   I sat    ðV g  V t Þ
+
+                                  concentration (10 cm )
+                                                           2
+                                                                                                                     The frequency of a ring oscillator (a commonly used
+                                                                                                                  measure of technology performance, comprising a
+                                                           0                                                      closed loop of an odd number of inverters) is
+                                                               0          100         200        300                                  "         #
+                                                                   NO treatment time (min)                                               1    1
+                                                                                                                  F / 1=s; s / CV dd sat þ sat                      ð27Þ
+Fig. 13. Defect density measured in as-grown oxide (i.e., no                                                                            Ip   In
+electrical stress) in the unpassivated state, i.e., absence of H.
+After [101].                                                                                                      where C is total input (gate) capacitance of each inver-
+                                                                                                                  ter. The two terms in the expression for s describe the
+                                                                                                                  rise and fall times. Diﬀerentiating,
+                                                                                                                         sat
+                                                    SiON                                                          DF DI p    DC
+
+
+
+
+        EPR signal (arb. units)
+                                                                                                                     ¼ sat                                              ð28Þ
+                                                                                      (a) NBTS                     F  2I p   C
+
+                                                                                                                      Ignoring the second term in Eq. (28) for the moment,
+                                                                                      (b) depassivated            Eqs. (26) and (28) show that the frequency degradation
+                                                                                                                  will be between 50% and 100% of the normalized Vt
+                                                                   Pb0                                            shift. Eq. (26) assumes no change in the mobility, which
+                                                                                Pb1                               is not strictly correct. The low-ﬁeld mobility in particu-
+                            3330                               3340      3350       3360         3370             lar is degraded because of Coulomb scattering from
+                                                                      magnetic field (G)                          interface traps [19]. Thus, while these equations provide
+                                                                                                                  useful heuristics, more detailed numerical circuit models
+Fig. 14. Electron paramagnetic resonance signals (ﬁrst deriv-                                                     may be required for precise evaluation of the impact of
+ative) of the Pb centers in plasma-nitrided SiON/Si (a) after
+                                                                                                                  NBTI.
+NBTI stress (b) thermally depassivated. The magnetic ﬁeld is
+                                                                                                                      According to Eq. (26) the circuit impact will be greater
+parallel to the [100] axis. Arrows indicate the positions of Pb0
+and Pb1 centers. After [57].                                                                                      for lower operating voltage, because of the reduced
+                                                                                                                  Ôhead roomÕ Vg–Vt [34]. This can be measured as a
+                                                                                                                  change in the minimum circuit operation voltage (Vmin)
+    Electrical measurements have shown that the energy                                                            on product chips [106,107]. Other measures of perfor-
+distribution across the Si band gap of NBTI-induced                                                               mance degradation (e.g., Fmax decrease) on product
+interface states also varies with nitridation [103,104]. Ni-                                                      chips have been shown to agree well with the trends
+trided oxides exhibit a higher interface state density near                                                       associated with NBTI, such as the dependences on time
+                            J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                                        281
+
+and temperature, weak dependence on channel                                                      -6
+                                                                                                10
+length (corresponding to product speed sorting), and                                                      oxide/HfO2 / W (15Å)
+performance recovery after termination of the stress                                                      oxide/HfO2 / TaN(12Å)
+
+
+
+
+                                                                            ∆Vt × Cox (C/cm )
+                                                                           2
+[108,109].                                                                                            SiO2 / poly(15-23Å)
+                                                                                                 -7
+   The generated interface traps also cause a small but                                         10
+measurable increase in the capacitance [19,34] and the
+subthreshold swing [41,110]. The capacitance contrib-
+utes to the frequency degradation (Eq. (28)), and causes                                         -8
+increased coupling of input to output, which has                                                10                                125˚C
+                                                                                                                                  1000 s
+been shown to be important for analog applications
+[19,111]. For the most part, the increased Vt results in                                              6         8     10    12    14
+lower oﬀ-state current, more than compensating the in-                                                       Stress Field (MV/cm)
+creased subthreshold swing. However in some cases
+                                                                  Fig. 15. Comparison between NBTI induced charge for p-
+the generated interface states can provide suﬃcient gen-          FETs with SiO2/poly gate [41], oxynitride/HfO2/W [113], and
+eration-recombination current to increase the oﬀ current          oxynitride/HfO2/TaN [115]. Equivalent oxide thickness (EOT)
+and power consumption [18,112].                                   of various gate dielectric stacks are indicated in the legend.
+
+4.2. New materials and structures: High-j and metal
+gate p-FETS                                                       and temperature vs. stress ﬁeld. DQ calculated in this
+                                                                  way assumes that the charge centroid is at the interface.
+    In recent years, there has been a great eﬀort to inte-        The stress ﬁeld is approximated as Vg/tinv where tinv is
+grate high dielectric constant (high-j) materials and             the equivalent oxide thickness calculated from the
+metal gates into FETs, in order to continue the scaling           capacitance of the FET in inversion, Cinv = 3.9e0/tinv.
+of FETs for future technologies. The potential reliability        This relation roughly takes into account the fact that
+concerns for these new materials include NBTI as a                while the physical thickness for the high-j dielectric is
+major issue. The introduction of new materials into               greater than that of SiO2 for the same tinv, most of the
+MOS technology also provides an opportunity to exam-              electric ﬁeld falls across the interfacial oxide layer. As
+ine the materials dependence of reliability models and to         shown in Fig. 15, HfO2 and SiO2 stacks show similar
+test the predictions of theory.                                   DQ at various stress ﬁelds within the experimental scat-
+    HfO2 is one of the leading high-j candidates for the          ter. It may be concluded that NBTI in high-j/metal-gate
+SiO2 replacement and several diﬀerent metals such as              p-FETs is similar to that in conventional oxide/poly
+W, Re, TiN, TaN and are being explored for replacing              p-FETs at elevated temperature.
+poly silicon gates. Since NBTI is an important transistor             There are some reports on negative bias stressing ef-
+reliability issue, NBTI in high-j/metal-gate p-FETs is            fect at room temperature that indicate that DVt is domi-
+being investigated. It must be pointed out that the gate          nated by hole trapping at existing traps in high-j/metal
+dielectric consists of a stack with an interfacial oxide          p-FETs. In other words, no new traps are created during
+plus HfO2 layer. Experimental studies performed at ele-           negative bias stressing and consequently interfacial trap
+vated temperatures on HfO2/metal p-FETS show that                 density does not change with stressing at room temper-
+negative bias stressing causes Vt to increase with a              ature [116].
+power-law dependence on stressing time which starts                   It is also interesting to investigate the NBTI eﬀect in
+to saturate at longer time [113–115]. DVt, is also ob-            SiO2/metal gate p-FETs. Only limited data are available
+served to increase with stressing bias and temperature.           for this system. A comparison of SiON/poly and SiON/
+Measurements show that NBTI induced DVt is accom-                 W with tox  1.6 nm found NBTI-induced DVt to be the
+panied by an increase in interfacial trap density (DNit),         same for both poly silicon and W gates, for various
+increase in subthreshold swing (DS) and decrease in peak          stress ﬁelds at 125 C [48].
+transconductance (Dgm) [113]. These observations for                  In addition to studies for p-FETs with high-j and
+DVt, DNit, DS and Dgm are similar to those observed               metal gates, there are limited studies investigating the
+for conventional p-FETs with oxide and poly silicon               impact of silicon substrate orientation [104,117–119].
+gates.                                                            These studies have shown that NBTI is higher for
+    Fig. 15 shows a comparison between NBTI data for              h1 1 0i orientation in comparison to h1 0 0i orientation.
+p-FETs composed of oxynitride/HfO2/W, oxynitride/                 This increase in NBTI attributed to higher density Si–
+HfO2/TaN, and SiO2/poly-Si. Since NBTI data are mea-              H bonds at the Si/SiO2 interface for h1 1 0i Si orienta-
+sured at various stress voltages and dielectric thickness,        tion. Aside from this, the majority of NBTI data for
+the comparison is made by plotting the increase in posi-          these new materials are similar to those for conventional
+tive charge density (DQ = DVt · Cox) at ﬁxed stress time          p-FETs.
+282                          J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+5. Conclusions                                                     Acknowledgements
+
+    NBTI is a combination of positive trapped charge                  We are grateful for helpful discussions with many
+and interface state generation, resulting whenever nega-           people, especially (in alphabetical order): Ron Bolam,
+tive gate bias is applied to a MOS structure. In spite of          Anthony Chou, Toshiharu Furukawa, Terrence Hook,
+having been ﬁrst reported nearly half a century ago, and           Meir Janai, Tassos Katsetos, Terrance Kueper, Gius-
+notwithstanding a recent uptick in interest, many funda-           eppe Larosa, Joe Lukaitis, Greg Massey, Steve Mittl,
+mental and practical questions remain.                             and Stewart Rauch. We also wish to thank Tak Ning,
+    Certain disagreements among published results,                 and Jeﬀ Welser for motivating our interest in this
+e.g., as to whether Vt recovery involves Nit or Nf or              subject.
+both, may well be a result of diﬀerences among the
+samples used in various studies. Many such discrep-
+ancies may be caused by diﬀerent nitrogen content,                 References
+diﬀerent oxide thickness, and/or other diﬀerences in
+processing of the dielectric or the gate material. We                 [1] Brozek T. Editorial, special issue on NBTI. Microelectron
+have not been able to completely root out these diﬀer-                    Reliab 2005;45:1–2.
+ences in this review. Since there are limited NBTI data               [2] Peters L. NBTI: a growing threat to device reliability. In:
+for diﬀerent metal gates in the literature, it cannot                     Semiconductor International, 2004. p. 47–54.
+                                                                      [3] Nicollian EH, Brews JR. MOS (Metal Oxide Semicon-
+be concluded whether NBTI depends on the gate
+                                                                          ductor) physics and technology. New York: John Wiley
+material.
+                                                                          and Sons; 1982.
+    The detailed understanding of the relaxation mecha-               [4] Schroder DK, Babcock JA. Negative bias temperature
+nism, whereby the Vt shift recovers when the stress                       instability: road to cross in deep submicron semiconduc-
+removed, is lacking. This is an area ripe for inves-                      tor manufacturing. Appl Phys Lett 2003;94:1–18.
+tigation. Deuterium isotope experiments could be use-                 [5] Miura Y, Matukura Y. Investigation of silicon–silicon
+ful here, in order to distinguish hydrogen motion                         dioxide interface using MOS structure. Jpn J Appl Phys
+from hole detrapping. Additional detailed studies of                      1966;5:180.
+the temperature and ﬁeld dependence of recovery are                   [6] Goetzberger A, Nigh HE. Surface charge after annealing
+needed.                                                                   of Al–SiO2–Si structures under bias. Proc IEEE 1966;54:
+                                                                          1454.
+    It is well established that the NBTI phenomenon is
+                                                                      [7] Goetzberger A, Lopez AD, Strain RJ. On the formation
+not dependent on current ﬂow through the oxide, in con-
+                                                                          of surface states during stress aging of thermal Si–SiO2
+trast to oxide breakdown. However, as oxides have be-                     interfaces. J Electrochem Soc 1973;120:90–6.
+come thinner the increasing tunneling current can lead                [8] Deal BE, Sklar M, Grove AS, Snow EH. Characteristics
+to additional defect generation which may have charac-                    of the surface-state charge (Qss) of thermally oxidized
+teristics similar to NBTI, and which confuse the inter-                   silicon. J Electrochem Soc 1967;114:266–74.
+pretation. The eﬀect of tunneling current in thin oxides              [9] Hofstein SF. Stabilization of MOS devices. Solid-State
+in causing Vt instability in thin oxides needs further care-              Electron 1967;10:657–70.
+ful attention.                                                       [10] Haller G, Knoll M, Braunig D, Wulf F, Fahrner WR.
+    In the future, it may become more important to learn                  Bias-temperature stress on metal–oxide–semiconductor
+                                                                          structures as compared to ionizing irradiation and tunnel
+to distinguish defect generation from hole trapping at
+                                                                          injection. J Appl Phys 1984;56:1844–50.
+existing defects. For example, the relative contribution
+                                                                     [11] Breed DJ. A new model for the negative voltage insta-
+of hole trapping may be larger at room temperature                        bility in MOS devices. Appl Phys Lett 1975;26:116–8.
+compared to the usual accelerated stress conditions                  [12] Jeppson KO, Svensson CM. Negative bias stress of MOS
+[104]. This is also critically important for understanding                devices at high electric ﬁelds and degradation of MNOS
+AC stress, and for developing a fundamental under-                        devices. J Appl Phys 1977;48:2004–14.
+standing of NBTI. The generation of interface states is              [13] Sinha AK, Smith TE. Kinetics of the slow-trapping
+an essential part of NBTI—charge trapping alone, with-                    instability at the Si/SiO2 interface. J Electrochem Soc
+out interface state generation, is considered a separate                  1978;125:743–6.
+and distinct phenomenon—but the trapped charge com-                  [14] Ogawa S, Shimaya M, Shiono N. Impact of negative-bias
+                                                                          temperature instability on the lifetime of single-gate
+ponent of NBTI is present and must be accounted for.
+                                                                          CMOS structures with ultrathin (4–6 nm) gate oxides.
+Some of the models currently proposed either do not
+                                                                          Jpn J Appl Phys 1996;35:1484–90.
+treat the trapped charge at all, or else assume a ﬁxed               [15] Mitani Y, Nagamine M, Satake H, Toriumi A. Enhance-
+relation between trapped charge and interface states.                     ment of Vth degradation under NBT stress due to hole
+This is surely inadequate, so additional experimental                     capturing. In: Extended abstracts of the 2003 interna-
+work should drive an improved theoretical and practical                   tional conference on solid state devices and materials;
+understanding.                                                            2003. p. 16–7.
+                              J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                               283
+
+[16] Huard V, Monsieur F, Ribes G, Bruyere S. Evidence for            [30] Huard V, Denais M. Hole trapping eﬀect on methodology
+     hydrogen-related defects during NBTI stress in p-MOS-                 for DC and AC negative bias temperature instability
+     FETs. In: 2003 International reliability physics sympo-               measurements in p-MOS transistors. In: 2004 Interna-
+     sium proceedings; 2003. p. 178–82.                                    tional reliability physics symposium proceedings; 2004.
+[17] Rauch SE. The statistics of NBTI-induced VT and b                     p. 40–5.
+     mismatch shifts in pMOSFETs. IEEE Trans Dev Mater                [31] Rangan S, Mielke N, Yeh ECC. Universal recovery
+     Reliab 2002;2:89–93.                                                  behavior of negative bias temperature instability. Digest
+[18] Yamamoto T, Uwasawa K, Mogami T. Bias temperature                     of the 2003 international electron devices meeting; 2003.
+     instability in scaled p+ polysilicon gate p-MOSFETs.                  p. 341–4.
+     IEEE Trans Electron Dev 1999;46:921–6.                           [32] Denais M, Huard V, Parthasarathy C, Ribes G, Perrier F,
+[19] Krishnan AT, Reddy V, Chakravarthi S, Rodriguez J,                    Revil N, et al. New methodologies of NBTI character-
+     John S, Krishnan S. NBTI impact on transistor and                     ization eliminating recovery eﬀects. In: Proceedings of
+     circuit: models, mechanisms, and scaling eﬀects. In:                  ESSDERC; 2004. p. 265–8.
+     Digest of the 2003 international electron devices meeting;       [33] Denais M, Bravaix A, Huard V, Parthasarathy C, Ribes
+     2003. p. 349–52.                                                      G, Perrier F, et al. On-the-ﬂy characterization of NBTI in
+[20] Kimizuka N, Yamagachi K, Imai K, lizuka T, Liu CT,                    ultra-thin gate oxide PMOSFETs. In: Digest of the 2004
+     Keller RC, et al. NBTI enhancement by nitrogen incor-                 international electron devices meeting; 2004. p. 109–12.
+     poration into ultrathin gate oxide for 0.10 lm gate CMOS         [34] Reddy V, Krishnan AT, Marshall A, Rodriguez J,
+     generation. In: Digest of the 2000 symposium on VLSI                  Natarajan S, Rost T, et al. Impact of negative bias
+     technology; 2000. p. 92–3.                                            temperature instability on digital circuit reliability. In:
+[21] Ershov M, Lindley R, Saxena S, Shibkov A, Minehane S,                 2002 International reliability physics symposium proceed-
+     Babcock J, et al. Transient eﬀects and characterization               ings; 2002. p. 248–54.
+     methodology of negative bias temperature instability in          [35] Ang DS, Pey KL. Evidence for two distinct positive
+     p-MOS transistors. In: 2003 International reliability                 trapped charge components in NBTI stressed p-MOS-
+     physics symposium proceedings; 2003. p. 606–7.                        FETs employing ultrathin CVD nitride gate dielectric.
+[22] Tan SS, Chen TP, Soon JM, Loh KP, Ang CH, Teo WY,                     IEEE Electron Dev Lett 2004;25:637–9.
+     et al. Neighboring eﬀect in nitrogen-enhanced negative           [36] DiMaria DJ, Stasiak JW. Trap creation in silicon dioxide
+     bias temperature instability. In: Extended abstracts of the           produced by hot electrons. J Appl Phys 1989;65:2342–56.
+     2003 international conference on solid state devices and         [37] Huard V, Denais M, Perrier F, Parthasarathy CR. Static
+     materials; 2003. p. 70–1.                                             and dynamic NBTI stress in pMOS transistors. In:
+[23] Chen G, Li MF, Ang CH, Zheng JZ, Kwong DL.                            INFOS. Barcelona; 2003.
+     Dynamic NBTI of p-MOS transistors and its impact on              [38] Denais M, Huard V, Parthasarathy C, Ribes G, Perrier F,
+     MOSFET scaling. IEEE Electron Dev Lett 2002;23:                       Revil N, et al. Interface trap generation and hole
+     734–6.                                                                trapping under NBTI and PBTI in advanced CMOS
+[24] Chen G, Chuah KY, Li MF, Chan DSH, Ang CH, Zheng                      technology with a 2 nm gate oxide. IEEE Trans Dev
+     JZ, et al. Dynamic NBTI of PMOS transistors and its                   Mater Reliab 2004;4:715–22.
+     impact on device lifetime. In: 2003 International reliabil-      [39] Huard V, Denais M, Perrier F, Revil N, Parthasarathy C,
+     ity physics symposium proceedings; 2003. p. 197–202.                  Bravaix A, et al. A thorough investigation of MOSFETs
+[25] Tan SS, Chen TP, Ang CH, Teo WY, Chan L. New                          NBTI degradation. Microelectron Reliab 2005;45:83–98.
+     insights into dynamic negative bias temperature instabil-        [40] Lin HC, Lee DY, Ou SC, Chien CH, Huang TY. Impacts
+     ity of p-MOSFETs. In: Extended abstracts of the 2003                  of hole trapping on the NBTI degradation and recovery in
+     international conference on solid state devices and mate-             PMOS devices. In: Extended abstracts of the international
+     rials; 2003. p. 68–9.                                                 workshop on gate insulators (IWGI2003); 2003. p. 76–9.
+[26] Zhu B, Suehle JS, Bernstein JB. Mechanism for reduced            [41] Tsujikawa S, Mine T, Watanabe K, Shimamoto Y,
+     NBTI eﬀect under pulsed bias stress conditions. In: 2004              Tsuchiya R, Ohnishi K, et al. Negative bias temperature
+     International reliability physics symposium proceedings;              instability of p-MOSFETs with ultra-thin SiON gate
+     2004. p. 689–90.                                                      dielectics. In: 2003 International reliability physics sym-
+[27] Abadeer W, Ellis W. Behavior of NBTI under AC                         posium proceedings; 2003. p. 183–8.
+     dynamic circuit conditions. In: 2003 International               [42] Tsujikawa S, Watanabe K, Tsuchiya R, Ohnishi K,
+     reliability physics symposium proceedings; 2003. p. 17–               Yugami J. Experimental evidence for the generation of
+     22.                                                                   bulk traps by negative bias temperature stress and their
+[28] Ershov M, Saxena S, Karbasi H, Winters S, Minehane S,                 impact on the integrity of direct-tunneling gate dielectrics.
+     Babcock J, et al. Dynamic recovery of negative bias                   In: Digest of the 2003 symposium on VLSI technology;
+     temperature instability in p-type metal–oxide–semicon-                2003. p. 139–40.
+     ductor ﬁeld-eﬀect transistors. Appl Phys Lett 2003;83:           [43] Mahapatra S, Alam MA, Kumar PB, Dalei TR, Saha D.
+     1647–9.                                                               Mechanism of negative bias temperature instability in
+[29] Kaczer B, Arkhipov V, Degraeve R, Collaert N, Groe-                   CMOS devices: degradation, recovery and impact of
+     seneken G, Goodwin M. Disorder-controlled-kinetics                    nitrogen. In: Digest of the 2004 international electron
+     model for negative bias temperature instability and its               devices meeting; 2004. p. 105–8.
+     experimental veriﬁcation. In: 2005 International reliabil-       [44] Akbar MS, Agostinelli M, Rangan S, Lau S, Castillo C,
+     ity physics symposium proceedings; 2005. p. 381–7.                    Pae S, et al. PMOS thin gate oxide recovery upon negative
+284                           J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+     bias temperature stress. In: 2004 International reliability           tions and deuteration. Microelectron Reliab 2005;45:
+     physics symposium proceedings; 2004. p. 683–4.                        47–56.
+[45] Aono H, Murakami E, Okuyama K, Nishida A, Minami                 [59] Makabe M, Kubota T, Kitano T. Bias-temperature
+     M, Ooji Y, et al. Modeling of NBTI degradation and its                degradation of p-MOSFETs: mechanism and suppres-
+     impact on electric ﬁeld dependence of the lifetime. In:               sion. In: 2000 International reliability physics symposium
+     2004 International reliability physics symposium proceed-             proceedings; 2000. p. 205–9.
+     ings; 2004. p. 23–7.                                             [60] Ogawa S, Shiono N. Generalized diﬀusion-reaction model
+[46] Liu CH, Lee MT, Lin CY, Chen J, Schruefer K, Brighten                 for the low-ﬁeld charge-buildup instability at the Si–SiO2
+     J, et al. Mechanism and process dependence of negative                interface. Phys Rev B 1995;51:4218–30.
+     bias temperature instability (NBTI) for p-MOSFETs with           [61] Alam MA, Mahapatra S. A comprehensive model of
+     ultrathin gate dielectrics. In: Digest of the 2001 interna-           PMOS NBTI degradation. Microelectron Reliab 2005;45:
+     tional electron devices meeting; 2001. p. 861–4.                      71–81.
+[47] Stojadinović N, Danković D, Djorić-Veljković S, David-       [62] Kaczer B, Arkhipov V, Degraeve R, Collaert N, Groe-
+     ović V, Manić I, Golubović S. Negative bias temperature            seneken G, Goodwin M. Temperature dependence of the
+     instabilities in p-channel Power VDMOSFETs. Micro-                    negative bias temperature instability in the framework of
+     electron Reliab 2005;45:1343–8.                                       dispersive transport. Appl Phys Lett 2005;86:143506.
+[48] Zafar S. Statistical mechanics based model for negative          [63] Chakravarthi S, Krishnan AT, Reddy V, Machala CF,
+     bias temperature instability induced degradation. J Appl              Krishnan S. A comprehensive framework for predictive
+     Phys 2005;97:103709-9.                                                modeling of negative bias temperature instability. In: 2004
+[49] Zafar S, Lee BH, Stathis JH, Ning TH. A model for                     International reliability physics symposium proceedings;
+     negative bias temperature instability (NBTI) in oxide and             2004. p. 273–82.
+     high k p-FETs. In: Digest of the 2004 symposium on               [64] Ogawa S, Shimaya M, Shiono N. Interface-trap genera-
+     VLSI technology; 2004. p. 208–9.                                      tion at ultra-thin SiO2 (4–6 nm)-Si interfaces during
+[50] Blat CE, Nicollian EH, Poindexter EH. Mechanism of                    negative-bias temperature aging. J Appl Phys 1995;77:
+     negative-bias temperature instability. J Appl Phys                    1137–48.
+     1991;69:1712–20.                                                 [65] Mahapatra S, Kumar PB, Alam MA. A new observation
+[51] Noyori M, Ishihara T, Higuchi H. Secondary slow                       of enhanced bias temperature instability in thin gate oxide
+     trapping—a new moisture induced instability phenome-                  p-MOSFETs. In: Digest of the 2003 international electron
+     non in scaled CMOS devices. In: 1982 International                    devices meeting; 2003. p. 337–41.
+     reliability physics symposium proceedings; 1982. p. 113–         [66] Houssa M, Autran JL, Stesmans A, Heyns MM. Model
+     21.                                                                   for interface defect and positive charge generation in
+[52] Sasada K, Arimoto M, Nagasawa H, Nishida A, Aoe H,                    ultrathin SiO2/ZrO2 gate dielectric stacks. Appl Phys Lett
+     Dan T, et al. The inﬂuence of SiN ﬁlms on negative bias               2002;81:709–11.
+     temperature instability and characteristics in MOSFETs.          [67] Houssa M, Aoulaiche M, De Gendt S, Groeseneken G,
+     In: Proceedings of international test conference; 1998.               Heyns MM. Reaction-dispersive proton transport model
+     p. 207–10.                                                            for negative bias temperature instabilities. Appl Phys Lett
+[53] Lee DY, Lin HC, Chiang WJ, Lu WT, Huang GW,                           2005;86:093506.
+     Huang TY, et al. Process and doping species dependence           [68] Krishnan MS, KolÕdyaev V. Modeling kinetics of gate
+     of negative-bias-temperature instability for p-channel                oxide reliability using stretched exponents. In: 2002
+     MOSFETs. In: 2002 Symposium on plasma- and pro-                       International reliability physics symposium proceedings;
+     cess-induced damage; 2002. p. 150–3.                                  2002. p. 421–2.
+[54] Lee J-S, Lyding JW, Hess K. Hydrogen-related extrinsic           [69] Jackson WB. Connection between the Meyer–Neldel
+     oxide trap generation in thin gate oxide ﬁlm during                   relation and multiple-trapping transport. Phys Rev B
+     negative-bias temperature instability stress. In: 2004                1988;38:3595–8.
+     International reliability physics symposium proceedings;         [70] Yelon A, Movaghar B. Microscopic explanation of the
+     2004. p. 685–6.                                                       compensation (Meyer–Neldel) rule. Phys Rev Lett 1990;
+[55] Hess DW. Eﬀect of chlorine on the negative bias                       65:618–20.
+     instability in MOS structures. J Electrochem Soc 1977;           [71] Haggag A, McMahon W, Hess K, Cheng K, Lee J,
+     124:740–3.                                                            Lyding J. High-performance chip reliability from short-
+[56] Hook TB, Adler E, Guarin F, Lukaitis J, Rovedo N,                     time-tests. In: 2001 International reliability physics sym-
+     Schruefer K. The eﬀects of ﬂuorine on parametrics and                 posium proceedings; 2001. p. 271–9.
+     reliability in a 0.18 lm 3.5/6.8 nm dual gate oxide CMOS         [72] Mitani Y. Inﬂuence of nitrogen in ultra-thin SiON on
+     technology. IEEE Trans Electron Dev 2001;48:1346–53.                  negative bias temperature instability under AC stress. In:
+[57] Fujieda S, Miura Y, Saitoh M, Hasegawa E, Koyama S,                   Digest of the 2004 international electron devices meeting;
+     Ando K. Interface defects responsible for negative-bias               2004. p. 117–20.
+     temperature instability in plasma-nitrided SiON/Si(1 0 0)        [73] Alam MA. A critical examination of the mechanics of
+     systems. Appl Phys Lett 2003;82:3677–9.                               dynamic NBTI for PMOSFETs. In: Digest of the 2003
+[58] Hook TB, Bolam R, Clark W, Burnham J, Rovedo N,                       international electron devices meeting; 2003. p. 345–8.
+     Schutz L. Negative bias temperature instability on three         [74] Usui H, Kanno M, Morikawa T. Time and voltage
+     oxide thicknesses (1.4/2.2/5.2 nm) with nitridation varia-            dependence of degradation and recovery under pulsed
+                              J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286                            285
+
+     negative bias temperature stress. In: 2003 International        [91] DiMaria DJ, Stathis JH. Trapping and trap creation
+     reliability physics symposium proceedings; 2003. p. 610–1.           studies on nitrided and reoxidized-nitrided silicon dioxide
+[75] Poindexter EH. MOS interface states: overview and                    ﬁlms on silicon. J Appl Phys 1991;70:1500–9.
+     physiochemical perspective. Semicond Sci Technol 1989;          [92] Shiau W-T, Terry FL. Bias-temperature stability of
+     4.                                                                   nitrided oxides and reoxidized nitrided oxides. J Electron
+[76] Gerardi C, Poindexter EH, Caplan PJ, Harmatz M,                      Mater 1989;18:767–73.
+     Buchwald WR. Generation of Pb centers by high electric          [93] Tan SS, Chen TP, Ang CH, Chan L. Relationship
+     ﬁelds: thermochemical eﬀects. J Electrochem Soc 1989;                between interfacial nitrogen concentration and activation
+     136:2609–14.                                                         energies of ﬁxed-charge trapping and interface state
+[77] Gerardi C, Poindexter EH, Harmatz M, Warren WL,                      generation under bias-temperature stress condition. Appl
+     Nicollian EH, Edwards AH. Depassivation of damp-                     Phys Lett 2003;82:269–71.
+     oxide Pb centers by thermal and electric ﬁeld stress.           [94] Ang CH, Lek CM, Tan SS, Cho BJ, Chen T, Lin W, et al.
+     J Electrochem Soc 1991;138:3765–70.                                  Negative bias temperature instability on plasma-nitrided
+[78] Tsetseris L, Zhou XJ, Fleetwood DM, Schrimph RD,                     silicon dioxide ﬁlm. Jpn J Appl Phys 2002;41:L314–6.
+     Pantelides ST. Physical mechanisms of negative-bias             [95] Tan SS, Chen TP, Ang CH, Chan L. Mechanism of
+     temperature instability. Appl Phys Lett 2005;86:142103.              nitrogn-enhanced negative bias temperature instability in
+[79] Mahapatra S, Alam MA. A predictive reliability model                 pMOSFET. Microelectron Reliab 2005;45:19–30.
+     for PMOS bias temperature degradation. In: Digest of            [96] Tan SS, Chen TP, Soon JM, Loh KP, Ang CH, Teo WY,
+     the 2002 international electron devices meeting; 2002.               et al. Linear relationship between H+-trapping reaction
+     p. 505–8.                                                            energy and defect generation: Insight into nitrogen-
+[80] Griscom DL. Hydrogen model for radiation-induced                     enhanced negative bias temperature instability. Appl Phys
+     interface states in SiO2-on-Si structures: a review of the           Lett 2003;83:530–2.
+     evidence. J Electron Mater 1982;21:763–7.                       [97] Ushio J, Maruizumi T. Interface structures generated by
+[81] Szekeres A, Alexandra S. Low-temperature treatment of                negative-bias temperature instability in Si/SiO2 and
+     Si/SiO2 structures in an RF hydrogen plasma. Vacuum                  SiOxNy interfaces. Appl Phys Lett 2002;81:1818–20.
+     1996;47:1483–6.                                                 [98] Tan SS, Chen TP, Ang CH, Tan YL, Chan L. Inﬂuence of
+[82] Sah C-T, Sun JY-C, Tzou JJ-T. Deactivation of the boron              nitrogen proximity from the Si/SiO2 interface on negative
+     acceptor in silicon by hydrogen. Appl Phys Lett                      bias temperature instability. Jpn J Appl Phys 2002;41:
+     1983;43:204–6.                                                       L1031-L3.
+[83] Mitani Y, Nagamine M, Satake H, Toriumi A. NBTI                 [99] Sasaki T, Kuwazawa K, Tanaka K, Kato J, Kwong DL.
+     mechanism in ultra-thin gate dielectric: nitrogen-origi-             Engineering of nitrogen proﬁle in an ultrathin gate
+     nated mechanism in SiON. In: Digest of the 2002                      insulator to improve transistor performance and NBTI.
+     international electron devices meeting; 2002. p. 509–12.             IEEE Electron Dev Lett 2003;24:150–2.
+[84] Chen MG, Li JS, Jiang C, Liu CH, Su KC, Chang YJ.              [100] Kaczer B, Arkhipov V, Jurczak M, Groeseneken G.
+     NBTI mechanism explored on the back gate bias for                    Negative bias temperature instability (NBTI) in SiO2 and
+     pMOSFETs. In: 2003 Integrated reliability workshop                   SiON gate dielectrics understood through disorder-con-
+     ﬁnal report; 2003. p. 131–2.                                         trolled kinetics. Microelectron Eng 2005;80:122–5.
+[85] Chen SJ, Lin CC, Chung S, Lin JC, Chu CH. Reliability          [101] Gosset LG, Ganem JJ, von Bardeleben HJ, Rigo S,
+     test guidelines for a 0.18 lm generation multi-oxide                 Trimaille I, Cantin JL, et al. Formation of modiﬁed Si/
+     CMOS technology for system-on-chip applications. Jpn                 SiO2 interfaces with intrinsic low defect concentrations.
+     J Appl Phys 2003;42:1928–32.                                         J Appl Phys 1999;85:3661–5.
+[86] Brower KL. Dissociation kinetics of hydrogen-passivated        [102] Miura Y, Fujieda S. Nitridation eﬀects on Pb center
+     (1 1 1) Si–SiO2 interface defects. Phys Rev B 1990;42:               structures at SiO2/Si (1 0 0) interfaces. J Appl Phys
+     3444–53.                                                             2004;95:4096–101.
+[87] Cartier E, Stathis JH, Buchanan DA. Passivation and            [103] Stathis JH, LaRosa G, Chou A. Broad energy distribu-
+     depassivation of silicon dangling bonds at the Si/SiO2               tion of NBTI-induced interface states in p-MOSFETs
+     interface by atomic hydrogen. Appl Phys Lett 1993;63:                with ultra-thin nitrided oxide. In: 2004 International
+     1510–2.                                                              reliability physics symposium proceedings; 2004. p. 1–7.
+[88] Stathis JH, Cartier E. Atomic hydrogen reactions with Pb       [104] Stathis JH, Bolam R, Yang M, Hook TB, Chou A,
+     centers at the (1 0 0) Si/SiO2 interface. Phys Rev Lett              Larosa G. Interface state generation in p-FETs with ultra-
+     1994;72:2745–8.                                                      thin oxide and oxynitride on (1 0 0) and (1 1 0) Si
+[89] Stathis JH, Cartier E, Edwards AH, Poindexter EH. The                substrates. Microelectron Eng 2005;80:126–9.
+     Pb1 center at the Si–SiO2 interface: updated evidence          [105] Taur Y, Ning TH. Fundamentals of modern VLSI
+     and emerging models. In: Deen MJ et al., editors.                    devices. Cambridge: Cambridge University Press; 1998.
+     Silicon nitride and silicon dioxide thin insulating            [106] Lee Y-H, Mielke N, Sabi B, Stadler S, Nachman R, Hu S.
+     ﬁlms. Pennington, NJ: The Electrochemical Society;                   Eﬀect of pMOST bias-temperature instability on circuit
+     1997. p. 259–74.                                                     reliability performance. In: Digest of the 2003 interna-
+[90] Cartier E, Stathis JH. Hot-electron induced passivation of           tional electron devices meeting; 2003. p. 353–6.
+     silicon dangling bonds at the Si (1 1 1)/SiO2 interface.       [107] Mueller K, Gupta S, Pae S, Agostinelli M, Aminzadeh P.
+     Appl Phys Lett 1996;69:103–5.                                        6-T cell circuit dependent GOX SBD model for accurate
+286                            J.H. Stathis, S. Zafar / Microelectronics Reliability 46 (2006) 270–286
+
+      prediction of observed Vccmin test voltage dependency.         [114] Houssa M, Aoulaiche M, Van Elshocht S, De Gendt S,
+      In: 2004 International reliability physics symposium                 Groeseneken G, Heyns MM. Impact of Hf content on
+      proceedings; 2004. p. 426–9.                                         negative bias temperature instabilities in HfSiON-based
+[108] Bolam R. Tutorial on product reliability challenges for              gate stacks. Appl Phys Lett 2005;86:173509–12.
+      semiconductor VLSI technology. In: 2004 International          [115] Choi R, Onishi K, Kang CS, Gopalan S, Nieh R, Kim
+      reliability physics symposium proceedings. Phoenix, AZ;              YH, et al. Fabrication of high quality ultra thin HfO2 gate
+      2004.                                                                dielectric MOSFETs using deuterium anneals. In: Digest
+[109] Reddy V, Carulli J, Krishnan AT, Bosch W, Burgess B.                 of the 2002 international electron devices meeting; 2002.
+      Impact of negative bias temperature instability on prod-             p. 613–7.
+      uct parameter drift. In: Proceedings of international test     [116] Lu W-T, Lin P-C, Huang T-Y, Chien C-H, Yang M-J,
+      conference; 2004. p. 148–55.                                         Huang I-J, et al. The characteristics of hole trapping in
+[110] Krishnan AT, Krishnan S, Reddy V. Impact of charging                 HfO2/SiO2 gate dielectrics with TiN gate electrode. Appl
+      damage on negative bias temperature instability. In:                 Phys Lett 2004;85:3525–7.
+      Digest of the 2001 international electron devices meeting;     [117] Momose HS, Ohguro T, Kojima K, Nakamura S,
+      2001. p. 865–8.                                                      Toyoshima Y. 1.5 nm gate oxide CMOS on [1 1 0]
+[111] Krishnan AT. Tutorial on NBTI: process, device, and                  surface-oriented Si substrate. IEEE Trans Electron Dev
+      circuit. In: 2005 International reliability physics sympo-           2003;50:1001–4.
+      sium proceedings. San Jose, CA; 2005.                          [118] Maeda S, Choi J-A, Yang J-H, Jin Y-S, Bae S-K, Kim
+[112] Ghodsi R, Sharifzadeh S, Majjiga J. Gate-induced drain-              Y-W, et al. Negative bias instability in triple gate
+      leakage in buried-channel PMOS—a limiting factor in                  transistors. In: 2004 International reliability physics
+      development of low-cost, high-performance 3.3 V,                     symposium proceedings; 2004.
+      0.25 lm technology. IEEE Electron Dev Lett 1998;19:            [119] Zafar S, Yang M, Gusev E, Callegari A, Stathis J, Ning T,
+      354–6.                                                               et al. A comparative study of NBTI as a function of Si
+[113] Zafar S, Lee BH, Stathis JH. Evaluation of NBTI in HfO2              substrate orientation and gate dielectrics (SiON and
+      gate-dielectric stacks with tungsten gates. IEEE Electron            SiON/HfO2). In: Proceedings of IEEE VLSI-TSA; 2005.
+      Dev Lett 2004;25:153–5.                                              p. 128–9.
+

@@ -1,0 +1,639 @@
+Analysis of BTI, SHE Induced BTI and HCD Under
+Full VG/VD Space in GAA Nano-Sheet N and P FETs
+     Nilotpal Choudhury 1,2, Uma Sharma 1, Huimei Zhou 2, Richard G. Southwick 2, Miaomiao Wang 2 and Souvik
+                                                                         Mahapatra1*
+
+             1
+                 Department of Electrical Engineering, Indian Institute of Technology, Mumbai, Maharashtra, 400076, India
+                                 2
+                                   IBM Research Division, Albany Nanotech, Albany, NY, 12203, USA
+                                      *
+                                        Phone: (+91) –(222)- 572-0408, E-mail: souvik@ee.iitb.ac.in
+
+
+
+  Abstract—An ultrafast (10s delay) characterization method is                    BAT modelling across a span of VG and T. Then the compact
+  used to measure threshold voltage shift (VT) owing to Bias                      model is used to calculate pure HCD, and is added to SHE
+  Temperature Instability (BTI) and Hot Carrier Degradation                        related BTI to model overall VT time kinetics under full
+  (HCD) stress in N and P channel Gate All Around (GAA)                            VG/VD space. The reduction due to VD is also added in the
+  NSFETs. VT time kinetics at various gate bias (VG) and                          empirical equations of BTI that have been used in the compact
+  temperature (T) for BTI and at various VG and drain bias (VD)                    model to calculate the BTI component in the overall VT
+  for HCD is analyzed. Contribution from Self Heat Effect (SHE)                    during HCD stress condition. The contribution of various
+  induced BTI to overall HCD is estimated under full VG/VD space                   subcomponents of BTI during BTI stress conditions, and the
+  and pure HCD contribution is determined.                                         relative dominance of pure HCD and BTI components under
+  Index Terms—GAA, Nanosheet Field Effect Transistor
+                                                                                   various HCD stress conditions are shown later in the report.
+  (NSFET), NBTI, PBTI, HCD, BTI Analysis Tool (BAT).
+
+                             I.    INTRODUCTION
+      After a brief hiatus, HCD has re-emerged as a crucial issue
+  in N and P channel FETs, although BTI still remains as the
+  dominant reliability mode especially in P FET [1]. Modern
+  confined channel FETs suffer from SHE due to high thermal
+  resistance [2], which exacerbates BTI contribution to
+  measured HCD [3], more so at the usual, VG=VD (worst-case)
+  test condition. The situation would be worse in GAA NSFETs,
+  which are promising to replace FinFETs at scaled CMOS
+  nodes [4], [5]. It is important to decouple the SHE enhanced
+  BTI and “pure” HCD contributions to “measured” HCD at
+  different VG/VD conditions, to reliably simulate aging in                        Figure 1. TEM image [4] (left) and Cross-section schematic of NS
+  digital circuits that operate under complementary VG/VD                          transistors (right)
+  exposure.
+      In this work, a step-by-step BTI-HCD decoupling                                      II.    MEASUREMENT AND MODEL DETAILS
+  procedure has been demonstrated, in detailed in section – II                         Stacked nanosheet GAA N and P FETs, Fig.1, with gate
+  through section – IV, on ultra-fast measured VT kinetics in N                   length of LG = 60nm and RMG HKMG gate stack, fabricated
+  and P type GAA NSFETs. In brief, the measured threshold                          using IBM process, are used [4]. Ultra-fast BTI and HCD
+  voltage degradation during BTI stress and recovery after stress                  measurements are done by Keysight B1500 in one-point drop-
+  at different temperatures for both nFETs and pFETs has been                      down mode; measured linear drain current after stress is
+  modeled with already well established BTI Analysis Tool                          converted to VT by VG axis shift method [13]. Fig.2 shows
+  (BAT) [6]. The BAT, which was used to model NBTI in                              the full model framework. BTI kinetics (VD=0V) is modeled
+  High-K Metal Gate (HKMG) Gate First (GF) MOSFETs [6]                             first using BAT, which consists of interface (VIT) and bulk
+  and Replacement Metal Gate (RMG) FinFETs [7]-[9], and
+                                                                                   (VOT) trap generation and electron/hole trapping
+  also PBTI in GF MOSFETs [12]. A modified version of the
+                                                                                   (VET/VHT) in pre-existing IL/High-K bulk traps; note that
+  compact model of [13], added VOT subcomponent which has
+                                                                                   VIT is at channel/interlayer (IL) interface for NBTI and at
+  been explained later in section – III, is used to calculate
+                                                                                   IL/High-K interface for PBTI [6], [12]. HCD consists of
+  overall VT time kinetics of HCD stress conditions for both
+                                                                                   interface traps from BTI (VIT-BT), pure HCD (VIT-HC),
+  nFETs and pFETs. In this exercise the BTI subcomponents of
+  the compact model has been calibrated with that we got from                      VET/VHT and VOT; their relative contributions are
+                                                                                   governed by VG/VD and SHE. The BTI contribution in HCD
+
+
+
+
+Authorized licensed use limited to: ©2020
+978-1-7281-3199-3/20/$31.00         SouthernIEEE
+                                             University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+  (non-zero VD) is derived using that from pure BTI, by                                                                                            VIT                         VHT                                VOT
+  calculating the two-fold impact of VD, which causes BTI                                                102                                                                    102
+
+
+
+
+                                                                                  normalised VT(a.u.)
+  reduction as vertical field is reduced near drain and increase in                                                  |Vg|(V)/T(oC) - 1.7/100                                                    |Vg|(V)/T(oC) - 1.7/125
+  BTI due to SHE induced increase in T [13].
+                                                                                                         101                                                                    101
+
+
+
+
+                                                                                                         100                                                                    100
+
+
+
+                                                                                                              10-4                  10-1time(s) 102                                  10-4               10-1 time(s) 102
+
+
+                                                                                       Figure 3. Normalised ΔVT (symbols) time Kinetics during stress with
+                                                                                       model simulation(lines) at fixed VG and T for (a) NBTI and (b) PBTI along
+                                                                                       with the underlying subcomponents (colored lines).
+                                                                                                           103                                                                  102
+                                                                                                                                                                                                                                        (b)
+
+
+
+
+                                                                                    normalised VT(a.u.)
+                                                                                                                             |Vg|(V)/T( C)     o
+                                                                                                                                                             1.3/100                            |Vg|(V)/T(oC)           1.5/65
+                                                                                                                                   1.5/100                    1.7/100                                 1.7/65           1.9/65
+                                                                                                           102
+                                                                                                                                   1.9/100
+                                                                                                                                                                                101
+                                                                                                                       (a)
+                                                                                                           101
+
+                                                                                                                                                                                100
+                                                                                                           100
+
+  Figure 2. Block diagram schematic of the models used in this work                                             10-4                    10-1                     2                        -4              -1                   2
+                                                                                                           time(s) 10          10         10 time(s) 10
+
+                                                                                       Figure 4. Measured (symbols) and modeled (lines) normalised ΔVT time
+     III.   PURE BTI (VD=0V) MEASUREMENTS AND ANALYSIS                                 Kinetics during stress at various VG and fixed T ,VG dependence, for (a)
+                                                                                       NBTI and (b) PBTI.
+      Fig. 3 shows the measured (symbols) and BAT modeled
+                                                                                                           103                                                                      102
+  (lines) time kinetics of normalized ΔVT during stress along                                                                                                           (a)                                                              (b)
+
+
+
+
+                                                                                   normalised VT(a.u.)
+                                                                                                                         |Vg|(V)/T( C)     o
+                                                                                                                                                            1.7/25                               |Vg|(V)/T(oC)              1.9/25
+  with the various underlying subcomponents for both pFETs                                                                     1.7/65                       1.9/100                                    1.5/65              1.7/100
+  (left) and nFETs (right). ΔVIT is the dominant contributor for                                           102                                                                                         1.9/125
+                                                                                                                               1.3/125
+                                                                                                                                                                                    101
+  degradation in pFET while in nFET ΔVOT is significantly
+  important. Fig.4 plots the measured (symbols) and BAT                                                    101
+  modeled (lines) times kinetics of normalized ΔVT at fixed T                                                                                                                       100
+  but various VG during stress for both pFETs (left) and nFETs                                             100
+  (right); and Fig. 5 plots the measured (symbols) and BAT
+  modeled (lines) times kinetics of normalized ΔVT at various T                                               10-4
+                                                                                                            time(s) 10             10   10-1 10 time(s) 10
+                                                                                                                                                                 2                         -4                  -1                  2
+
+
+  and VG during stress for both pFETs (left) and nFETs (right).                        Figure 5. Measured (symbols) and modeled (lines) normalised ΔVT time
+  From Fig. 5, it seems to be clear that in case of PBTI with                          Kinetics during stress at various T and VG , T dependence, for (a) NBTI and
+  increasing T, the ΔVOT contribution increases significantly in                       (b) PBTI. In PBTI from low T to high T the power law time slope (1sec –
+                                                                                       1000sec) is clearly seen to to be going up, which is due to the increasing
+  overall ΔVT, which makes the power law time slope (1sec –                            contribution of the ΔVOT component in overall ΔVT.
+  1000sec) of the stress time kinetics goes higher as T increases.
+  Fig. 6 shows the measured (symbols) and BAT modeled                                                                                                        VIT                    VHT                           VOT
+  (lines) time kinetics of normalized ΔVT during relax along                                                                        |Vg|(V)/T(oC) - 1.7/100
+                                                                                                                                                                               10
+                                                                                                  10                                                                                                    |Vg|(V)/T(oC) - 1.9/100
+  with the various underlying subcomponents for both pFETs
+
+
+
+                                                                                  normalised VT(a.u.)
+                                                                                                                                                                                8
+  (left) and nFETs (right). Fig.7 plots the measured (symbols)                                            8
+  and BAT modeled (lines) times kinetics of normalized ΔVT at                                             6
+                                                                                                                                                                                6
+  various T and various VG during relax for both pFETs (left)                                                                                                                   4
+                                                                                                          4
+  and nFETs (right). In all plots 3 to 11, data are shown for (a)
+  NBTI and (b) PBTI. Overall ΔVT is dominated by ΔVIT for all                                             2                                                                     2
+  VG/T for NBTI but in case of PBTI at higher VG/T, ΔVOT                                                                                                                        0
+                                                                                                          0
+  dominates over ΔVIT. ΔVOT contribution is less unless at high
+  VG/T; this component is relatively higher for PBTI than NBTI.
+                                                                                                                -6                 -3                   0                  3
+                                                                                                                                                                                10-6             10-3                  0
+                                                                                                                                                                                                                                       103
+                                                                                                           10                 10
+                                                                                                                                time(s)
+                                                                                                                                                   10                 10
+                                                                                                                                                                                                    time(s)10
+  Trapping in pre-existing traps is small in PMOS (ΔVHT) and                           Figure 6. Normalised ΔVT (symbols) time Kinetics during relax after fixed
+  negligible in NMOS (ΔVET) due to optimized gate stack. The                           VG/T stress condition with model simulation(lines) with VGREC = 0 and fixed
+  contribution of fast fraction of ΔVIT “fast traps” [6] is more in                    T for (a) NBTI and (b) PBTI along with the underlying subcomponents
+  case of NBTI with a contribution of around ~55% and which                            (colored lines). ΔVIT recovering quite faster for pFETs than as it is
+                                                                                       recovering during nFETs, which is due to the higher percentage contribution
+  is much lower in case of PBTI with a contribution of around                          of “fast traps” in pFETs which are being calculated by TTOM for interface
+  ~20%. Modeling of wide VG/T range of kinetics verifies                               traps calculations [6] . Contribution from trapping in the preexisting defects,
+  accuracy of BAT framework.                                                           ΔVHT and ΔVET for pFETs and nFETs resepectively are relatively low as
+                                                                                       compared to ΔVIT and ΔVOT for both the cases.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                                     VIT                    VHT                VOT
+
+
+
+
+                                                                                                                                    normalised VT(a.u.)@1Ks
+                                                                                                                                                          102
+                     20                             |Vg|(V)/T(oC)       1.7/25                        |Vg|(V)/T(oC)      1.9/65
+                                        (a)                                    14                                                                                        (a)            |VG|(V) - 1.5                      (b)               |VG|(V) - 1.7
+
+
+
+
+  normalised VT (a.u.)
+                                                          1.7/65       1.9/100       (b)                    1.7/100      1.9/100
+                                                          1.5/125              12                           1.9/125
+                     15
+                                                                                10                                                                        101
+                                                                         VREC = 8
+                                                                                0V
+                     10
+                                                                                 6
+                                                                                                                                                          100
+                            5                                                    4
+                                                                                 2
+                            0                                                    0                                                                     10-1
+                            10-5         10-2             101           104      10-5             10-2            101         104                                       30     32      34    36         38    40     30      32         34      36    38       40
+                                              time(s)                                                   time(s)                                                                1/KT (eV-1)                                  1/KT (eV-1)
+  Figure 7. Normalised ΔVT (symbols) time Kinetics during relax after                                                               Figure 10. Measured (symbols) and modeled (lines) normalised ΔVT at fixed
+  various VG/T stress condition with model simulation(lines) with VGREC = 0                                                         time during stress as a function of 1/KT at fixed VG for (a) NBTI and (b)
+  and fixed T for (a) NBTI and (b) PBTI.                                                                                            PBTI along with the underlying subcomponents (colored lines). PBTI
+                                                                                                                                    showing a higher Voltage acceleration factor (VAF) than NBTI.
+      Fig. 8 plots the measured (symbols) and modeled (lines) of
+
+
+
+
+                                                                                                                                             normalised VT(a.u.)@1Ks
+                                                                                                                                                                 102                          |VG|(V)
+  fixed time normalized VT versus VG at fixed T, data are                                                                                                                       (a)
+                                                                                                                                                                                                  1.3         1.5
+                                                                                                                                                                                                                                      (b)       (b) |V |(V)
+                                                                                                                                                                                                                                                      G
+                                                                                                                                                                                                                                                      1.5
+  shown for (a) NBTI and (b) PBTI, and underlying model                                                                                                                                           1.7         1.9
+                                                                                                                                                                                                                                                      1.7
+  subcomponents are also shown for the dataset. VAF is higher                                                                                                    101                                                                                  1.9
+  in case of PBTI than NBTI. Fig. 9 plots the measured
+  (symbols) and modeled (lines) of fixed time normalized VT
+  versus VG at different T, data are shown for (a) NBTI and (b)                                                                                                  100
+  PBTI.
+                                                                VIT             VHT                    VOT
+                                  102
+
+
+
+
+            normalised VT(a.u.)@1Ks
+                                                                                                                                                                         30     32      34     36        38     40    30         32     34       36       38   40
+                                                                         (a)              o
+                                                                                        T( C) - 65         (b)                                         1/KT (eV-1)                    1/KT (eV-1)
+                                                                                                                                    Figure 11. Measured (symbols) and modeled (lines) normalised ΔVT at fixed
+                                  101                                                                                               time during stress as a function of VG at various T for (a) NBTI and (b)
+                                                                                                                                    PBTI. PBTI is showing a higher T activation than NBTI.
+
+                                  100                                                                                                                                   IV.     HCD MEASUREMENTS AND ANALYSIS
+
+                                              1.4          1.6         1.8     1.4               1.6              1.8                                      TABLE I.               COMPACT MODEL EQUATIONS USED FOR DIFFERENT
+                                                          |VG|(V)
+                                                    |VG|(V)                                                                                                                   SUBCOMPONENTS USED FOR HCD MODELING
+  Figure 8. Measured (symbols) and modeled (lines) normalised ΔVT at fixed
+  time during stress as a function of VG at fixed T for (a) NBTI and (b) PBTI
+  along with the underlying subcomponents (colored lines). PBTI showing a
+  higher Voltage acceleration factor (VAF) than NBTI.
+
+                                  102
+
+
+
+
+            normalised VT(a.u.)@1Ks
+                                          T(oC)           (a)                                 T(oC)         (b)
+                                          25
+                                                                                              25
+                                          65
+                                                                                              65
+                                          100
+                                  101     125                                                 100
+                                                                                              125
+
+
+                                  100
+
+
+
+                                              1.4          1.6         1.8     1.4                1.6              1.8
+                                                    |VG|(V)                                              |VG|(V)
+
+  Figure 9. Measured (symbols) and modeled (lines) normalised ΔVT at fixed
+  time during stress as a function of VG at various T for (a) NBTI and (b)
+  PBTI. Its clear from the figure (b) that the VAF is reducing significantly as T
+  increases in case of PBTI which is due to at higher T ΔVOT dominates the
+  overall ΔVT.
+
+      Fig. 10 shows the temperature activation of VT the
+  measured (symbols) and modeled (lines) at fixed time and VG,
+  data are shown for (a) NBTI and (b) PBTI, and underlying
+  model subcomponents are also shown for the dataset. Fig. 11
+  plots the measured (symbols) and modeled (lines) of fixed
+  time normalized VT versus T at different VG, data are shown
+  for (a) NBTI and (b) PBTI.
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+      Table-I Lists the equations for various subcomponents that                   constant parameters for various subcomponents used in HCD
+  are used to model the HCD for different combinations VG/VD                       modeling for both nFET and pFET respectively.
+  conditions. The explanations of the equations are already
+  reported in [13]. Fig. 3, Fig. 8 and Fig. 10 are showing that                                                                       VIT-HC             VIT-BT          VET/VHT(n/p FETs)             VOT
+  during BTI stress for both pFET and nFETs the bulk trap                                                   102
+                                                                                                                                                      (a)
+                                                                                                                                                                     102
+                                                                                                                                                                                                                       (b)
+
+
+
+
+                                                                                     normalised VT(a.u.)
+                                                                                                                                                                                    |VG|(V)/|VD|(V)
+  generation component, ΔVOT is not negligible. In case of                                                                 |VG|(V)/|VD|(V)
+                                                                                                                                1.7/1.9                                                  1.7/1.9
+  nFETs contribution of ΔVOT is more than that in pFETs in
+                                                                                                            101                                                      101
+  overall ΔVT time kinetics, ignoring which might possibly
+  result in erroneous model result and eventually end up giving
+  some inaccurate calculation for pure HCD and BTI (SHE
+                                                                                                            100                                                      100
+  added) contribution in overall degradation. For that reason, a
+  new part to calculate ΔVOT has been added to the compact
+  model [13] in this work. For that inclusion the empirical                                                    10-4
+                                                                                                        time(s) 10          10    10-1   10
+                                                                                                                                            time(s) 10
+                                                                                                                                                      2                        -4              -1              2
+
+
+  equation of the ΔVOT component, which is similar to that has                     Figure 12. Measured (circles) and modeled (lines) normalised ΔVT kinetics
+  been used in [6], has been used. The parameter values are                        under HCD stress for (a)NFET and (b)PFET devices for fixed VG/VD
+  shown later in this work.                                                        (VG<VD) condition at room temperature along with the various underlying
+                                                                                   subcomponents, with different colored lines, are also shown. HCI component
+                                                                                   significantly dominates the overall degradation in case of nFETs than pFETs.
+  TABLE II.        LIST OF ADJUSTABLE PARAMETERS. (ALL VALUES ARE
+  NORMALIZED)                                                                                               102
+                                                                                                                                                                    (a)                                  (b)
+                                                                                                                                                                                       |VG|(V)/|VD|(V)
+
+
+
+
+                                                                                         normalised VT(a.u)
+                                                                                                                                |VG|(V)/|VD|(V)                                                                T = 25oC
+                                            nFET                pFET                                                                                                                    1.3/1.5
+                                                                                                                                 1.3/1.7        1.5/1.9
+                 ΓBT (V-1)                    5.4                3.2                                                             1.7/1.9
+                                                                                                                                                                                        1.5/1.9
+                                                                                                            101                                                                         1.7/1.9
+       ΓET/ ΓHT (V-1) (nFET/ pFET)             6                 2.5
+                                                                                                                          T = 25oC
+                    ε                         0.1                 0.2
+                    ρ                         1.5                 1.5                                       100
+                  A (s)*                     5e-1               3.7e-1
+                   HC
+                 A (V)*                      4e-6                4e-3                                            1010-4 10        10  10-1                    2                -4              -1                  2
+                   BT
+                                                                                                       time(s)                       time(s) 10
+                 A (V)*                      N.A.                8e-4              Figure 13. Measured (symbols) and modeled (lines) normalised ΔVT
+                   HT
+                 A (V)*                     2.3e-6               N.A.              kinetics under HCD stress for (a)NFET and (b)PFET devices for various
+                   ET                                                              VG/VD (VG<VD) condition at room temperature.
+                 (°C/V ) 2
+                                             27                  25
+                KOT(V)*                     3.5e9                7e9                                                                 VIT-HC          VIT-BT             VET/VHT(n/p FETs)              VOT
+                                                                                                          102                                                        102
+                                                                                                                                                    (a)                                                                (b)
+
+
+
+
+                                                                                   normalised VT(a.u.)
+                                                                                                                                                                                    |VG|(V)/|VD|(V)
+  TABLE III.       LIST OF CONSTANT PARAMETERS FOR NFET                                                                   |VG|(V)/|VD|(V)
+                                                                                                                               1.7/1.7                                                   1.7/1.7
+                        HC-IT                             BT-IT                                           101                                                        101
+           = 0.5; τ0 (s)= 1e5; k= 0.036;        EA-BT (eV)= -0.1;
+         = 5.2; EA_HC (eV)= 1; ΓA (V-1) =       βBT= 0.5; τBT (s)= 1e-2;
+       4.3; ΓB (V-1) = 6.4                          = 0.16;      = 0.12
+                                                                                                          100                                                        100
+                         ET                                 OT
+                                                     -1
+           EA-HT (eV)= -0.1; βHT= 0.26;     ΓOT0(V )= -10; EA-OT (eV)=
+           τHT (s)= 5e-4                    0.7; β= 0.3; η = 5e15; αOT = 0.6
+                                                                                                               10-4               10-1                2
+                                                                                                                                                                          10-4               10-1                2
+                                                                                                                                         time(s) 10                                                 time(s) 10
+
+  TABLE IV.        LIST OF CONSTANT PARAMETERS FOR PFET                            Figure 14. Measured (circles) and modeled (lines) normalised ΔVT kinetics
+                                                                                   under HCD stress for (a)NFET and (b)PFET devices for fixed VG/VD
+                        HC-IT                             BT-IT                    (VG=VD) condition at room temperature along with the various underlying
+          = 0.33; τ0 (s)= 1e5; k= 0.007;        EA-BT (eV)= -0.13;                 subcomponents, with different colored lines, are also shown. HCI component
+        = 7; EA_HC (eV)= 0.7; ΓA (V-1) =        βBT= 0.5; τBT (s)= 1e-2;           significantly dominates the overall degradation in case of nFETs than pFETs.
+      3.2; ΓB (V-1) = 4.0                           = 0.16;      = 0.12
+                                                                                                          102
+                                                                                                                           |VG|(V)/|VD|(V)         (a)                                 |VG|(V)/|VD|(V) (b) T = 25 C
+                                                                                                                                                                                                                 o
+
+                         HT                                 OT
+
+
+
+
+                                                                                   normalised VT(a.u)
+                                                     -1                                                                     1.7/1.7                                                     1.7/1.7
+      EA-HT (eV)= -0.05; βHT= 0.26; τHT     ΓOT0(V )= -10; EA-OT (eV)= 0.7;
+                                                                                                                            1.9/1.9                                                     1.9/1.9
+      (s)= 5e-4                             β= 0.3; η = 5e15; αOT = 0.6                                   10   1
+                                                                                                                            1.5/1.5                                                     1.5/1.5
+
+                                                                                                                      T = 25oC
+
+     Table-II lists all the variable parameters for various
+                                                                                                          100
+  subcomponents. Hole trapping in nFETs and Electron trapping
+  in pFETs are negligible and hence not considered for
+  simplicity. The parameters have been put up in separate                                                      10-4                10-1                   2               -4                  -1                 2
+                                                                                                      time(s) 10      10         10 time(s) 10
+  columns for both nFET and pFET. The values of the
+                                                                                   Figure 15. Measured (symbols) and modeled (lines) normalised ΔVT
+  parameters shown in the table has been normalized due to                         kinetics under HCD stress for (a)NFET and (b)PFET devices for various
+  confidentiality of the data. Table-III and Table-IV lists all the                VG/VD (VG=VD) condition at room temperature.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+      Although HCD measurements are done with chuck at
+  room T, the effective T is higher due to SHE, which increases                                                                                                               1019                                          |VG|(V)             1019
+                                                                                                                                                                                              (a)                                                          (b)                       |VG|(V)
+  at higher VG and VD (~ power) [2]. BTI contribution is                                                                                                                                                                      1.3
+                                                                                                                                                                                                                              1.7
+                                                                                                                                                                                                                                         1.5
+                                                                                                                                                                                                                                         1.9 1015
+                                                                                                                                                                                                                                                                                          1.3         1.5
+                                                                                                                                                                              1015                                                                                                        1.7         1.9
+  suitably calculated from BAT, where various subcomponents
+  are impacted by vertical field induced reduction and SHE
+                                                                                                                                                                              1011                                                              1011
+  induced increase due to VD [13]. Pure HCD is obtained by a                                                                                                    
+  compact model, VIT-HC = A*(1-exp(-t/)n), and  depends on                                                                                                                     107                                                           107
+  VG, VD and T [13]. Measured (symbols) and modeled (lines)
+  normalized VT time kinetics at fixed VG/VD is plotted for                                                                                                                      103                                                            103
+                                                                                                                                                                                    1.2                   1.4         1.6         1.8         2.0 1.2            1.4         1.6         1.8          2.0
+  VG<VD (Fig.12), VG=VD (Fig.14) and VG >VD (Fig.15) stress                                                                                                                                                 |VD|(V)                                                 |VD|(V)
+  conditions for nFETs (a) and pFETs (b). The underlying
+  various subcomponents are also shown in the above-                                                                                                            Figure 19. VD dependence of τ (time constant) for different VD and VG
+  mentioned plots, note that VD reduction and T due to SHE is                                                                                                   conditions for ΔVIT-HC subcomponent in (a) NFET (b) PFET devices.
+  considered for BTI subcomponents. Measured (symbols) and
+  modeled (lines) normalized VT time kinetics at various                                                                                                                                                                                     BTI          HCI
+
+
+
+
+                                                                                                                                                                 Contribution @ 1Ksec
+                                                                                                                                                                                                      |VG|(V)
+  VG/VD is plotted for VG<VD (Fig.13), VG=VD (Fig.15) and VG                                                                                                                                                                                                     |VG|(V)
+                                                                                                                                                                                     100               1.3            1.5     1.7         1.9    100
+  >VD (Fig.17) stress conditions for nFETs (a) and pFETs (b).                                                                                                                                        (a)                                                         1.3         1.5     1.7          1.9
+
+                                                                                                                                                                                         75                                                        75 (b)
+                                                                 VIT-HC              VIT-BT                 VET/VHT(n/p FETs)               VOT
+                          102                                                                    102                                                                                     50                                                        50
+                                                                                      (a)                                                             (b)
+
+
+
+
+  normalised VT(a.u.)
+                                                   |VG|(V)/|VD|(V)                                              |VG|(V)/|VD|(V)
+                                                                                                                     1.9/1.5                                                             25                                                        25
+                                                        1.9/1.5
+                                    1                                                                     1
+                          10                                                                     10                                                                                       0                                                            0
+                                                                                                                                                                                                    1.3         1.5         1.7         1.9                1.3         1.5         1.7          1.9
+                                                                                                                                                                                                                 |VD|(V)                                                   |VD|(V)
+
+                          100                                                                    100                                                            Figure 20. Bar plot of model simulated ΔVIT-HC and BTI (ΔVIT-BT, ΔVET/
+                                                                                                                                                                ΔVHT (nFETs/ pFETs) and ΔVOT combined) contribution in percentage to
+                                                                                                                                                                the overall degradation for nFETs (a) and pFETs (b). Figure shows the
+                                   10-4                  10-1                    2
+                                                                                                      10-4             10-1                    2
+                                                             time(s) 10                                                     time(s) 10                          clearly the higher BTI contribution in pFETs than nFETs which is reducing
+                                                                                                                                                                with increasing VD due to vertical field reduction due to increase in drain
+  Figure 16. Measured (circles) and modeled (lines) normalised ΔVT kinetics                                                                                     bias.
+  under HCD stress for (a)NFET and (b)PFET devices for fixed VG/VD
+  (VG>VD) condition at room temperature along with the various underlying
+  subcomponents, with different colored lines, are also shown. HCI component                                                                                         The fixed time measured and modeled normalized VT is
+  significantly dominates the overall degradation in case of nFETs than pFETs.                                                                                  shown versus VD for various VG, Fig.18. In the plots, data are
+  Same as above two VG/VD stress conditions here also HCI has higher impact                                                                                     shown for (a) PFET and (b) NFET. Overall VT is dominated
+  than BTI in overall degradation which is more so in case of nFETs.                                                                                            by VIT-HC across VG/VD for N and P FETs; VIT-BT
+                                    102
+                                                                            (a)                                   |VG|(V)/|VD|(V)
+                                                                                                                                                                contribution is significant for PFET (not much for NFET),
+                                                                                                                                          T = 25oC (b)
+                                                       |VG|(V)/|VD|(V)                                                                                          more so at lower VD and higher VG. The contributions from
+
+
+
+                     normalised VT(a.u.)
+                                                                                                                    1.7/1.5
+                                                         1.7/1.5
+                                                         1.7/1.3
+                                                                                                                    1.9/1.7                                     VHT/VET are not significant, more so for NFET.
+                                                                                                                    1.5/1.3
+                                    101                  1.9/1.7                                                                                                Contribution from VOT is higher in nFETs, which tend to
+                                               T = 25oC                                                                                                         dominate over VIT-HC at longer time, than in pFETs. The
+                                                                                                                                                                Voltage Acceleration Factor (VAF) and T activation of BTI
+                                    100
+                                                                                                                                                                subcomponents determine their relative contributions during
+                                                                                                                                                                HCD stress. Modeling of wide VG/VD range of kinetics
+                                            10-4                10-1                 102              10-4                10-1                 102              verifies accuracy of BTI-HCD decoupling framework. The
+                                                                   time(s)                                                       time(s)
+                                                                                                                                                                parameter  of VIT-HC is modeled as a function of VD for
+  Figure 17. Measured (symbols) and modeled (lines) normalised ΔVT                                                                                              various VG in Fig.19 for (a) PFET and (b) NFET (refer to [13]
+  kinetics under HCD stress for (a)NFET and (b)PFET devices for various                                                                                         for the equations used). Interestingly, identical VD dependence
+  VG/VD (VG>VD) condition at room temperature.
+                                                                                                                                                                of  is obtained at different VG (VG <, = or > VD), implying
+                                                                                                                                                                similar pure HCD physics at different VG/VD combinations.
+
+
+
+
+        normalised VT(a.u.)@1Ks
+                              102                                                               102
+                                              |VG| (V)          1.3        1.5
+                                                       1.7        1.9
+                                                                                     (a)                                                             (b)        Fig. 20 plots the simulated relative contribution of HCD and
+                                                                                                                                                                BTI (all combined) in percentage versus VD as a function of
+                              101                                                               101                                                             VG for both nFETs (a) and pFETs (b). It is clear from the plot
+                                                                                                                                                                that the contribution of BTI is not as much in case of nFETs as
+                              100                                                               100                                                             it is in case of pFETs. Fig. 21 plots few cases of measured
+                                                                                                                                        |VG| (V)
+                                                                                                                                         1.3         1.5
+                                                                                                                                                                VT, start of the recovery normalized to 1, time kinetics
+                                    -1                                                               -1
+                                                                                                                                         1.7         1.9        during relax after various VG/VD stress conditions. Which
+                           10
+                                     1.2               1.4         1.6      1.8             2
+                                                                                                10
+                                                                                                     1.2            1.4           1.6          1.8          2   shows clearly that after 1000 sec of relaxing, nFETs recovers
+                                                          |VD|(V)                                                         |VD|(V)                               ~5-10% whilst it’s ~25-30% in case of pFETs. Which further
+  Figure 18. Measured (symbols) and Modeled (lines) of normalised ΔVT at                                                                                        agrees with what we got from modeling.
+  fixed time after HCD stress at different VD and VG for (a) NFET (b) PFET.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                     [2]  C. Prasad, "A Review of Self-Heating Effects in Advanced CMOS
+                                                                                          Technologies," in IEEE Transactions on Electron Devices, vol. 66,
+                                                                                          no. 11, pp. 4546-4555, Nov. 2019. doi: 10.1109/TED.2019.2943744
+                            1.00                                                     [3] D. Son, K. Hong, H. Shim, S. Pae and H. Shin, "New Insight Into
+                                                                                          Negative Bias Temperature Instability Degradation During Self-
+                                                                                          Heating in Nanoscale Bulk FinFETs," in IEEE Electron Device
+
+
+
+
+      normalised VT(a.u)
+                                                                                          Letters, vol. 40, no. 9, pp. 1354-1357, Sept. 2019. doi:
+                                                                                          10.1109/LED.2019.2930077
+                            0.75                                                     [4] Miaomiao Wang, Jingyun Zhang, Huimei Zhou, Richard G.
+                                                                                          Southwick, Robin Hsin Kuo Chao, Xin Miao, Veeraraghavan S.
+                                            pFETs
+                                                                                          Basker, Tenko Yamashita, Dechao Guo, Gauri Karve and Huiming
+                                      |VG|(V)/|VD|(V)
+                                                                                          Bu, "Bias Temperature Instability Reliability in Stacked Gate-All-
+                                            1.7/1.9
+                                                                                          Around Nanosheet Transistor," 2019 IEEE International Reliability
+                                            1.9/1.5
+                            0.50                                                          Physics Symposium (IRPS), Monterey, CA, USA, 2019, pp. 1-6. doi:
+                                                           nFETs
+                                                                                          10.1109/IRPS.2019.8720573
+                                       |VG|(V)/|VD|(V) -       1.7/1.5               [5] Jun-Young Park, Byung-Hyun Lee, Ki Soo Chang, Dong Uk Kim,
+                                             1.9/1.7         1.9/1.9
+                                                                                          Chanbae Jeong, Choong-Ki Kim, Hagyoul Bae and Yang-Kyu Choi,
+                                                                                          "Investigation of Self-Heating Effects in Gate-All-Around MOSFETs
+                            0.25 -4                                                       With Vertically Stacked Multiple Silicon Nanowire Channels," in
+                               10                       10-1              102
+                                                                time(s)                   IEEE Transactions on Electron Devices, vol. 64, no. 11, pp. 4393-
+                                                                                          4399, Nov. 2017. doi: 10.1109/TED.2017.2749324
+  Figure 21. Measured data of the ΔVT time kinetics at VG = VD = 0V after            [6] N. Parihar, N. Goel, S. Mukhopadhyay and S. Mahapatra, "BTI
+  few cases of VG/ VD stress condition for 1000sec at room temperature. All               Analysis Tool—Modeling of NBTI DC, AC Stress and Recovery
+  the data are noramlised to 1 at the start of the recovery. pFETs are showing            Time Kinetics, Nitrogen Impact, and EOL Estimation," in IEEE
+  more recovery ~25-30% than nFETs ~5-10%, which is in excellent                          Transactions on Electron Devices, vol. 65, no. 2, pp. 392-403, Feb.
+  agreement with the model claim of higher BTI in pFETs than nFETs during                 2018. doi: 10.1109/TED.2017.2780083
+  HCD stress.                                                                        [7] N. Parihar, U. Sharma, R. G. Southwick, M. Wang, J. H. Stathis and
+                                                                                          S. Mahapatra, "Ultrafast Measurements and Physical Modeling of
+                                                V.         CONCLUSION                     NBTI Stress and Recovery in RMG FinFETs Under Diverse DC–AC
+                                                                                          Experimental Conditions," in IEEE Transactions on Electron Devices,
+      NBTI is still prominent in GAA P NSFETs when                                        vol. 65, no. 1, pp. 23-30, Jan. 2018. doi: 10.1109/TED.2017.2773122
+  compared to PBTI in N NSFETs. As a result, measured HCD                            [8] N. Parihar, R. G. Southwick, M. Wang, J. H. Stathis and S.
+  in pFETs is due to significant contributions from SHE                                   Mahapatra, "Modeling of NBTI Kinetics in RMG Si and SiGe
+                                                                                          FinFETs, Part-I: DC Stress and Recovery," in IEEE Transactions on
+  enhanced NBTI and pure HCD processes, while that in                                     Electron Devices, vol. 65, no. 5, pp. 1699-1706, May 2018. doi:
+  nFETs is dominated by pure HCD. Generated interface traps                               10.1109/TED.2018.2819023
+  at channel/IL interface dominate NBTI and HCD in pFETs                             [9] N. Parihar, R. G. Southwick, M. Wang, J. H. Stathis and S.
+  and HCD in nFETs, while those at IL/High-K interface                                    Mahapatra, "Modeling of NBTI Kinetics in Replacement Metal Gate
+  dominate PBTI in nFETs. The model framework can                                         Si and SiGe FinFETs—Part-II: AC Stress and Recovery," in IEEE
+                                                                                          Transactions on Electron Devices, vol. 65, no. 5, pp. 1707-1713, May
+  successfully isolate BTI and HCD in full VG/VD space.                                   2018. doi: 10.1109/TED.2018.2819020
+                                                                                     [10] Ravi Tiwari, Narendra Parihar, Karansingh Thakor, Hiu Yung Wong,
+                                                                                          Steve Motzny, Munkang Choi, Victor Moroz and Souvik Mahapatra,
+                                                                                          "A 3-D TCAD Framework for NBTI—Part I: Implementation Details
+                                         VI.      ACKNOWLEDGEMENT                         and FinFET Channel Material Impact," in IEEE Transactions on
+      The devices were fabricated and characterized by the                                Electron Devices, vol. 66, no. 5, pp. 2086-2092, May 2019. doi:
+                                                                                          10.1109/TED.2019.2906339
+  Research and Development Alliance Teams at various IBM                             [11] Ravi Tiwari, Narendra Parihar, Karansingh Thakor, Hiu Yung Wong,
+  Research and Development Facilities. N. Choudhury would                                 Steve Motzny, Munkang Choi, Victor Moroz and Souvik Mahapatra,
+  like to thank IBM for providing the opportunity of the                                  "A 3-D TCAD Framework for NBTI, Part-II: Impact of Mechanical
+  internship in IBM research division, ANT site. The authors                              Strain, Quantum Effects, and FinFET Dimension Scaling," in IEEE
+  would like to thank Nathaniel O. Haller, IBM research, ANT,                             Transactions on Electron Devices, vol. 66, no. 5, pp. 2093-2099, May
+                                                                                          2019. doi: 10.1109/TED.2019.2906293
+  Albany, NY for his help and support related with the tester
+                                                                                     [12] S. Mukhopadhyay, N. Goel and S. Mahapatra, "A Comparative Study
+  laboratory.                                                                             of NBTI and PBTI Using Different Experimental Techniques," in
+                                                                                          IEEE Transactions on Electron Devices, vol. 63, no. 10, pp. 4038-
+                                                      REFERENCES                          4045, Oct. 2016. doi: 10.1109/TED.2016.2599854
+                                                                                     [13] U. Sharma, N. Parihar and S. Mahapatra, "Modeling of HCD Kinetics
+   [1]             A. Rahman, J. Dacuna, P. Nayak, G. Leatherman and S. Ramey,            for Full VG / VD Span in the Presence of NBTI, Electron Trapping,
+                   "Reliability studies of a 10nm high-performance and low-power          and Self Heating in RMG SiGe p-FinFETs," in IEEE Transactions on
+                   CMOS technology featuring 3rd generation FinFET and 5th                Electron Devices, vol. 66, no. 6, pp. 2502-2508, June 2019. doi:
+                   generation HK/MG," 2018 IEEE International Reliability Physics         10.1109/TED.2019.2911335
+                   Symposium (IRPS), Burlingame, CA, 2018, pp. 6F.4-1-6F.4-6. doi:
+                   10.1109/IRPS.2018.8353648
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:01 UTC from IEEE Xplore. Restrictions apply.
+

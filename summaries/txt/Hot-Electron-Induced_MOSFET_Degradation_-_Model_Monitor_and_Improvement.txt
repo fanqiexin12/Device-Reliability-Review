@@ -1,0 +1,958 @@
+IEEE JOURNAL   OF SOLID-STATE   CIRCUITS,   VOL.   SC-20, NO. 1, FEBRUARY1985                                                                             295
+
+
+
+
+                      Hot-Electron-Induced  IMOSFET
+                     Degradation— Model, Monitor, and
+                                Improvement
+        CHENMING           HU, SENIORMEMBER,IEEE, SIMON C. TAM, MEMBER,IEEE, FU-CHIEH HSU, MEMBER,IEEE,
+                         PING-KEUNG   KO, MEMBER,IEEE, TUNG-YI CHAN, ANID KYLE W. TERRILL
+
+
+
+
+    Abstract —Evidence    suggests that MOSFET degradation is due to
+interface-states generation by electrons fmving 3.7 eV and higher energies.
+This criticaf energy and the observed time dependence is explained with a
+physicaf model involving the breaking of the = Si,H bonds. The device
+lifetime , is proportional to I,;: 91j 9AVI 5. If I,ub is large because of
+smafl L or large Vd, etc., T will be small. I,ub (and possibly light emission)                                            I
+is thus a powerful predictor of T. The proportiortafity constant has been
+                                                                                                                          J
+                                                                                                            . Impactm.]aatmn - Jmb
+found to vary by a factor of 100 for different technologies, offering hope
+for substantially better refiabifity through future improvements in dielectric
+/interface technologies. A simple physical model can relate the channel
+field Em to all the device parameters and bias voltages. Its use in
+interpreting and guiding hot-electron seafhg are described. LDD structures       Fig. 1. Conceptual view of the hot-electron problem. A model for Em is
+can reduce Em and I~Ub and, when properly designed, reduce device                   presented in Section V Device degradation can be monitored with Z$ub
+degradation.                                                                        or light-emission since all listed effects are driven by a common force,
+                                                                                    Em.
+
+
+                           I.   INTRODUCTION
+                                                                                 the dynamics. Moving back to the top portion of Fig. 1,
+                                                                                 this paper will present a simple physical model that relates
+I  T HAS long been recognized that hot-electron-induced
+   device degradation can pose a limit to device scaling [1].
+While device degradation       may be the most discussed hot-
+                                                                                 Em to all the device parameters and the bias voltages.
+                                                                                 Based on this model, a very simple means of characterizing
+electron effect, there are other manifestations      of the hot                  I ~Ub,which serves as a monitor for all other hot electron
+electrons. The major known effects are listed in Fig. 1. Any                     effects, will be introduced.   Finally the prospect of SUP-
+of these hot-electron effects could set the scaling limit for a                  pressing Em and the impact of LDD structures will be
+given circuit; some could also provide useful functions. For                     briefly discussed in light of the Ew model,
+example, this paper will f.X@OtE the potential use of ~,ub
+and light emission as a means of predicting or screening for
+                                                                                     IL     A GENERAL MODEL OF HOT-ELECTRON EFFECTS
+device lifetime. The reason that device lifetime or degrada-
+                                                                                             AND THEIR POWER-LAW CORRELATIONS
+tion may be predicted from ~,ub is that both (indeed all)
+hot-electron   effects are driven by a common driving force                          All the hot-electron    effects in Fig. 1 are important         in
+— the channel electric field, or more specifically the maxi-                     their own right. The substrate current [2], if unchecked, can
+mum channel electric field Em, which occurs at the drain                         overload the substrate-bias        generator, cause (local) sub-
+end of the channel (Fig. 1).                                                     strate potential fluctuations      or electron injection into the
+   This paper will first briefly review a general model of                       substrate,   and induce snap-back breakdown            and CMOS
+hot-electron    effects including device degradation    and the                  latchup [3], [4]. The photocurrent         [5], [6] was once mis-
+simple and close correlations among the different effects. It                    takenly attributed       to electron generation      by secondary
+will then present the symptoms and the time dependence of                        impact ionization and could degrade DRAM refresh time
+device degradation      and discuss a few controversial    issues                [4], [7]. We believe that the photons are generated by
+such as interface states versus electron trapping and hot                        Bremstralung     radiation [6], which is broad-band        radiation
+electrons versus hot holes. A physical model of device                           emitted when an energetic electron is decelerated by a fixed
+degradation    is then proposed to explain the symptoms and                      charge. Channel hot-electron emission [8] was believed to
+                                                                                 be the cause of MOSFET degradation                through electron
+  Manuscript received July 12, 1984; revised October 9, 1984. This work           trapping   in the oxide and 1~ was widely studied as a
+was supported by DARPA under Contract NOO039-81-K-0251 and by                     monitor of the degradation         phenomenon.      Recent studies
+AFOSR under Contract F49620-79-C-0178.
+  The authors are with the Department      of Electrical Engineering and          [9]-[11] have produced convincing evidence that the gener-
+Computer Science, University of California, Berkeley, CA 94720.                   ation of interface traps (surface states) is the dominant
+
+                                                   0018-9200/85     /0200-0295     $01.00   ~1985 IEEE
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+   296                                                                              IEEE JOURNAL OF SOLID-STATECIRCUITS, VOL. SC-20, NO. 1, FEBRUARY1985
+
+
+   cause of MOSFET degradations       in devices with normally
+   good gate oxides, but this opinion may not be universally                                                              10-’0
+   shared. Section HI will discuss more of this point. 1~ is also                                                                     Leff:19Pm
+
+   the current responsible for EPROM programming.                                                                                     — theory
+                                                                                                                                      0 tits
+                                                                                                                          10-”
+      We will now present a general model for the hot-electron                                                                                                      o
+                                                                                                                 @&
+   effects. Each of the following equations will be explained                                                    ld
+
+   in turn.                                                                                                               li’z
+
+
+
+                          l,u~ = CII~e ‘~[/am                                (1)
+                                                                                                                          1<’3
+                                 = qIde-%/4%                                 (2)                                              m-s                   10-5                     64                10-’
+                                                                                                                                                           k!d
+                                                                                                                                                               Id
+                            Ig   =   C21de-4%/4~E.                           (3)
+                                                                                     Fig. 2. The correlation between I,u~ aad Ig is universal independent of
+                                                                                        device parameters and bias. Each fine is applicable for a specific oxide
+                          ICOll= C3I~e - ‘vj4hEm                             (4)        field EXO= Vgd/,XOx (J&=82       nm for the test device). Slope is
+                                                                                        Vb ( Eo, )/’Pi Wdw   Ti = 1.3 v
+
+
+
+                         AN,, = Ca t&e-%/@E.
+                                  [ w
+                                        w
+                                                          1 n                (5)
+
+
+                             T=c5      _e%/@%.                                (6)
+                                       Id
+
+       Equation (1) is a well-known model for l~U~ [2] and the                                         -)1
+                                                                                                                                                                                   @
+                                                                                                     10          5ep         ,223~m
+    exponential    term results from the exponential dependence                                              1
+                                                                                                                                                                    F
+    of the impact ionization coefficient on l/E        [12]. Cl = 2
+    and /3, = 1.7x 10 b are constant with Cl being actually a                                                                                  /8
+                                                                                                                                                     /
+
+    weak function of Em and the device parameters          [2], [13].
+                                                                                                                                                                    VGS-VTt.            10S(VDS:6V)
+    Equation     (2) simply rewrites @i as a ratio qi/q~.         We
+                                                                                                             I
+                                                                                                                                 Y*                                  (v)                  (mA)
+                                                                                                                      #
+    interpret   A as the hot-electron mean-free path and qi the                                                                                            0            4                 11
+
+    minimum energy in electronvolts that a hot electron must                                                 ❑
+                                                                                                                                                           A            8                 22
+
+    have in order to create an impact ionization. rpi/qEti is the                                    13-’3 .6
+                                                                                                                                           1               ❑            12        1       33
+
+    distance that an electron must travel in the electric field Em                                        10                              165                                     164                 163
+
+                                                                                                                                                    IsuB(A)
+    to gain energy qj and exp – (qj/qAEm)        is the probability
+    of an electron traveling a sufficient distance to gain energy                    Fig.   3, Light is generated by hot electrons. Photocurrent                                                       collected by a
+                                                                                        junction  223 pm away is plotted against I,ub. The                                                            slope (0,87) is
+    rpi or more without suffering a collision. Since Id is the rate                     h~/qT,   yielding hv = 1.1 eV.
+    of (cold) electron flow, Id e –q,/4~ Em is thus the rate Of
+   supply of hot electrons possessing energies greater than qi.
+   This “lucky electron”        concept was first introduced      by                    To introduce the idea of monitoring device degradation
+   Shockley [14] for bulk phenomena.                                                 with the easily measurable I,ub or light emission, which can
+      With this interpretation     in mind, (3) becomes trivial to                   be photographed,   we would like to review the correlation
+   understand;     q~ (in electronvolts) being the barrier energy                    between Ig and I,Ub and between ICO1l    and l,U~. By cancel-
+   at the Si–SiOz interface of course. Even the quantity Ca                          ing the EmX product between (2) and (3), one obtains
+   has been theoretically derived [15]. It is about 2 X 10-3 for
+   V~> V~ and drops precipitously as V~ exceeds V~, i.e., as
+   the polarity of EOX prevents electrons from reaching the
+   gate. Similarly, the photocurrent       collected by a junction                   for V~> V~. Such a power-law relationship is indeed ob-
+   can be expressed in (4) with h v being the photoenergy.         C3                served, as shown in Fig. 2. The slopes of the lines are
+   is equal to 6 x 10 – 5 G where G is the quantum efficiency
+                                                                                     Tb( %.)/T,      and the oxide field (at the drain) is V&/&
+   of photocarrier    collection and dependent on the size and                       By comparing the measured slopes with rp~(EOX),which has
+   distance of the collecting junction [6]. Finally, without even                    been widely reported in the. literature [16], qi was de-
+   knowing the exact physical mechanism responsible for the                          termined to be about 1.3 eV [15]. Values of qi reported in
+   generation   of interface traps, one could postulate an ex-                       the literature    varied from 1.12 eV to almost 3 eV [14],
+   pression for AN,, in the form of (5). qi, is a critical energy                    [17] -[19]. The way we arrived at the q, value is most
+   that an electron must have in order to create an interface                        straightforward,     if phenomenological,  since no knowledge
+   trap. W is the channel width. t and n describe how A Nit                          of Em or A was required and the rpi value basically only
+   increases with time. rplf and n are to be determined experi-                      deperids on the knowledge of the ~~ value and the accu-
+   mentally and a physical interpretation        of them is given in                 racy of the 1~ and I,ub data.
+   Section V. For the purpose of understanding          and predict-                    Similarly, eliminating the E~~ product between (2) and
+   ing device lifetime, it is useful to rewrite (5) for the time at                  (4) yields the correlation between lCO1land ],”b
+   which A Nil reaches a chosen value. The result is (6); C5
+   cotitains Cd, n, and the chosen ANi~ value.                                                                                        lCOIIa l$b/$’I.                                                            (8)
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+HU   et u[.:     HOT-ELECTRON-INDUCED            MOSFET          DEGRADATION                                                                                                                                      297
+
+
+                         1~~                                                                                                100%
+                        (WA]
+                               r“’’’” VoS=50mV            n -MOSFE             T
+                                                                                                                                         stressed at
+                                                                                                                                         yg = 3V
+                                                                                                                                                 6.5v   ●
+                                                                                                                                          vd   = 6,0V0
+                                                                                                                                                { 5.5V 0
+
+                                                                                                                                          v~   = Ov
+
+
+
+                                                                                                                                 1o% -
+
+
+
+
+                                                                                                                                                                    W
+
+                                                                                                                                                              o
+
+
+
+
+                         L-02             0.1
+                                                  v~~(w
+                                                                0.6                    07
+                                                                                                                                  1%
+                                                                                                                                       1 mV
+
+
+
+                                                                                                                                                            (a)
+                                                                                                                                                                   1 OmV
+
+                                                                                                                                                                  AVT
+                                                                                                                                                                                              1        nV
+
+
+
+
+                                                 (a)                                                                 10
+
+                         165
+                                                                                                                                   n-MOSFET                                                            / /“
+                                                                                                                                                                                                  /“
+                                                                                                                                     “-3/1.8
+
+                                                                                                                                                                          Y
+                                                                                                                                     IUL. _
+                                                                                                                  As                                                                         /’
+                                                                                                                                   )(OX=35.8nn 9
+                                                                                                                 J1’-lJ
+                         166                                                                                     ()CJec.                                           /6
+                                                                                                                                                                                     Skh=l
+
+
+
+
+                                                                                                                      1
+                                                                                                                                                      d                     VDS(V)           %(v)
+                                                                      before
+
+
+
+                                         !
+                                                            o
+                                                                                                                                                                           085
+                                                                      after.
+                                                            A         normal                                                                                               A88
+                                                            o         reverse                                                                                              08                     9
+                                                                                                                                   o /
+
+                                   /’
+                         K?
+                                                                                                                                                                           ❑ 77
+
+                         .N
+                          lU
+                               -0.6 -0.5 -0.4 -0.3 -0.2 -0.1                       0   0.1
+                                                                                                                    0.1                                              I
+
+
+                                                                                                                           162                                     16’                                        1
+                                                  Vgs (v]
+                                                                                                                                                                  A&I
+                                                 (b)                                                                                                              --qYi
+
+Fig. 4. Typical 1– V characteristics    before an after severe stressing.                                                                                   (b)
+   Increase of V= and S and decrease of gm constitute devjce degrada-
+   tion. “Reverse” means that the source and drain terminals are reversed                                   Fig. 5. The linear relationship among AV, A gm and A,s simplify the
+   for testing after stressing.                                                                                characterization of degradations and suggest AN,, as the common cause
+                                                                                                               for all three.
+
+Fig. 3 demonstrates     this power-law relationship    [6]. The
+slope is 0.87, which, together with ~i =1.3 eV, yields h v =                                                threshold current swing ( tWg/d log Id) AS [9], and reduc-
+1.1 eV. As expected, photocurrent       at this large distance                                              tion in the transconductance       in the linear or saturation
+away     from    the light source is generated        by near                                               region A g~ [10]. Fig. 4(a) shows the changes in VT and g~
+bandgap–energy      photons. The slope is close to unity for                                                (slope of the linear portion of each curve) and Fig. 4(b)
+I ~011at close-by junctions. Other correlations among hot-                                                  shows the change in S due to severe stressing. The device
+electron currents have also been reported [20]. Finally, it is                                              was a 100 pm X 2 pm nMOSFET with 35.8-rim oxide and
+expected, from (2), (4), and (6), for device lifetime                                                       the stressing condition was Vg, = 6 V, V& = 7.5 V, and
+                                  – %t/v,                                                                   t = 90 min. After stressing, the 1 – V characteristics     are not
+                        *I
+                        [1
+               TId
+           —a                               rx (photon flux/Id)                              - ““h”   (9)   totally symmetrical with respect to the source–drain        termin-
+           W              Id
+                                                                                                            als    because damage is localized at the drain end [1].
+where CPjfis the critical electron energy for generating an                                                 Parameter changes are slightly larger if the roles of source
+interface trap and will be shown to be approximately      3.7                                               and drain are reversed after stressing (a condition            that
+eV from the slope of the log ~ versus log lSu~ plot (Section                                                occurs in transfer gates). For simplicity, will only consider
+IV).                                                                                                        the “normal”      (source–drain  not reversed) case. AVT, AS,
+                                                                                                            and A g~ are linearly related to each other, as shown in
+                 III.   SYMPTOMS          OF DEVICE                   DEGRADATION
+                                                                                                            Fig. 5(a), to. (b). This greatly simplifies the characterization
+                                                                                                            of degradations     and in the remainder of this paper we shall
+   MOSFET degradation shows up in at least three quanti-                                                    only address the AVt data. VT is defined as the gate voltage
+ties, shift in threshold voltage AL [1], shift in the sub-                                                  at which 1~1is 0.1 p A/pm of device width at V& = 50 mV.
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+    298                                                                            IEEE JOURNAL        OF SOLID-STATE                      CIRCUITS,                   VOL.            SC-20,           NO. 1, FEBRUARY         1985
+
+
+
+       The linear relationships in Fig. 5 suggest that ANi, is the                                                                                      km
+                                                                                                                                                                                                ‘SUB
+                                                                                                                                                                                                 /LA)
+    common cause of ‘AK, AS, and Ag~. The linear relation-                                                             AV,h                                          “-M OSFET
+                                                                                                                                                                     100/1 8                    ?50
+                                                                                                                       (mV)
+    ships could also be the result of localized electron trapping                                                        100                      /’
+                                                                                                                                                                     VDS= 8V
+                                                                                                                                                                     ,ao ~,n
+
+    [8], but the fact that the same relationships were observed                                                                               ‘        Av,,          x0x=338nm                  500
+                                                                                                                                                                     Vd, : 50mV
+    after uniform      substrate    hot-electron     stress [21] argues
+    against this alternative explanation.        It is conceivable that                                                                                                                         +50
+
+
+    electron trapping may be the dominant phenomenon if the                                                                  50
+                                                                                                                                                                                                500
+    gate oxide has unusually large trap density. The fact that
+    Av~ is positive and that the before and after stress curves
+                                                                                                                                                                                                150
+    in Fig. 4(b) merge toward the flat-band condition (low 1~,)
+    suggest that the interface traps are acceptor type traps                                                                  0
+                                                                                                                                  Ii
+                                                                                                                                  02468!0
+    located mostly above the flat-band Fermi level. More di-                                                                                                   v~$(v)
+    rectly, the role of ANif is supported by the linear propor-                                                                                               (a)
+    tionality between Ag~ and ANit which was measured with
+    the charge pumping technique [22].                                                                                                 &  MOSFET
+                                                                                                                                       100/2                        V...         -KV     ,.
+
+       A prevalent     and, we believe, incorrect notion is that
+    interface traps are generated by hot holes, not hot electrons
+    [9], [22]. This notion arose from misinterpreting         plots such                                                 60                                                               &0
+
+    as Fig. 6(a), in which the AK (also, Ag~, AS, and ANit [9],
+                                                                                                                         ~.            AV,h
+                                                                                                                                                                                          40
+    [22]) peak coincides with the Z,U~ peak. Since l,U~ is di-
+    rectly proportional     to the hole generation rate and density                                                      20                                                               20
+
+    in nMOSFET,       some have concluded that ANif is produced
+                                                                                                                             0 N
+    by hot holes. Fig. 6(b) shows that the AL and l,U~ peaks                                                                  0            -4                 .8            -12         -16°
+                                                                                                                                                          VG$(V)
+    also coincide in pMOSFET. Is one to conclude that LNir is
+    produced     by hot electrons? The fact is l,U~, ANi,, light                                                                                              (b)
+
+    emission, and all hot-electron activities show a similar peak                    Fig. 6. (a) The coincidence of the A ~ (and A ~,) peak and the I,ub
+                                                                                        peak has been interpreted as evidence that hot-holes are responsible for
+    when plotted       against Vg because they all follow the                           degradations  in nMOSFET. (b) Hot-electrons      are responsible for de-
+    Zde-~/EmA (see (2)-(5)) relation. The initial rising of the                         gradations in p-MOSFET, as would be suggested by Fig 6(a).
+    curves is due to increase in Id and the eventual fall is due
+    to the decrease of EM with increasing Vg (see Section VI).                                 AVth (rev)
+
+    The only exception is the curve for nMOSFET 1~, which
+    drops precipitously      when Vg < Vd due to oxide field rever-                                         n-MOSFET
+
+
+
+
+                                                                                                       ‘/’
+    sal [1]. To answer the question of electrons or holes, one                                               VGS. 3V
+                                                                                                                                                                                                               Xoxmm)   Vtdw
+    many ponder the following comparison. If the damage in                                        10                                                                                            ~ ~
+                                                                                                                                                                                                         1.0
+                                                                                                                                                                                                                 ~~,~     ,
+
+    fig. 6(a) is due to hot holes, then the damage (Av,~) in Fig.                                                                                                                                  O%           82)       8.5
+
+                                                                                                                                                                                                   **           II       6.3
+    6(b) (pMOSFET)         ought to be orders of magnitude larger
+                                                                                                   1                                                                                               .gy          266       7
+    than in Fig. 6(a) since there are 100 times more holes
+                                                                                                                                                                                                   o?           .z~      9.7
+    (pMOSFET        1. compared with the nMOSFET              l,u~) and,
+    more importantly,         a much higher stress voltage (16 V                                  0.11          ‘“                                                                             I
+                                                                                                       10              102                  ?03                            104                 105
+    compared with 8 V) in the pMOSFET case. The fact that                                                                               t]me(sec.1
+    AK’s in Figs. 6(a), to (b) are only comparable               actually                      Fig. 7.         AVh increases as t“ with n -0.65                                                         in this figure
+    supports     the argument      that holes have much smaller
+    mean-free-path      [23] and therefore are much cooler in the
+    same field and, therefore, less effective in producing inter-                       ANi, and hence AVT and Ag~ increase with time as tn
+    face traps (see (5)). (This argument does not apply to                           [10], [22]. The parameter    n in Fig. 7 is about 0.65 and
+    radiation-induced      damage where holes need not be heated                     apparently insensitive to the device parameters, Overall, we
+    by an electric field.) Detailed analysis is complicated be-                      have found n ranging between 0.5–0.75 in agreement with
+    cause of the different carrier-flow patterns near the drain,                     [10], [22].
+    etc. However, a recent experiment using substrate hot holes
+    and hot electrons without geometrical complications              con-
+    firmed the dominant role of hot electrons in the degrada-                            IV.      CRITICAL               ELECTRON                                  ENERGY                     AND PREDICTORS
+    tion of nMOSFET          and probably also of pMOSFET            [24].                                                   OF DEVICE                              LIFETIME
+    The preceding      discussion pertains to. oxide-passivated       de-
+    vices. Nitride passivation       apparently     can introduce     ad-              Because of the variability of n, we believe that it is bettel
+    ditional hot-hole phenomena          [25], although our own ex-                 to characterize the device lifetime r in (6), which does no~
+    periment with nitride passivation did not reveal qualitative                    contain n explicitly, than ANi, (or AK) in (5). Fig. 8(a)
+    differences from oxide passivation. Finally, hot holes may                      plots the device lifetime, arbitrarily defined as the stress
+    play a significant role under certain special bias conditions,                  time to achieve 10 mV of AK, versus l,U~. V~~was varied to
+    specifically at abnormally high channel field [26], [27].                       change l,U~. A power-law relationship        was observed as
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+Em et a[.: HOT-ELECTRON-INDUCED MOSFETDEGRADATION                                                                                                             299
+
+
+                 Ihfetlme
+                                                                                             devices fabricated in two laboratories using three technol-
+                  ‘0’   ~                                                                    ogies are represented      in Fig. 8(b). The variability of the
+                                                 +,                    Aloi3/2Vgs:3 v        interface qualities prevents us from specifying a universal
+                                                                       * 100/2Vgsz?v
+                  105
+                                                                       0 100/2vgs=8V
+                                                                                             proportionality    constant between ~ and 1~~ as we did in
+                             slope   --29                              0 100/15   Vgs= 3 v   (7). This variability also offers hope that besides reducing
+                                                                                             Em or l,U~, improving the dielectric/interface        technology
+                                                         %
+                  104
+                                                                                             may result in significant enhancements      of device lifetimes.
+                         \                                   8A
+              ( sec )
+                                                                   \                         To summarize (see (5) and (9) for n = 0.67)
+                                                                                                                                      1.5W
+                                                                                                                   ~ = HI~;; 91; 9AVt                       (lo)
+
+                                                                                             where H is dependent          on the dielectric technology.     H
+                                                                                             spans a range of about over 100 in Fig. 8(b).
+                                                                                                While rpi, (3.7 eV) is slightly larger than the Si–SiOa
+                                                                                             energy barrier (3.2 ev), a recent report concluded            that
+                                                                                             degradations     are created by hot carriers with energies
+                                                             kwb(N
+                                                                                             below the Si–SiOz energy barrier based on the observation
+                                                      (a)
+                                                                                             of measurable AK and Agw at Vd~as low as 2.5 V [27]. We
+                        hfet[me                                                              disagree with this interpretation    of the data. Measurable 1.
+                        106
+                                  n-MOSFEi
+                                                                                             at Vd, = 2.35 V and measurable l,U~ at V~~= 0.9 V have
+                                   VGS:3V                                                    been reported for a device with Leff = 0.14 pm [28]. Near
+                        105                                                                  Boltzmann     electron energy distribution      at energies above
+                    (see )
+                                                                          0 100/1.8          the applied bias was also observed in electrons emitted
+                                                                          ❑ 100/1 2
+                        104                                               0 50/2
+                                                                                             from shallow p-n junctions [29]. Obviously, electron energy
+                                                                          ~ 50/2             is not limited to qVd,. It has been argued that electrons in
+                                                                          b 50/2
+                        103            \\                                 D 100/1.5          the channel are in quasi-thermal      equilibrium probably due
+                                                                          0 100/1.5
+                                                                          n 100/2            to electron–electron    scattering [28]. The e - ‘+’lqAEmterms in
+                        102
+                                                                                             (2)-(6) can be written as e-’/kTe with
+                                  fiVth=lOmV
+                             m
+                                                                                                          T@(K) = qEA/k = 0.009E (V\cm).                    (11)
+                         ,(J ~
+                            165             104              163         162
+                                               IYJB(A)
+                                                                                             The” proportionality      constant depends on A, which is not
+                                                                                             accurately known. We have implicitly assumed, for simplic-
+                                                   (b)
+                                                                                             it y, that (11) applies to spatially varying electric field
+Fig. 8. (a) Device lifetime TaI,-$9. This should simplify the char-
+                                                                                             without modification.         More accurately, one should con-
+   acterization T as function of device and bias parameters. (b) The
+   proportionality constant, however, is found to be technology-depen-                       sider the E in (11) as an average value over a distance of A
+   dent.
+                                                                                             or so upstream [30]. A, however, is only about 78 A [13].
+                                                                                             The fact that the hot-electron energy distribution          is basi-
+expected from (9). (A more precise plot would be rid/W                                       cally field dependent        rather than voltage dependent has
+versus I$ub/Z&) Since the slope, 2.9, should be equal to                                     this significant implication:       although qil is 3.7 eV, even
+~it/~i and ~i iS equal to 1.3 ev (Section II), the critical                                  with a future power supply voltage less than 3.7 or 3.3 or 2
+electron energy for generating       an interface trap is de-                                V, device degradation will still occur as long as Em remains
+termined to be about 3.7 eV. It should be emphasized that                                    large. Furthermore,      (1)-(10) will still be applicable. An Em
+correlation in Fig. 8(a) is, roughly speaking, independent of                                model is presented in Section VI.
+channel length and bias voltages. (Empirically, the parame-                                      We will now make a speculative proposal for monitoring
+ter n seems to have some bias-voltage dependence. There-                                     or screening devices and circuits susceptible to degrada-
+fore, the correlation is not truly independent     of bias volt-                             tions on the chip or wafer level. ( l,U~ is obviously the best
+ages.) Whenever l,U~ is large, whether due to a small L,ff                                   monitor on the device level.) Since all hot-electron          activi-
+or large P’& or small V&, ~ will be predictably        small. In                             ties are correlated, device lifetime can be monitored with
+principal, one needs only to measure ~ and l,U~ for one                                      any hot-electron      effect. Light-emission     measurement     can
+device at one bias condition (two if the slope is to be                                      be easily made on the chip or wafer level. Weak devices or
+determined      independently)  to determine    the correlation                              circuits will be identified by brighter light emissions pro-
+between ~ and I,ub. Afterwards, ~ at other channel lengths                                   vided that spatially resolved light measurement             can be
+and bias conditions can be predicted simply by monitoring                                    made by photography           or with a scanning detector. One
+I,Ub. Takeda      et al. have also reported    ~ a 1,~~ with m                               simple demonstration         of spatially resolved light measure-
+ranging between 3.2–3.3 [22], [27], although their data                                      ment is given in Fig. 9. Fig. 9(b) shows the uniform
+appear to fit m = 2.9 as well.                                                               emission from the channel region under normal (not near
+   Fig. 8(b) shows that while the slope, or ~i,, is a constant,                              breakdown)     conditions. Fig. 9(c) shows a single bright spot
+the value of ~ for a fixed l,U~ is dependent             on the                              observed when the device operates in the snap-back region.
+‘oxide/interface     quality or technology.   Three groups of                                The filamentary channel conduction is not surprising since
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+    300                                                                            IEEEJOURNAL OF SOLID-STATE CIRCUITS, VOL. SC-20, NO. 1, FEBRUARY 1985
+
+
+                                                                                                                           Gf7TE
+                                                                                                                7
+                                                                                                                    //////////4
+
+
+
+
+                                                                                                                                       (
+                                                                                                                                       51*
+                                                                                                                                       :         D17RIN
+                                                                                                                              >3.7eV
+                                                                                                                                             I
+                                                                                              Fig.   10.   A physical model for interface-traps           generation
+
+
+
+                                         (a)                                        degradation    of nMOSFET         (some modification  is needed
+                                                                                    for pMOSFET).       Insofar as there is no direct proof for the
+                                                                                    proposed microscopic mechanism, this model is at best a
+                                                                                    hypothesis.   At worst, it is a working phenomenological
+                                                                                    model.
+                                                                                       1) MOSFET       degradation     is dominated by the genera-
+                                                                                    tion of acceptor-type    interface traps, which are localized in
+                                                                                    a narrow band near the drain and reduce local mobile
+                                                                                    carrier density and mobility. An and Agw are proportional
+                                                                                    to the average trap density [11]
+
+                                                                                                           AN
+                                                                                                            ;        =   +Jefffw)4
+                                        (b)
+
+                                                                                     Empirically,     AS is proportional   to An and Agm as well.
+                                                                                        2) The interface traps responsible for device degradation
+                                                                                     are generated by hot electrons having energies larger than
+                                                                                     about 3.7 eV.
+                                                                                         3) A possible microscopic mechanism is that a hot elec-
+                                                                                     tron breaks a silicon–hydrogen       bond. If the resultant triva-
+                                                                                     lent silicon atom recombine with hydrogen, no interface
+                                                                                     trap is generated. If the hydrogen atom diffuses away from
+                                                                                     the interface (the diffusion process leads to the tn depen-
+                                                                                     dence), a new interface trap is generated (see Fig. 10). This
+                                                                                     hypothesis is developed more fully in the following para-
+                                         (c)                                         graphs.
+   F ig. 9. (a) Two bias points corresponding to (b) and (c). (b) Light                 The model of hot electrons breaking silicon-hydrogen
+      emissi on is uniform in the width dimension under normaf ope)ration. (c)
+      With the device biased into the snap-back region, tight emiksion col-          bonds thus generating interface traps is well established
+      lapses into a bright spot.                                                     [32]. In fact molecular hydrogen has been emitted from an
+                                                                                     MOS     capacitor following avalanche electron injection [33].
+   snap-back is associated with negative resistance; as soon as                      Just to be specific, we assume that - Si ,H bonds are
+   one localized spot enters the snap-back mode, all channel                         formed at the interface during post-metallization          anneal
+   current is sucked into that local spot. The microphoto-                           [34]. The strength of this bond is about 0.3 eV [35]. This
+   graph    were taken with Polaroid films and the exposure                          bond energy plus the barrier energy (0.3 + 3.2 e~ is close
+   times were typically 5–25 min. While the emission spec-                           to pit = 3.7 eV. The difference may be due to data inaccu-
+   trum has not been measured, we believe it to be the same                          racies, 3-D momentum          considerations,   or the retarding
+   as or close to the light emission from avalanche p-n junc-                        field in silicon.
+   tions as reported by Chynoweth and McKay [31], [6]. If so,                           We have seen no evidence for a more complex electro-
+   the spectrum would be broad with considerable energy in                           chemical reaction than
+   the visible spectrum. The emission is plainly visible to
+                                                                                                                              hot e-
+   human eyes through the microscope in a dim room as a                                                             = SiSH         *       Si* + Hi.                   (12)
+   yellowish glow.
+                                                                                     A hot electron breaks the = Si ,H bond to produce Si*,
+                V.     A PHYSICAL      MODEL      FOR   MOSFET                       trivalent silicon atom (i.e., interface traps), and Hi, intersti-
+                                 DEGRADATION                                         tial hydrogen    atom. The rate of bond breakage may be
+                                                                                     expressed as K( Id/W) e – ~’lj@E”, where w’ is the channel
+      As a synthesis of all the elements discussed in the two                        width and Id/ W is proportional        to the electron density. K
+   previous sections, we now propose a physical model for the                        is of course proportional      to the density of the - Si ,H
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+HU et d.: HOT-ELECTRON-INDUCED MOSFETDEGRADATION                                                                                                          301
+
+
+bonds, which is very high ( -1020 cm-3, [36] and hence                          Em model is half of the hot-electron    puzzle (see Fig. 1).
+assumed to be constant. The rate of S* I and H, recombina-                      Even a semi-quantitative    anayltical Em model wouM be
+tion may be expressed as llNttn~(0) where n H(0) is the                         very useful as a theoretical guide for comparing, under-
+concentration   of Hi at the interface. The net rate of                         standing,   and predicting  the impact of device structual
+interface traps generation is                                                   changes and bias on the hot-electron effects.
+                                                                                   The basis of the simple Em model is a clever approxi-
+              d~,
+              — = K~e-9’jqhEm                – BN,,n~(0).              (13)     mate solution of the channel potential in the velocity-
+               dt                                                               satura.tion region near the drain introduced by El Mansy
+Also, the rate of interface trap generation is equal to the                     [2], [36] and improved by Ko [37]. A simplified version [38]
+rate of H, diffusing away from the interface, which may be                      may be derived in the following way. The channel potential
+approximated    with                                                            is an exponential function of position [36], [37], [39]
+
+                         dNL,                                                                  V(y) = Vd,a, + Ueyil                                     (18)
+                         — = DHnH(o)/xH.                               (14)
+                          dt                                                                                         u
+                                                                                              E(y) = ~          =1   _eY/i=       J’lY)-J’’klt          (19)
+Here D~ and X~ are the effective diffusion constant and                                                                               1
+an effective length of diffusion of hydrogen. For example,
+                                                                                where l’d~at is the potential at the “ pinchoff” or “ satura-
+D~ would be the diffusion constant of hydrogen in the
+                                                                                tion” point in the channel where y is taken to be zero, and
+polysilicon gate and X~ the thickness of the polysilicon
+                                                                                 U is a number much smaller than V&. At the drain
+gate if hydrogen diffuses much more rapidly in the oxide
+                                                                                junction where E = Em and V= Vd, (19) becomes
+and the top surface of the silicon gate is assumed to be a
+perfect sink for hydrogen. Due to the importance of hydro-
+                                                                                                                      Vd - T“’&at
+gen diffusion    in this model and the low diffusivity of                                                   E.=                                          (20)
+                                                                                                                              1
+hydrogen in silicon nitride, one may expect nitride passiva-
+tion or nitridation   of gate oxide to have some effect on                                                            Vd – V&t
+                                                                                                                                                         (21)
+device degradation.    Eliminating the n H(0) term between
+                                                                                                             ‘“”@z’”
+(13) and (14) one obtains
+
+                                                                                The only question is what determines            1. All the studies
+           $(1       + BX~~r/D~)          = K#e-’l/”~E*.               (15)
+                                                                                agreed with the form 1 ={=                where 3 is the ratio of
+                                                                                ~sl/%02       and XOX is the oxide thickness. Xl is the only
+Multiplying      both sides by dt and integrating          once
+                                                                                problem,       variably believed to depend on XJ (junction
+                 BX.                                                             depth), XOX,depletion region width under the channel, and
+                 ~Nif       + N,l = Kt~e-”’’’lq~Em.                    (16)     perhaps channel implant depth [36], [37], [39]. We chose to
+                     H
+                                                                                use the symbol” Xj’ in (21). XJ’ may be taken to be the
+The dynamics of Nit growth is very similar to the rate of                       junction depth, which appears to exert a large influence on
+thermal oxidation. At small N,l, the rate is reaction limited                   Xl [37]. The prime in X,’ serves to remind us that XJ
+and N,, ~ t (assuming negligible initial trap density). At                      would be only a rough approximation          for X,’. In any event,
+large N,l, the rate is diffusion limited and N,, ~ tl/2. In                     it is most important to remember that X,’ is a constant that
+general, as in the case of thermal oxidation                                    needs to be characterized        only once for any given technol-
+                                                                                ogy (process).        Our recent experiments     and simulations
+                                                                       (17)     suggest 1 = 0.2 X~~3X~/2.
+                                                                                    Fig. 11 demonstrates        both an application      of the Em
+with n in the range of 0.5 and 1. This could explain the                         model and a method of finding 1 or X)’. Fig. 1l(a) depicts
+observed n of 0.5–0.75. Equation (17) is the same as (5).                        the most popular way of presenting the l,u~ data. Fig. n(b)
+Equation (6) for the device lifetime results directly from                       shows that the same l,U~ data reduces to a single straight
+(17).                                                                           line when ln( l,U~/l~) is plotted against l/(V~ – V&) as
+                                                                                predicted      by (2) and (21). To construct the line in Fig.
+                                                                                 n(b), only two l,U~ measurements          need to be made on a
+                                                                                 single device. The line, in turn, predicts l,U~ for arbitrary
+    VI.    A SIMPLE      MODEL     FOR THE CHANNEL          ELECTRIC
+                                                                                 channel length, width, and bias conditions.           Since I,ub is
+                   FIELD    AND   lTS APPLICATIONS
+                                                                                correlated with r, this plot should also simplify the char-
+  None of the results developed in this paper so far—such                        acterization     of device lifetime. The slope in Fig. n(b) is
+as the correlation    between device lifetime and l~U~ or                       equal to – V, 3%.X1 /q~ Using T,= 13 ev and ~ = 7-8
+                                                                                               F
+possibly light emission and the determination  of P, (from                      nm [37], [38], X,’ is determined    to be 0.42 pm for this
+CP~)and %, (from %) requires the actual knowledge of Em.                        technology.
+This fact is significant  since Em cannot be determined                            Equation (21) explains why Em drops with increasing Vg
+accurately (to, say, 10 percent accuracy) by experiments,                       — increasing Vg means increasing V&. Perhaps somewhat
+analysis, or perhaps even simulations. However, a practical                     surprisingly, the effective channel length L influences Em
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+   302                                                                                                                                       IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. SC-20, NO. 1, FEBRUARY 1985
+
+
+                                     I SUB
+                                     (A)             b. = i52nm                                                                              Hence, for a given acceptable Em the acceptable         V~ is
+                                                     —             lW/095                                                                    simply Vd,,t plus a constant. Fig. 12 proves this point. So,
+
+
+
+
+                                            L--l
+                                    /Es              ----         )00/2          7
+                                    /E%
+                                                                                                     v..                                     the power supply voltage needs to be reduced for short-
+                                    IE-7                    ‘“”    ------                          3V                                        channel technologies only because Vd,,t is a function of L;
+                                                 ~                                                                                           and the necessary voltage reduction can be predicted from
+                                                                                                 2.5 V
+                                                                                                                                             any V&t model.
+                                    ;&l
+                                                                             ...            ) 2V
+                                    I E-12
+                                         o                              /                        2
+                                                                      VS(v)
+                                                                                                                                                      VII.   EXTENSION TO LIGHTLY DOPED-DRAIN
+                                                                       (a)
+                                                                                                                                                                     STRUCTURES
+
+                                                                                                                                                The first question about lightly doped-drain (LDD) tech-
+                                      /0”2
+                                                                                     T.. ./5 znm
+                                                                                      w z ,oo”~                                              nologies is: are they necessary? First, they may not be
+
+
+
+
+                                                 N
+                                                                                       LvG09           /5                                    needed as soon as some might think simply because we
+                                      / o“’
+                                                                                     095     0
+                                                                                      /.45   b
+                                                                                                        ❑
+                                                                                                        =
+                                                                                                                                             have not fully explored the possibilities of the conventional
+                                                                                       27.              *
+                              : , 0-4
+                                                                                     EEl                                                     MOSFET.        For example, there seems to be an implicit
+                               >
+                               <
+                                                                                                                                             assumption      that the maximum acceptable voltage would
+                              :       ,0-5                                                                                                   matter-of-factly     approach zero as L approaches zero. In
+                                                                                                                                             fact, (23) tells us that even when L approaches 0( V&,, = O),
+                                          /0”6                                                                                                Vd can be a finite and relatively      large E~~~,            2.6 V
+                                                                                               .
+                                                                                                                                             and 3.1 V in Fig. 12. (Actually,       (23) is valid only when L
+                                                                                                       \,        I
+                                          /o-’ ~ 02               03        04       05   06           07                                     > 3XOXXj , which is about 0.1 pm.) Obviously, XOXand
+                                                                      / /    ( Vos - VOW)
+                                                                                                                                                 F
+                                                                                                                                              X; warrant     more attention     in the hot-electron     scaling
+                                                                      (b)
+                                                                                                                                              exercises than they seem to have received in comparison
+  Fig. 11, (a) A common way of presenting the l,ub data. (b) The same
+     data reduces to a single straight line when plotted in this manner
+                                                                                                                                             with L. Second, some form of LDD technology will be
+     suggested by the Em model.                                                                                                              used in some if not most circuits and systems. This is
+                                                                                                                                             because conventional       MOSFET’S do have limits. The rea-
+                                                                                                                                             sons for reducing L and for meeting certain voltage stan-
+                         10   ,,,                     ,,,                                                                8
+                                                 Vgs=lov                                                                                     dards have been well documented. Although we have shown
+                         9                           I&                                                                                      that increasing     XOXX; is a powerful option for reducing
+                                                                                                                                             Em, doing so would also worsen the off-state short-channel
+                         8
+                                                                                                            .-                               effects (besides reducing gM) such as subthreshold           1 – V,
+                 Vds(u                                                                                                                       punchthrough,     and VT sensitivity to L [39]. This conflict is
+                         7                                                                                                                   not an accident. To reduce the saturation-region         Ew, one
+                                                                                                                                             wants the field to spread out over a wide region (large 1 in
+                         6                                                                                               f!
+                                                                                                                                             (20)). To reduce the off-state short-channel        effects, one
+                                                                                                                                             does not want the “drain field” to spread deep into the
+                         5                                                                                               3
+                              01                                  2                  3             4                 5                       channel region.
+                                                                   Lef f(~m)
+                                                                                                                                                LDD structures offer a unique solution to this dilemma
+  Fig.   12.   The maximum acceptable drain voltage is simply                                                                 V~,at plus a   —letting both the saturation-region      field and the off-state
+                     constant. Vd,a, is calculated with (22).
+                                                                                                                                             field spread into a buffer zone outside the channel, This
+                                                                                                                                             buffer zone, a lightly doped region, can be constructed
+  only through the J’& term, too. It is well known that Vd,,,                                                                                with an oxide-spacer technology [41], As-P double implant,
+  decreases with decreasing L. Many V~,,t models are availa-                                                                                 or phosphorous     junction [42]. To drop the maximum volt-
+  ble; one simple example is [38], [40]                                                                                                      age in the buffer zone, the field should be about constant
+                                                                                                                                             (Em) throughout       the length of the lightly doped region
+                                                                                                                                             Ln-, Thus the voltage capability        of the device can be
+                                                                                                                                    (22)
+                                                                                                                                             potentially   improved by EmLn- (or about 15 V/pm                of
+                                                                                                                                             Ln- ). Equation (21) becomes
+  where E~~tis the critical field for velocity saturation, about
+  5 x104 V/cm. Fig. 12 illustrates how the L dependence                                                                                                                 V~– Vd,a,– E~L~
+                                                                                                                                                                 Em=        ,
+  comes through the Vd,,t term. It is common to plot the
+  voltage at which 18/Id or l,U~/ld (hence En) equals a
+  constant versus L. This type of plot determines the maxi-                                                                                                                 Vd – Vd,at
+                                                                                                                                                                                                            (25)
+  mum acceptable Vd or minimum acceptable L. According
+  to (20)                                                                                                                                                        ‘“’-              ’L.-”
+         acceptable      V~= Vd,,t + acceptable                                                    Em-0,2 X~{3X}~2.                             Equation (25) follows directly from (24). Equation (25)
+                                                                                                                                    (23)     offers an alternative  desc.tiption of the principle of the
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+HIJ et al.: HOT-ELECTRON-INDUCED MOSFETDEGRADATION                                                                                                                                                                303
+
+
+                       15
+                                                                                                                                                     LDD structures can certainly reduce En. A recent study,
+                                 TOX= 35nm
+                       14
+                                                                                                                                                  however, pointed out a possible negative side of the offset
+                                                                                                                                                  gate structures (made with oxide spacers) on device life-
+                       13 -    ,+_”(A,p)di;::;~                                                          /                                        times [44]. If the high field region extends beyond the edge
+            :          ,2
+                                                                                                                                                  of the gate, interface traps generated there can deplete the
+                a                                                                                                                                 n- layer beyond the gate edge and create a large series
+                m              graded      ymclion
+
+                ;’11                                                                                                           7                  resistance that cannot be reduced by raising P’g,The trans-
+                                                                 Ax
+                 >                                                                                                                                conductance     at large Vg’s can be so seriously degraded
+                .:10
+                                                                                                                    /
+                                                                                                                        ,,--   6                  (even though AK is small) that the LDD device has a
+                .-C                                                                                          . “-
+                2                                                                                    .                                            shorter lifetime than a conventional device. This, however,
+                99                                                                           ,’                                5   vd~at
+                m                                           0
+                                                                                   /’
+                                                                                          ‘offset            gote                                 needs not be the case. Using sufficiently          high doping
+                                                                          /             buried       channel
+            -           8 y
+                                          d[                          /                                                        4                  concentrations    (staying well on the right-hand side of the
+                                                                / ~           As        dram
+                                                                                                                                                  minima in Fig. 14) can help avoid this problem by causing
+                                                       /’                                                                      3
+                        7
+                                                   /                                                                                              the field to fall with distance inside the n-region and by
+                       J--”
+                                          /:                              ,                      I
+                                                                                                                                                  making it difficult to deplete the n – layer.
+                        o                                                                                               I
+                                                                                                                               2
+                         o                     I                          2                     3                       4                            There is one other “structure-dependent”         degradation
+                                                                 Leff (pm)                                                                        issue, which is not restricted to LDD devices. There have
+Fiz. 13. The effect of a siven LDD treatment is to raise the maximum                                                                              been reports of width-dependent       degradation     symptoms
+   ~cceptable Vd by a fixed”amount over that of the convention MOSFET;                                                                            due to enhanced          Em at the width-ends       of LOCOS
+   the latter is Vd,at plus a constant. Data are from [42]. Vd,at is calculated
+   with (22).                                                                                                                                     MOSFET’S [45]. While this could be the case for some
+                                                                                                                                                  technologies,   our own study found no excess hot-electron
+                                                                                                                                                  activities at device ends in LOCOS device from several
+      40,
+                        Vd-Vd,o,        = 45 volt                                        T,    = O 33 micron                                      laboratories   [46]. Wide devices usually have larger voltage
+                        N,,b    = 1.0 x 1016cm-3                                         TO, = 20 “m                                              drops across the parasitic source-drain      series resistances,
+                                                                                         LD=OO                                                    which usually do not scale with device width, and therefore
+                                                                                                                                                  can tolerate higher apparent Vd’s than narrow devices.
+
+
+                                                                                                                                                                          VIII.   SUMMARY
+
+                                                                                                                                                     Evidences      suggest that hot-electron-induced       MOSFET
+                        _
+                                                                                                                                                  degradation     is caused by interface-states    generation (rather
+                                                                                              L“ = O 20#m                                         than electron trapping). Interface states are created by hot
+                                                                                                                                                  electrons (not hot holes) having energies larger than 3.7 eV.
+                                                                                                            1                                I
+                                                                                                                                                  Interface states are localized within one thousand angstroms
+       I   01                         1
+                                   ,.17                                                                  ,.ls                              ,.19   from the drain. AK, Ag~, and AS are proportional              to the
+                                                                                   Ndm         cm”’                                               total number of hot-electron-induced         interface states in the
+Fig. 14.   Em in LDD devices having Gaussian doping profiles in the n-                                                                            channel     and therefore linearly correlated         among them-
+region. For each n- region length, a specific concentration minimizes Em.                                                                         selves, AV a tn with n ranging from 0.5 to 0,75.
+                                                                                                                                                     To explain the 3.7-eV electron energy for creating inter-
+                                                                                                                                                  face traps and the t” time dependence, a physical model is
+LDD devices. The potential difference V~ – V&~ is no                                                                                              proposed. It is hypothesized that some energy in excess of
+longer dissipated in the effective width of the “ pinchoff”                                                                                       the 3,2-eV barrier height is needed to break the - Si,H
+            3X X: but        3X X! plus L.-. In practice, the                                                                                     bonds.. The resultant hydrogen atoms and the broken bonds
+‘e@on K                    G
+field will not be constant in the n- region and L.- in (23)                                                                                       can recombine.        Only after hydrogen diffuses away from
+and (24) should be reduced by a certain factor. In any                                                                                            the interface will trivalent Si* (interface ,states) have been
+event, (24) suggests that the effect of a given LDD treat-                                                                                        successfully created. The transition from the reaction (bond
+ment is to raise the maximum acceptable Vd by a fixed                                                                                             breaking) limited case to the diffusion limited case results
+amount over that of a conventional MOSFET (22) regard-                                                                                            in the tn dependence with n between 0.5 and 1 much like
+less of L. Fig. 13 illustrates this point.                                                                                                        the dynamics of thermal oxidation.
+    Analytic expressions for Em have been derived for LDD                                                                                            Device lifetime, T, k proportional         to e 3’7/q~E” where ~
+structures with buffer zones having Gaussian doping pro-                                                                                          is the electron mean free path and Em is the maximum
+files [43]. The results agree well with simulations       using                                                                                   channel field. Since I~ubwe13/@Em,it is shown that rcd~;?g
+MINIMOS.       Fig. 14 shows that, for each L..-, there is an                                                                                     (more precisely 1#91j9A~15W).             Whenever I,U, is lnrge,
+optimum peak concentration         that minimizes EM. With too                                                                                    due to small L or htrge Vd or any other reason, ‘r will be
+high a doping concentration,         the “lightly doped” region                                                                                   short. l~u~ therefore is a powerful predictor of r. The
+becomes a conventional         drain with too light a doping                                                                                      proportionality      constant, however, has been found to vary
+concentration,    the lightly doped region becomes an exten-                                                                                      by over a factor of 100 for different technologies. This
+sion of the channel region.                                                                                                                       variability y, on the positive side, offers hope for significant
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+   304                                                                                IEEE JOURNAL OF SOLID-STATECIRCUITS, VOL. SC-20, NO. 1, FEBRUARY 1985
+
+
+
+   improvement     in ~ through improving the dielectric/inter-                         [8]   P. E. Cotrell. R. R. Troutman.        and T. H. Nimz. “Hot-electron
+                                                                                                                                                       “,
+
+                                                                                              emission in n-channel IGFETs,” IEEE Trans. Electron Devices, vol.
+   face technology. While l,U~ is the best monitor of device                                  ED-26, pp 520-533, 1979.
+   lifetime on the device level, light emission may be a useful                         [9]   H. Gesch, J. P. Leburton,         and G. E Dorda, “Generation             of
+                                                                                              interface states by hot-hole injection in MOSFET’S,” IEEE Trans.
+   monitor on the circuit and wafer level. This possibility has                               Electron Demc’es, vol. ED-29, p. 913, 1982.
+   not been verified experimentally.                                                   [10]   E, Takeda and N, Suzuki. “An emmrical model for device de~rada-
+                                                                                              tion due to hot-carrier injection,” ‘IEEE Electror Dev~ce Let~, vol.
+       Em ==( V~ – V~,,,)/0.2 X~<3Xj1z2 is a useful semi-quanti-                              EDL-4, pp. 111-113, 1983
+                                                                                       [11]   F. C. Hsu and S. Tam, “Relationship         between MOS~ET degrada-
+   tative field model. 0.2 X#3XJli2 around 100–300 nm is the                                  tion and hot-electron     induced interface-state    generation.”    IEEE
+   effective thickness of the” pinchoff” region. A good way to                                Electron Dezuce Lett.. vol. EDL-5, p 50, 1984.
+                                                                                       [12]   S, Sze, Physics of Semiconductor Deulces. New York: Wdey, 1981,
+   analyze the l,u~ data is to plot in ( l~u~/1~) against 1/( P’d–                            p. 45.
+   V~,a,) and data for all L, W, Vg, and P’d fall on one single                        [13]   P K. Ko et a/., “A unified model for hot electron currents in
+                                                                                              MOSFET’S,” m IEDM Tech Dtg., p 600, 1981.
+   straight line. Tolerable power supply voltage is lower for                          [14]   W. Shockley, “Problems related to p-n Juoctions in silicon,” Sohd-
+   devices having shorter channel lengths only because V& is                                  State Electron.. vol 2, pp. 35-67, 1961.
+   smaller for shorter L and the required voltage reduction                            [15]   S. Tam, P. K. Ko, and C. Hu, “Lucky-electron           model of channel
+                                                                                              hot electron rejection in MOSFET’S,” pp. 1116–1125, IEEE Tram.
+   can be predicted from any V&t (L) model.                                                   Electron Del,ices, Sept 1984.
+      LDD structures     can reduce Em and l~u~ and, when                              [16]   T, H. Ning, C. M. Osburn, and H. N. Yu, “ Emnsion probability of
+                                                                                              hot electrons from silicon into silicon dioxrde,” J, AuoI.
+                                                                                                                                                       ..     P1-zvs.,vol.
+   properly designed, increase device lifetime.                                               48. DD. 286-293.1977.
+      Although    the emphasis is on device degradation,      this                     [17]   E. b: Kane, “Electron scattering by parr production m S1,” Phys
+                                                                                              Ret, , vol 159, p. 624, 1967.
+   paper contains matetjals that pertain to all hot-electron                           [18]   J. L. Moll and R Van Overstraeten,            “Charge multiplication      in
+   effects such as l,U~ and Ig. The substrate current, specifi-                               sdicon pn Junctions,”     Solld-State Electron., vol. 6, pp. 147-157,
+                                                                                              1963.
+   cally, could set a more stringent hot-electron       limit on                       [19]   K. K. Thornmber, “Application of scaling to problems in high field
+   scaling than device degradation in certain circuits. Finally,                              electromc transport,” J. Appi. Phys., vol. 52, p. 279, 1981.
+                                                                                       [20]   C. Hu er al., “ Correlating the channel, substrate, gate, and minor-
+   we would like to point out that we have attempted            to                            ity-earner currents in MOSFET’S, “ in Dig. 1983 IEEE Int. Sohd-
+   clarify a complicated    issue by drawing the best though                                  State Circrat Conf., pp. 282-285, Feb. 1983.
+                                                                                       [21]   M. S. Liang et al, “Hot-carriers induced degradation in thin gate
+   imperfect conclusion from the available data that apply to                                 oxide MOSFET’S,” m IEDM Tech. Dig, pp. 186–189, 1983.
+                                                                                       [22]   E. Takeda, A. Shimizu, and T. Hagrwara, “Role of hot-hole inJec-
+   the bulk of the practical situations in our opinion. Excep-                                tlon in hot-carrier effects and the smafl degraded channel region in
+   tions abound. For example, electron trapping can be im-                                    MOSFET’S,” IEEE Electron Device Lett., vol EDL-4, p. 329, 1983.
+   portant   in oxides with unusually high trap density; hot                           [23]   J. M. Aitken and D. R. Young, “Avatanche irqectlon of holes into
+                                                                                              S10, .“ IEEE Trans Nucl. Sci.. vol. NS-24. DD. 2128-2134.1977.
+   holes might play the dominant role in very special cases;                           [24]   M, ~. Llang et al., “The relative roles of hot ~oles and hot electrons
+   and a more complicated        model is probably    needed to                               in MOSFET degradation,”        to be published.
+                                                                                       [25]   R. B. Fair and R. C. Sun, “Threshold-voltage               instability    m
+   explain the time dependence of N,t increase. Future studies                                MOSFET’S due to channel hot-hole emission,” IEEE Trans. Elec-
+   will no doubt clarify these issues.                                                        tron Devices, vol. ED-28, pp. 83–94, 1981
+                                                                                       [26]   K. L. Chen, S. Seller, I. A. Groves, and D. B, Scott, ‘<Mean time to
+                                                                                              failure model for hot carrier induced degradation,” in 42nd Deuzce
+                                                                                              Res, Conf, p, III-B-2, June 1984,
+                              ACKNOWLEDGMENT                                           [27]   E. Takeda, N. Suzuki, and T. Hagiwara, “ Dewce performance
+                                                                                              degradation due to hot-carrier injection at energies below the Si-Si02
+                                                                                              energy barrier,” in IEDM Tech. Dzg., 1983.
+      The authors particularly acknowledge the support of Dr.                          [28]   S. Tarn et al., “ Hot-Electron        currents in very short channel
+                                                                                              MOSFETS,”       IEEE Electron Device Lett., vol. EDL-4, p. 249, 1983.
+   S. Roosild and Dr. R. Reynolds. Studies reported by Dr. E.                          [29]   D. J Bartelink,      J, L. Moll, and N. L Meyers, “Hot-electron
+   Takeda of Hitachi Central Laboratory       and by IBM re-                                  emission from shaflow pn Junctions in silicon,” Phys. Rev,, vol. 130,
+                                                                                              p. 972, 1963.
+   searchers have been valuable to this work.                                          [30]   E. Takeda, et al., IEEE Trans. Elec@on Devices, vol. ED-29, p. 611,
+                                                                                              1982: A. Ito et al., in Proc. Int. Rehabili(v Physics Symp., p. 96,
+                                                                                              1
+                                                                                              -----
+                                                                                               9X7
+                                                                                       [31]   A. G. Chynoweth        and K, G. McKay, “Photon         emission from
+                                   REFERENCES
+                                                                                              avafanche breakdown in silicon,” Phys. Reo., vol. 102, p. 369, 1956,
+                                                                                       [32]   E. H. Nico]han and J. R. Brews, MOS Physics and Techno/o~.
+     [1] T. H, Ning, P. W, Cook, R. H. Dennard,            C. M. Osburn,      S. E            New York: Wiley, 1983,
+           Schuster. and H. N Yu. “1 urn MOSFET VLSI technrrlozv: Part IV              [33]   E. H. Nlcollian, “Electrochemical    charging of thermal S102 fdm bv
+           —Hot-electron      design con&rints,”   IEEE Trans Electr~ Dernces,                uqected electron currents,” J. Appl. Phys., vol 42, pp. 5624-5664,
+           vol. ED)-26, pp. 346–353, 1979.                                                    .. .
+                                                                                              1971
+     [2]   Y. A. El Mansy and D. M. Caughey, “Modeling weak avalanche                  [34]   C. M. Svensson, “The defect structure of Si/Si02           interface, a
+           multipl) cation currents m IGFETs and SOS transistors for CAD,”                    model based on trivalent silicon and its hydrogen compounds.” in
+           in IEDM      Tech.  Dzg., p 31, 1975                                               The Phyrics of Si02 and Its Interfaces, S. T, Pautehdes, Ed. New
+     [3]   Y. W. Sing and B. Sudlow, “Modeling and VLSI design constraints                    York: Pergamon, 1978, pp. 329-332,
+           of substrate Current,” in IEDA4 Tech. D~g.. DV. 732–735, 1980.              [35]   K. O. Jeppson and C, M. Svensson, “ Negative bias stress of MOS
+     [4]   J. Matsunaga et al., “ Characterization   of t;o’s~ep Impact Ionization            devices at high electric fields and degradation of MNOS dewces,” J.
+           and its influence on NMOS and PMOS VLSI’s,” in IEDM Tech,                          App[. Phvs., vol. 48, pp. 2004-2014, 1977.
+           Dig., p. 736, 1980,                                                         [36]   Y, A. El Mansy and A. R. Boothroyd, “A simple-two-dimensional
+     [5]   P, A. Childs, W. Eccleston, and R. A Stuart, “Alternative mecha-                   model for IGFET operation in the saturation region,” IEEE Tram.
+           nism for substrate minority earner injection in MOS devices operat-                Electron Devices, ED-24, p, 254, Mar. 1977.
+           ~9g# low level avalanche,” Electron.       Lett.,  vol. 17, pp. 281–282.    [37]   P. K. Ko et al., “A unified model for hot-electron          currents in
+                                                                                              MOSFET’S,” m IEDA4 Tech. Dig., p 600, 1980; afso P. K. Ko,
+     [6]   S. Tarn and C. Hu, “Hot electron induced photon and photo-carrier                  et al., IEEE Trans. Electron Devices, to be pubhshed.
+           generation in silicon MOSFET’S,”   IEEE Trans. Electron Derzces,            [38]   C, Hu. “Hot-electron     effects in MO SFET’S,” in IEDM Tech. D~g.,
+           PP. 126~-1273, Sept. 1984.                                                         pp. 176–181, 1983
+     [7]   P. K. Chatteqee,  “VLSI dynamic NMOS design constraints due to              [39]   T. N. Nguyen and J D. Plummer, “Physical mechamsms responsi-
+           dram induced primary and secondary impact ionization,” m IEDM                      ble for short channel effects m MOS devices,” in IEDM Tech. Dig,
+           Tech. Dzg., p. 14, 1979.                                                           pp. 596-599, 1981,
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+HLl et al.: HOT-ELECTRON-INDUCED MOSFETDEGRADATION                                                                                                        305
+
+
+[40] C. Sodini and P. K. Ko, to be published.                                    [44]   F. C. Hsu and K. Y. Chiu, “Evaluation of LDD MOSFET’S based
+[41] P. J. Tsang et al., IEEE Trans. Electron Dmices,     VO1,ED-29, p. 590,            on hot-electron-induced    degradation,” IEEE Electron Device Lett.,
+       1982.                                                                            VO1. EDL-5,   p. 162, 1984.
+[42]   ~GR:akeda et al., IEEE    Trans. Electron Dernces, vol. ED-29, p. 611,    [45]   V, Srinivasan, and J. J. Barnes, “Small width effects on MOSFET
+       . ..-.                                                                           hot-electron reliability,” in 1.EDM Tech. Dig,, p. 74f), 1980.’
+[43] K. Terrill et al., “An analytlc model for the channel electric field in     [46]   T. C. Ong et al.,“Width dependence of svbstrate and gate currents
+       MOSFET’S with graded-drain       structures,”   IEEE   Electron   Deuwe          in MOSFET’S,” IEEE ‘Trans. Electron D&ices, submitted for pub-
+       Letz., vol. EDL-5, p. 440, 1984.                                                 lication.
+
+
+
+
+ Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:39:57 UTC from IEEE Xplore. Restrictions apply.
+

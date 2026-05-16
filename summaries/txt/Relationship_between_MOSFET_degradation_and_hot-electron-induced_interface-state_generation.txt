@@ -1,0 +1,231 @@
+      50                                                     EDL-5,VQL.
+                                                                   LETTERS,
+                                                                     ELECTRON
+                                                                      DEVICE
+                                                                          IEEE                                                           NO. 2 , FEBRUARY 1984
+
+
+
+      Relationship Between MOSFET Degradation and
+           Hot-Elec ron-Induced Interface-State
+                        Generation
+                                                                     F.-C. HSU AND S . TAM
+
+
+
+
+     characteristics and physical damages of a degraded device and,
+                                                                                                     111. MODELISG AND EXPERIMENTS
+     therefore, can be used as a tool to study the hot-electron-in-
+     duced device degradation mechanisms.                                  To reduce thecomplexitiesinthemathematicalformula-
+                                                                        tionandexperiments,thethreshold         voltage used in this let-
+          11. PHYSICAL DAMAGE IN DEGRADED DEVICES                       ter is defined as the gate voltage that gives a predefined drain
+        The damage producedina            MOSFET afterchannelhot-       current at a fixed (low) drain bias. (For all data presented in
+     electron injection is generally attributed to be locally trapped this letter, the threshold voltage is defined at 1 pA/pm drain
+     electrons [3] - [ 5 ] , [8] (ortrapped holes insomeparticular      current with 50-mV drain bias.) The transconductance used to
+     structures [ 6 ] ) . This conclusion was demonstrated from sub- characterize device degradation is the maximum transconduct-
+     strate
+         hot-electron
+                    injectionexperimentswhere
+                                            uniform                     ance ata fixed(low)drain       bias (50 mV for all data in this
+     injection can easily be achieved [7]. Fig. 1 shows typical de-     letter).
+     vice degradation   after
+                            substrate
+                                    hot-electron
+                                               injection.
+                                                        A                   Fig. 3 shows the schematic of a n-channel MOSFET with
+     parallel shift is evident which indicates thattrapped(fixed)       arbitraryinterface-statedensity     along thechannel.For gate
+     charges are themajor physicaldamage. There is also some biases lower than the threshold voltage, those interface states
+                                                                        areunfilledand     neutral, while instrong inversion all those
+                                                                        interfacestates are negatively charged (the energy level of
+        Manuscript received October 17, 1983;revised December 12> 1983. these interface states is believed to be very close to the silicon
+       F.-C.Hsu is with Hewlett-Packard Laboratories, Palo Alto,
+                                                            CA 94304.
+       S. Tam is with the E.E.C.S. Department,University of California,               conduction band edge).
+    Berkeley,
+      Berkeley,         CA 94720.                                                       the
+                                                                                        From       GCA [11] (which is valid in
+                                                                                                                             triode
+                                                                                                                                the                          region
+
+                                                       0193-8576/84/0200-0050$01.00 0 1984 IEEE
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:26 UTC from IEEE Xplore. Restrictions apply.
+HSU AND TAM: RELATIONSHIP BETWEEN hlOSFET DEGRADATION AND HOT-ELECTRON-INDUCED GENERATION                                                                    51
+
+
+
+                                       before
+                                       after
+                                              -
+                                              ---
+                               ~       stressed
+                                             at
+                                       Vb = - 1 o v
+
+
+
+
+                        Gm
+                        IpU)
+
+
+
+
+                                                            1                   2        0                   1                 2
+                                                            VglVl                                                                        VglVl
+
+                                                  Fig. 1. Characteristicsofdevicedegradationafter     substrate hot-elec-
+                                                      tron injection: V b = -10 V, Vg = 3 V duringstressing (Tax = 20
+                                                      nm, W = L = 100 pm).
+
+
+                             0.4
+                                       before   -
+                                       after    ---
+                                       strnssed at
+                                       vg = 3 v
+                             o,3   -   Vd = 6.5V
+
+
+                       Gm
+                      lmul
+                             0.2 -                                    /------
+
+
+
+
+                             0.1 -
+
+
+
+
+                                                            VglVl
+                                                                                                            v p
+                                                  Fig. 2. Characteristicsofdevicedegradationafterchannelhot-elec-
+                                                     tron injection: Vg = 3 V, Vd = 6.5 V during stressing (Tax = 15.5
+                                                      nm, W = 100 pm,L = 2 pm).
+
+
+                                             vg                                        N i t is the spatially distributed
+                                                                                                                interface
+                                                                                                                 states.                    Multiplying
+                       ~jr,,,,,,,,,,,,~~~a
+                                                                                       both sides by ( p 0 / L ) and integrating along thechannel, we
+                                                                                       have
+
+                                                                                                POID dY      POW
+
+
+
+Fig. 3.   Schematicdiagramof    a MOSFET withspatiallydistributed
+                           interface states.                                                               -          ivD   qlVit(y) dVc.
+
+even for short-channel MOSFET’s), the potential rise along the
+channel can be expressed as                                    first
+                                                                The       term on the right-hand side is the
+                                                                                                       drain-current
+                                                                                                               ex.
+                                                                pression before device degradation
+
+
+
+
+where
+
+        = - Cox[ v g - VTO - v c ( ~ ) I+ qnrit(Y),
+   Q~’(Y)                                                                              The left-hand side of ( 2 ) accountsformobilitydegradation
+                                                                                       from the generated interface states. The mobility degradation
+    VTo is the linearly extrapolatedthreshold                         voltage, and     as afunction of interface-statedensity can be expressed by
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:26 UTC from IEEE Xplore. Restrictions apply.
+    52                                                     EDL-5,VOL.
+                                                                 LETTERS,
+                                                                   ELECTRON
+                                                                   DEVICE
+                                                                       IEEE                                                              NO. 2 , FEBRUARY 1984
+
+
+    Sun and Plumme.r’s [ 121 empirical relationship                                                  100%
+
+
+
+
+    where p0 = 3490 - 164 log ( N u ) and 01 = -0.104                 + 0.0193
+    log (iv,). withArit in units of (10”/cm2).                                                        10%
+
+       The left-hand-side of ( 2 ) then becomes I D ( l                + Git)
+    with
+         -     l     L
+         Nit   GF        Nit(Y)dY.
+                                                                                                        1%
+    Thesecond termonthe       right-hand side of ( 2 ) accountsfor                                           1 mV               1OmV                  1 OOmV
+    the reduced mobile charges in thechannel.At         small drain                                                             AVT
+    biases, it can be approximated by                                                Fig. 4 .   Correlation between relativetransconductancereductionand
+                                                                                                               threshold voltage shift.
+
+
+                                                                                      [ 2 ] . Although the above derivations are for low drain biases,
+                                                                                     at highdrain       biases with reversed source/drain,the linear
+                                                                                     relationships are still valid as can be seen from Takeda et al.’s
+                                                                                     data [ 2 ] .
+                                                                                          In summary, the physical damages introduced by channel
+    Combining (3)-(9, ( 2 ) becomes                                                  hot-electroninjection are proposedtobe          mainly interface-
+                                                                                     stategeneration.A        simple model is proposed which derives
+                                                                                     proportional relationships betweenthresholdshift,         relative
+                                                                                     transconductancereduction,andtheamount               of interface
+                                                                                     states generated.
+                                                                                                                ACKNOWLEDGMENT
+
+    Since the threshold voltage is defined at a fixed drain current,    Theauthorswould      like tothank D. Chen for providing
+    AVT is the difference in V, after and before stressing, From     some    of  the
+                                                                                   experimental     devices and H. Grinolds for
+    (3) and ( 5 ) , we have                                          helpful discussions.
+                                                                                             REFERENCES
+                                                                                            T . H. Ning et al., “ 1 pm MOSFET VLSI technology: Part IV-
+                                                                                            Hot-electron design constraints,” IEEE Trans. Electron Devices,
+                                                                                            V O l . ED-26, p. 346, 1979.
+                                                                                            E. Takedaand N. Suzuki, “An empirical modelfor device degrada-
+    where the first term accounts     for mobility
+                                                 degradation,                               tion due to hot-carrier injection,” IEEE Electron Device Lett., vol.
+                                                                                            EDL-4, p. 11 I , 1983.
+    the second term for reduced mobile charges.                                             H. Matsumoto et a l . , ”Effect of long-term stress on IGFETde-
+      transconductance
+       For         degradation,                 where G,      =                             gradationsduetohotelectrontrapping,”             IEEE Trans.Electron
+    dId/dVgI VD , we have from (5)                                                          Devices, vol. ED-28, p. 923, 1981.
+                                                                                            Y . Satoh et a l . , “The effect of temperature on hot electron trapping
+                                                                                            in MOSFET’s,” Japan J . Appl. Phys., vol. 22, p. L221, 1983.
+                                                                                            K. K . Ng and G . W. Taylor, “Effects of hot-carrier trapping in n-
+                                                                                            and p-channel MOSFET’s,” IEEE Trans. Electron Devices, vol.
+                                                                                            ED-30,p.871,1983.
+                                                                                            R . B. Fairand         R . C. Sun,“Threshold-voltageinstability       in
+    By taking the difference of the    inverse of the transconduct-                         MOSFET’s due to channel hot-hole emission,” IEEE Trans, Elec-
+    ances after and before stressing, we have                                               tron Devices, vol. ED-28, p. 83, 1981.
+                                                                                            T . H. Ningand H.N. Y u , “Opticallyinducedinjection              of hot
+                                                                                            electrons into SiOz,” J . Appl. Phys.. vol. 45, p. 5373. 1974.
+                                                                                            S . A. Abbas and R. C. Dockerty, “N-channel IGFET design limita-
+                                                                                            tionsduetohot-electrontrapping,”inTech.Dig.               IEDM, 1975,
+                                                                                            p . 35.
+                                                                                            Y . Miura et al., “The effect of hot electron injection on interface
+    From (7) and(9),boththethreshold          voltage shiftandthe                           charge density at the silicon to silicon dioxide interface,” J . Elec-
+    relative transconductancereduction arelinearly proportional                              trochem. Soc., p.192,1980.
+    to the number of interfacestatesgenerated,therefore,they                                 D. Schmitt and G. Dorda, “Interface states in MOSFET’s due            to
+                                                                                             hot-electroninjectiondetermined        by the chargepumpingtech-
+    are also linearly proportional to each other.                                           nique,” Electron. Lett., vol. 17, p. 761, 1981.
+        Fig. 4 shows a typical relationship between threshold shift                          R. S . Muller and T. I. Kamins, Device Electronics for Integrated
+    and relative transconductance reduction. A linear dependence                             Circuits. New York:Wiley,1977,ch.            8.
+                                                                                             S . C. Sun and J. D. Plummer, “Electron mobility in inversion and
+    is observed that verifies the above derivation. Similar experi-                         accumulation layers on thermally oxidizes silicon surfaces,” IEEE
+    mental relationshipswere      also reportedbyotherauthors                                Trans. Electron Devices, vol ED-27, p. 1497, 1980.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:22:26 UTC from IEEE Xplore. Restrictions apply.
+

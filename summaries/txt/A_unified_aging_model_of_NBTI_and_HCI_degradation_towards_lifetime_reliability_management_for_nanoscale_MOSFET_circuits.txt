@@ -1,0 +1,473 @@
+             A Uniﬁed Aging Model of NBTI and HCI
+              Degradation towards Lifetime Reliability
+            Management for Nanoscale MOSFET Circuits
+                            Yao Wang, Sorin Cotofana                                                         Liang Fang
+                   Computer Engineering Laboratory, EEMCS                                        School of Computer Science
+                         Delft University of Technology                                   National University of Defense Technology
+                         Delft, 2628CD, the Netherlands                                            Changsha, 410073, China
+                  Email: {Yao.Wang, S.D.Cotofana}@tudelft.nl                                      Email: lfang@nudt.edu.cn
+
+
+
+
+      Abstract—As planar MOSFETs is approaching its physical                       new reliability prediction and assessment models with good
+   scaling limitation, FinFET becomes one of the most promising                    accuracy and low complexity can be introduced, then efﬁcient
+   alternative structure to keep on the industry scaling-down trend                reliability-aware architectures could be implemented in future.
+   for future technology generations of 22 nm and beyond. In this
+   paper, we propose a uniﬁed reliability model of Negative Bias                      Moreover, apart from the pessimism implied in traditional
+   Temperature Instability (NBTI) and Hot Carrier Injection (HCI)                  methodologies requires to be revised, new characteristics of
+   for double-gate and triple-gate FinFETs, towards a practical                    novel nanescale devices should be also taken into consid-
+   reliability assessment method for future FinFETs based circuits.                erration in the new scheme for reliability management, as
+   The model is based on the reaction-diffusion theory and extends                 the conventional MOSFET planar structure is approaching its
+   it such that it covers the FinFET speciﬁc geometrical structures.
+   Apart of introducing the reliability model we also investigate                  physical limits. Among various emerging devices for future
+   the circuit performance degradation due to NBTI and HCI in                      nanotechnology circuits and systems, the multi-gate ﬁeld effect
+   order to create the premises for its utilization for assessing                  transistors, e.g., MuFETs [6], FinFETs [7], represent one of the
+   and monitoring the Integrated Circuits (ICs) aging process. To                  most promising alternative structures, due to their improved
+   validate our model we simulated NBTI and HCI degradation and                    electrostatic control and drive current, therefore reduced Short
+   compared the obtained Vth shift prediction with the one evaluated
+   based on experimental data. The simulations suggest that our                    Channel Effect (SCE) relative to bulk CMOS technology. The
+   model characterize the NBTI and HCI process with accuracy                       new geometrical features of these new structures introduce
+   and it is computationally efﬁcient, which makes it suitable                     new degradation processes to the device.
+   for utilization in reliability-aware architectures as reliability                  Within all the degradations a device experiences during
+   prediction/assesment kernel for lifetime reliability management                 its operational life, the NBTI and HCI stresses have a very
+   mechanisms.
+                                                                                   similiar physical progress. Both of these degradations are
+                                                                                   related to the generation of interface traps causing Si dangling
+                             I. I NTRODUCTION
+                                                                                   bonds at the Si/SiO2 interface. NBTI is prominent in PMOS
+      An aggressive device dimension scailing of the Integrated                    devices along the entire channel when negative gate-to-source
+   Circuits (ICs) has been going on for the past decades while the                 voltage is applied, while HCI is prominent in NMOS devices
+   supply voltage is not scaled proportionately, which inevitably                  and occurs near the drain end due to the ”hot” carriers
+   leads to a rising reliability concern on multiple degradation                   accelerated in the channel. The interface traps accumulates
+   mechanisms, such as Negative Bias Temperature Instability                       at the Si/SiO2 interface then cause a threshold voltage (Vth )
+   (NBTI), Hot Carrier Injection (HCI) [1]–[5], gate-oxide wear                    shift, which results in poor drive current and shorter device and
+   out, and so on. When the industry is entering the nanoscale                     circuit lifetime. Recent experimental investigations indicate
+   era, the worries about reliability is even worsened, as their                   that MuFET devices with standard orientation exhibit worse
+   bottom-up manufactering processes are inherently prone to                       NBTI than planar devices due to the higher availability of Si-
+   defects and their runtime faults are expected to be high, caused                H bonds at the (110) oriented ﬁn sidewalls [1]. Furthermore, a
+   by shunkened device demensions and low supply voltages.                         self-heating effect [8] caused by the SOI body may speed up
+   Consequently, it has become necessary to introduce some                         the NBTI degradation for its thermal-activated nature. FinFET
+   reliability management schemes to make the system meet the                      exhibits an improved HCI immunity with decreasing ﬁn width
+   lifetime speciﬁcations in advanced process nodes.                               [5], however, its immunity signiﬁcantly depends on several
+      The priori lifetime requirements are mostly made based on                    factors, such as interface state generation, self heating effect,
+   worst-case assumptions, which leads to highly conservative                      and temperature-dependent bandgap energy [9]. As a result,
+   margins on technology parameters, like supply voltages. In                      NBTI and HCI remains major reliability concerns for the
+   order to take full advantage of the technology improvement,                     FinFET devices and its circuits.
+
+
+
+
+                               2011 IEEE
+    978-1-4577-0995-1/11/$26.00 c                                              175
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+                                                                                           II. R ELIABILITY M ODEL FOR NBTI AND HCI
+                                                                                   A. Basic R-D Model
+                                                                                      As mentioned before, NBTI and HCI are the physically
+                                                                                   origins for the Si-H/Si-O bonds breakage at the Si/SiO2 inter-
+                                                                                   face. NBTI occurs in negatively biased transistors at elevated
+                                                                                   temperature. Holes from the inversion layer can tunnel into the
+                                                                                   gate oxide, break the Si-H bond leaving behind an interface
+                                                                                   trap. While in hot carrier injection process, the energetic ”hot”
+                                                                                   electrons accelerated by the lateral electric ﬁeld in the channel
+                                                                                   can inject themselves into the oxide near the drain and cause
+                                                                                   an interface trap too. The H atom released in this process dif-
+                      Fig. 1.   SOI FinFET Schematic View.
+                                                                                   fuses away from the Si/SiO2 interface. Consequently, interface
+                                                                                   charges are induced, raising the threshold voltage Vth .
+                                                                                      Conventionally, NBTI and HCI are modeled separately.
+                                                                                   While it might be possible to evaluate these degradations
+      NBTI and HCI have been well studied and understood for                       individually in experiments and testing, it is hardly to separate
+   planar structure MOSFETs. Traditionally, NBTI degradations                      them in a real operating circuits. Therefore, when targeting an
+   are modeled by Reaction-Diffusion (R-D) model [10]–[12],                        online IC lifetime management able to capture and predict
+   and HCI degradations are mainly modeled by ”lucky-electron”                     aging phenomena, a uniﬁed aging model is of interest as it re-
+   model [13]. HCI can also be modeled under R-D theory                            duces the resource overhead and the complexity of monitoring
+   framework as well [14], and a geometry-dependent uniﬁed                         process.
+   R-D model for NBTI and HCI has been proposed for planar                            Given the initial concentration of the Si-H bonds, i.e., N0 ,
+   and surround-gate MOSFET [11]. However, for one thing, that                     the net rate of increase in interface trap density is given by
+   model doesn’t capture all the FinFET’s features, e.g., the high                               N BT I
+                                                                                              dNIT                                     (0)
+   aspect (HSi /WSi ) ratio. For another thing, the impact of NBTI                                      = kf (N0 − NIT ) − kr NIT NH            (1)
+   and HCI degradations on the circuits performance has been not                                 dt
+   well studied yet, while general and accurate reliability models                 where kf and kr are the forward and reverse reaction rates,
+                                                                                                    (0)
+   for future circuit designs, especially for the lifetime reliability             respectively. NH is the hydrogen density at the Si/SiO2
+   management, would be extremely helpful. Furthermore, the R-                     interface.
+   D model uses threshold voltage Vth shift as a proxy of NBTI                        The generated hydrogen species diffuse away from the
+   or HCI stress, while lucky-electron model uses peak substrate                   interface toward the gate, driven by the gradient of the density.
+   current Isub . This will increase the computation complexity                    The process is governed by the Fick’s law, as follows
+   and resource consumption of the implementation for reliability
+                                                                                                       dNH
+   management, because two different kinds of sensors for volt-                                               = D H · ∇2 N H ,                 (2)
+   age and current respectively have to be introduced. Since both                                        dt
+   degradations can be modeled under the same R-D framework,                       where DH is hydrogen diffusion constant. This diffusion
+   a uniﬁed aging model of NBTI and HCI stress will give future                    equation is geometry dependent, thus its solution requires fab-
+   beniﬁt on simplicity and efﬁciency for implementation.                          rication technology details for the device under consideration,
+                                                                                   i.e., FinFET in our case.
+      In this paper, we propose a uniﬁed NBTI and HCI degra-
+   dation model for double-gate and triple-gate FinFETs. The                       B. Hydrogen Diffusion in Finite-Size Space
+   models fall under the R-D theory framework and captures                            According to [15] the interface trap generation rate is very
+   the FinFET speciﬁc geometrical aspects. The proposed model                      slow, thus we can assume that dNIT /dt ≈ 0 and NIT  N0 ,
+   uniﬁes NBTI and HCI degradations, which simpliﬁes the                           case in which Equation (1) can be simpliﬁed as follows:
+   simulation complexity thus makes it suitable for its utilization
+                                                                                                                   0        kf
+   in circuit simulation. Moreover, based on this reliability model,                                          NIT NH ≈         N0 .                         (3)
+   we also introduce a due to NBTI and HCI circuit performance                                                              kr
+   degradation model that is able to capture and predict the aging                    Given that one hydrogen atom is associated with an interface
+   process inside the ICs. To validate our model we simulated                      trap, the total number of broken Si-H bonds equals the total
+   NBTI and HCI degradation and compared the obtained Vth                          hydrogen concentration in the gate stack, which results in the
+   shift prediction with the one evaluated based on experimental                   following interface trap density:
+   data. The simulations suggest that our model characterize the                                              xDF (t)
+   NBTI and HCI process with accuracy and it is computationally                                    NIT (t) =           NH (x, t)dx,            (4)
+   efﬁcient, which makes it potentially applicable for lifetime                                                     0
+
+   reliability management schemes to be included in reliability-                   where xDF (t) = f (DH , t) is the length of the hydrogen
+   aware architectures.                                                            diffusion front.
+
+
+
+   176                                  2011 IEEE/ACM International Symposium on Nanoscale Architectures
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+                                                                                      One can easily conclude from Equations (6) to (8) that the
+                                                                                   rate of traps generation is certainly determined by the device
+                                                                                   structure.
+
+                                                                                   C. NBTI and HCI in FinFETs
+                                                                                      For a Double Gate (DG)-FinFET as depicted in Figure 2a,
+                                                                                   with a presence of hard mask on the top of the ﬁn body, the
+                                                                                   degradation at the top corners can be neglected since the hard
+                                                                                   mask is designed to eliminate the parasitic inversion channels
+                                                                                   at there. With this assumption, we can consider that the DG-
+                                                                                   FinFET is equivalent with a normal planar double-gate device.
+                                                                                   Thus, the hydrogen diffusion due to NBTI and HCI can be
+                                                                                   illustrated as in Figure 3. The NBTI degradation now happens
+   Fig. 2. Schematic view of cross section for (a) Double-Gate FinFET; (b)
+   Triple-Gate FinFET. The main deference between these two structures is that     at both sidewall Si/SiO2 interface with 1-D hydrogen diffusion,
+   Double-Gate FinFET has a thick dielectric hard mask on the top of the Fin.      using Equation (6) the interface trap density can be estimated
+                                                                                   as follows:
+                                                                                                                          
+                                                                                                                1−D         kf N0S        1
+                                                                                              DG
+                                                                                           NIT,N        (t) = N     (t) =          (DH t) 4 ,  (9)
+                                                                                                   BT I         IT
+                                                                                                                             2kr
+
+                                                                                   where N0S is the Si-H bond density available at the sidewall
+                                                                                   interface. We note inhere that the reaction rates kf , kr and
+                                                                                   the diffusion front distance DH all have a temperate depen-
+                                                                                   dance, which can be expressed with the Arrhenius equation
+                                                                                   k = Aexp(−Ea /kB T ).
+                                                                                      For the HCI stress process, the hydrogen diffusion follows
+   Fig. 3. Interface traps generation and hydrogen diffusion in Double-Gate        a 1-D rule in the velocity saturation region and a 2-D rule at
+   (DB) FinFET Channel (top-view): (a) NBTI in DB FinFET; (b) HCI in DB            the pinch-off point (see Figure 3b). In view of that, by using
+   FinFET.                                                                         Equation (3), (6) and (7), and conducting a derivation similar
+                                                                                   to the work in [16] for the DG-FinFET geometrical structure,
+     For 1-D √diffusion, the diffusion front can be expressed as                   we obtain the interface density due to the combination of these
+   xDF (t) = DH t. Substituting this value in Equation (4) we                      two diffusion processes as follows:
+                                                                                                                                         1
+   obtain:
+                  √D H t                                                                                2kf N0HCI           1   π · (DH t) 2
+                                          1                                          NIT,HCI (t) =
+                                                                                         DG
+                                                                                                                      (DH t) 2 +               ,
+       NIT (t) =          NH (x, t)dx = NH (0) DH t.         (5)                                              kr                    6Lm
+                   0                      2                                                                                                   (10)
+      Inserting NIT according to Equation (5) into Equation (3)                    where Lm is the velocity saturation region length. The
+   results in the following 1-D diffusion interface trap density:                  initial ”hot” carrier concertration N0HCI is given by
+                                                                                       Id −ϕIT /qλEm
+                                                                                  N0 W   e           , Id /W is the channel current density, ϕIT
+                        1−D        k f N0        1
+                                                                                   is the critical energy for interface-state generation, λ is the
+                      NIT =               (DH t) 4 .               (6)
+                                     2kr                                           mean-free-path and Em is the peak lateral-electric ﬁeld [13].
+      The 1-D diffusion hypothesis is based on the assumption                      A simple approximation of Lm can be expressed as follows
+   that the gate plane has an inﬁnite extent relative to the diffusion             [17]:
+   front, thus the source of reaction is a 2-D surface. When device                                
+                                                                                                      2Si
+   dimension shrinks or the geometrical structure changes, the                              Lm =            [VDS + φbi − (VDSSat + φ0 )],     (11)
+   shape of the trap generation source can degrade into a line at                                     qNA
+   the device edge or a dot at the corner, which give 2-D diffusion                where NA is the channel dopant concentration, φ0 is the
+   and 3-D diffusion of hydrogen, respectively. Solving Equation                   bulk potential, and φbi is the build-in p-n junction potential.
+   (4) in a similar way as above for 2-D and 3-D diffusion                         Assuming that φ0 ≈ φbi , we obtain
+   models, respectively, results in the following interface trap                                        
+                                                                                                            2Si
+   densities [16]:                                                                                Lm =           (VDS − VDSSat ).            (12)
+                                                                                                          qNA
+                       2−D         πkf N0         1
+                     NIT     =             (DH t) 2 ,              (7)               In the case of Triple Gate (TG)-FinFET, the corner effect
+                                    12kr
+                                                                                  must be taken into account. In [16] the authors proposed a
+                       3−D         πkf N0         3                                model for TG-FinFET, but it is for a square channel case in
+                     NIT =                 (DH t) 4 .              (8)
+                                    24kr                                           which the equality of the width and height of the Si body
+
+
+
+                                   2011 IEEE/ACM International Symposium on Nanoscale Architectures                                                        177
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+                                                                                   reaching some fraction P (in practice, this critical portion of
+                                                                                   a parameter degradation is deﬁned to be 10% [18]) of the
+                                                                                   voltage threshold to be the End-of-Life, the aging status and
+                                                                                   its upper limit can be expressed as
+                                                                                                            ΔVth
+                                                                                                     Aging =     ≡ NIT (t) ≤ P.                           (16)
+                                                                                                             Vth
+                                                                                   B. Lifetime Reliability Management
+                                                                                       Lifetime reliability management implies two concepts: reli-
+                                                                                   ability assessment and reliability prediction, which are associ-
+                                                                                   ated to the current and the future reliability status, respectively.
+                                                                                       In order to implement an online reliability management
+                                                                                   system, the current reliability status must to be ﬁrstly un-
+                                                                                   derstood. The model we introduced in previous section is
+                                                                                   assumed to work under a DC condition. From the perspective
+                                                                                   of circuit operation, NBTI and HCI stresses have different time
+                                                                                   windows. HCI stresses the device only during the switching
+                                                                                   period when current ﬂows through the channel, while NBTI
+                                                                                   happens even when the source/drain voltage is zero. The stress
+             Fig. 4.   Inverter NBTI and HCI Stresses Time Windows.                time window for NBTI and HCI is illustrated in Figure 4 for an
+                                                                                   inverter circuit. This stress time window is characterized by the
+                                                                                   device duty cycle, which is application speciﬁc. Furthermore,
+    is assumed. Inhere we give a more generalized TG-FinFET                        NBTI degradation has a well-known recovery subprocess when
+    model as follows:                                                              the stress is released [10]. In the work [19], the author gives
+                                                             12                 the relationship between AC and DC stress condition, which
+                          2kf N0S           1     π · (DH t)
+      NIT,N BT I (t) =
+        TG
+                                     (DH t) +
+                                            2                      ,               is:
+                             kr                 6HSi + 3WSi
+                                                               (13)                     ΔNIT (AC)         =    αef f · ΔNIT (DC)
+    where HSi and WSi are the height and width of the Si body,                                                  
+                                                                                                                            2 (t)
+                                                                                                                  1 t0 VGS
+    respectively. For this case the HCI interface distribution will                                       =                2      dtΔNIT (DC),(17)
+    more complex due to the existence of the top gate in TG-                                                     t0 0 VGS,max
+    FinFET. To simplify the issue, we assume that the top gate                     where t0 is a sufﬁciently long time period such that t0 Tclk
+    causes a modulation of the velocity saturation region length,                  and Tclk is the cycle period. By combining Equation (16) and
+    by introducing a ﬁtting parameter λ, case in which Equation                    (17) we obtain the following expression of the aging under
+    (10) can be reformulated as follows:                                           AC conditions:
+                                                       1
+                         2kf N0S           1   π · (DH t) 2                           ΔAging(AC) = ΔNIT (AC) = αef f · ΔNIT (DC). (18)
+       NIT,HCI (t) =
+         TG
+                                    (DH t) 2 +               . (14)
+                            kr                   6λLm                                 Thus, we can have the current aging status evaluated as
+      The threshold voltage degradation induced by interface                                           t         n
+                                                                                                                      ΔVth (AC)
+    charges is given by                                                                      Aging =      dAdt =                   · ti ,   (19)
+                                                                                                       0           0
+                                                                                                                          Vth
+                                    qNIT   qtox NIT (t)
+                       ΔVth (t) =        =              ,                 (15)     where ti is the ith time interval between two adjacent mea-
+                                     Cox    ox HSi Lg
+                                                                                   surements.
+    where tox is the gate oxide thickness, ox is the oxide dielectric
+    constant, and Lg is the gate length. So far, we obtained the                                     IV. R ESULTS AND D ISCUSSION
+    reliationship between device parameter Vth and interface state                    With trillions of transistors on a single chip in modern
+    density. In principle, Vth shift is proportional with the number               ICs, the aging process will further degrade into a failure
+    of interface traps at the Si/SiO2 , which is a good proxy for                  distribution, rather than in an analytical curve as predicted by
+    the aging status of the device.                                                our model. Since in this paper we focus on the prediction of the
+              III. L IFETIME R ELIABILITY M ANAGEMENT                              evolution of the degradations in time, we carry on the model
+                                                                                   evaluation on one device only, i.e., an inverter as presented in
+    A. Lifetime and Aging Deﬁnition                                                Figure 4.
+       To an electronic device or circuit, the term ”Lifetime” means                  The main parameters of our model are as follows: (i) the
+    the time until an important material/device parameter degrades                 reaction rate constants, kf and kr , and the diffusion front
+    to a point that the device or circuit can no longer function                   distance DH , all of them being temperature dependent. For
+    properly in its intended application. Hence, by deﬁning ΔVth                   these parameters, the Arrhenius model is utilized then all of
+
+
+
+   178                                  2011 IEEE/ACM International Symposium on Nanoscale Architectures
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+   them turn to depend on an activation energy, Ef , Er , and EH ,
+   respectively. Those activation energies can be measured by                                            1
+                                                                                                    10
+   experiments and only depend on materials; (ii) the technology
+   and geometry related parameters, e.g., Si , N0 , NA , HSi , WSi ,                                                      VGS=-1.6v
+                                                                                                                           VGS=-1.5v                        model
+   which values can be derived from technology speciﬁcations;                                                              VGS=-1.4v
+   (iii) electronic parameters, which are VDS , VDSSat , Em , Lm                                    10
+                                                                                                         0
+                                                                                                                           VGS=-1.3v
+
+   and can be calculated by SPICE alike models; and (iv) the
+   ﬁtting parameters introduced in our model. They are the                                  ΔV
+                                                                                               th
+
+
+   modulation ﬁtting parameter λ in Equation (14), which can
+   be extracted by HCI test for TG-FinFETs relative to DG-                                          10
+                                                                                                         −1
+
+
+
+   FinFETs, and the AC effective activity factor αef f in Equation
+   (17), which is application speciﬁed and can be deduced via
+   application proﬁling.
+                                                                                                         −2
+                                                                                                    10
+                                                                                                                  1                  2                  3                4                        5
+                                                                                                          10                    10                    10            10                       10
+                                                                                                                                               Stress Time (s)
+      To verify our proposal, NBTI and HCI Vth shift prediction
+   are evaluated based on experimental data in [1], [20], and
+                                                                                                                      Fig. 5.        Vth Degradation due to NBTI.
+   [21] and compared with the degradations predicted by our
+   model. We note that the ﬁtting parameter values utilized in
+   the reliability model we proposed were derived based on
+   the technology deﬁnition and experiments . The results are
+   depicted in Figure 5 for NBTI and in Figure 6 for HCI.
+                                                                                                         14
+   Note that in the ﬁgures the solid lines correspond to the
+   predicted values while the individual points correspond to                                            12
+                                                                                                                           Wfin=40nm
+                                                                                                                                                         model
+                                                                                                                           Wfin=90nm
+   values computed based on experimental data. One can observe
+   that our proposal provides a good accuracy when compared                                              10
+
+   with data derived from experiments. Worth to mention that                                              8
+   for NBTI we obtain a root-mean-square-error less than 2%.                                  ΔV th(%)
+
+   The HCI prediction is less accurate however, since HCI has a                                           6
+
+   dependence on the lateral electric ﬁeld (Em ) and gate voltage,
+                                                                                                          4
+   while NBTI just depends on the gate voltage only. In order
+   to improve the accuracy of HCI model, more precise model                                               2
+
+   for the lateral electric ﬁeld distribution and pinch-off length
+                                                                                                          0
+   should be introduced and this constitute a future work subject.                                            0           2000               4000            6000        8000            10000
+                                                                                                                                               Stress Time (s)
+
+
+      By modeling NBTI and HCI stesses in a uniﬁed R-D
+                                                                                                                      Fig. 6.            Vth Degradation due to HCI.
+   model framework, the number of ﬁtting parameters in our
+   model decrease signiﬁcantly, then it further simpliﬁes the
+   parameter extraction model computation progress. Hence, a
+   higher performance can be achieved by our model when
+   comparing with other models, e.g., [22]. Furthermore, the
+                                                                                                          0
+   degradation caused by NBTI and HCI stresses is indicated                                                                                                                      V dd=1.0V
+
+   by a single proxy, i.e. threshold voltage shift ΔVth , which                                     −0.5                                                                         V dd=1.3V
+
+                                                                                                                                           Vth = 0.2V
+   reduces the resource consumption of the implementation for                                            −1
+
+   reliability management, since only one kind of aging sensor for                                  −1.5
+                                                                                                                                           Tox = 1.2nm
+
+   voltage have to be introduced. In view of that the proposed                                           −2                                T = 300K
+                                                                                           ΔV (%)
+   model can be implemented with less resources and requires                                   th
+                                                                                                    −2.5
+   less computation effort, thus it enables a potential simple mon-
+   itoring and prediction agent for reliability-aware computation                                        −3
+
+   architectures and platforms.                                                                     −3.5
+
+                                                                                                         −4
+      We also conducted a simple evaluation on the proposed
+                                                                                                    −4.5
+   uniﬁed reliability model, which results are depicted in Figure                                             0            2                  4               6
+                                                                                                                                            Operation Time (year)
+                                                                                                                                                                             8               10
+
+   7. From Figure 7, it can be observed that the Vth shift increases
+   fast initially and changes decreasing slowly after that. This is                   Fig. 7.            Vth degradation due to the combined effect of NBTI and HCI.
+   due to the power-law of the hydrogen diffusion rate, therefore
+   the interface state generation rate.
+
+
+                                   2011 IEEE/ACM International Symposium on Nanoscale Architectures                                                                                                   179
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+                              V. C ONCLUSIONS                                       [13] C. Hu, S. C. Tam, F.-C. Hsu, P.-K. Ko, T.-Y. Chan, and K. Terrill,
+                                                                                         “Hot-Electron-Induced MOSFET Degradation: Model, Monitor, and
+      In this work we proposed a uniﬁed reliability model for                            Improvement,” IEEE Transactions on Electron Devices, vol. 32, no. 2,
+   Negative Bias Temperature Instability (NBTI) and Hot Carrier                          pp. 375 – 385, Feb 1985.
+                                                                                    [14] D. Lachenal, F. Monsieur, Y. Rey-Tauriac, and A. Bravaix, “HCI Degra-
+   Injection (HCI) degradation speciﬁc for double-gate and triple-                       dation Model based on the Diffusion Equation including the MVHR
+   gate FinFETs and circuits. The proposed model is based on                             Model,” Microelectron. Eng., vol. 84, pp. 1921–1924, September 2007.
+   the reaction-diffusion theory and extends it such that it covers                 [15] M. Alam, “A Critical Examination of the Mechanics of Dynamic
+                                                                                         NBTI for PMOSFETs,” in IEEE International Electron Devices Meeting,
+   the FinFET speciﬁcs. Moreover we also investigated the circuit                        IEDM Technical Digest, Dec. 2003, pp. 14.4.1 – 14.4.4.
+   performance degradation due to NBTI and HCI in order to cre-                     [16] H. Kuﬂuoglu and M. Alam, “Theory of interface-trap-induced NBTI
+   ate the premises for the utilization of our proposal in assessing                     degradation for reduced cross section MOSFETs,” IEEE Transaction on
+                                                                                         Electron Devices, vol. 53, no. 5, pp. 1120–1130, May 2006.
+   and monitoring the Integrated Circuits (ICs) aging process. To                   [17] A. Bhattacharyya, Compact MOSFET Models for VLSI Design. Wiley-
+   validate our model we simulated NBTI and HCI degradation                              IEEE Press, 2009.
+   and compared the obtained Vth shift prediction with the                          [18] J. W. McPherson, Reliability Physics and Engineering: Time-To-Failure
+                                                                                         Modeling. Springer, 2010.
+   one evaluated based on experimental data. Our simulations                        [19] H. Kuﬂuoglu, “MOSFET Degradation due to Negative Bias Temperature
+   suggest that the proposed model characterize the NBTI and                             Instability (NBTI) and Hot Carrier Injection (HCI), and its Implications
+   HCI process with accuracy and it is computationally efﬁcient,                         for Reliability-aware VLSI Design,” Ph.D. dissertation, Purdue Univer-
+                                                                                         sity, USA, 2007.
+   therefore we are currently working towards its implementation                    [20] W.-S. Liao, Y.-G. Liaw, M.-C. Tang, S. Chakraborty, and C. W. Liu,
+   into lifetime reliability management mechanisms to make part                          “Investigation of Reliability Characteristics in NMOS and PMOS Fin-
+   of reliability-aware architectures.                                                   FETs,” IEEE Electron Device Letters, vol. 29, no. 7, pp. 788 –790, July
+                                                                                         2008.
+                                                                                    [21] S.-Y. Kim, T. su Park, J.-S. Lee, D. Park, K.-N. Kim, and J.-H.
+                                 R EFERENCES                                             Lee, “Negative Bias Temperature Instability (NBTI) of Bulk FinFETs,”
+                                                                                         in 43rd Annual IEEE International Reliability Physics Symposium,
+    [1] G. Groeseneken, F. Crupi, A. Shickova, S. Thijs, D. Linten, B. Kaczer,           Proceedings, 2005, pp. 538 – 540.
+        N. Collaert, and M. Jurczak, “Reliability Issues in MuGFET Nanode-          [22] W. Wang, V. Reddy, A. T. Krishnan, R. Vattikonda, S. Krishnan, and
+        vices,” in Reliability Physics Symposium, IRPS. IEEE International, May          Y. Cao, “Compact Modeling and Simulation of Circuit Reliability for
+        2008, pp. 52–60.                                                                 65-nm CMOS Technology,” IEEE Transaction on Device and Materials
+    [2] H. Lee, C.-H. Lee, D. Park, and Y.-K. Choi, “A Study of Negative-Bias            Reliability, vol. 7, no. 4, pp. 509–517, DEC 2007.
+        Temperature Instability of SOI and body-tied FinFETs,” IEEE Electron
+        Device Letters, vol. 26, no. 5, pp. 326 – 328, May 2005.
+    [3] H. Shang, L. Chang, X. Wang, M. Rooks, Y. Zhang, B. To, K. Babich,
+        G. Totir, Y. Sun, E. Kiewra, M. Ieong, and W. Haensch, “Investigation of
+        FinFET Devices for 32nm Technologies and Beyond,” in International
+        Symposium on VLSI Technology Digest, 2006, pp. 54 –55.
+    [4] J. Park, J.-M. Park, S.-O. Sohn, J.-B. Lee, C.-H. Jeon, S. Y. Han,
+        S. Yamada, W. Yang, Y. Roll, and D. Park, “Reliability Investigations
+        for Bulk-FinFETs Implementing Partially-Insulating Layer,” in Proceed-
+        ings of 45th Annual IEEE International Reliability Physics Symposium
+        (IPRS), April 2007, pp. 378 –381.
+    [5] Y.-K. Choi, D. Ha, E. Snow, J. Bokor, and T.-J. King, “Reliability
+        Study of CMOS FinFETs,” in IEEE International Electron Devices
+        Meeting(IEDM) Technical Digest, Dec. 2003, pp. 7.6.1 – 7.6.4.
+    [6] L. Risch, “Pushing CMOS Beyond the Roadmap,” Solid-State Electron-
+        ics, vol. 50, no. 4, pp. 527 – 535, 2006, papers Selected from the 35th
+        European Solid-State Device Research Conference - ESSDERC’05.
+    [7] Y.-K. Choi, N. Lindert, P. Xuan, S. Tang, D. Ha, E. Anderson, T.-J. King,
+        J. Bokor, and C. Hu, “Sub-20 nm CMOS FinFET Technologies,” in
+        International Electron Devices Meeting, IEDM Technical Digest, 2001,
+        pp. 19.1.1 –19.1.4.
+    [8] B. Tenbroek, M. Lee, W. Redman-White, J. Bunyan, and M. Uren,
+        “Self-heating Effects in SOI MOSFETs and their Measurement by
+        Small Signal Conductance Techniques,” IEEE Transactions on Electron
+        Devices, vol. 43, no. 12, pp. 2240 –2248, Dec. 1996.
+    [9] W.-S. Liao, Y.-G. Liaw, M.-C. Tang, S. Chakraborty, and C. W. Liu,
+        “Investigation of Reliability Characteristics in NMOS and PMOS Fin-
+        FETs,” IEEE Electron Device Letters, vol. 29, no. 7, pp. 788 –790, July
+        2008.
+   [10] M. Alam, H. Kuﬂuoglu, D. Varghese, and S. Mahapatra, “A com-
+        prehensive model for PMOS NBTI degradation: Recent progress,”
+        Microelectronics Reliability, vol. 47, no. 6, pp. 853 – 862, 2007.
+   [11] H. Kuﬂuoglu and M. Ashraful Alam, “A Geometrical Uniﬁcation of
+        the Theories of NBTI and HCI Time-exponents and its Implications for
+        Ultra-scaled Planar and Surround-Gate MOSFETs,” in IEEE Interna-
+        tional Electron Devices Meeting, IEDM Technical Digest, Dec. 2004,
+        pp. 113 – 116.
+   [12] S. V. Kumar, C. H. Kim, and S. S. Sapatnekar, “An Analytical Model
+        for Negative Bias Temperature Instability,” in Proceedings of the 2006
+        IEEE/ACM international conference on Computer-aided design, ser.
+        ICCAD ’06. New York, NY, USA: ACM, 2006, pp. 493–496.
+
+
+
+
+   180                                  2011 IEEE/ACM International Symposium on Nanoscale Architectures
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:12 UTC from IEEE Xplore. Restrictions apply.
+

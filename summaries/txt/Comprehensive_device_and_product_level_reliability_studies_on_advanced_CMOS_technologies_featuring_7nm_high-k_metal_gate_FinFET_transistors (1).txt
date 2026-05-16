@@ -1,0 +1,334 @@
+     Comprehensive Device and Product Level Reliability Studies
+      on Advanced CMOS Technologies Featuring 7nm High-k
+                  Metal Gate FinFET Transistors
+                   D. S. Huang, J. H. Lee, Y. S. Tsai, Y. F. Wang, Y.S. Huang, C.K. Lin, Ryan Lu, and Jun He
+                                                Taiwan Semiconductor Manufacturing Company
+                                    121, Park Ave. 3, Hsinchu Science Park Hsinchu, Taiwan 300-77, R.O.C
+                                   Tel: 886-3-5672352, FAX: 886-3-5777507 e-mail: DSHUANG@tsmc.com
+
+Abstract—In this study, a reliability study from device,
+circuit aging, and product reliability characterization is
+systematically presented for the state-of-the-art 7nm
+FinFETs. The Bias-Temperature Instability (BTI) and Hot
+Carrier Injection (HCI) for 7nm FinFET are compared
+with past 10nm FinFET devices, as well as the novel aging
+framework to estimate BTI recovery and self-heat effect in
+7nm early circuit design. Moreover, the correlation
+between SRAM static noise margin (SNM) and BTI
+induced Vt drift consolidates the domination of initial Vt
+spread for SNM shift. A new At-Speed High-Temperature
+Operating Life (HTOL) test could be able to trigger the
+potential Vmin tailing in 7nm Logic products which
+                                                                                   Fig. 1. NBTI comparison between 10nm and 7nm FinFETs. Final 7nm process
+indicates the weakness and offers a promising process                              (denoted Process-B) improves interface state by optimized thermal profile to
+improvement direction.                                                             make 7nm NBTI comparable wtih 10nm FinFETs.
+
+    Index Terms—BTI, HCI, FinFET, SRAM, HTOL, SNM, Vmin
+
+                            I. INTRODUCTION
+
+T    o continuously enable Moore’s Law and achieve higher
+     transistor performance and circuit densities, the advanced
+CMOS technologies have been focusing on device geometry
+scaling for decades. To resolve the conventional planar
+transistor short-channel effect limitation sticking at 20nm,
+16nm FinFET technology node have been successfully
+developed with the remarkable electrostatic characteristics
+[1-3]. Moreover, the realization of 7nm also further extended
+the technology roadmap of Moore’s Law by means of the
+FinFET architecture evolutions [4-6]. The reliability for
+                                                                                   Fig. 2 PMOS HCI comparison between 10nm and 7nm FinFETs. A successful
+advanced FinFET technologies, however, requires systematical                       electric field engineering (Process-B) reduces HCI degradation on 7nm, makes
+studies to ensure product level functionality and design guard                     comparable Vt shift between 7nm and 10nm.
+band, through device to product level managements. In this
+work, we comprehensively investigate the device reliability                        FinFET process technologies. Fig. 1 shows the NBTI induced
+(including BTI/HCI) and propose a novel aging simulation                           Vt shift comparison between 10nm and 7nm FinFETs. As
+framework to offer 7nm circuit reliability design guideline.                       compared to early process scenario of Process-A, Process-B
+Correlation among SRAM static noise margin stability,                              stands for a thermal profile optimization for HK gate stack to
+time-zero transistor Vt sigma and BTI aging spread is also                         reduce the interface traps so that the NBTI degradation of 7nm
+discussed. Finally, a new At-Speed method which is able to                         is superior to 10nm. Fig. 2 shows a similar PMOS HCI
+identify FinFET process weakness and offer an adequate                             comparison between 10nm and 7nm FinFETs. Self-heat effect
+                                                                                   (SHE) for both 10nm and 7nm FinFETs have been excluded to
+process improvement direction is presented.
+                                                                                   fairly compare HCI degradation in those two nodes. Likewise,
+                                                                                   another successful electric field engineering at Source/Drain
+                   II. EXPERIMENTS AND RESULTS
+                                                                                   sides (denoted Process-B) could suppress PMOS HCI
+   A. 7nm Device Reliability & Aging Simulation Framework                          degradation on 7nm FinFETs, which makes comparable Vt
+    Transistor level BTI/HCI degradation and Product level                         shift between 7nm and 10nm, while the former is with more
+ (SRAM/Logic) Vmin are studies on 10nm and 7nm HK/MG                               scaled device geometry.
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:50 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                     6F.7-1
+    To speed up 7nm product design, we also proposed a novel
+aging framework including BTI recovery and FinFET self-heat
+effects. Figs. 3 and 4 show the high level TMI (TSMC Model
+Interface) flow of aging simulation. By the comprehensive
+self-heat characterization and modeling [7], the self-heat
+induced temperature rise during the stress period is
+spontaneously modeled in upcoming device aging simulation.
+
+
+        Model file                                                                 Fig. 5. The recovery simulation can match the Silicon data. The Dt is the
+        and netlist         Simulation data, e.g.
+                            model parameters, time,                                summary of recoveryable portion Df and permanent damage Dp
+                            voltage, etc.
+                                                              TMI Shared
+           Simulator
+                                                              library
+                              Updated simulation data,
+                              e.g. model/ instance
+          Simulation
+                              parameters, etc.
+          results
+
+Fig. 3 High-level description of TMI (TSMC Model Interface) simulation flow
+
+
+            Simulate the device characteristic (Ifresh_meas) of a fresh
+            device
+
+
+
+            I.) Simulate the device characteristics with stress biasing
+            conditions with SHE by increasing the device                           Fig. 6 Measured and simulated degradations under an arbitrary pulse train
+            temperature                                                            stress.
+            II.) Calculate the degradation rate with recovery effect at
+            new device temperature
+            III.) Project the degradation and update model
+            parameters
+
+
+            Simulate the device characteristic (Iafter_stress_meas) with
+            updated model parameters
+
+Fig.4 TMI aging simulation flow includes BTI recovery and SHE effects. The
+project of degradation in (II) and (III) are automatically generated in the TMI
+library.
+
+
+    Fig. 5 shows the NBTI modeling for a simplified stress and
+recovery phases. The whole NBTI degradation is composed of
+recoverable (Df) and permanent components (Dt), where Df is
+contributed from the interface state generation and is following                   Fig. 7 The NBTI AC/DC degradation ratio vs. Duty of stress phase
+the empirical Reaction-Diffusion model [8]. Unlike Df, Dt is
+one kind of fixed trap in HK gate stack, which makes it
+gradually increases with stress time and becomes permanent
+charges even removing the stress bias. Based on the simulation
+from those two different types of physical scenarios, the NBTI
+degradation not only from simple periodical stress-recovery
+phases (Fig. 5) but also from arbitrary pulse train could also be
+precisely forecasted and predicted (Fig. 6).
+    Fig. 7 shows the NBTI AC-to-DC factors (by Vt shift)
+among the past three FinFET technologies (16nm/10nm/7nm)
+as a function of duty ratio. Similarly, the frequency dependence
+of NBTI AC-to-DC factors (by lifetime) is also identical for all
+FinFET nodes, as illustrated in Fig. 8. Those signatures reveal
+the nature of interface state creation remains the same along
+with our FinFET architecture evolution, which is the outcome
+of promising thermal profile optimization in FinFET HK gate                        Fig. 8 The NBTI AC/DC lifetime ratio vs. Frequency
+stack process control.
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:50 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.7-2
+    To integrate the above novel aging simulation frameworks                       to emulate real SRAM burn-in condition. SNM shift is the consequence of BTI
+                                                                                   degradation in PU/PD transistors.
+and completed device level reliability characterization, the 7nm
+circuit aging such as ring oscillator degradation has been                             Fig 11a and b respectively show the normalized time-zero
+accurately modeled through the consideration of recovery and                       PU and PD Vt distribution for 7nm and 10nm. It is noticed that
+self-heat effects, as shown in Fig. 9. This new aging simulation                   both time-zero PU and PU Vt sigma of 7nm is smaller than
+approach is not only enabling more accurate device reliability                     10nm. The superior PU/PD Vt spread of 7nm is due to the
+prediction but also offering circuit level aging guard band for                    optimization of metal gate process to stabilize the workfunction
+7nm product design margin.                                                         variation as compared to 10nm. Fig. 12 shows the 7nm PU and
+                                                                                   PD transistors Vt distribution for time-zero and after stress,
+                                                                                   both graphs are with the same x-axis scale to compare the
+                                                                                   degradation difference. For PD, the PBTI induced Vt shift is
+                                                                                   significantly smaller than NBTI in PU devices. Moreover, the
+                                                                                   Vt shift for both PU and PD is parallel, means the BTI aging
+                                                                                   does not increase PU/PD device Vt sigma after stress, which
+                                                                                   implies the final Vt variability is dominated by time-zero Vt
+                                                                                   sigma. The above phenomenon is in very good agreement with
+                                                                                   our past work for 16nm FinFETs [3].
+
+                                                                                               99.999                   N7 Pre-Stress            N7 Pre-Stress
+                                                                                                                        N10 Pre-Stress           N10 Pre-Stress
+
+                                                                                                     99.5
+                                                                                                                 (a)                       (b)
+
+
+                                                                                            Cum(%)
+                                                                                                         95
+
+                                                                                                         70
+Fig. 9 Frequency degradation of Ring oscillator vs. stress time. Simulation with
+BTI recovery and monte-carlo model can match the silicon data.                                           40
+
+                                                                                                         10
+  B. 7nm SRAM Cell Static Noise Margin
+                                                                                                          1
+    To understand the correlation between device aging                                                   0.1
+variability with product reliability, SRAM degradation is                                                        PU Vtl (a.u.)                 PD Vtl (a.u.)
+helpful to study the impact of BTI degradation on SRAM static
+noise margin changes. Fig. 10 shows the butterfly curve of 7nm                     Fig. 11 Normalized Vt distribution of pre- stress for (a) PU and (b) PD .N7
+SRAM, revealing the devices involved in determining the static                     shows more tight distribution than N10.
+noise margin for time-zero and post-stress. To mimic burn-in
+conditions, AC stress is applied on the nodes of SN1 and SN2
+                                                                                      99.999
+(as shown in the inset of Fig. 10), which means the stress                                                           N7 Pre-Stress               N7 Pre-Stress
+                                                                                                                     N7 Post-Stress
+voltage will be applied on PU (pull-up) and PD (pull-down)                                                                                       N7 Post-Stress
+
+devices at both sides, and thus the device degradation leads to                              99.5
+SNM reduction on both sides as well, as shown in Fig. 10. PU                                                   (a)                       (b)
+
+                                                                                   Cum(%)
+and PD Vt shift could be measured and compared during the                                        95
+stress.
+                                                                                                 70
+                                                                                                 40
+                  1.0
+                                                                                                 10
+                  0.8
+                                                                                                     1
+                  0.6                                                                           0.1
+                                                                                                               PU Vtl (a.u.)
+         SN2(V)
+                                                                                                                                           PD Vtl (a.u.)
+                  0.4
+
+                  0.2                                                              Fig. 12 Normalized Vt distribution of pre- and post-stress for (a) PD1 (PD Left)
+                            N7 Pre-stress                                          and (b) PD2 (PD Right). For PD, the PBTI induced Vt shift is significantly
+                            N7 Post-stress                                         smaller than NBTI in PU devices. It suggests the PBTI degradation is less than
+                  0.0                                                              NBTI, even with smaller relaxation.
+                     0.0   0.2       0.4    0.6           0.8       1.0
+                                       SN1(V)
+                                                                                      To further examine the impact of time-zero Vt sigma and
+Fig.10 Butterfly curve of 7FF SRAM SNM before and after stress. Schematic          BTI aging variation on 7nm SRAM cell, Figs. 13 and 14 show
+SRAM cell is shown in the inset. The AC stress is applied on the SN1 and SN2,      the correlation between SNM shift and BTI induced Vt shift. It
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:50 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                                  6F.7-3
+reveals the correlation between PD PBTI degradation is almost                      Fig. 15 shows the 7nm with early stage process (Process-A)
+independent of SNM drift, while the magnitude of PBTI                              Vmin distribution characterized by At-Speed (>1GHz) of
+degradation is also insignificant (Fig. 12a). In Fig. 14, the                      time-zero and post HTOL stress for 500hrs. The large amount
+linearity of SNM change and PFET Vt is not obvious, and the                        of Vmin shift reveals the large product functionality
+correlation slope between SNM shift and NBTI Vt shift is only                      degradation, which is caused by the non-optimization of
+around 0.3 to 0.4, which is similar to our earlier work [3]. It                    Process-A. Through this guidance, Fig. 16 shows significant
+means the NBTI degradation is more dominant than PBTI in                           Vmin shift (after HTOL 1000hrs) improvement by Process-B,
+SRAM SNM aging, while the robustness of 7nm SRAM design                            which the Vmin shift is meeting expectation and reliability
+is still sufficient tolerate BTI aging and remains promising                       design guard band.
+SNM stability.
+
+                    50
+                                                            N7 PD
+                                                            N10 PD
+                    40
+
+
+
+
+   SNM shift (mV)
+                    30
+
+                    20
+
+                    10
+
+                     0
+                         0     5      10     15      20                 25
+                                                                                   Fig. 15 .The early stage At speed Vmin degradation (Process A).
+                             PBTI -Induced Vt shift (mV)
+Fig. 13 SNM shift with respect to PD1 and PD2 PBTI induced Vt shift.
+Correlation between PBTI degradation on both PD1 and PD2 and SNM shift is
+quite weak. This independence could be presumably caused by the relatively
+small amount of PBTI degradation, as compared to NBTI degradation.
+
+
+           100
+                             N7 PUr
+                             N7 PUl
+                                              VORSH 
+                    80
+
+
+
+
+SNM Shift [mV]
+                             N10 PUr
+                             N10 PUl
+                    60
+                                                VORSH a
+                    40
+
+                    20
+                                                                                   Fig.16 At speed Vmin degradation cumulative plot. After process optimization,
+                                                                                   Process B shows more tight distribution than Process A.
+                    0
+                         0    20     40    60       80                 100
+                             NBTI Induced Vt Shift [mV]
+                                                                                                              III. CONCLUSIONS
+Fig. 14 SNM shift as a function of PU1 and PU2 NBTI induced Vt shift. The              In this work, we comprehensively examine the promising
+linearity of SNM change and PU Vt increase is not obvious, and the correlation     reliability of state-of-the-art 7nm FinFET technology, through
+slope between SNM drift and NBTI shift is only around 0.3 to 0.4                   device, circuit aging simulation, and product level including
+                                                                                   SRAM and Logic reliability demonstration. The successful
+  C. 7nm Logic Vmin Shift by At-Speed Technique                                    new aging framework enables timely and accurate circuit
+                                                                                   degradation for 7nm product design guidance, along with the
+    To further investigate the 7nm FinFET product reliability,
+                                                                                   remarkable time-zero Vt spread and extraordinary SRAM SNM
+Logic Vmin shift after HTOL is used to inspect more potential
+                                                                                   stability. The high-frequency At-Speed technique not only
+failures besides SRAM. From the earlier study [9], Vmin and
+                                                                                   offers the guideline of process improvement directions in
+Vmin shift at high frequencies could offer more extended
+                                                                                   product perspectives, but also proofs the reliability maturation
+coverage than the conventional low constant speed (~1MHz).
+                                                                                   of 7nm FinFET technology.
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:50 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.7-4
+                           ACKNOWLEDGMENT
+    The authors would like to thank the RD at TSMC for
+providing the material. They are also grateful to Dr. N.S. Tsai
+for the managerial support.
+
+                                REFERENCES
+[1]    S.-Y. Wu and C.Y. Lin, ”A 16nm FinFET CMOS Technology for
+       Mobile SoC and Computing Applications” IEDM Tech. Dig., pp.
+       224-227, 2013.
+[2]    S.-Y. Wu and C.Y. Lin, ”An Enhanced 16nm CMOS Technology
+       Featuring 2nd Generation FinFET Transistors and Advanced Cu/lo-k
+       interconnect for Low Power and High performance Applications”,
+       IEDM Tech. Dig., pp. 48-51, 2014.
+[3]    Y.-H. Lee and J.H. Lee, “Consideration of BTI Variability and Product
+       Level Reliability to Expedite Advanced FinFET Process Development“,
+       IEDM Tch. Dig., pp. 15.2.1-12.2.4, 2016.
+[4]    S.-Y. Wu and C.-H. Tsai,” Optimization of Fin Profile and Implant in
+       Bulk FinFET Technology”, Symp. VLSI Tech. Dig., pp. 1-2, 2016.
+[5]    S.-Y. Wu and C.Y. Lin,” A 7nm CMOS Platform Technology Featuring
+       4th Generation FinFET Transistors with a 0.027um2 High Density 6-T
+       SRAM cell for Mobile SoC Applications”, IEDM Tech. Dig., pp.
+       2.6.1-2.6.4, 2016.
+[6]    Jonathan Chang et. al. , “A 7nm 256Mb SRAM in High-K Metal-Gate
+       FinFET Technology with Write-Assist Circuitry for Low-VMIN
+       Applications”, ISSCC, pp. 206-207, 2017.
+[7]    S. E. Liu and J. S. Wang, “Self-Heating Effect in FinFETs and Its Impact
+       on Device Reliability Characterization”, IRPS., pp. 4A.4.1-4A.4.4,
+       2014.
+[8]    S. Ramey and J. Hicks,”BTI Recovery in 22nm Tri-gate Technology”,
+       IRPS., pp. XT2.1-XT2-6, 2014.
+[9]    A. Rahman and P. Bai,” Reliability Studies of a 22nm SoC Platform
+       Technology Featuring 3-D Tri-Gate, Optimized for Ultra Low Power,
+       High Performance and High Density Application”, IRPS., pp.
+       3E.2.1-3E.2.4, 2013.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:45:50 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6F.7-5
+

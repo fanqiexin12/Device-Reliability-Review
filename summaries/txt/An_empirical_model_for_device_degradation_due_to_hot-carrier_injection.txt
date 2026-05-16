@@ -1,0 +1,253 @@
+VOL.
+ LETTERS.
+     DEVICE
+     ELECTRON
+           lEEE                                                       KO. 4 , APRIL 1 9 8 3                                                                            111
+
+
+                  An Empirical
+                            Model                                                                         evice Degra
+
+
+             Absrracr-An empirical model for device degradation due to hot-
+           carrierinjectioninsubmicronn-channel          MOSFET's ispresented.
+           Relationshipsbetweendevicedegradation,drainvoltage,and           sub-
+           strate current are clarified on the basis of experiments and modeling.
+           The presented model makes it possible to predict the lifetime of sub-
+           micron devices by determining a certain criterion, such as taking Var h
+           shift of 10 mV overtenyearsas        being allowable.This could also
+           provide quantitative guiding principles for devising "hot-carrier re-
+           sistant" device structures.
+
+
+                                         IYTRODUCTION
+
+           M
+           [4].
+                  OST O F THE studiesonhot-carriereffectshavedealt
+                  withgatecurrentsduetohot-carrierinjection
+                   whilefewanalysesofdevicedegradationdue
+                                                                                 [l] -
+                                                                            to chan-
+           nel hot-electron [ 5 ] oravalanchehot-carrier
+                                     ~                              [6] [ 7 ] injec-
+                                                                            ~
+
+
+
+
+           tion have been carried out [8],[9], in spite of device degrada-
+           tion having direct influence on long-term VLSI device/circuit
+           reliability. This is mainly because it is very difficult to analyze                                                      VG (VI
+
+           ormodelsuchdegradationsimply:onaccountofthelarge                                   Fig. 1. Relationshipbetween G, degradationandsubstratecurrents
+                                                                                                 as a function of VG for a device having L,ff = 0.6 pm and To, =
+           number of variablesinvolved             inhot-carrierinjection/trap-                   10 nm.
+           pingphenomena arid itsverylocalizednature.However,                     un-
+           less there are some kinds of guidelines or model to predict the
+                                                                                              should be quite possible to predict the lifetime of submicron
+           lifetime of devices due to long-term stress, it is very difficult
+                                                                                              MOSFET's without long-term stress testing.
+           toaccuratelyevaluatedevicereliabilitytorealizesubmicron
+           VLSI'S.                                                                                                         EXPERIMENTAL
+               Inthisletter,anempiricalmodelfordevicedegradation
+           due to hot-carrier injection under the severest bias condition                         Thefabricated hl0SFET.s weretestdevicesinn-channel
+           is presented.Thismodel           is basedonthefollowingexperi-                     MOS VLSIcircuits.         To enhancetheffectivenessofthe
+           mentalresults [6] [ l o ] :                                                        model, device structureparameterswerevariedoverawide
+               1) Avalanche hot-carrier injection due to impact ionization                    range corresponding to a 1-pm or submicron design rule. Effec-
+           at the drain, rather than channel hot-electron injection com-                      tivechannellengthwas        varied from 0.35 to 2 urn and oxide
+           posedof"luckyelectrons"imposestheseverestconstraints                               thicknessfrom 7 to 10 nm. Additionally,channelimplanta-
+           on device design.                                                                  tiondose wasvaried from 6 X 1 0 l 2 to 1.5 X 1 O I 2 cm-2
+               2 ) Therefore, devicedegradation            (Vth shift andtrans-               tokeepthresholdvoltageatabout             0.5 V.Channelwidth
+           conductancedegradation)resultingfromavalanchehot-car-                              was about 10 pm. The process used was n-MOS standard proc-
+           rier injection has a strong correlation with impact ionization                     ess steps. The final passivation layer was silane.
+           inducedsubstratecurrent, I B B , That is, gatebiascondition,                           Transconductance G, wasmeasured in the triode region
+           whichcausesthemoststringentdevicedegradation,corre-                                at V D = 0.1 V.Ofcourse, G , in thesaturationregionalso
+           sponds to that which gives the peak to bell-shapedsubstrate                        degradatesbydc       stress. Vth shift was measuredunder the
+           current, as shown in Fig. 1.                                                       criterion of IDs = 1 m A at VD = 5 V. All data were measured
+               Significantrelationshipsbetween           vth shift(or     G, degra-           at room temperature.
+           dation), drain voltage, V D $and substrate current I B B ,can be
+           clarifiedthroughmodelingofdevicedegradation.Thus,it                                                                MODELING
+
+                                                                                                 Device degradation in v t h and G , is shown as a function
+             Manuscript received December 28, 1982;revised February 11, 1983.                 of stress timewith VD as aparameterinFig.         2 . Thegate
+             E. Takeda is with the Central Research Laboratory, Hitachi Ltd.,                 voltage: V, = 3 V, was chosen because that voltage produced
+           Kokubunji Tokyo 185, Japan.
+             N. Suzuki is with t h e Musashi Works, Hitachi Ltd., Koaira, Tokyo               degradation that would be the most- severe. It was found that
+           187, Japan.                                                                        Vth shift. A v t h , or G,  degradation, AG,/G,        couldbe   ~
+
+
+
+
+                                                                                        0 1983 IEEE
+                                                              0193-8587~83/0400-0111~01.00
+
+
+
+
+         Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:23:04 UTC from IEEE Xplore. Restrictions apply.
+ 112                                                                                                         IEEE ELECTRON DEVICE LETTERS, VOL. EDL-4, NO. 4, APRIL 1983
+
+
+                      'E
+                      E                                                                              I
+
+
+
+                           Tor =    20 nlp
+
+
+                                                                                                                                                I      ,      I
+                                                                                                                                0.15 0.1       0.2    0.25   0.3      0.35
+                                                                                                                                              liV0 (1IV)
+                                                                                                                Fig. 3. Relationship between the magnitude         of device degradation A
+                                                                                                                   and drain voltage, VD.
+
+
+                                                                                    ,v   = 3 v
+                                                                                    vg = - 3 L
+                      1,   111111      I   I   , 1 1 1 1 ,   I   .,   I 1 1 1 1 1   1    I   I   I
+
+
+                               1o2              1o3           Id                                     1os
+                                           Stress t i m e ( s e c )
+ Fig. 2. Device degradation in Vth and G, as a function of stress time
+    with VD as a parameter for a MOS device havingL,ff = 0.8 pm and
+     To, = 20 nm.
+
+ experimentally expressed as
+
+
+
+This tendency is valid, in particular at short stress times, while                                               '>         k
+atlongstresstimes,      v t h shift and/or G, degradation, rather                                i l   012 0'3 0 4 0'5 !6
+                                                                                                          l/VC ( l / V )
+saturate. Therefore, the lifetime predicting method shown be-         Fig. 4 . Relationshipbetweenthepeaksubstratecurrent               IBBm and
+low could be a severer one. The slope, n , in a log-log plot is           VD.
+strongly dependent on VG but has little dependence on            VD.
+This suggests that n changes according to hot-carrier injection Here, 7 is the aging timeinwhichthethreshold                            voltageis
+mechanisms.Inthe        case ofavalanchehot-carrierinjection,         shifted by   10  mV    or  the transconductance           is reduced by 10
+which is the most severe mechanism, n was 0.5-0.6 over the percent. Also, in the same way, 7 can be obtained as a function
+range of Leff = 0.35-2 pm and T o , = 6.8-20 nm.                      of IBB" as follows:
+    On theotherhand,themagnitudeofdegradation,                 A , is
+strongly dependent on VD and has little dependence on            VG.
+A has the following dependency o n VD:
+                                                                          1 = -l/n ' (a/P)
+    A a exp (-a/VD>.                                              (2)
+Thiswas proven by experimental results,       as shown in Fig. 3. where 1 is 3.2-3.4 over the wide range of device dimensions.
+The peak substrate current, I B B m , which indicates the number The relationshipsbetween T, V D :and I B B m in(4)and(5)
+of electron-holepairsgeneratedbyimpactionization              at the can also beprovenexperimentally,                    as shown inFigs. 5 and
+drain, also has the same dependency, as shown in Fig. 4               6.  The agreement  between   models   and  experiments              is quite
+                                                                      remarkable.
+                                 P                                        Thus,it is quitepossible to predictthelifetimeof                   MOS
+    I B B m a exp (-fl/VD) = A z                                  (3) devicesusing (4), ( 5 ) and a fewoftheexperimentaldata.
+This facthasalreadybeenreportedanalytically            [l 11 . Thus In particular, ( 5 ) would be a significant guideline for devising
+it is important to point out thatthemagnitudeofdegrada-               "hot-carrierresistant"       device structuresand/ordeveloping
+tion A has physical meaning as the number of excess carrier           higher  quality  gate  insulators,    because substrate current, which
+generatedbyimpactionization.Furthermore,itshould                 also can   easily  be
+                                                                                     measured,  relates            to thelifetimeof        devices
+benotedthattheserelationshipsarequite             valid overwide      determined    by hot-carrier   injection.
+ ranges of Leff and To,, as shown in Figs. 3 and 4.
+    Using (l), (2),and(3)'the      lifetime T of MOS devices                                                                               CONCLUSIONS
+ under a certain criterion can be expressedas
+                                                                                                                   Recently,theneedforsubmicron            MOSFET's have in-
+        a exp (b/ V D )                                                                                    (4) creased substantially to realize sophisticated VLSI's. However,
+       b = a/n                                                                                                related
+                                                                                                                hot-carrier            device
+                                                                                                                                          the imposes
+                                                                                                                                               degradation             severest
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:23:04 UTC from IEEE Xplore. Restrictions apply.
+ TAKEDA AND
+       SUZUKI:
+          MODEL
+           DEVICE
+            FOR
+             DEGRADATION
+                  HOT-CARRIER
+                    TO
+                     DUE INJECTION                                                                                                                           113
+
+
+                                                                                       byhot-carriereffectswithoutlong-term                stress testing.In
+                                                                                       addition,themodel           clarifies significantrelationsbetween
+                                                                                       lifetime, substrate current, and drain voltage. These relations
+                                                                                       shouldprovideimportantguidingprinciplesfordeveloping
+                                                                                       submicron MOS devices with higher reliability.
+                                                                                                                ACKNOWLEDGMENT
+                                            I                                             Theauthorswouldliketoexpresstheirappreciation                        to
+                                                                                       Dr. M. Kuboforhishelpfuldiscussion,and                   H. Kumeand
+                                                                                       A. Shimizu for their technical assistance.
+
+
+                       I     d        011   0:2
+                                         (v-’)  liVD
+                                                        013
+                                                              A V ! ~= 1 0 mV
+
+
+                                                                        014      oi6        T. H. Ning, P. W. Cook,
+                                                                                                                     REFERENCES
+                                                                                                                           R. H. Dennard, C. M. Osburn, S. E.
+                                                                                            Schuster, and H . N . Yu, “ 1 um MOSFET VLSI technology: Part 5
+      Fig. 5.    Dependence of the lifetime, 7,of MOS devices on V,.                        Hot-electron design constraints,”IEEE J . Solid-Stare Circuits,vol.
+                                                                                            SC-14, pp. 268-275, April, 1979.
+                                                                                            B. Eitan and D. Frohman-Bentchkowsky, “Hot-electron injection
+                           1o7                                                              into the oxide in n-channel MOS devices,” IEEE Trans. Elecrron
+                                                           aG,lG,        s 0.1
+                                                                                            Devices, vol. ED-28, pp. 328-340. 1981.
+                                 tt                                                     [31 P . E.Cottrell, R. R. Troutman,and T . H . Ning, “Hot-electron
+                                                                                            emission in n-channel IGFET’s.” IEEE Trans. Electron Devices,
+                                                                                            V O ~ .ED-26, pp. 520-533,1979.
+                                                                                            T. H. Ning,“Hot-electronemissionfromsiliconintosilicon
+                                                                                            dioxide,” Solid-Sfare Electron., vol. 21, pp. 273-282, 1978.
+                                                                                            C . Hu, “Lucky-electron model of channel hot-electron emission.”
+                                                                                            in IEDM Tech. Dig., p. 22, 1979.
+                                                                                            E. Takeda, H. Kume, Y . Nakagome, and S. Asai, “An As-P(n+-
+                                                                                            n-) double diffused drain MOSFET for VLSIs,”           Symp. on VLSI
+                                                                                            Tech., Dig. Tech. Papers, Oiso, Japan, pp. 4 W 1 , Sept., 1982.
+                                                                                            Y. Nakagome, E. Takeda, H. Kume,          and S . Asai, “Newobser-
+
+
+
+                           1o3
+                             1O6
+                                 i        1o s
+                                                 Tor = 20    L\
+                                                 L e v = 0 8 ,urn
+
+
+
+                                                     1
+                                      Substrate current, IZ(A)
+                                                               1    d            d
+                                                                                            vation of hot-carrier injection phenomena,” Dig. Tech. Paper, The
+                                                                                             14th Conf. on Solid State Devices, pp. 63-64, Aug. 1982.
+                                                                                            R . B. Fairand       R. C.Sun,“Threshold-voltageinstability
+                                                                                            MOSFET‘s due to channel hot-hole emission,” IEEE Trans. Elec-
+                                                                                            tron Devices, vol. ED-28, pp. 83-93, Jan. 1981.
+                                                                                            H. Gesch, J . P. Leburton,and G. E. Dorda,“Generation
+                                                                                                                                                               in
+
+
+                                                                                                                                                               of
+    Fig. 6.     Dependence of the lifetime, T , of MOS devices on I B B ~ .                 interface states by hot hole injection in MOSFET’s,’’ IEEE Trans.
+                                                                                            Electron Devices, vol. ED-29, pp. 913-918, 1982.
+ constraints on device design. Therefore, it is vital to accurately                         E. Takeda, Y. Nakagome, H . Kume, N . Suzuki,and S. Asai,
+                                                                                            “Comparison  of
+                                                                                                         characteristics          of n-channel and p-channel
+ predictthelifetime    of devices,and to minimizehot-carrier                                MOSFET’s forVLSl’s,” IEEETrans.ElectronDevices.                 to be
+ effects.                                                                                   published.
+    In thisworkanempiricalmodelfordevicedegradation                                         E. Takeda,H.Kume,T.Toyabe,               and S. Asai,“Submicron
+                                                                                            MOSFETstructuresforminimizingchannelhot-electroninjec-
+ duetoavalanchehot-carrierinjectionhasbeenpresented.                                        tion,” IEEE Trans. Electron Devices,       vol.ED-29,pp.612-618,
+ Using this model, it is possible to predict lifetime determined                            April, 1982.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:23:04 UTC from IEEE Xplore. Restrictions apply.
+

@@ -1,0 +1,306 @@
+         Ambient temperature and layout impact on self-
+          heating characterization in FinFET devices
+                                                   P. Paliwoda, Z. Chbili, A. Kerber, D. Singh
+                                                     Reliability Engineering
+                                                  GLOBALFOUNDRIES Inc.
+                          GLOBALFOUNDRIES Inc., 400 Stone Break Road Extension, Malta, NY, 12020, USA
+                                phone: (+1)-(518)-305-1181, peter.paliwoda@globalfoundries.com
+
+
+                                                                           D. Misra
+                                                          Electrical and Computer Engineering
+                                                           New Jersey Institute of Technology
+                                                                    Newark, NJ, USA
+
+  Abstract—Self-Heating effects are going to be of increasing                      while accounting for fin count (density) and heater to sensor
+  significance in future nodes. Understanding self-heating                         proximity influence. In order to characterize the proposed
+  measurement results and its accuracy is of vital importance. In                  dependencies, three types of sensors were designed (Fig. 1, 2)
+  this paper we show for the first time through measurement that                   and verified [6,7]. VTlin sensor was used to study density and
+  the ambient temperature can affect self-heating measurement by                   proximity effects while PN-junction sensor was utilized for Ta
+  up to 70%. Through a series of measurements at different                         dependence study. Finally, the metal gate resistance (RG)
+  temperatures and dissipated power, we show that the Si fin has a                 sensor, quantified by how much, VTlin and PN-junction sensors
+  more dominant effect in heat transport and its varying thermal                   underestimate the heat while sensing in adjacent configuration
+  conductivity should be taken into account.
+                                                                                   compared to local heat generation. It is important to point out
+  Index Terms—advanced technology, ambient temperature; heat
+                                                                                   the PN-junction sensor is a source to substrate diffusion as
+  sensor; reliability; self-heating;                                               depicted by green regions of the device (Fig. 1a, 2b).
+
+                             I.    INTRODUCTION
+      Three dimensional structures (FinFET) are now the core of
+  advanced nodes manufacturing. With these confined
+  structures, self-heating (SH) has become a growing concern.
+  The thermal resistance of the devices has increased going
+  from planar to bulk FinFET and into SOI FinFET and it’s
+  expected to grow in future devices like gate-all-around
+  transistors. SH is extensively discussed in the literature [1-4]
+  to address the impact on reliability since for some mechanism
+  the degradation levels is enhanced. Methods to measure SH
+  have been developed and discussed [1,5] but little attention is
+  paid to measurement errors which are important when small
+  temperature changes need to be resolved. In this paper, we
+  address the measurement errors and investigate how the
+  ambient temperature (Ta) affects self-heating characterization
+  and assessment. By performing SH characterization at
+  different Ta, we conclude that the ambient temperature can
+  modulate the self-heating by up to ~70%. This is particularly
+  important in high temperature electronics application where
+  self-heating effects (SHE) will be underestimated. Through
+  these results, we show that the contribution of the silicon heat
+  conductivity is more significant than initially assumed and
+  should not be ignored in SH assessment and modeling.
+
+                            II.    EXPERIMENTAL
+                                                                                   Figure 1. Illustrative figure showing the different heat sensing schemes: a)
+     Dedicated logic FinFET structures were designed to                            adjacent heat sensing using the electrical characteristic of a FET device and
+  measure self-heating. The goal of the experiment is to check                     PN-junction diode b) local heat sensing using a 4-terminal kelvin contact to
+  the influence of ambient temperature on SH assessment all                        measure the thermal coefficient of resistance.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:01 UTC from IEEE Xplore. Restrictions apply.
+978-1-5386-5479-8/18/$31.00 ©2018 IEEE                                                                                                                    6E.2-1
+                                                                                   junction sensors underestimate the actual device heating by
+                                                                                   35% due to lateral proximity between heater and sensor [6].
+                                                                                      The level of self-heating is known to be strongly
+                                                                                   dependent on the density of the test structures [1,3]. In Fig. 4,
+                                                                                   we show the increase in thermal resistance with fin count
+                                                                                   ranging from 2 to 5 fins per active area. For larger fin counts it
+                                                                                   has been shown that the thermal resistance saturates when fin
+                                                                                   count reaches around 20 fins as given in [5].
+
+
+
+
+  Figure 2. Illustrative figure showing the layout design of each sensor type a)
+  Type I :VTlin sensor, b) Type II: PN-junction sensor, c) Type III: RG sensor.
+
+
+      First sensor utilizes transistor’s thermally sensitive
+  threshold voltage (V ) while the second sensor with a pn
+                             T
+
+  junction diode uses its thermally sensitive forward bias
+  voltage (V ). Finally, the third sensor employs its thermally
+               D
+
+  sensitive metal gate resistance (RG). Both V and V sensors T      D
+
+  are most sensitive to temperature in the linear (subthreshold)
+  region. Therefore an adjacent transistor FET operating in
+  saturation is used as the heater. All three sensors are calibrated
+  at several different chuck temperatures to extract their
+  temperature coefficient. During actual transistor heating the
+  thermally sensitive parameters were recorded at several
+  different heater power dissipations (V =V ). The difference
+                                                   GS   DS
+
+  of parameter change (ǻV , ǻV and ǻRG) in response to power
+                                 T      D
+                                                                                   Figure 4. Thermal resistance versus number of fins per active area (RX).
+  dissipation in the heater is translated into temperature change
+  using their respective thermal coefficients. Both p-type and n-
+  type FinFET logic structures were used in this study with                            In addition to fin count or vertical placement also the
+  different fin count (5 and 20 fins). An additional test structure                lateral placement is of importance for SH characterization. In
+  was designed where the sensor device can be activated at                         Fig. 5 we show the impact of distance between the sensor and
+  different distances from the heater device to account for the                    the heater on the extracted thermal resistance.
+  sensor to heater proximity.
+
+                     III. RESULTS AND DISCUSSION
+      Both temperature sensors show an excellent agreement as
+  illustrated in Fig. 3, which allows us to use any of the sensors
+  for characterization. It should be noted that VTlin and PN
+
+
+
+
+                                                                                   Figure 5. Self-heating sensed at different distances from the heater.
+
+
+                                                                                       To capture most of the heat transfer, the closest heaters
+                                                                                   were used at the same distance/configuration through the rest
+  Figure 3. Temperature change versus power dissipation per fin for three          of the study.
+  sensors. Note that adjacent heat sensing causes 35% underestimation of SH.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6E.2-2
+      The effect of Ta on SH was studied at several chuck                          shows the thermal conductivity of our devices (KTH*) which
+  temperatures ranging from -40°C to 175°C (Fig. 6). The                           exhibits a similar temperature dependence (slope) to that of Si
+  temperature increase in response to power dissipation is                         fins (Fig. 8) indicating a possible dominant effect from the Si
+  clearly dependent on Ta regardless of the device type or                         fin. Note that the device conductivity is presented in arbitrary
+  density.                                                                         units because it does not represent the pure material
+                                                                                   conductivity as shown in Fig. 8. Unlike numerical simulations,
+                                                                                   SH measurement does not allow a distinction between the
+                                                                                   different device materials influencing the heat transport
+                                                                                   (including MOL and BEOL stacks where metal KTH is
+                                                                                   generally constant, dielectrics where KTH increases and silicon
+                                                                                   KTH reduces strongly with increased temperature, specifically
+                                                                                   in the range of -40 to 175°C). Instead, the whole device is
+                                                                                   considered as a system and its thermal resistance represents its
+                                                                                   temperature increase in response to power dissipation in the
+                                                                                   whole system.
+
+
+
+
+  Figure 6. Self-heating characteristics for 5 Fin and 20 Fin, FET np and pn
+  junctions at different temperatures (-40 to175°C). The thermal resistance
+  (slope) increases with temperature for all device types.
+
+
+  The thermal resistance of the 20-fin n-type and p-type devices
+  show 70% and 45% increase respectively as chuck
+  temperature increases from -40 to 175°C (Fig. 7).
+
+
+
+
+                                                                                   Figure 8. Theoretical thermal conductivity of silicon bulk compared to
+                                                                                   silicon fin.
+
+
+
+
+  Figure 7. Thermal resistance increase relative to the resistance measured at
+  -40°C. Up to 70% increase is observed.
+
+
+  Intuitively, this is somewhat expected because the thermal
+  conductivity (KTH) of the silicon is temperature dependent and
+  therefore SH measurement should depend on Ta. However,
+  this is almost always overlooked in the literature as most of                    Figure 9.    Thermal conductivity of tested devices versus ambient
+  the SH studies measure SH at a fixed temperature. Indeed, the                    temperature.
+  change in KTH for Si fins and nanowires is much smaller than
+  that in bulk Si (slopes in Fig. 8 [8,9]) which explains why it is                If heat transport in FinFET is indeed dominated by silicon fins
+  usually considered to be negligible. Additionally, most of the                   as shown by varying the ambient test temperature, the same
+  SH studies focus on a narrow range of operating temperatures                     should be true by changing the adjacent dissipated power.
+  in which silicon fins KTH can be approximately constant. Fig.9                   Thus, the heat to power transfer characteristic should not be
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          6E.2-3
+  linear as usually reported [1-8]. In Fig. 10 we repeated the                     induced forward voltage reduction. To eliminate the sample
+  self-heating measurement while doubling the power                                variation in the SH experiments the differential forward bias
+  dissipation to increase the captured temperature range. This                     voltage, ǻV , is calculated from Fig. 11 with heater ON and
+                                                                                                  D
+
+  was conducted at (Ta = -40°C) and Vg<Vd beyond saturation                        OFF. The mean value for the differential forward voltage
+  point to minimize the heater degradation. As predicted, the                      shift in Fig. 12 is consistent with the 13.5mV reduction
+  slope starts changing (~8% increase) at higher temperatures in                   shown in Fig. 11. The standard deviation of the ǻV is greatly   D
+  agreement with observations from Fig. 6-8.                                       improved as the across wafer variation is removed. Thus the
+                                                                                   differential calculation can greatly reduce the measurement
+                                                                                   error and provide more accurate temperature reading.
+
+
+
+
+  Figure 10. Self-heating at up to twice the power applied to the heater. 8%
+  increase in slope is observed at high temperatures/power dissipation.
+
+
+      To assess the impact of stochastic process variation on the                  Figure 12. Normal distribution of pn junction differential forward bias
+  SH characterization an error bar was established on the                          voltage ǻVD between heater ON and heater OFF.
+  temperature measurement which is determined from pn
+  junction forward voltage VD. This was achieved via VD                                This is also evident from the probability plot of the pn
+  variability study across 64 samples using statistical analysis to                junction forward voltage in Fig. 13 where a shift of the
+  determine the upper and lower confidence bounds of the                           distribution is observed due SH with a slight increase in
+  forward voltage change or corresponding temperature change.                      standard deviation.
+  Fig. 11 illustrates the pn junction forward bias voltage across
+  64 samples being normally distributed to the first order.
+
+
+
+
+                                                                                   Figure 13. Probability plot for the forward bias voltage distribution at
+                                                                                   different heater power dissipations.
+  Figure 11. Normal distribution of pn junction forward bias voltage with
+  heater OFF and ON, shift of distribution at higher temperatures is observed.
+                                                                                      When plotting ǻVD (Fig. 14) determined from the same
+                                                                                   experiment as shown in Fig. 13 a reduction in standard
+  Furthermore the expected reduction of mean VD is observed
+                                                                                   deviation (σ) is clearly noticeable enabling accurate
+  during SH. It should be noted that the standard deviation (σ)
+                                                                                   temperature extraction.
+  of the forward voltage is of similar magnitude as the SH
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                          6E.2-4
+                                                                                                             IV.     CONCLUSIONS
+                                                                                       Ambient temperature was found to have a considerable
+                                                                                   effect on self-heating as it showed a 70% increase when
+                                                                                   measured at 175°C compared to -40°C. With increased fin
+                                                                                   count these effects are expected to be more pronounced. This
+                                                                                   increase was linked to the thermal conductivity of the silicon
+                                                                                   fins. Lastly, the benefit of evaluating SH in a differential
+                                                                                   fashion has shown that the temperature error measurement due
+                                                                                   to process variability can be reduced to as low as ±0.5°C.
+
+                                                                                                             ACKNOWLEDGMENT
+                                                                                      The authors would like to acknowledge the discussions
+                                                                                   with the GLOBALFOUNDRIES Reliability Engineering
+                                                                                   teams.
+
+                                                                                                                   REFERENCES
+  Figure 14. Probability plot of pn junction differential forward bias voltage
+  ǻVD between heater ON and heater OFF.                                            [1]  C. Prasad, L. Jiang, D. Singh, M. Agostinelli, C. Auth, P. Bai, T. Eiles,
+                                                                                        J. Hicks, C. H. Jan, K. Mistry, S. Natarajan, B. Niu, P. Packan, D.
+                                                                                        Pantuso, I. Post, S. Ramey, A. Schmitz, B. Sell, S. Suthram, J. Thomas,
+       To finally evaluate the temperature error in our                                 C. Tsai and P. Vandervoorn, "Self-heat reliability considerations on
+  measurements, lower and upper 95% confidence limits (LCL,                             Intel's 22nm Tri-Gate technology," Reliability Physics Symposium
+                                                                                        (IRPS), 2013 IEEE International, Anaheim, CA, pp. 5D.1.1-5D.1.5,
+  UCL) were extracted from Fig. 13 and 14. Calculating the                              June 2013.
+  difference of LCL and UCL between the median forward                             [2] S. E. Liu, J. S. Wang, Y. R. Lu, D. S. Huang, C. F. Huang, W. H.
+  voltage VD and ǻVD, then translating into temperature via the                         Hsieh, J. H. Lee, Y. S. Tsai, J. R. Shih, Y. -H. Lee and K. Wu, "Self-
+  temperature coefficient the temperature error is estimated for                        heating effect in FinFETs and its impact on devices reliability
+  different sample populations as shown in Fig. 15.                                     characterization," 2014 IEEE International Reliability Physics
+                                                                                        Symposium, Waikoloa, HI, pp. 4A.4.1-4A.4.4, July 2014.
+                                                                                   [3] S. Mittl and F. Guarín, "Self-heating and its implications on hot carrier
+                                                                                        reliability evaluations," 2015 IEEE International Reliability Physics
+                                                                                        Symposium, Monterey, CA, pp. 4A.4.1-4A.4.6, April 2015.
+                                                                                   [4] Z.Chbili and A. Kerber, "Self-heating impact on TDDB in bulk FinFET
+                                                                                        devices: Uniform vs Non-uniform Stress," 2016 IEEE International
+                                                                                        Integrated Reliability Workshop (IIRW), South Lake Tahoe, CA, 2016,
+                                                                                        pp. 45-48, April 2017.
+                                                                                   [5] A. Kerber, P. Srinivasan, S. Cimino, P. Paliwoda, S. Chandrashekhar,
+                                                                                        Z. Chbili, S. Uppal, R. Ranjan, M. I. Mahmud, D. Singh, P. P. Manik,
+                                                                                        J. Johnson, F. Guarin, T. Nigam and B. Parameshwaran, "Device
+                                                                                        reliability metric for end-of-life performance optimization based on
+                                                                                        circuit level assessment," 2017 IEEE International Reliability Physics
+                                                                                        Symposium (IRPS), Monterey, CA, 2017, pp. 2D-3.1-2D-3.5, June
+                                                                                        2017.
+                                                                                   [6] P. Paliwoda, Z. Chbili, A. Kerber, A. Gondal, D. Misra, "Self-heating
+                                                                                        measurement methodologies and their assessment on bulk FinFET
+                                                                                        devices," IEEE International Integrated Reliability Workshop (IIRW),
+                                                                                        South Lake Tahoe, CA, 2017., in press.
+                                                                                   [7] P. Paliwoda, P.P. Manik, D. Singh, Z. Chbili, A. Kerber, J. Johnson, D.
+                                                                                        Misra, "Self-heating assessment on bulk FinFET devices through
+                                                                                        characterization and predictive simulation," submitted to IEEE
+                                                                                        Transactions on Device and Materials Reliability.
+  Figure 15. Temperature error based on pn junction forward bias voltage VD        [8] G. Chen, Nanoscale Energy Transport and Conversion, Oxford
+  and differential ǻVD between heater ON and heater OFF for 5 & 20Fin/RX.               University Press, New York, 2005.
+                                                                                   [9] E. Bury, B. Kaczer, J. Mitard, N. Collaert, N. S. Khatami, Z. Aksamija,
+                                                                                        D. Vasileska, K. Raleva, L. Witters, G. Hellings, D. Linten, G.
+     The high temperature error (±12°C for 5Fin/RX and ±6°C                             Groeseneken and A. Thean, "Characterization of self-heating in high-
+  for 20Fin/RX) from forward voltage VD to temperature                                  mobility Ge FinFET pMOS devices," 2015 Symposium on VLSI
+  translation is due to process variation which exceeds the                             Technology (VLSI Technology), Kyoto, 2015, pp. T60-T61, August
+                                                                                        2015.
+  sensitivity of the sensor. However, when extracting the SH                       [10] A. Kerber, D. Lipp, Y.-Y. Lin, “Assessment of the Stochastic Nature of
+  induced temperature increase based on the ǻVD, the error is                           Dielectric Breakdown in advanced CMOS Technologies utilizing
+  reduced to ~±0.5°C irrespective of fin count. Fig. 15 also                            Voltage Ramp Stress Methodology”, IEEE International Electron
+  shows the benefit of increasing sample size for VD and ǻVD                            Device Meeting, Washington, 2012, pp. 28.4.1-28.4.4, March, 2013.
+  from 16 to 64 [10], which reduces the temperature error by
+  half.
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:18:01 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                           6E.2-5
+

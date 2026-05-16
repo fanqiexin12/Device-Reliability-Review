@@ -1,0 +1,454 @@
+      Considering Physical Mechanisms and Geometry Dependencies in 14nm FinFET
+                          Circuit Aging and Product Validations
+  S.W. Pae*, H.C. Sagong, C. Liu, M.J. Jin, Y.H. Kim, S.J. Choo, J.J. Kim, H.J. Kim, S.Y. Yoon, H.W. Nam, H.W. Shim,
+                                     S.M. Park, J.K. Park, S.C. Shin, and J.W. Park
+         Quality & Reliability, System LSI division, Samsung Electronics Co. Ltd., Yongin-City, Gyeonggi-Do, Korea 446-771
+                                                                         *
+                        Phone: 82-31-8000-2788, Fax: 82-31-209-4132, E-mail: sangwoo.pae@samsung.com
+
+                             Abstract                                                 effectively reduced. On 14nm products, we’ve used <96hrs
+     We report the extensive 14nm FinFET reliability                                  stress to achieve 5yrs+ qualifications (additional 500hrs and
+  characterization work and provide physical mechanisms and                           1000hrs stresses didn’t show any significant differences in
+  geometry dependencies. BTI, HCI variability related to #of                          overall Vmin-shifts and didn’t induce additional fails, Fig.9).
+  Fin used in design along with self-heat considerations are                          After 48hrs of acceleration, Vmin-shift essentially saturated
+  critical for product design and qualifications. We show that                        with ~20-30mV shifts. Efficient qualification strategy
+  along with increased AFs and optimized product HTOL                                 included validating intrinsic lifetime performance through
+  stress conditions, 5-10x more efficiency in time has been                           long-term stress (up to 500 to 1k-hours) to ensure there’s no
+  achieved. In addition, external mechanical strain on Fin                            lifelong issues (>10yrs) but validating majority of samples
+  reliability will be discussed.                                                      through short but enough stress to measure end-of-life Vmin
+                                                                                      (typically less than 96hrs with 1.4xVdd). We’ve accumulated
+                           Introduction                                               >10k samples through Burn-in to qualify 14nm process and
+  I. Limiting Mechanism and Acceleration Factors (AF):                                products. An example of a product with PoP package is
+  Limiting and new reliability mechanisms in the FinFET                               shown in Fig.1. With aggressive tech scaling, accurate VAF
+  process are reported to be (110) oriented Fin surfaces                              extraction enables speedy qualification – and as such
+  enhancing PMOS NBTI, HCI capture rate increase due to                               conventional 500-1000hrs qual can be significantly
+  carrier confinement in 3D-fin shape, and to those related to                        (>5-10x) accelerated for the mobile segments [7-8].
+  Fin geometry such as Fin self-heating (SH) and aging                                II. Geometry Effects on Aging and Self-Heating: Single
+  variability (Fig.1) [1-3]. (110)-related NBTI can be fully                          or double Fin transistor can be used in design. Since these
+  optimized with process enhancements such as surface                                 single or double Fin structures are nano-sized, the larger
+  cleaning and anneal optimizations (Fig.2). Comparable                               variability for both time0 and aging can be anticipated and
+  PMOS NBTI results to (100) with (110) surface orientation                           must be designed-in. Fig.10 shows the survey of 14nm
+                                                                                      products in terms of # of Fin counts they used in design. It
+  have been reported [4-5]. With high-k dielectric scaling,
+                                                                                      turns out that design use 2-4 Fins mostly. Fig.11 shows BTI,
+  NMOS PBTI also reduces, thereby increasing P-to-N aging
+                                                                                      HCI sigma increase vs. #Fin and Finger counts that must be
+  ratio (Fig.3). As a result, Ring Oscillator (RO) and SRAM                           modeled in the design kit. 2Fins have at least 2x higher aging
+  stress results are readily apparent with NBTI aging (Fig.4).                        sigma than the >10 Fins. Fig.12 shows examples of layout
+  3D channel confinement in theory allows higher capture rate                         and its reliability characteristics. To probe further into Fin
+  after the impact ionization of hot electron and holes                               geometry effects, Fin structures such as L-shape/U-shape
+  generated. However, Fig.5 shows that ~12% Fin height                                and multiple fingers have been characterized and showed no
+  change did not really alter the HCI results. This is attributed                     glaring issues – results were well within the reliability
+  to the HCI occurring mostly near the top fin portion (from                          variations and covered with the model. Fin self-heating (SH)
+  simulation results, Fig.6). Fig.6 also shows HCI degradation                        is of importance for both time0 circuit performance and after
+  is well predicted with Isub simulations in the compact model.                       aging such as circuit aging and BEOL Electromigration
+  On product HTOL stress, the highest accelerating factors are                        (EM) [9]. Many characterization methods exist for Fin SH.
+  from those of gate oxide and NBTI (Fig.7 shows the tech                             SH test structures using metal-gate and also metal
+                                                                                      interconnect lines were developed and characterized
+  trend). Due to less stringent AC-operation, the products
+                                                                                      (Fig.13). It was further compared and verified with pulse-IV
+  show far superior performance than predicted by DC-based                            measurements (on Silicon with high quality HK dielectric
+  transistor TDDB lifetime model (Fig.8). Hence, acceleration                         where charge trapping is not a concern) and TCAD
+  factors (AF) on products is modeled with Vmin-shift [6]. This                       simulation results (shown in Fig.14). The DC-based
+  can be more accurately done with SRAM read-Vmin since it’s                          measurements were also compared to AC-results (Fig.15)
+  tied to NBTI shifts. NMOS BTI portion was suppressed to                             which shows strong duty dependence. Despite the relatively
+  10-20% in 14nm FinFET process used in this study, Fig.3.                            large increase of Fin SH temperature in DC (ΔTSH), the AC
+  With increased Voltage-AF, the stress time can be                                   characterizations showed greatly suppressed results – Ring
+
+
+
+
+Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:11 UTC from IEEE Xplore. Restrictions apply.
+978-1-4673-9894-7/15/$31.00 ©2015 IEEE                                       20.6.1                                                                    IEDM15-557
+      Oscillators show almost no impact on Fin SH due to low                             III. Recovery Effects and Failure Analysis: Similar to Fin
+      duty and low (~1/2 of Vdd) Vg/Vd during switching                                  SH, the AC stress also allows BTI degradation to recover,
+      transitions. Comparison was also done on ROs made with                             mitigating the actual amount of degradation. Fig.8 showed
+      planar FETs that showed 3-4x less SH than FinFETs used in                          AC BTI reduction in aging with correspondingly reduced
+      this study, Fig.16. Fin transistors have also been fabricated                      variability (sigma 13mV to 9mV). The BTI recovery effects
+      with varying work functions. Its Vth flavors are shown in                          have been well discussed/modeled in literature. The
+      Fig.17. Despite the changes in BTI and HCI results at                              recovery Ea was modeled (Fig.25) for BTI aging
+      constant voltage stresses (Fig.18), the ROs did not show                           simulations. Notice that PMOS NBTI has very low Ea, also
+      such an effect in terms of %frequency aging (Fig.19).                              suggesting very low energy barrier or easy to recover.
+      Simulations also show same trend. This is due to                                   NMOS BTI on the other hand had Ea=0.2eV, a value very
+      combination of several effects; (1) despite large E-fields                         close to BTI aging activation energy, implying much slower
+      with higher band-edge WF, over-drive compensates the                               recovery. The corresponding values and physics-nature also
+      effect – Fig.20 shows %Freq. vs. (Vdd-Vth) normalization.                          suggest IL-aging and recovery on PFETs and HK-bulk aging
+      (2) DC HCI + Fin SH effects are greatly suppressed in AC as                        and recovery on NFETs [11]. It is also interesting to note
+      discussed above. Hence, DC-based HCI stress and SH                                 that Product Vmin measured with delay can have such an
+      measurements must be dealt accurately with correct                                 effect, hence is measured with test+reliability Guardband.
+      reliability models for design simulations [10]. Considering                        Fig.26 shows an interesting product Vmin data after test with
+      the duty-effects, ΔTSH is modeled into SPICE tool and based                        measured delay and deliberate bake, showed some Vmin
+      on circuit simulations, ΔTSH is extracted for every transistors                    recovery. The extracted Ea on the recovered units after bake
+      (example is shown in in Fig.21). ΔTSH then are applied to                          at 150C and 175C, showed Ea=0.05eV value close to PMOS
+      transistors during aging and playback simulations to ensure                        NBTI, hence, validating the PMOS NBTI dominated
+      circuit performance goals are met in the design. For EM,                           product Vmin behavior and recovery. Bake further helps in
+      since actual layout is required, the schematic level                               identifying the defects that can be used to significantly
+      simulation can give pretty good first-hand sorting of which                        improve physical FA ability. The example shown here
+      blocks to check for EM risks on ΔTSH. A simple approach is                         during early technology development was related to BEOL
+      to add some temperature Guardband if risk is low but care                          shorts (Mx-Vx) that failed in Burn-in but didn’t recover after
+      must be taken to not over-factor it. Fig.21 shows 2D contour                       bake Fig.27 [12].
+      map of DC Fin SH ΔTSH for both thin-gate/IO PFETs.                                 IV. Fin Strain Experiments: With proper wafer bending
+      NFETs showed similar trend to PFETs (not shown here).                              setup, strain effects on Fin transistor was characterized.
+      1.8V I/O FETs showed ~2x lower ΔTSH due to large                                   Fig.28 shows the amount of strain employed on Fin vs.
+      effective silicon area to dissipate heat to and lesser confined                    reliability characteristics which indicates no concerns.
+      due to use of wider gate pitch than thin-gate logic transistors                    Additional strain was placed to study the reliability behavior
+      [3]. Thin gate analog FETs showed similar trend that                               that could still meet the technology spec with varying Fin
+                                                                                         geometry. Board Level Reliability (BLR) tests were also
+      depended on total power (not shown). ΔTSH must be taken
+                                                                                         performed on products to check for any Fin mechanical
+      into account during burn-in or in HTOL to avoid excessive
+                                                                                         integrity which didn’t show any fails (>400 samples) using
+      aging. AC stress is applied in HTOL and based on 1.4xVdd,
+                                                                                         JEDEC B-condition (Acceleration peak 1500G, Pulse
+      the SH increase was less severe in the order of < 5°C. Most
+                                                                                         duration=0.5mS, and height=112cm), suggesting no
+      of SH-prone circuits are drivers and analog blocks that
+                                                                                         mechanical integrity issues.
+      require large current and DC-like drivability. Design must
+      ensure design is SH-proof. The process technology scaling
+                                                                                                                  Summary
+      trend increases the Fin SH (Fig.22). The SH can get higher
+      with SiGe-channel based technologies as thermal                                       Comprehensive transistor reliability study was done on
+      conductivity is poorer in Ge than in Silicon. Recent attempts                      Fin technology. Accurate transistor reliability modeling,
+      are made to mitigate SH from SH-friendly layout designs                            enables reliability-aware and robust circuit design that help
+      such as adding more vias. Product IP qualification results                         to mitigate challenges seen beforehand and to help maintain
+      along with Fin SH comparison is shown in Table.I. Both IP                          low Vmin Guardband. With grasp of AFs, the stress
+      and Product-level thermal analysis was done to compare                             evaluation on product was successfully achieved with fully
+      thermal heat generated in 14nm products to planar 20nm                             optimized 5-10x reduced test time for qualifications. With
+      products. Firmware was used to operate the chips in high                           technology scaling, AC-based stress and reliability
+      frequency mode (in GHz). 14nm showed significantly                                 modeling must be exerted in design tools to help facilitate
+      reduced temperature increase due to benefits of Fin                                the process development. Excellent product reliability
+      technology used (Fig.23). At the same time, we didn’t                              performance was demonstrated for the high volume
+      observe localized ΔTSH spots due to SH [3]. SH can be
+                                                                                         manufacturing products.
+      suppressed and managed through pre-silicon design and
+      post-silicon validations.
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:11 UTC from IEEE Xplore. Restrictions apply.
+IEDM15-558                                                                         20.6.2
+                                                                                                                                                                              80                                                                         200                                  6
+                                                                                                                                                                                                           ൥1.6Vstr, 125C                                                            PBTI
+References:                                                                                                                                                                                    PMOS
+
+
+
+                                                                                                                                                                ǻVth (mV)
+                                                                                                                                                                              60                                                                         150                         NBTI 4
+
+
+                                                                                                                                                                                                                                  Δ V th (mV)                                                     PN Ratio
+[1] C. Prasad et al., IRPS, 6A.5.1, 2014
+[2] C. Liu et al., IEDM, 34.6.1, 2014
+                                                                                                                                                                              40                                                                         100                                  2
+[3] C. Liu et al., IRPS, 2F.3.1, 2015
+[4] P. Packan et al., IEDM, pp. 1, 2008                                                                                                                                       20
+[5] M. Sato et al., VLSI, pp. 64, 2008                                                                                                                                                         NMOS                                                      50                                   0
+[6] J. Park et al., IRPS, 3E.2.1, 2013                                                                                                                                            0                                                                          0
+[7] R. Kwasnick et al., IRPS, 5C.3.1,                                                                                                                                                    -50              -25               0                                     14nm     20nm      28nm
+2012, [8] S. Pae et al., IRPS, 5C.1.1,                                                                                                                                                          ǻAnneal Temp. (°C)                                                FinFET   HK/MG     HK/MG
+2012, [9] C. Chang et al., IRPS, 2F.6.1,                                                                                                                                                                                                                                   Planar    Planar
+2015, [10] S. Mittl et al., IRPS, 4A.4.1,
+2015, [11] S. Pae et al., IRPS, pp.352,                                                                                                                          Fig.2: BTI improvement from anneal                                Fig.3: NMOS vs. PMOS BTI tech
+2008, [12] T-Y. Jeong et al., IITC, 11.2,                                                                                                                        temperature and surface cleaning                                  trend. P-to-N BTI ratio increased on
+2015                                                                                                                                                             optimization. Higher temperature                                  14nm FinFET with HK+MG process
+                                    Time               VAF              Ea                                                                                       combined with surface clean helped                                due to reduced NMOS BTI.
+                                                                                       Fig.1: (Top) Example of 14nm
+                                    slope                                                                                                                        improve BTI characteristics.
+                                                                                       FinFET structure and (Bottom) POP
+   NBTI                             0.19               20.5             0.96
+                                                                                       package.
+   Read Vmin 0.22                                      20.5             0.97
+
+                          99.9                                                                           12                                                                              2.5x10
+                                                                                                                                                                                                -4
+
+
+
+
+                                                                                       ΔIdsat@EOL (%)                                                                Sim. (Isub/Idsat)                                                       HCI, ΔIdsat (a.u.)
+                                         Δ Vmin (mV)
+                                                   90
+                            99                              V1                                                                                    Spec
+
+
+
+
+Percent (%)
+                                                   60
+                                                            V2                                                                                                                                  -4
+                           90                      30       V3                                                                                                                           2.0x10
+                                                                                                          8
+                           50                                       V3>V2>V1                                                                                                             1.5x10
+                                                                                                                                                                                                -4                                                                                            FH
+                                                       10                 100
+                           10                           Stress time (h)                                   4
+                                                        T0                                                           Taller Fin                                                          1.0x10
+                                                                                                                                                                                                -4
+
+                             1                          After 1000h HTOL
+                           0.1                                                                                       Reference                                                                  -5                                                                 TCAD sim.
+                                  500              1000            1500         2000                      0 Wf1        Wf2      Wf3         Wf4        Wf5
+                                                                                                                                                                                         5.0x10
+                                                                                                                                                                                                     Wf1 2 3 4 5 6 7 8 9 10 11
+                                        Vmin (mV)                                                                                                                                                       HCI experiments
+
+Fig.4: Comparison of read Vmin-shift                                                   Fig.5: NMOS HCI stress results                                            Fig.6: (Left) TCAD based-Isub simulations are well matched with HCI results and
+AFs vs. Wafer-level NBTI parameters.                                                   showing 10-15% fin height change had                                      has been used to optimize the I/O devices. (Right) TCAD simulation showing the
+Shown above is the total Vmin                                                          negligible effect on HCI.                                                 impact ionization of NFET I/O device near the drain region. Also, shown is the
+(including both read/write) showing no                                                                                                                           cross section of Fin structure showing the higher impact ionization occurring near
+big shifts.                                                                                                                                                      the top surface – which suggest no HCI differences with Fin height change.
+
+                          25                                                                                                    9                                             99.9                                                                       0.6
+                                                                                                                                        NBTI
+
+
+
+
+   Read Vmin VAF (a.u.)
+                                 VAF                                                                                                                                                                   T0
+                                                                                                                                9                                               99                                                                                                   Product A
+
+
+
+
+                                                                                                                                                                                                                                  Percent (%)
+                                                                                                                                                                                                       T168                                              0.5
+
+
+
+
+                                                                                                                                                                Percent (%)
+                          20                                                                                                                           DC
+                                                                                                                                                                                                                                                                                     Product B
+                                                                                                                                0           AC                                           90            T310
+                                                                                                                                                                                                                                                         0.4                         Product C
+                          15                                                                                                                                                                           T500                                                                          Product D
+                                                                                                                                0                                                        50            T1000                                             0.3
+                          10                                                                                                                                                                                                                             0.2
+                                                                                                                                0                                                        10
+                           5                                                                                                                                                                                                                             0.1
+                                                                                                                                                                                     1
+                                                                                                              125C@10kHz                1.6Vstr,125C@10kHz
+                                                                                                                                                                                   0.1                                                                        0
+                           0                                                                                                        0     20      40    60                                    400              500          600                                   1 2 3 4 5 6 7 8 9 10
+                                 32nm        28nm                20nm        14nm                                                   Vth shift@Vstress                                                  Vmin (mV)                                                            #Fin
+Fig.7: Voltage AF (VAF) increase                                                       Fig.8: NMOS TDDB and PMOS NBTI                                           Fig.9: Vmin shift of up to 1000hrs stress                         Fig.10: Fin count survey on 14nm
+with technology scaling. For product,                                                  comparisons between DC and AC                                            on product. Die to die shift was within                           products showed heavy use of 2-4 Fins.
+exponential model, Exp(- •V), is used.                                                 stress. AC shows both lifetime                                           ~20-30mV.
+                                                                                       improvement and NBTI reduction.
+                          0.5
+
+
+
+
+                                                                                                                                                                                                                                  Drain current (a.u.)
+                                       BTI in PMOS                                                                                                                                 MG probe                                                              Pulse risetime = 10ns
+
+
+
+
+STD/Mean
+                          0.4          HCI in NMOS                                                                                                                                                                                                       @Vg=Vd=1V
+
+                          0.3                                                                                                                                                                                                                                              DC current @RT
+
+                          0.2                                                                                                                                        Fin
+                                                                                                                                                                                                                                                                           o
+                                                                                                                                                                                                                                                                  ΔTch=21.5 C
+
+
+
+
+                                                                                       NBTI EOL (a.u.)
+                                                                                                                                                                                                                                                                           o
+                                                                                                         15                                                        Two side transistors are turned on
+                                                                                                                                                                                                                                                                  TCAD=20 C
+                          0.1                                                                                   2fin*2finger   2fin*4finger 2fin*8finger
+                                                                                                                                                                   Middle transistor MG is probed
+                                  0.01                      0.02          0.03                                                                                                                                                                                      40          60            80
+                                                                                                         10                                                      Fig.13: (Above) Example of a
+                                 Sqrt(1/WL) (1/nm)                                                                                                               Metal-gate test structure to measure                                                             Temperature ( C)
+                                                                                                                                                                                                                                                                                     o
+
+
+                                                                                                         5                                                       self-heating.
+Fig.11: BTI and HCI variability shows                                                                                                                                                                                              Fig.14:    Pulse  IV based SH
+area dependence suggesting random                                                                                       Others are with 1finger
+                                                                                                                                                                 Fig.12: (Left) Fin and Finger                                     measurement. Change in drain current
+trap generations.                                                                                        0 1 2                                                   variability of PMOS NBTI data [3].                                is compared to DC measurement to
+                                                                                                                       4   4    6       8 12 16 20 40
+                                                                                                          (# of Fin) * (# of Finger)                                                                                               extract ΔTSH. TCAD predicted 20°C.
+
+
+
+
+              Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:11 UTC from IEEE Xplore. Restrictions apply.
+                                                                                                                                                             20.6.3                                                                                                                 IEDM15-559
+                        30                                                                              3
+                                                                                                                                                                    200                                                                               8
+
+
+
+
+                                                                                                                                                 Vt-Lower Vt (mV)
+                                                                                                                                                                                          Lower Vt                                                            HCI                                     BTI
+
+
+
+
+                                                                                Freq.degradation (%)
+                                       DC          41 fins, 1finger                                         1.4Vstr, 125C
+
+
+
+ ΔTemp. (°C)
+                                                                                                                                                                                          Low Vt                                                                     N                       P
+
+
+
+                                                                                                                                                                                                                                       ǻIdsat (%)                                                                       ǻVth (mV)
+                                       AC                                                                   @101-stage RO                                           150                                                                               6
+                        20                                                                              2                                                                                 Regular Vt                                                                                                               P
+                                                         15°C
+                                                                                                            28nm Planar                                             100                                                                               4
+                        10          7.82°C                                                              1                                                                                 N                        P                                                                                   N
+                                                                                                                                                                        50                                                                            2            Lower Vt
+                                              7.04°C(17MHz)                                                                     14nm Fin                                                                                                                           Low Vt
+                                                                                                              Simulation                                                                                                                                           Regular Vt
+                            0                                                                           0                                                                0                                                                            0
+                                      Power (a.u.)
+ Fig.15: SH temperature (ΔTSH) vs. AC                                   Fig.16: AC/DC Ring oscillator stress                                     Fig.17: Time0 Vt differences between                                                  Fig.18: BTI and HCI comparisons of
+ measurements. ΔTSH is reduced as AC                                    showed comparable results. Planar                                        fabricated multi work function FETs.                                                  multi-Vt FETs at constant voltage
+ pulse is applied. Average power is                                     structure has 3-4X lower SH compared                                                                                                                           stress. Lower Vt device at time0 has
+ used for AC characterizations.                                         to FinFETs used in this study.                                                                                                                                 higher aging.
+
+
+                        4                                                                              2%                                                                               40                                                        14LPE
+
+
+
+
+                                                                      Freq. Degradation (%)
+                                                                                                                                                                                                                                                                   5X5 Core
+
+
+
+
+  Freq.degadation (%)
+                                                                                                                                                                                                                     14LPE
+                          1.4Vstr, 125C                                                                          Vread dependency                                                                     Temp increment @ Tfin        Temp increment @ Tfin
+
+                                                                                                                 BTI effect                                                             30
+
+
+
+                                                                                                                                                                          # of Finger
+                        3 @101-stage RO
+                                                                                                                                                                                                                                                                   Max hot spot
+                        2                                                                              1%                                                                               20                                                                                         4
+
+
+
+
+                                                                                                                                                                                                                                                                   Quartile (Z)
+                                                                                                                                                                                                                                                                                   3
+                                                                                                                                                                                                                                                                                   2
+                                                                                                                                                                                                                                                                                   1
+                        1
+                                                                                                                                                                                        10                                                                                         0
+                                                                                                                                                                                              Core                            I/O                                                 -1
+                                                                                                                                                                                                                                                                                  -2
+                        0                                                                              0%                                                                                     PMOS                            PMOS                                                -3
+                                                                                                                                                                                                                                                                                  -4
+                                Regular           Low      Lower                                             Regular       Low         Lower                                                                                                                                           0     2    4    6    8     10
+                                                                                                                                                                                                 10 20         30 40 10 20 30 40                                                           ǻT SH increase (°C)
+                                  Vt               Vt       Vt                                                 Vt           Vt           Vt
+                                                                                                                                                                                                              # of Fin
+ Fig.19: Comparable degradation with                                    Fig.20: Vread                                  effect     on     freq.   Fig.21: 2D contour map of DC measurements on Fin SH. 5x5 Fin/Finger device
+ Vt options despite large HCI delta.                                    degradation.                                                             SH simulations (hot spots show up in Fin regions with max hot spot at the center).
+
+
+                            80                                                                                                                                                                                                                        100
+
+
+
+
+                                                                                                                                                    Temp increase (൤
+                                                                                                                                                                   C)
+                                                                                                                                                                                                                                                                                  125C                 PMOS NBTI
+                                                                                                                                                                                          20nm
+
+
+
+
+                                                                                                                                                                                                                                      ǻVth (mV)
+                                                                                                                                                                                           Helsinki                                                                               100C
+                                                                                                                                                                        +60                                                                               80
+
+
+
+
+  ǻTemp(൤
+        C)
+                            60                                                                                                                                                               Istor
+                                    Fin height increase                                                                                                                                   14nm                                                                                    85C
+                                                                                                                                                                        +40                                                                               60
+                            40
+                                                                                                                                                                                                                                                          40
+                                                                                                                                                                        +20
+                            20                                                                                                                                                                                                                            20
+                                                                                                                                                                         0
+                            0                                                                                                                                                                                                                              0
+                                                                                                                                                                                             1        2              3         4                                   0                         2000           4000       6000
+                                          Power(a.u.)                                                                                                                                   Vcc increase (a.u.)                                                                                Time (sec)
+ Fig.22: Fin height increase and Fin                                    Table I: Examples of IP blocks                                           Fig.23: Product design comprehending                                                  Fig.24: Logic PMOS NBTI recovery
+ widths reduction has huge impact on                                    evaluated in SH and aging simulations,                                   all reliability issues show no SH                                                     vs. temperature. Recovery Ea= 0.06eV.
+                                                                                                                                                 concerns and show excellent Fin
+ Fin SH.                                                                further validated in HTOL.                                               process     benefits  with    reduced                                                 NFET Ea was higher with 0.18eV.
+                                                                                                                                                 temperature during operation.
+
+                    0.3                                                                       100                                                                                                                                                         2
+
+
+
+
+                                                                      ǻVmin shift (mV)
+                                                                                                                                                                                                                                                                    NMOS HCI
+
+
+                                                                                                                                                                                                                                       ǻIdsat ratio
+                                           PMOS                                                        80
+                                                                                                                                                                                                                                                      1.5
+                    0.2
+                                           NMOS                                                        60                   Bake                             ‫ٻ‬                                            ‫ڳڱ‬
+Ea                  0.1
+                                                                                                       40
+                                                                                                                            Recovery                                                                                                                      1
+
+                                                                                                       20                                                                                                                                             0.5                         Ref
+                        0
+                                 Solid: BTI Ea
+                                 Open: Recovery
+                                                                                                               Measured delay
+                                                                                                               Recovery                                                  ‫ڳ ڨ‬
+                                                                                                        0                                                                                                                                                                         Thin wafer thickness
+                             1 2 3 4 5 6                                                                    T0 HTOL Bake                                                                                                                                  0
+                                Time(k-sec)                                                                                                                                                                                                                    0                             50             100        150
+                                                                                                                                                                                                                                                               Stress @ Top surface (Mpa)
+ Fig.25: Schematic illustrating the                                     Fig.26: Vmin shift vs. recovery after                                    Fig.27: BEOL shorts (Mx-Vx) were
+ NMOS and PMOS recovery Ea.                                             bake on product. Bake accelerates the                                    observed on unrecovered samples after
+                                                                        recovery of ΔVmin-shift. Units with                                                                                                                            Fig.28: To study external mechanical
+ PMOS has very shallower barrier for                                    larger ΔVmin-shift during early                                          bake with high ΔVmin-shifts on early                                                  strain effects on reliability, NMOS
+ the hole detrapping.                                                   technology development showed no                                         unoptimized process.                                                                  HCI stress was performed with tensile
+                                                                        recovery.                                                                                                                                                      strain and showed no issues. Both
+                                                                                                                                                                                                                                       N/PMOS BTI didn’t shift vs. strain.
+
+
+
+
+   Authorized licensed use limited to: Southern University of Science and Technology. Downloaded on May 16,2026 at 12:47:11 UTC from IEEE Xplore. Restrictions apply.
+IEDM15-560                                                                         20.6.4
+
